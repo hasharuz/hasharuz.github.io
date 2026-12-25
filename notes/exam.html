@@ -1,0 +1,152 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Экзамен завтра — тест по предмету или курсу · Hashar</title><meta name="description" content="До 20 вопросов по предмету или всему курсу КФУ Джизак и список тем, которые стоит перечитать">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Экзамен завтра · Hashar"><meta property="og:description" content="До 20 вопросов по предмету или всему курсу и список тем, которые стоит перечитать"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10">
+<style>
+form label{display:block;margin:14px 0 6px;font-weight:700}
+form select{width:100%;height:48px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:inherit}
+select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.from{color:var(--hint);font-size:14px;margin:0}
+#run h2{display:block;outline:none;margin:6px 0 14px}
+#run .why{margin:14px 0 0}
+.redo{list-style:none;padding:0!important}
+.redo li{margin:0!important;padding:12px 0;border-bottom:1px solid var(--line)}
+.redo a{font-weight:700}
+.redo p{margin:4px 0 0!important}
+#msg{min-height:1.55em}
+</style></head><body class="note-page gen">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Экзамен завтра</h1>
+<p class="who">до 20 вопросов, а потом список тем, которые стоит перечитать</p></div><div class="course" aria-hidden="true"></div></header>
+<main>
+<section id="setup"><form>
+<label for="p">Направление</label><select id="p"></select>
+<label for="y">Курс</label><select id="y"></select>
+<label for="f">Предмет</label><select id="f"></select>
+<div class="acts"><button type="submit" disabled>Начать</button></div></form>
+<p id="msg" role="status">Загружаем предметы…</p></section>
+<section id="run" hidden><p class="from"></p><h2 tabindex="-1"></h2><div class="opts"></div><p class="why" aria-live="polite" hidden></p>
+<div class="acts"><button type="button" class="next" hidden>Дальше</button></div></section>
+<section id="end" hidden><h2 tabindex="-1">Результат</h2><p class="sum"></p><div class="plan"><p>Перечитайте эти темы. Ссылка открывает нужное место конспекта.</p><ul class="redo"></ul></div>
+<div class="acts"><button type="button" class="wrong">Повторить ошибки</button><button type="button" class="fresh">Новый набор</button><button type="button" class="other">Другой предмет</button></div>
+<div class="quiz cards"><h2 style="margin-top:28px">Проверь себя</h2><p>Ответьте вслух, потом нажмите на вопрос.</p><ol></ol></div></section>
+<footer><p>Вопросы составлены Hashar с помощью ИИ, преподаватели их не проверяли. Это не билеты вашего экзамена: сверяйтесь с лекциями.</p>
+<p><a href="../privacy.html">Политика конфиденциальности</a></p></footer>
+</main>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), MAX = 20;
+  const json = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const page = async u => { const r = await fetch(u); if (!r.ok) throw r.status; return new DOMParser().parseFromString(await r.text(), 'text/html'); };
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const clean = e => e.textContent.replace(/\u00ad/g, '').trim();
+  const only = id => ['setup', 'run', 'end'].forEach(x => { $('#' + x).hidden = x !== id; });
+  const P = $('#p'), Y = $('#y'), F = $('#f'), go = $('form button'), msg = $('#msg');
+  let walls, pool = [], set20 = [], at = 0, miss = [], right = 0;
+
+  // ---- choice: programmes, courses and subjects are read from the wall itself
+  const year = () => walls[P.value].querySelector(`.yr[data-y="${Y.value}"]`);
+  const subjects = () => {
+    const seen = new Set();
+    F.replaceChildren(new Option('Все предметы курса', ''), ...[...year().querySelectorAll('.k[data-f]')].filter(k => !seen.has(k.dataset.f) && seen.add(k.dataset.f)).map(k => new Option(clean(k.querySelector('span')), k.dataset.f)));
+  };
+  const years = y => {
+    Y.replaceChildren(...[...walls[P.value].querySelectorAll('.yr')].map(d => new Option(d.dataset.y + ' курс', d.dataset.y)));
+    if ([...Y.options].some(o => o.value === y)) Y.value = y;
+    document.body.className = 'note-page ' + walls[P.value].dataset.p;
+    subjects();
+  };
+  P.addEventListener('change', () => { set('hashar-prog', P.value); years(Y.value); });
+  Y.addEventListener('change', () => { set('hashar-year', Y.value); subjects(); });
+  page('./').then(d => {
+    walls = Object.fromEntries([...d.querySelectorAll('.wall[data-p]')].filter(w => w.querySelector('.yr')).map(w => [w.id, w]));
+    P.replaceChildren(...Object.values(walls).map(w => new Option(clean(w.querySelector('.slab span')), w.id)));
+    if (walls[get('hashar-prog')]) P.value = get('hashar-prog');
+    years(get('hashar-year') || '1');
+    go.disabled = false; msg.textContent = '';
+  }).catch(() => { msg.textContent = 'Не удалось загрузить предметы. Проверьте интернет и обновите страницу.'; });
+
+  // ---- questions come from the notes, so there is one place to correct them
+  const load = async files => (await Promise.allSettled(files.map(async o => {
+    const d = await page(o.value + '.html');
+    return [...d.querySelectorAll('.test')].map((t, n) => {
+      const s = t.closest('section'), h = s.querySelector('h2').cloneNode(true);
+      h.querySelector('.n')?.remove();
+      const why = t.querySelector('.why').cloneNode(true); why.querySelector('b')?.remove();
+      return { f: o.value, name: o.text, n, id: s.id, topic: clean(h), q: t.querySelector('.tq').innerHTML, a: [...t.querySelectorAll('.opts button')].map(b => b.innerHTML), ok: +t.dataset.ok, why: why.innerHTML };
+    });
+  }))).flatMap(r => r.status === 'fulfilled' ? [r.value] : []);
+
+  // earlier mistakes first, then new questions, then known ones; subjects take turns
+  const choose = () => {
+    const done = json('hashar-test', {}), rank = q => ({ 0: 0, 1: 2 })[done[q.f]?.[q.n]] ?? 1;
+    const rows = mix(pool.map(qs => mix([...qs]).sort((a, b) => rank(a) - rank(b)))), out = [];
+    for (let i = 0; out.length < MAX && rows.some(r => r[i]); i++) for (const r of rows) if (r[i] && out.length < MAX) out.push(r[i]);
+    return mix(out);
+  };
+  const start = qs => { set20 = qs; at = right = 0; miss = []; only('run'); ask(); };
+  const ask = () => {
+    const q = set20[at];
+    $('#run .from').textContent = `Вопрос ${at + 1} из ${set20.length} · ${q.name}`;
+    $('#run h2').innerHTML = q.q; // our own markup from the notes
+    $('#run .why').hidden = $('.next').hidden = true;
+    $('#run .opts').replaceChildren(...mix(q.a.map((t, i) => [t, i])).map(([t, i]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.innerHTML = t; b.dataset.i = i;
+      b.addEventListener('click', () => answer(i));
+      return b;
+    }));
+    scrollTo(0, 0);
+    $('#run h2').focus({ preventScroll: true });
+  };
+  const answer = i => {
+    const q = set20[at], ok = i === q.ok, all = json('hashar-test', {}), why = $('#run .why');
+    (all[q.f] ??= {})[q.n] = ok ? 1 : 0;
+    set('hashar-test', JSON.stringify(all));
+    ok ? right++ : miss.push(q);
+    document.querySelectorAll('#run .opts button').forEach(b => { b.disabled = true; b.classList.toggle('good', +b.dataset.i === q.ok); b.classList.toggle('bad', !ok && +b.dataset.i === i); });
+    why.innerHTML = `<b>${ok ? 'Верно. ' : 'Неверно. '}</b>${q.why}`;
+    why.hidden = $('.next').hidden = false;
+    $('.next').textContent = at + 1 < set20.length ? 'Дальше' : 'Результат';
+    $('.next').focus({ preventScroll: true });
+    $('.next').scrollIntoView({ block: 'nearest' });
+  };
+  $('.next').addEventListener('click', () => { ++at < set20.length ? ask() : finish(); });
+
+  const finish = async () => {
+    only('end');
+    $('.sum').textContent = `Верно ${right} из ${set20.length}. ` + (!miss.length ? 'Ошибок нет.' : right * 3 >= set20.length * 2 ? 'Осталось повторить несколько тем.' : 'Начните с тем ниже, потом повторите ошибки.');
+    $('.plan').hidden = $('.wrong').hidden = !miss.length;
+    $('.redo').replaceChildren(...miss.map(q => {
+      const li = document.createElement('li'), a = document.createElement('a'), p = document.createElement('p'), r = document.createElement('p');
+      a.href = `${q.f}.html#${q.id}`; a.textContent = `${q.name}: ${q.topic}`;
+      p.innerHTML = q.q; r.innerHTML = 'Ответ: <b>' + q.a[q.ok] + '</b>';
+      li.append(a, p, r); return li;
+    }));
+    scrollTo(0, 0);
+    $('#end h2').focus({ preventScroll: true });
+    const box = $('.cards'), files = [...new Set((miss.length ? miss : set20).map(q => q.f))];
+    box.hidden = true;
+    try {
+      const all = await (await fetch('quiz.json?v=10')).json(), cards = mix(files.flatMap(f => all[f] || [])).slice(0, 10);
+      box.querySelector('ol').innerHTML = cards.map(([q, a]) => `<li><details><summary><span>${q}</span></summary><p class="ans">${a}</p></details></li>`).join('');
+      box.hidden = !cards.length;
+    } catch {}
+  };
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    go.disabled = true; msg.textContent = 'Собираем вопросы…';
+    pool = await load(F.value ? [F.selectedOptions[0]] : [...F.options].slice(1));
+    go.disabled = false; msg.textContent = '';
+    if (!pool.flat().length) { msg.textContent = 'Вопросы не загрузились. Проверьте интернет и нажмите «Начать» ещё раз.'; return; }
+    start(choose());
+  });
+  $('.wrong').addEventListener('click', () => start(mix([...miss])));
+  $('.fresh').addEventListener('click', () => start(choose()));
+  $('.other').addEventListener('click', () => { only('setup'); scrollTo(0, 0); P.focus({ preventScroll: true }); });
+})();
+</script></body></html>

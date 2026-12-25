@@ -37,7 +37,7 @@ switch (day) {
 for (int i = 0; i &lt; 5; i++) cout &lt;&lt; i &lt;&lt; " ";   // 0 1 2 3 4
 while (n > 0) { s += n % 10; n /= 10; }         // сумма цифр
 do { cin >> x; } while (x &lt;= 0);                // выполнится хотя бы раз</pre><ul><li><code>==</code> — сравнение, <code>=</code> — присваивание. <code>if (x = 5)</code> — частая ошибка.</li><li>Логика: <code>&amp;&amp;</code> (и), <code>||</code> (или), <code>!</code> (не).</li></ul>
-<div class="test" data-ok="1"><p class="tq">Что не так в условии if (x = 5)?</p><div class="opts"><button type="button">Не хватает скобок</button><button type="button">Это присваивание вместо сравнения</button><button type="button">Всё верно</button></div><p class="why" aria-live="polite" hidden><b></b>Для сравнения нужен ==.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Что не так в условии if (x = 5)?</p><div class="opts"><button type="button">Число 5 нужно писать в кавычках</button><button type="button">Это присваивание вместо сравнения</button><button type="button">Всё верно, это проверка равенства</button></div><p class="why" aria-live="polite" hidden><b></b>Для сравнения нужен ==.</p></div></section>
 <section id="t3"><h2><span class="n">3</span>Функции и передача параметров</h2>
 <pre>int sum(int a, int b) { return a + b; }        // по значению: копия
 void swapInts(int &amp;a, int &amp;b) {                // по ссылке: меняет оригинал
