@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Интеллектуальный анализ данных — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Интеллектуальный анализ данных: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Интеллектуальный анализ данных — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Интеллектуальный анализ данных: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Интеллектуальный анализ данных</h1>
+<p class="who">направление «Экономика», 3 курс</p>
+<p class="meta">6 тем · около 4 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">От данных к решению</a><a href="#t2">Подготовка данных</a><a href="#t3">Классификация и регрессия</a><a href="#t4">Оценка модели</a><a href="#t5">Кластеры и правила</a><a href="#t6">Инструменты, выводы и этика</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>От данных к решению</h2>
+<p><b>Интеллектуальный анализ данных</b> ищет в данных полезные закономерности.</p>
+<p><b>CRISP-DM</b> — порядок работы: понять задачу бизнеса, понять данные, подготовить, построить модель, оценить, внедрить.</p>
+<ul><li><b>Обучение с учителем:</b> есть правильные ответы (уйдёт клиент или нет).</li><li><b>Без учителя:</b> ответов нет, ищем группы.</li><li><b>Таблица:</b> строка — объект, столбец — признак.</li></ul>
+<p>Начинают с вопроса, а не с алгоритма: какое решение изменится от ответа?</p>
+<div class="test" data-ok="1"><p class="tq">Банк по прошлым кредитам с известным исходом учит модель предсказывать невозврат. Что это?</p><div class="opts"><button type="button">Обучение без учителя</button><button type="button">Обучение с учителем</button><button type="button">Кластеризация</button></div><p class="why" aria-live="polite" hidden><b></b>Для каждого прошлого кредита ответ известен, модель учится на нём.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Подготовка данных</h2>
+<p>На неё обычно уходит больше всего времени. Мусор на входе — мусор на выходе.</p>
+<ul><li><b>Пропуски:</b> удалить строку, заменить медианой, отметить отдельным признаком.</li><li><b>Выбросы:</b> ошибка ввода или редкий настоящий случай — сначала выяснить.</li><li><b>Дубликаты и разные форматы:</b> «Жиззах» и «Джизак» должны стать одним.</li><li><b>Масштаб:</b> возраст и доход приводят к сравнимым величинам.</li><li><b>Категории</b> превращают в числа: отдельный столбец 0/1 для каждой.</li></ul>
+<div class="test" data-ok="2"><p class="tq">В столбце «возраст» встретилось 250. Что сделать первым?</p><div class="opts"><button type="button">Оставить: модель разберётся</button><button type="button">Удалить весь столбец</button><button type="button">Выяснить, откуда значение, и исправить или убрать</button></div><p class="why" aria-live="polite" hidden><b></b>Это явная ошибка ввода, она исказит среднее и модель.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Классификация и регрессия</h2>
+<p><b>Классификация</b> предсказывает класс (спам или нет), <b>регрессия</b> — число (цена).</p>
+<ul><li><b>Дерево решений:</b> вопросы «да/нет», легко объяснить.</li><li><b>Случайный лес:</b> много деревьев голосуют, точнее одного.</li><li><b>Логистическая регрессия:</b> выдаёт вероятность.</li><li><b>k ближайших соседей:</b> смотрим на похожих.</li><li><b>Нейронная сеть:</b> сильна на картинках и тексте, но трудно объяснима.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Нужно предсказать цену квартиры в сумах. Какая это задача?</p><div class="opts"><button type="button">Регрессия</button><button type="button">Классификация</button><button type="button">Кластеризация</button></div><p class="why" aria-live="polite" hidden><b></b>Ответ — число, а не класс.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Оценка модели</h2>
+<p>Данные делят на обучающие и тестовые. <b>Переобучение:</b> модель выучила примеры наизусть и ошибается на новых.</p>
+<ul><li><b>Доля верных ответов (accuracy)</b> обманывает при редком классе.</li><li><b>Точность (precision)</b> = верно найденные / все названные.</li><li><b>Полнота (recall)</b> = верно найденные / все настоящие.</li></ul>
+<div class="ex"><b>Пример.</b> Из 1000 операций 10 мошеннических. Модель, которая всегда говорит «всё хорошо», права в 99%, но не поймала ни одной.</div>
+<div class="test" data-ok="1"><p class="tq">Модель отметила 20 операций как мошеннические, из них 15 верно. Всего мошеннических 30. Какова полнота?</p><div class="opts"><button type="button">75%</button><button type="button">50%</button><button type="button">67%</button></div><p class="why" aria-live="polite" hidden><b></b>Полнота = 15 / 30. А 75% — это точность, 15 / 20.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Кластеры и правила</h2>
+<p><b>Кластеризация</b> собирает похожие объекты в группы без готовых ответов.</p>
+<ul><li><b>k-средних:</b> выбрать k центров, отнести точки к ближайшему, пересчитать центры, повторить.</li><li><b>Применение:</b> сегменты клиентов.</li><li><b>Ассоциативные правила:</b> «кто купил хлеб, часто берёт молоко». <b>Поддержка</b> — как часто вместе, <b>достоверность</b> — как часто второе при первом.</li></ul>
+<div class="ex"><b>Пример.</b> 100 чеков, хлеб в 40, хлеб и молоко в 30. Поддержка 30%, достоверность 30 / 40 = <b>75%</b>.</div>
+<div class="test" data-ok="2"><p class="tq">200 чеков, чай в 50, чай и сахар в 20. Какова достоверность правила «чай → сахар»?</p><div class="opts"><button type="button">10%</button><button type="button">25%</button><button type="button">40%</button></div><p class="why" aria-live="polite" hidden><b></b>20 / 50 = 0,4. Поддержка была бы 20 / 200 = 10%.</p></div></section>
+<section id="t6"><h2><span class="n">6</span>Инструменты, выводы и этика</h2>
+<ul><li><b>Excel</b> — для небольших таблиц, <b>SQL</b> — чтобы достать данные, <b>Python</b> (pandas, scikit-learn) — для моделей, <b>Power BI</b> — для отчётов.</li><li><b>График под вопрос:</b> линия — время, столбцы — сравнение, точки — связь.</li><li><b>Этика:</b> собирать только нужное, спрашивать согласие, убирать имена.</li></ul>
+<div class="box">Модель повторяет несправедливость прошлых данных. Если раньше кого-то реже брали на работу, она предложит так же.</div>
+<div class="test" data-ok="0"><p class="tq">Какой график лучше покажет изменение продаж по месяцам?</p><div class="opts"><button type="button">Линейный</button><button type="button">Круговая диаграмма</button><button type="button">Точечный без времени</button></div><p class="why" aria-live="polite" hidden><b></b>Линия ясно показывает движение во времени.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="datamining" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=datamining">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

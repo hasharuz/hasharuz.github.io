@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Теория автоматического управления — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Теория автоматического управления: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Теория автоматического управления — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Теория автоматического управления: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Теория автоматического управления</h1>
+<p class="who">направление «Автоматизация», 3 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Основы</a><a href="#t2">Передаточные функции</a><a href="#t3">Устойчивость</a><a href="#t4">ПИД-регулятор</a><a href="#t5">Качество и современное</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Основы</h2>
+<ul><li><b>Разомкнутая</b> — без проверки (тостер), <b>замкнутая</b> — с обратной связью (термостат).</li><li><b>Отрицательная обратная связь</b> уменьшает ошибку, положительная — раскачивает.</li><li><b>Цели:</b> устойчивость, точность, быстродействие.</li></ul>
+<p class="f">Ошибка e = задание − выход</p>
+<div class="test" data-ok="2"><p class="tq">Термостат выключает печь, когда стало тепло. Какая связь?</p><div class="opts"><button type="button">Положительная</button><button type="button">Никакой</button><button type="button">Отрицательная обратная</button></div><p class="why" aria-live="polite" hidden><b></b>Он действует против отклонения.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Передаточные функции</h2>
+<p class="f">W(p) = Y(p) / X(p)</p>
+<ul><li><b>Звенья:</b> усилитель K, апериодическое K/(Tp + 1), интегратор K/p, дифференцирующее Tp, запаздывание e<sup>−pτ</sup>.</li><li><b>Последовательно</b> — умножить, <b>параллельно</b> — сложить.</li></ul>
+<p class="f">Замкнутая: Φ = W / (1 + W)</p>
+<div class="ex">W = 4: Φ = 4/5 = <b>0,8</b>.</div>
+<div class="test" data-ok="0"><p class="tq">W = 9, единичная отрицательная связь. Чему равно Φ?</p><div class="opts"><button type="button">0,9</button><button type="button">9</button><button type="button">10</button></div><p class="why" aria-live="polite" hidden><b></b>9 / (1 + 9).</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Устойчивость</h2>
+<ul><li><b>Корни</b> характеристического уравнения слева от мнимой оси — устойчива.</li><li><b>Гурвиц, третий порядок</b> a₀p³ + a₁p² + a₂p + a₃: все > 0 и a₁a₂ > a₀a₃.</li></ul>
+<div class="ex">p³ + 3p² + 2p + 5: 6 > 5 — <b>устойчива</b>.</div>
+<ul><li><b>Найквист</b> — по частотной характеристике.</li><li><b>Запасы:</b> по фазе 30–60°, по амплитуде 6–12 дБ.</li></ul>
+<div class="test" data-ok="1"><p class="tq">p³ + 2p² + 3p + 7: устойчива?</p><div class="opts"><button type="button">Да</button><button type="button">Нет</button><button type="button">На границе</button></div><p class="why" aria-live="polite" hidden><b></b>2 · 3 = 6 &lt; 7.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>ПИД-регулятор</h2>
+<p class="f">u = K<sub>p</sub>e + K<sub>i</sub>∫e dt + K<sub>d</sub> de/dt</p>
+<ul><li><b>П</b> — сразу, но оставляет ошибку. <b>И</b> — убирает её, но раскачивает. <b>Д</b> — гасит, но усиливает шум.</li><li><b>Настройка:</b> Циглер — Никольс, вручную: сначала П, потом И, затем Д.</li><li><b>Насыщение интеграла</b> — ограничить накопление.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Температура всегда на 2° ниже задания. Что добавить к П?</p><div class="opts"><button type="button">Д-часть</button><button type="button">Шум</button><button type="button">И-часть</button></div><p class="why" aria-live="polite" hidden><b></b>Интеграл накапливает ошибку, пока она не исчезнет.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Качество и современное</h2>
+<ul><li><b>Показатели:</b> перерегулирование, время процесса, установившаяся ошибка.</li></ul>
+<div class="ex">Задание 100, максимум 115: <b>15%</b>.</div>
+<ul><li><b>Пространство состояний:</b> ẋ = Ax + Bu; управляемость, наблюдаемость.</li><li><b>Цифровой:</b> шаг квантования в 5–10 раз меньше постоянной времени.</li><li><b>Ещё:</b> нечёткий, адаптивный, предсказывающий (MPC).</li></ul>
+<div class="test" data-ok="0"><p class="tq">Задание 50, наибольшее значение 60. Каково перерегулирование?</p><div class="opts"><button type="button">20%</button><button type="button">10%</button><button type="button">60%</button></div><p class="why" aria-live="polite" hidden><b></b>10 / 50.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="controltheory" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=controltheory">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

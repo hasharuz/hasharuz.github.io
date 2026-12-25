@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Компьютерная лингвистика — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Компьютерная лингвистика: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Компьютерная лингвистика — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Компьютерная лингвистика: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Компьютерная лингвистика</h1>
+<p class="who">направление «ИТ», 3 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Задачи</a><a href="#t2">Подготовка текста</a><a href="#t3">Представление слов</a><a href="#t4">Модели</a><a href="#t5">Оценка и корпуса</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Задачи</h2>
+<p><b>Компьютерная лингвистика (NLP)</b> учит программу работать с языком.</p>
+<ul><li><b>Задачи:</b> поиск, перевод, тональность, ответы на вопросы, речь в текст, сжатие текста.</li><li><b>Трудности:</b> многозначность («ключ»), опечатки, ирония, порядок слов.</li><li><b>Узбекский</b> — агглютинативный: <span class="f">kitoblarimizdan</span> = книг-и-наших-из. Форм у слова очень много.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Почему узбекский труден для простого поиска слов?</p><div class="opts"><button type="button">В нём мало слов</button><button type="button">К корню прибавляется много окончаний</button><button type="button">Нет алфавита</button></div><p class="why" aria-live="polite" hidden><b></b>Без разбора слова программа не поймёт, что формы относятся к одному корню.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Подготовка текста</h2>
+<ul><li><b>Токенизация</b> — разбить на слова или части. <b>Стемминг</b> отрубает конец, <b>лемматизация</b> приводит к словарной форме.</li><li><b>Стоп-слова:</b> «и», «в» — убирать не всегда: «не хорошо».</li><li><b>Части речи и синтаксис:</b> кто кого.</li><li><b>BPE</b> делит редкое слово на знакомые куски.</li></ul>
+<div class="test" data-ok="2"><p class="tq">«Бежал» → «бежать» — что это?</p><div class="opts"><button type="button">Стемминг</button><button type="button">Перевод</button><button type="button">Лемматизация</button></div><p class="why" aria-live="polite" hidden><b></b>Получили настоящую словарную форму, а не обрубок.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Представление слов</h2>
+<ul><li><b>Мешок слов</b> считает слова без порядка.</li></ul>
+<p class="f">TF-IDF = частота в тексте · log(N / n<sub>t</sub>)</p>
+<div class="ex"><b>Пример.</b> Слово 3 раза из 100, есть в 10 из 1000 документов: 0,03 · lg 100 = <b>0,06</b>.</div>
+<ul><li><b>Word2Vec:</b> близкие по смыслу слова рядом: король − мужчина + женщина ≈ королева.</li><li><b>Контекстные (BERT):</b> у «ключа» разные векторы в разных фразах.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Слово есть во всех документах. Каков его IDF?</p><div class="opts"><button type="button">0</button><button type="button">1</button><button type="button">Бесконечность</button></div><p class="why" aria-live="polite" hidden><b></b>log(N / N) = 0: такое слово не отличает документы.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Модели</h2>
+<ul><li><b>N-граммы:</b> следующее слово по предыдущим. <b>RNN, LSTM</b> читают по порядку.</li><li><b>Трансформер (2017):</b> механизм <b>внимания</b> смотрит на все слова сразу.</li><li><b>BERT</b> понимает, <b>GPT</b> продолжает.</li><li><b>Дообучение</b> на своих текстах или хороший пример в подсказке.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Какой механизм лежит в основе трансформера?</p><div class="opts"><button type="button">Сортировка</button><button type="button">Внимание</button><button type="button">Свёртка звука</button></div><p class="why" aria-live="polite" hidden><b></b>Каждое слово оценивает, насколько важны для него остальные.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Оценка и корпуса</h2>
+<ul><li><b>Корпус</b> — размеченное собрание текстов: Национальный корпус русского языка.</li><li><b>Метрики:</b> точность, полнота, F1; BLEU для перевода, WER для речи.</li><li><b>WER</b> = (замены + вставки + пропуски) / слов в образце.</li></ul>
+<div class="ex"><b>Пример.</b> 2 ошибки на 20 слов: <b>10%</b>.</div>
+<ul><li><b>Этика:</b> авторские права, личные данные, предвзятость, малые языки.</li></ul>
+<div class="test" data-ok="2"><p class="tq">В образце 50 слов, ошибок распознавания 5. Чему равен WER?</p><div class="opts"><button type="button">5%</button><button type="button">90%</button><button type="button">10%</button></div><p class="why" aria-live="polite" hidden><b></b>5 / 50.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="complingv" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=complingv">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

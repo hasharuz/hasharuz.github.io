@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Компьютерная геометрия — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Компьютерная геометрия: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Компьютерная геометрия — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Компьютерная геометрия: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Компьютерная геометрия</h1>
+<p class="who">направление «ИТ», 3 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Векторы</a><a href="#t2">Точка, прямая, отрезок</a><a href="#t3">Многоугольники</a><a href="#t4">Выпуклая оболочка и разбиения</a><a href="#t5">Преобразования и кривые</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Векторы</h2>
+<p class="f">a · b = |a| |b| cos φ; a × b = x₁y₂ − x₂y₁</p>
+<ul><li><b>Скалярное 0</b> — перпендикулярны. <b>Векторное:</b> знак показывает поворот, модуль — площадь параллелограмма.</li></ul>
+<div class="ex"><b>a = (3, 0), b = (1, 2):</b> a × b = 6, площадь треугольника <b>3</b>, поворот влево.</div>
+<ul><li><b>Сравнение с допуском</b> eps, а лучше целые числа.</li></ul>
+<div class="test" data-ok="1"><p class="tq">a = (2, 1), b = (−1, 2). Каков угол между ними?</p><div class="opts"><button type="button">45°</button><button type="button">90°</button><button type="button">0°</button></div><p class="why" aria-live="polite" hidden><b></b>2·(−1) + 1·2 = 0.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Точка, прямая, отрезок</h2>
+<ul><li><b>С какой стороны</b> точка от AB: знак AB × AP.</li><li><b>Отрезки пересекаются</b>, если концы каждого лежат по разные стороны другого.</li></ul>
+<p class="f">Расстояние до прямой = |AB × AP| / |AB|</p>
+<div class="ex"><b>A(0,0), B(4,0), P(2,3):</b> |12| / 4 = <b>3</b>.</div>
+<div class="test" data-ok="2"><p class="tq">A(0,0), B(5,0), P(1,−2). С какой стороны P?</p><div class="opts"><button type="button">Слева</button><button type="button">На прямой</button><button type="button">Справа (ниже)</button></div><p class="why" aria-live="polite" hidden><b></b>5·(−2) − 0·1 = −10, знак отрицательный.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Многоугольники</h2>
+<p><b>Формула шнурков:</b> S = |Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)| / 2.</p>
+<div class="ex"><b>(0,0), (4,0), (4,3):</b> (0 + 12 + 0) / 2 = <b>6</b>.</div>
+<ul><li><b>Точка внутри:</b> луч вправо, нечётное число пересечений — внутри.</li><li><b>Триангуляция:</b> n − 2 треугольника.</li><li><b>Формула Пика:</b> S = В + Г/2 − 1.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Луч из точки пересёк границу 4 раза. Где точка?</p><div class="opts"><button type="button">Снаружи</button><button type="button">Внутри</button><button type="button">На границе</button></div><p class="why" aria-live="polite" hidden><b></b>Чётное число — снаружи.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Выпуклая оболочка и разбиения</h2>
+<ul><li><b>Оболочка</b> — резинка вокруг гвоздей. <b>Грэхем, Эндрю:</b> O(n log n).</li><li><b>Ближайшая пара:</b> разделяй и властвуй, O(n log n).</li><li><b>Диаграмма Вороного:</b> области ближайшей точки. <b>Делоне</b> — её двойник, треугольники без «иголок».</li><li><b>Применение:</b> карты, вышки связи, игры.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Что показывает ячейка Вороного вокруг аптеки?</p><div class="opts"><button type="button">Её размеры</button><button type="button">Места, для которых она ближайшая</button><button type="button">Маршрут автобуса</button></div><p class="why" aria-live="polite" hidden><b></b>Внутри ячейки любая другая аптека дальше.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Преобразования и кривые</h2>
+<ul><li><b>Сдвиг, масштаб, поворот</b> — матрицы; однородные координаты (x, y, 1) объединяют их. Порядок важен.</li></ul>
+<p class="f">x′ = x cos φ − y sin φ; y′ = x sin φ + y cos φ</p>
+<div class="ex"><b>(1, 0) на 90°</b> → <b>(0, 1)</b>.</div>
+<ul><li><b>Кривая Безье:</b> (1 − t)²P₀ + 2t(1 − t)P₁ + t²P₂ — шрифты и дизайн.</li><li><b>Сетки:</b> STL, OBJ; нормали для света.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Куда попадёт (0, 2) после поворота на 90° против часовой?</p><div class="opts"><button type="button">(2, 0)</button><button type="button">(0, −2)</button><button type="button">(−2, 0)</button></div><p class="why" aria-live="polite" hidden><b></b>x′ = −y = −2, y′ = x = 0.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="compgeometry" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=compgeometry">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

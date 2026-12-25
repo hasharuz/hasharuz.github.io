@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Управление данными — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Управление данными: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Управление данными — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Управление данными: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Управление данными</h1>
+<p class="who">направление «ИТ», 3 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Данные как актив</a><a href="#t2">Качество</a><a href="#t3">Хранилища и потоки</a><a href="#t4">Метаданные и НСИ</a><a href="#t5">Безопасность и право</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Данные как актив</h2>
+<p><b>Управление данными</b> — чтобы данные были верными, доступными, защищёнными и полезными.</p>
+<ul><li><b>Пирамида:</b> данные → информация → знания → решения.</li><li><b>Виды:</b> структурированные (таблица), полуструктурированные (JSON), неструктурированные (видео).</li><li><b>Роли:</b> владелец отвечает, распорядитель следит за качеством, инженер строит потоки, аналитик отвечает на вопросы.</li></ul>
+<div class="test" data-ok="0"><p class="tq">JSON-файл — какие это данные?</p><div class="opts"><button type="button">Полуструктурированные</button><button type="button">Неструктурированные</button><button type="button">Это не данные</button></div><p class="why" aria-live="polite" hidden><b></b>Есть метки полей, но нет жёсткой таблицы.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Качество</h2>
+<ul><li><b>Измерения:</b> полнота, точность, согласованность, своевременность, уникальность.</li></ul>
+<div class="ex"><b>Пример.</b> Из 2000 анкет у 1700 указан телефон: полнота <b>85%</b>.</div>
+<ul><li><b>Очистка:</b> дубли, пропуски, форматы («Ташкент», «г. Ташкент»), выбросы.</li><li><b>Правило 1-10-100:</b> предупредить дешевле, чем исправить, исправить дешевле, чем терпеть.</li></ul>
+<div class="test" data-ok="1"><p class="tq">В 500 записях 40 без адреса. Какова полнота?</p><div class="opts"><button type="button">8%</button><button type="button">92%</button><button type="button">40%</button></div><p class="why" aria-live="polite" hidden><b></b>460 / 500 = 0,92.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Хранилища и потоки</h2>
+<ul><li><b>OLTP</b> — много мелких операций (касса), <b>OLAP</b> — анализ больших объёмов.</li><li><b>Хранилище:</b> схема «звезда»: таблица фактов (продажи) и измерения (дата, товар, магазин).</li><li><b>ETL:</b> извлечь, преобразовать, загрузить. <b>ELT:</b> преобразовать уже внутри.</li><li><b>Озеро данных</b> хранит сырое. Без описания становится болотом.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Что лежит в центре схемы «звезда»?</p><div class="opts"><button type="button">Справочник дат</button><button type="button">Индекс</button><button type="button">Таблица фактов</button></div><p class="why" aria-live="polite" hidden><b></b>Вокруг неё расположены измерения.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Метаданные и НСИ</h2>
+<ul><li><b>Метаданные</b> — данные о данных: откуда, когда, что значит поле.</li><li><b>Каталог</b> помогает найти, <b>линидж</b> показывает путь от источника до отчёта.</li><li><b>Мастер-данные:</b> единая «золотая» запись клиента для всех систем.</li><li><b>Версии и сроки хранения:</b> когда удалить.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Отчёт показал странную цифру. Что поможет найти, откуда она?</p><div class="opts"><button type="button">Линидж данных</button><button type="button">Цвет графика</button><button type="button">Новый пароль</button></div><p class="why" aria-live="polite" hidden><b></b>Он показывает каждое преобразование на пути.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Безопасность и право</h2>
+<ul><li><b>Персональные данные:</b> собирать минимум, с целью и согласием.</li><li><b>Обезличивание и псевдонимы:</b> второе обратимо при наличии ключа.</li><li><b>Доступ:</b> наименьшие привилегии, журнал.</li><li><b>Большие данные, 3V:</b> объём, скорость, разнообразие.</li><li><b>Этика:</b> можно ≠ нужно. Не скрывайте от людей, что вы делаете с их данными.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Что значит принцип наименьших привилегий?</p><div class="opts"><button type="button">Доступ никому</button><button type="button">Доступ только к тому, что нужно для работы</button><button type="button">Полный доступ начальнику</button></div><p class="why" aria-live="polite" hidden><b></b>Чем меньше прав, тем меньше вреда от ошибки или взлома.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="datamanage" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=datamanage">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

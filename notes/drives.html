@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Электрические машины и электропривод — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Электрические машины и электропривод: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Электрические машины и электропривод — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Электрические машины и электропривод: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Электрические машины и электропривод</h1>
+<p class="who">направление «Автоматизация», 3 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Двигатели</a><a href="#t2">Электропривод</a><a href="#t3">Частотное управление</a><a href="#t4">Пуск и торможение</a><a href="#t5">Выбор и защита</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Двигатели</h2>
+<table><tr><th>Тип</th><th>Плюс</th><th>Где</th></tr>
+<tr><td>Постоянного тока</td><td>легко менять скорость</td><td>игрушки, старые станки</td></tr>
+<tr><td>Асинхронный</td><td>прост, дёшев</td><td>насосы, вентиляторы</td></tr>
+<tr><td>Синхронный с магнитами</td><td>точен, КПД</td><td>роботы, электромобили</td></tr>
+<tr><td>Шаговый</td><td>шаги без датчика</td><td>3D-принтер</td></tr></table>
+<p class="f">P = M · ω; ω = 2πn/60</p>
+<div class="ex">M = 10 Н·м, n = 1500: ω = 157, P = <b>1,57 кВт</b>.</div>
+<div class="test" data-ok="0"><p class="tq">Какой двигатель выбрать для простого вентилятора?</p><div class="opts"><button type="button">Асинхронный</button><button type="button">Шаговый</button><button type="button">Серводвигатель</button></div><p class="why" aria-live="polite" hidden><b></b>Точность не нужна, важны цена и надёжность.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Электропривод</h2>
+<p><b>Состав:</b> сеть → преобразователь → двигатель → передача → механизм, датчики и регулятор.</p>
+<p class="f">M<sub>дв</sub> − M<sub>с</sub> = J · dω/dt</p>
+<ul><li><b>Момент больше нагрузки</b> — разгон, равен — постоянная скорость.</li><li><b>Нагрузка:</b> постоянная (кран), вентиляторная (~ n²).</li><li><b>Режимы:</b> S1 длительный, S2 короткий, S3 повторный.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Момент двигателя равен моменту нагрузки. Что со скоростью?</p><div class="opts"><button type="button">Растёт</button><button type="button">Постоянна</button><button type="button">Всегда ноль</button></div><p class="why" aria-live="polite" hidden><b></b>Ускорения нет, но вал может вращаться.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Частотное управление</h2>
+<ul><li><b>n₁ = 60f/p</b>, меняем частоту f. <b>U/f = const</b> — поток постоянный.</li><li><b>Преобразователь:</b> выпрямитель → звено постоянного тока → инвертор с ШИМ.</li><li><b>Векторное</b> — отдельно поток и момент.</li><li><b>Насос:</b> мощность ~ n³.</li></ul>
+<div class="ex">Скорость 80%: 0,8³ = <b>51%</b> мощности.</div>
+<div class="test" data-ok="2"><p class="tq">Скорость вентилятора снизили до 50%. Какова мощность?</p><div class="opts"><button type="button">50%</button><button type="button">25%</button><button type="button">12,5%</button></div><p class="why" aria-live="polite" hidden><b></b>0,5³.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Пуск и торможение</h2>
+<ul><li><b>Прямой пуск:</b> ток в 5–7 раз больше номинала. <b>Звезда — треугольник:</b> ток из сети втрое меньше. <b>Плавный пуск, частотник.</b></li><li><b>Торможение:</b> динамическое, рекуперация (энергия назад), противовключение, механический тормоз.</li><li><b>Реверс:</b> поменять две фазы, контакторы блокируют друг друга.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Как изменить направление асинхронного двигателя?</p><div class="opts"><button type="button">Поменять местами две фазы</button><button type="button">Поменять все три по кругу</button><button type="button">Уменьшить ток</button></div><p class="why" aria-live="polite" hidden><b></b>Поле начнёт вращаться в другую сторону.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Выбор и защита</h2>
+<ul><li><b>По моменту, скорости, режиму и нагреву.</b> Проверить пуск.</li><li><b>Инерция нагрузки</b> пересчитывается через i².</li><li><b>Защита:</b> автомат, тепловое реле, контроль фаз, термистор.</li><li><b>Энкодер</b> — положение и скорость. 1024 метки × 4 = 4096 отсчётов.</li><li><b>Класс IP:</b> IP54 — пыль и брызги. <b>КПД:</b> IE3, IE4.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Редуктор i = 10. Во сколько раз уменьшится инерция нагрузки на валу двигателя?</p><div class="opts"><button type="button">В 10</button><button type="button">В 100</button><button type="button">В 1000</button></div><p class="why" aria-live="polite" hidden><b></b>Пересчёт идёт через квадрат передаточного числа.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="drives" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=drives">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

@@ -1,0 +1,102 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Основы программирования на C++ — конспект и тест, 1 курс · Hashar</title><meta name="description" content="Основы программирования на C++: короткий конспект для повторения, 1 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Основы программирования на C++ — конспект и тест, 1 курс · Hashar"><meta property="og:description" content="Основы программирования на C++: короткий конспект для повторения, 1 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Основы программирования на C++</h1>
+<p class="who">информационные системы и технологии</p>
+<p class="meta">6 тем · около 4 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Первая программа и типы</a><a href="#t2">Условия и циклы</a><a href="#t3">Функции и передача параметров</a><a href="#t4">Массивы, vector, строки</a><a href="#t5">Указатели и память</a><a href="#t6">Структуры, классы, файлы</a><a href="#itog">Итог теста</a><a href="#q">Проверь себя</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Первая программа и типы</h2>
+<pre>#include &lt;iostream>
+#include &lt;string>
+using namespace std;
+
+int main() {
+    string name;
+    int age;
+    cout &lt;&lt; "Имя и возраст: ";
+    cin >> name >> age;
+    cout &lt;&lt; name &lt;&lt; ", через год: " &lt;&lt; age + 1 &lt;&lt; endl;
+    return 0;
+}</pre><table><tr><th>Тип</th><th>Что хранит</th></tr><tr><td>int</td><td>целое, обычно 4 байта (примерно ±2,1 млрд)</td></tr><tr><td>long long</td><td>целое, 8 байт</td></tr><tr><td>double</td><td>дробное, 8 байт</td></tr><tr><td>char</td><td>один символ</td></tr><tr><td>bool</td><td>true / false</td></tr><tr><td>string</td><td>строка (#include &lt;string&gt;)</td></tr></table><div class="box"><b>Ловушка:</b> <code>7 / 2</code> даёт <b>3</b> (целочисленное деление), а <code>7.0 / 2</code> — 3.5. Остаток: <code>7 % 2</code> = 1.</div>
+<div class="test" data-ok="0"><p class="tq">Какой тип хранит дробное число?</p><div class="opts"><button type="button">double</button><button type="button">int</button><button type="button">bool</button></div><p class="why" aria-live="polite" hidden><b></b>int отбросит дробную часть.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Условия и циклы</h2>
+<pre>if (x > 0)       cout &lt;&lt; "плюс";
+else if (x == 0) cout &lt;&lt; "ноль";
+else             cout &lt;&lt; "минус";
+
+switch (day) {
+    case 6: case 7: cout &lt;&lt; "выходной"; break;
+    default:        cout &lt;&lt; "будни";
+}
+
+for (int i = 0; i &lt; 5; i++) cout &lt;&lt; i &lt;&lt; " ";   // 0 1 2 3 4
+while (n > 0) { s += n % 10; n /= 10; }         // сумма цифр
+do { cin >> x; } while (x &lt;= 0);                // выполнится хотя бы раз</pre><ul><li><code>==</code> — сравнение, <code>=</code> — присваивание. <code>if (x = 5)</code> — частая ошибка.</li><li>Логика: <code>&amp;&amp;</code> (и), <code>||</code> (или), <code>!</code> (не).</li></ul>
+<div class="test" data-ok="1"><p class="tq">Что не так в условии if (x = 5)?</p><div class="opts"><button type="button">Не хватает скобок</button><button type="button">Это присваивание вместо сравнения</button><button type="button">Всё верно</button></div><p class="why" aria-live="polite" hidden><b></b>Для сравнения нужен ==.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Функции и передача параметров</h2>
+<pre>int sum(int a, int b) { return a + b; }        // по значению: копия
+void swapInts(int &amp;a, int &amp;b) {                // по ссылке: меняет оригинал
+    int t = a; a = b; b = t;
+}
+double avg(const vector&lt;int> &amp;v);              // без копии и без изменений
+
+long long fact(int n) { return n &lt;= 1 ? 1 : n * fact(n - 1); }</pre>
+<div class="test" data-ok="2"><p class="tq">Как функции изменить переданную ей переменную?</p><div class="opts"><button type="button">Принять её по значению</button><button type="button">Вернуть void</button><button type="button">Принять её по ссылке</button></div><p class="why" aria-live="polite" hidden><b></b>По значению функция получает копию.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Массивы, vector, строки</h2>
+<pre>int a[5] = {5, 2, 8, 1, 9};
+int mx = a[0];
+for (int i = 1; i &lt; 5; i++) if (a[i] > mx) mx = a[i];
+
+#include &lt;vector>
+#include &lt;algorithm>
+vector&lt;int> v = {5, 2, 8};
+v.push_back(1);
+sort(v.begin(), v.end());        // 1 2 5 8
+for (int x : v) cout &lt;&lt; x &lt;&lt; " ";
+cout &lt;&lt; v.size();                // 4
+
+int m[2][3] = {{1,2,3},{4,5,6}}; // m[1][2] == 6</pre><div class="box">Индексы начинаются с 0. Выход за границу массива C++ <b>не проверяет</b>: программа может сломаться или выдать мусор.</div>
+<div class="test" data-ok="0"><p class="tq">Каков индекс первого элемента массива?</p><div class="opts"><button type="button">0</button><button type="button">1</button><button type="button">−1</button></div><p class="why" aria-live="polite" hidden><b></b>У массива из 5 элементов последний индекс 4.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Указатели и память</h2>
+<pre>int x = 10;
+int *p = &amp;x;      // p хранит адрес x
+*p = 20;          // теперь x == 20
+
+int *arr = new int[n];   // динамический массив
+delete[] arr;            // обязательно освободить</pre><ul><li><code>&amp;x</code> — адрес, <code>*p</code> — значение по адресу, <code>nullptr</code> — «никуда».</li><li>Не освободили память — утечка. В обычном коде вместо <code>new</code> берите <code>vector</code>.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Что будет, если забыть delete[] после new[]?</p><div class="opts"><button type="button">Ошибка компиляции</button><button type="button">Утечка памяти</button><button type="button">Массив станет вектором</button></div><p class="why" aria-live="polite" hidden><b></b>Поэтому в обычном коде берут vector.</p></div></section>
+<section id="t6"><h2><span class="n">6</span>Структуры, классы, файлы</h2>
+<pre>struct Student {
+    string name;
+    double grade;
+};
+Student s = {"Aziz", 4.5};
+cout &lt;&lt; s.name;
+
+class Account {
+    double balance = 0;                 // private по умолчанию
+public:
+    void deposit(double x) { if (x > 0) balance += x; }
+    double get() const { return balance; }
+};
+
+#include &lt;fstream>
+ofstream out("a.txt"); out &lt;&lt; "hello";</pre><ul><li>В <code>struct</code> поля по умолчанию открыты, в <code>class</code> — закрыты.</li><li>Принципы ООП: инкапсуляция, наследование, полиморфизм (и абстракция).</li></ul>
+<div class="test" data-ok="2"><p class="tq">Какой доступ у полей class по умолчанию?</p><div class="opts"><button type="button">public</button><button type="button">Никакого</button><button type="button">private</button></div><p class="why" aria-live="polite" hidden><b></b>У struct по умолчанию public.</p></div></section>
+<section id="itog" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<section id="q" class="quiz"><h2>Проверь себя</h2><p class="hint">Ответьте сами, потом нажмите на вопрос.</p>
+<ol><li><details><summary><span>Что выведет cout &lt;&lt; 17 / 5 &lt;&lt; " " &lt;&lt; 17 % 5;</span></summary><p class="ans">3 2</p></details></li>
+<li><details><summary><span>Чем int &amp;a отличается от int a в параметрах?</span></summary><p class="ans">ссылка меняет исходную переменную, копия — нет</p></details></li>
+<li><details><summary><span>int a[10]; какой последний индекс?</span></summary><p class="ans">9</p></details></li>
+<li><details><summary><span>Чем do…while отличается от while?</span></summary><p class="ans">тело выполнится хотя бы один раз</p></details></li>
+<li><details><summary><span>Что нужно сделать после new int[n]?</span></summary><p class="ans">delete[]</p></details></li></ol></section>
+<div class="acts"><button type="button" class="done" data-f="cpp" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=cpp">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

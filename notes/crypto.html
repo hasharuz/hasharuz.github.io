@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Модульные вычисления и криптография — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Модульные вычисления и криптография: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Модульные вычисления и криптография — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Модульные вычисления и криптография: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Модульные вычисления и криптография</h1>
+<p class="who">направление «ИТ», 3 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Арифметика по модулю</a><a href="#t2">Ферма и Эйлер</a><a href="#t3">Симметричное шифрование</a><a href="#t4">Открытый ключ</a><a href="#t5">Хеш, подпись, практика</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Арифметика по модулю</h2>
+<ul><li><b>a ≡ b (mod n)</b>, если n делит a − b. 17 ≡ 2 (mod 5).</li><li><b>Складывать и умножать</b> можно остатки.</li><li><b>НОД, Евклид:</b> НОД(48, 18): 48 = 2·18 + 12, 18 = 12 + 6 → <b>6</b>.</li><li><b>Обратный</b> a⁻¹ существует, если НОД(a, n) = 1: 3 · 7 = 21 ≡ 1 (mod 10).</li></ul>
+<div class="test" data-ok="2"><p class="tq">Чему равен обратный к 3 по модулю 7?</p><div class="opts"><button type="button">3</button><button type="button">4</button><button type="button">5</button></div><p class="why" aria-live="polite" hidden><b></b>3 · 5 = 15 ≡ 1 (mod 7).</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Ферма и Эйлер</h2>
+<ul><li><b>Малая теорема Ферма:</b> a<sup>p−1</sup> ≡ 1 (mod p).</li><li><b>φ(n)</b> — сколько чисел взаимно просты с n: φ(p) = p − 1, φ(pq) = (p − 1)(q − 1).</li></ul>
+<div class="ex"><b>2¹⁰⁰ mod 7:</b> 2³ ≡ 1, 100 = 33·3 + 1 → <b>2</b>.</div>
+<ul><li><b>Быстрое возведение:</b> удвоение степени, log n шагов.</li><li><b>Китайская теорема об остатках</b> собирает число по остаткам.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Чему равно φ(15)?</p><div class="opts"><button type="button">8</button><button type="button">14</button><button type="button">15</button></div><p class="why" aria-live="polite" hidden><b></b>(3 − 1)(5 − 1).</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Симметричное шифрование</h2>
+<ul><li><b>Один ключ</b> у обоих. <b>AES</b> — стандарт, ключ 128–256 бит.</li><li><b>Цезарь</b> ломается перебором, простая замена — частотой букв.</li><li><b>Режимы:</b> ECB оставляет узор, GCM шифрует и проверяет целостность.</li><li><b>Одноразовый блокнот</b> невзламываем, если ключ случаен, длиной с текст и используется один раз.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Чем плох режим ECB?</p><div class="opts"><button type="button">Он слишком длинный</button><button type="button">Одинаковые блоки дают одинаковый шифр</button><button type="button">Ему нужны два ключа</button></div><p class="why" aria-live="polite" hidden><b></b>Очертания картинки видны даже после шифрования.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Открытый ключ</h2>
+<p><b>RSA:</b> n = p·q, e — открытый, d = e⁻¹ mod φ(n).</p>
+<p class="f">c = m<sup>e</sup> mod n; m = c<sup>d</sup> mod n</p>
+<div class="ex"><b>p = 3, q = 11:</b> n = 33, φ = 20, e = 3, d = 7. m = 4: c = 64 mod 33 = <b>31</b>.</div>
+<ul><li><b>Диффи — Хеллман:</b> общий секрет по открытому каналу. <b>Эллиптические кривые:</b> короче ключи.</li><li><b>Квантовый компьютер</b> угрожает RSA: уже приняты постквантовые стандарты.</li></ul>
+<div class="test" data-ok="2"><p class="tq">В чём сила RSA?</p><div class="opts"><button type="button">Секретен сам алгоритм</button><button type="button">n очень маленькое</button><button type="button">Трудно разложить большое n на множители</button></div><p class="why" aria-live="polite" hidden><b></b>Алгоритм известен всем, тайна — только p, q и d.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Хеш, подпись, практика</h2>
+<ul><li><b>Хеш SHA-256:</b> любой вход → 256 бит, назад нельзя.</li><li><b>Подпись:</b> хеш зашифрован закрытым ключом, проверяют открытым.</li><li><b>Сертификат</b> связывает ключ и сайт, на этом стоит HTTPS.</li><li><b>Пароли:</b> медленный хеш и соль.</li><li><b>Правило:</b> не придумывайте свой шифр, берите проверенную библиотеку.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Каким ключом проверяют электронную подпись?</p><div class="opts"><button type="button">Открытым ключом автора</button><button type="button">Закрытым ключом автора</button><button type="button">Ключом читателя</button></div><p class="why" aria-live="polite" hidden><b></b>Подписать может лишь владелец закрытого, проверить — любой.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="crypto" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=crypto">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>
