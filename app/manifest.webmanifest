@@ -1,0 +1,26 @@
+{
+  "name": "Hashar",
+  "short_name": "Hashar",
+  "description": "Студенты помогают студентам: конспекты, материалы и подработка.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f1f4",
+  "theme_color": "#a0421d",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
