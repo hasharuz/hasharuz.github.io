@@ -1,0 +1,108 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hashar: конспекты и тесты для студентов</title><meta name="description" content="Короткие конспекты и тесты для студентов 1–4 курса. Бесплатно и без регистрации.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Hashar: конспекты и тесты для студентов"><meta property="og:description" content="Короткие конспекты и тесты для студентов 1–4 курса. Бесплатно и без регистрации."><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="app/icon-192.png"><link rel="manifest" href="app/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes/notes.css?v=10">
+<style>
+/* the wall, bricks, slabs and test card come from notes.css; here is only what this page adds */
+.index .brand{min-height:44px;color:inherit}
+.langs{display:flex}
+.langs button{min-width:44px;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;color:#40372b;font:700 14px Manrope,sans-serif;cursor:pointer}
+.langs button[aria-pressed="true"]{color:#1d1710;border-color:#7d530a}
+.langs button:focus-visible{outline:3px solid #143f66;outline-offset:-3px}
+/* the sign takes three courses, the button is a glazed brick in the fourth */
+.bond .sign{grid-column:1/-1!important;grid-row:span 3;display:grid;place-items:center;text-align:center;padding:0 12px}
+.index .sign h1{font:800 clamp(40px,8cqw,88px)/1 "Shantell Sans",Manrope,sans-serif;letter-spacing:-.02em;color:#1a0b03;filter:url(#paint);max-width:12ch}
+.bond .enter{grid-column:2/4!important}
+.enter .k{font-size:clamp(16px,4.6cqw,24px)}
+.say{font-size:16px;font-weight:700;line-height:1.35;justify-content:center;text-align:center;min-height:58px}
+.two{display:grid;gap:36px;padding-top:40px;padding-bottom:8px}
+.two h2{font-size:26px;line-height:1.15;font-weight:800;margin:0 0 8px}
+.two p{margin:0 0 12px;max-width:62ch}
+.two .test{margin-top:14px}
+.two .tq{margin:0 0 10px;font-weight:700;min-height:3.1em}
+.two .why{margin:10px 0 0}
+.more{display:grid;gap:28px;align-content:start}
+.go2{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.next{min-height:46px;margin-top:12px;padding:0 18px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:700 15px Manrope,sans-serif;cursor:pointer}
+.next:active{transform:translateY(1px)}.next:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+@media (hover:hover){.next:hover{border-color:var(--fg)}}
+footer nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:8px}footer nav a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:640px){.bond .enter{grid-column:4/6!important}.index .sign h1{max-width:none}.enter .k{font-size:clamp(15px,2.1cqw,22px)}.say{font-size:18px}}
+@media (min-width:860px){.two{grid-template-columns:1.15fr 1fr;gap:64px;padding-top:56px}}
+</style></head><body class="index">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="paint" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.7" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".38 .5" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 5" result="h"/><feComposite in="d" in2="h" operator="in"/></filter></svg>
+<main>
+<div class="wall">
+<div class="slab"><p class="brand"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Hashar</span></p>
+<div class="langs" role="group" aria-label="Язык / Til / Language"><button type="button" data-l="ru">RU</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="en">EN</button></div></div>
+<ul class="bond"><li class="sign"><h1 data-t="h1"></h1></li><li class="enter"><a class="k it" data-app="home"><span data-t="enter"></span></a></li></ul>
+<p class="slab say"><span data-t="lead"></span></p>
+<h2 class="slab"><span data-t="pick"></span><small data-t="count"></small></h2>
+<ul class="bond" id="progs"></ul>
+<div class="base"></div>
+</div>
+<div class="in two">
+<section aria-labelledby="tst"><h2 id="tst" data-t="testH"></h2><p data-t="testP"></p>
+<div class="test" id="q"><p class="tq"></p><div class="opts"></div><p class="why" role="status"></p></div>
+<button class="next" type="button" data-t="next"></button></section>
+<div class="more">
+<section><h2 data-t="workH"></h2><p data-t="workP"></p><a class="go2" data-app="work" data-t="workA"></a></section>
+<section><h2 data-t="addH"></h2><p data-t="addP"></p><a class="go2" data-app="addmat" data-t="addA"></a></section>
+</div></div>
+<div class="in"><footer><nav aria-label="Hashar"><a href="notes/" data-t="fNotes"></a><a href="https://t.me/KFUhire_bot" rel="noopener" data-t="fBot"></a><a href="app/kfu-work.apk" data-t="fApk"></a><a href="privacy.html" data-t="fPriv"></a><a href="ideaton.html" data-t="fOld"></a></nav><p data-t="foot"></p></footer></div>
+</main>
+<script>
+(function(){
+var T={
+ru:{h1:'Знания строим вместе',enter:'Открыть Hashar',lead:'Короткие конспекты и тесты для студентов 1–4 курса. Бесплатно и без регистрации.',pick:'Выбери направление',count:'375 конспектов',other:'Моего нет в списке',
+ testH:'Проверь себя прямо сейчас',testP:'После каждой темы есть вопросы с объяснением ответа. Вот один из них:',next:'Другой вопрос',ok:'Верно.',no:'Не совсем.',
+ workH:'Подработка на навыках',workP:'Переводы, дизайн, сайты, видео, таблицы. Клиент описывает задачу, студент её выполняет, куратор проверяет результат.',workA:'Посмотреть работу',
+ addH:'Положи свой кирпич',addP:'Хашар — это когда большое дело делают всем миром. Поделись своим конспектом: после проверки он появится на стене. Нашёл ошибку в чужом — напиши, исправим.',addA:'Добавить конспект',
+ fNotes:'Все конспекты',fBot:'Бот в Telegram',fApk:'APK для Android (под старым именем KFU Work)',fPriv:'Конфиденциальность',fOld:'Конкурсный проект KFU Work',
+ foot:'Конспекты составлены с помощью ИИ по программе КФУ Джизак: сверяй их с лекциями. Hashar — студенческий проект, а не официальный ресурс КФУ.'},
+uz:{h1:'Bilimni birga quramiz',enter:'Hashar’ni ochish',lead:'1–4-kurs talabalari uchun qisqa konspekt va testlar. Bepul, roʻyxatdan oʻtish shart emas. Konspektlar rus tilida.',pick:'Yoʻnalishingni tanla',count:'375 ta konspekt',other:'Meniki yoʻq',
+ testH:'Oʻzingni hozir sinab koʻr',testP:'Har bir mavzudan keyin javobi tushuntirilgan savollar bor. Mana bittasi:',next:'Boshqa savol',ok:'Toʻgʻri.',no:'Unchalik emas.',
+ workH:'Koʻnikma bilan ishlab top',workP:'Tarjima, dizayn, saytlar, video, jadvallar. Mijoz vazifani yozadi, talaba bajaradi, kurator natijani tekshiradi.',workA:'Ishlarni koʻrish',
+ addH:'Oʻz gʻishtingni qoʻy',addP:'Hashar — katta ishni birgalikda qilish. Konspekting bilan ulash: tekshiruvdan keyin u devorda paydo boʻladi. Xato topsang, yoz, tuzatamiz.',addA:'Konspekt qoʻshish',
+ fNotes:'Barcha konspektlar',fBot:'Telegram bot',fApk:'Android uchun APK (eski nomi KFU Work)',fPriv:'Maxfiylik',fOld:'KFU Work tanlov loyihasi',
+ foot:'Konspektlar SI yordamida QFU Jizzax dasturi boʻyicha tuzilgan: maʼruzalar bilan solishtir. Hashar — talabalar loyihasi, QFUning rasmiy resursi emas.'},
+en:{h1:'We build knowledge together',enter:'Open Hashar',lead:'Short notes and tests for students in years 1–4. Free, no sign-up. The notes are in Russian.',pick:'Pick your programme',count:'375 notes',other:'Mine isn’t listed',
+ testH:'Test yourself right now',testP:'Every topic ends with questions and explained answers. Here is one:',next:'Another question',ok:'Correct.',no:'Not quite.',
+ workH:'Side jobs for your skills',workP:'Translation, design, websites, video, spreadsheets. A client describes the task, a student does it, a curator checks the result.',workA:'See the work',
+ addH:'Lay your own brick',addP:'A hashar is a big job done by everyone together. Share your notes: once checked, they go up on the wall. Found a mistake in someone else’s? Tell us and we’ll fix it.',addA:'Add a note',
+ fNotes:'All notes',fBot:'Telegram bot',fApk:'APK for Android (old name, KFU Work)',fPriv:'Privacy',fOld:'KFU Work contest project',
+ foot:'The notes are AI-made and follow the KFU Jizzakh programme: check them against your lectures. Hashar is a student project, not an official KFU resource.'}};
+var P=[['lech','Лечебное дело','Davolash ishi','General Medicine'],['stom','Стоматология','Stomatologiya','Dentistry'],['farm','Фармация','Farmatsiya','Pharmacy'],['bioh','Биохимия','Biokimyo','Biochemistry'],['eco','Экономика','Iqtisodiyot','Economics'],['it','ИТ','IT','IT'],['avto','Автомати\u00adзация','Avtomat\u00adlashtirish','Automation'],['geo','Геология','Geologiya','Geology'],['ling','Лингвистика','Lingvistika','Linguistics'],['jour','Журналистика','Jurnalistika','Journalism']];
+var Q=[{"p":"eco","q":"Вы пошли на концерт вместо смены за 200 000 сум. Билет был бесплатным. Чему равны альтернативные издержки?","o":["200 000 сум","Нулю","Цене билета в кассе"],"ok":0,"why":"Это ценность лучшего упущенного варианта."},{"p":"lech","q":"Какая плоскость делит тело на переднюю и заднюю части?","o":["Фронтальная","Сагиттальная","Горизонтальная"],"ok":0,"why":"Сагиттальная делит на правую и левую, горизонтальная — на верхнюю и нижнюю."},{"p":"it","q":"Какова сложность двоичного поиска?","o":["O(log n)","O(n)","O(n²)"],"ok":0,"why":"Каждый шаг делит массив пополам."},{"p":"jour","q":"Что по Лассуэллу спрашивают последним?","o":["Кто говорит?","С каким эффектом?","По какому каналу?"],"ok":1,"why":"Кто, что, по какому каналу, кому, с каким эффектом."},{"p":"bioh","q":"Сколько молей в 36 г воды (M = 18 г/моль)?","o":["2","18","0,5"],"ok":0,"why":"n = m / M = 36 / 18."},{"p":"ling","q":"Что такое schwa?","o":["Краткий безударный звук /ə/","Долгий звук /iː/","Знак ударения"],"ok":0,"why":"Самый частый звук: about, teacher."},{"p":"geo","q":"Какая часть ядра Земли жидкая?","o":["Внутренняя","Обе","Внешняя"],"ok":2,"why":"Это узнали потому, что поперечные волны через неё не проходят."},{"p":"farm","q":"Чего нет у животной клетки?","o":["Мембраны","Стенки из целлюлозы","Ядра"],"ok":1,"why":"Ещё у растений есть пластиды и крупная вакуоль."},{"p":"stom","q":"Прививка от болезни — это какая профилактика?","o":["Первичная","Вторичная","Третичная"],"ok":0,"why":"Первичная не даёт заболеть, вторичная рано выявляет болезнь."},{"p":"avto","q":"Каков размер листа A4?","o":["297 × 420 мм","210 × 297 мм","148 × 210 мм"],"ok":1,"why":"297 × 420 — это A3, вдвое больше."}];
+var $=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+var lang='ru',qi=0,done=null;
+try{lang=localStorage.getItem('hashar-home-lang')||(/^uz/.test(navigator.language)?'uz':/^en/.test(navigator.language)?'en':'ru')}catch(e){}
+if(!T[lang])lang='ru';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function question(){
+ var q=Q[qi],b=$('#q .opts');$('#q').className='test '+q.p;$('#q .tq').textContent=q.q;b.textContent='';$('#q .why').textContent='';
+ q.o.forEach(function(o,i){var x=el('button','',o);x.type='button';x.onclick=function(){done=i;mark()};b.appendChild(x)});
+ if(done!=null)mark();
+}
+function mark(){
+ var q=Q[qi];all('#q .opts button').forEach(function(b,i){b.disabled=true;if(i===q.ok)b.className='good';else if(i===done)b.className='bad'});
+ var w=$('#q .why');w.textContent='';w.appendChild(el('b','',T[lang][done===q.ok?'ok':'no']));w.appendChild(document.createTextNode(' '+q.why));
+}
+function draw(){
+ var L=T[lang],n={ru:1,uz:2,en:3}[lang];document.documentElement.lang=lang;document.title='Hashar: '+L.h1;
+ all('[data-t]').forEach(function(e){e.textContent=L[e.dataset.t]});
+ all('[data-app]').forEach(function(e){e.href='app/?start='+e.dataset.app+'&lang='+lang});
+ all('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
+ var u=$('#progs');u.textContent='';
+ P.forEach(function(p,i){var li=el('li'),a=el('a','k '+p[0]);a.href='notes/#p'+i;a.appendChild(el('span','',p[n]));li.appendChild(a);u.appendChild(li)});
+ var li=el('li'),a=el('a','niche');a.href='app/?start=setup&lang='+lang;a.appendChild(el('span','',L.other));li.appendChild(a);u.appendChild(li);
+ question();
+}
+all('.langs button').forEach(function(b){b.onclick=function(){lang=b.dataset.l;try{localStorage.setItem('hashar-home-lang',lang)}catch(e){}draw()}});
+$('.next').onclick=function(){qi=(qi+1)%Q.length;done=null;question()};
+draw();
+})();
+</script></body></html>
