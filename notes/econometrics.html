@@ -1,0 +1,53 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Эконометрика — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Эконометрика: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Эконометрика — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Эконометрика: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Эконометрика</h1>
+<p class="who">направление «Экономика», 3 курс</p>
+<p class="meta">6 тем · около 4 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Что делает эконометрика</a><a href="#t2">Парная регрессия и МНК</a><a href="#t3">Качество модели</a><a href="#t4">Множественная регрессия</a><a href="#t5">Проблемы модели</a><a href="#t6">Временные ряды и прогноз</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Что делает эконометрика</h2>
+<p><b>Эконометрика</b> соединяет теорию, статистику и данные, чтобы измерить связь. Теория говорит «цена растёт — спрос падает», эконометрика отвечает «на сколько».</p>
+<ul><li><b>Данные:</b> пространственные (много объектов сейчас), временные ряды (один объект во времени), панельные (много объектов во времени).</li><li><b>Этапы:</b> вопрос, модель, данные, оценка, проверка, вывод.</li><li><b>Зависимая</b> переменная y, <b>объясняющие</b> x, <b>ошибка</b> ε — всё неучтённое.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Доходы 50 семей каждый год с 2018 по 2024 — какие это данные?</p><div class="opts"><button type="button">Панельные</button><button type="button">Пространственные</button><button type="button">Временной ряд</button></div><p class="why" aria-live="polite" hidden><b></b>Те же объекты наблюдают в нескольких периодах.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Парная регрессия и МНК</h2>
+<p class="f">y = a + b·x + ε</p>
+<p><b>Метод наименьших квадратов</b> подбирает прямую так, чтобы сумма квадратов отклонений была минимальна.</p>
+<p class="f">b = cov(x, y) / var(x),   a = ȳ − b·x̄</p>
+<p><b>Смысл b:</b> насколько в среднем меняется y, когда x растёт на 1.</p>
+<div class="ex"><b>Пример.</b> Точки (1; 2), (2; 4), (3; 6). Средние 2 и 4. b = 2, a = 0: <b>y = 2x</b>.</div>
+<p><b>Остаток</b> — разница между реальным и предсказанным значением.</p>
+<div class="test" data-ok="1"><p class="tq">Расходы = 500 + 0,7·Доход. Что значит 0,7?</p><div class="opts"><button type="button">Расходы равны 70 при нулевом доходе</button><button type="button">При росте дохода на 1 расходы в среднем растут на 0,7</button><button type="button">Модель верна на 70%</button></div><p class="why" aria-live="polite" hidden><b></b>Коэффициент при x — это среднее изменение y на единицу x.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Качество модели</h2>
+<ul><li><b>R²</b> — доля разброса y, которую объясняет модель, от 0 до 1.</li><li><b>Скорректированный R²</b> штрафует за лишние переменные.</li><li><b>t-статистика</b> = коэффициент / стандартная ошибка. Больше 2 по модулю — обычно значим при большой выборке.</li><li><b>F-критерий</b> проверяет модель целиком.</li></ul>
+<div class="ex"><b>Пример.</b> b = 0,6, ошибка 0,2: t = 3, коэффициент значим.</div>
+<div class="box">Высокий R² не доказывает причину и не гарантирует хороший прогноз.</div>
+<div class="test" data-ok="2"><p class="tq">Коэффициент 0,5, стандартная ошибка 0,4. Каков вывод на уровне 5%?</p><div class="opts"><button type="button">Значим: t = 1,25</button><button type="button">Значим, потому что больше нуля</button><button type="button">Незначим: t = 1,25</button></div><p class="why" aria-live="polite" hidden><b></b>|t| меньше примерно 2, нулевое влияние не отвергается.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Множественная регрессия</h2>
+<p class="f">y = a + b<sub>1</sub>x<sub>1</sub> + b<sub>2</sub>x<sub>2</sub> + ε</p>
+<p>Каждый коэффициент показывает влияние своей переменной <b>при неизменных других</b>.</p>
+<ul><li><b>Фиктивная переменная</b> (0 или 1) кодирует качество: есть диплом или нет. Для k групп нужно k − 1 таких переменных.</li><li><b>Логарифмы:</b> в модели ln y = a + b·ln x число b — эластичность в процентах.</li><li><b>Пропущенная переменная</b> искажает оценки, если связана и с y, и с x.</li></ul>
+<div class="test" data-ok="0"><p class="tq">В модели ln(спрос) = 5 − 1,2·ln(цена) цена выросла на 1%. Что со спросом?</p><div class="opts"><button type="button">Упадёт примерно на 1,2%</button><button type="button">Упадёт на 1,2 единицы</button><button type="button">Вырастет на 5%</button></div><p class="why" aria-live="polite" hidden><b></b>В логарифмической модели коэффициент — это эластичность.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Проблемы модели</h2>
+<table><tr><th>Проблема</th><th>Что это</th><th>Чем проверить</th></tr>
+<tr><td>Мультиколлинеарность</td><td>объясняющие переменные тесно связаны</td><td>VIF, корреляции</td></tr>
+<tr><td>Гетероскедастичность</td><td>разброс ошибок неодинаков</td><td>тест Уайта</td></tr>
+<tr><td>Автокорреляция</td><td>ошибки связаны во времени</td><td>Дарбин — Уотсон (норма около 2)</td></tr>
+<tr><td>Эндогенность</td><td>x связан с ошибкой</td><td>инструментальные переменные</td></tr></table>
+<p>Гетероскедастичность не смещает коэффициенты, но портит стандартные ошибки. Помогают робастные ошибки.</p>
+<div class="test" data-ok="1"><p class="tq">Доход в месяц и доход в год вместе включили в модель. Какая возникнет проблема?</p><div class="opts"><button type="button">Автокорреляция</button><button type="button">Мультиколлинеарность</button><button type="button">Гетероскедастичность</button></div><p class="why" aria-live="polite" hidden><b></b>Одна переменная полностью выражается через другую, их влияние не разделить.</p></div></section>
+<section id="t6"><h2><span class="n">6</span>Временные ряды и прогноз</h2>
+<p>Ряд = <b>тренд</b> + <b>сезонность</b> + <b>случайность</b>.</p>
+<ul><li><b>Скользящее среднее</b> сглаживает колебания.</li><li><b>Стационарный</b> ряд имеет постоянные среднее и разброс. Нестационарный превращают в стационарный, взяв разности.</li><li><b>Ложная регрессия:</b> два растущих ряда кажутся связанными, хотя связи нет.</li><li><b>Проверка прогноза:</b> часть последних данных прячут и сравнивают. Ошибки: MAE, MAPE.</li></ul>
+<div class="ex"><b>Пример.</b> Факт 100 и 200, прогноз 110 и 180. MAPE = (10% + 10%) / 2 = <b>10%</b>.</div>
+<div class="test" data-ok="2"><p class="tq">Продажи мороженого каждый июль выше, чем в январе. Что это?</p><div class="opts"><button type="button">Тренд</button><button type="button">Случайная ошибка</button><button type="button">Сезонность</button></div><p class="why" aria-live="polite" hidden><b></b>Колебание повторяется каждый год в одно и то же время.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="econometrics" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=econometrics">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

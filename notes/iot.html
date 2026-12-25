@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Интернет вещей — конспект и тест, 1 курс · Hashar</title><meta name="description" content="Интернет вещей: короткий конспект для повторения, 1 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Интернет вещей — конспект и тест, 1 курс · Hashar"><meta property="og:description" content="Интернет вещей: короткий конспект для повторения, 1 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Интернет вещей</h1>
+<p class="who">ИТ (по выбору)</p>
+<p class="meta">6 тем · около 4 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Что такое IoT</a><a href="#t2">Железо</a><a href="#t3">Связь</a><a href="#t4">Протокол MQTT</a><a href="#t5">Пример: автополив</a><a href="#t6">Безопасность</a><a href="#itog">Итог теста</a><a href="#q">Проверь себя</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Что такое IoT</h2>
+<p><b>Интернет вещей</b> — предметы с датчиками и связью, которые собирают данные, передают их и действуют почти без участия человека.</p><table><tr><th>Уровень</th><th>Что делает</th><th>Пример</th></tr><tr><td>Устройства</td><td>измеряют и управляют</td><td>датчик влажности, реле</td></tr><tr><td>Сеть</td><td>передаёт данные</td><td>Wi-Fi, LoRaWAN, шлюз</td></tr><tr><td>Обработка</td><td>хранит, считает</td><td>облако или местный сервер</td></tr><tr><td>Приложение</td><td>показывает и решает</td><td>график, уведомление</td></tr></table><ul><li><b>Где применяют:</b> умный дом, теплицы и полив, счётчики, транспорт, станки (промышленный IoT), медицина.</li><li><b>Граничные вычисления (edge):</b> данные обрабатывают рядом с устройством. Меньше задержка и трафик.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Какой уровень IoT хранит и считает данные?</p><div class="opts"><button type="button">Обработка</button><button type="button">Устройства</button><button type="button">Сеть</button></div><p class="why" aria-live="polite" hidden><b></b>Это облако или местный сервер.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Железо</h2>
+<table><tr><th>Плата</th><th>Что это</th><th>Когда брать</th></tr><tr><td>Arduino Uno</td><td>микроконтроллер, 5 В, без Wi-Fi</td><td>учёба, простые датчики</td></tr><tr><td>ESP32</td><td>микроконтроллер, 3,3 В, Wi-Fi и Bluetooth</td><td>устройства с сетью</td></tr><tr><td>Raspberry Pi</td><td>маленький компьютер с Linux</td><td>камера, сервер, шлюз</td></tr></table><ul><li><b>Датчик</b> превращает величину в сигнал, <b>исполнительное устройство</b> (реле, мотор) действует.</li><li><b>Интерфейсы:</b> GPIO (вкл/выкл), I²C (2 провода, адреса), SPI (быстрее, больше проводов), UART (точка — точка).</li><li><b>АЦП</b> переводит напряжение в число: 10 бит — это 1024 уровня.</li></ul><div class="ex">АЦП 10 бит, опорное 5 В, прочитали 512: U = 512 · 5 / 1024 = 2,5 В.</div><div class="box">Датчик на 5 В нельзя подключать к входу ESP32 напрямую: вход рассчитан на 3,3 В.</div>
+<div class="test" data-ok="1"><p class="tq">Какая плата сразу имеет Wi-Fi?</p><div class="opts"><button type="button">Arduino Uno</button><button type="button">ESP32</button><button type="button">Обычное реле</button></div><p class="why" aria-live="polite" hidden><b></b>Arduino Uno без модуля в сеть не выйдет.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Связь</h2>
+<table><tr><th>Технология</th><th>Дальность</th><th>Особенность</th></tr><tr><td>Bluetooth LE</td><td>десятки метров</td><td>мало энергии, телефон рядом</td></tr><tr><td>Zigbee</td><td>десятки метров</td><td>ячеистая сеть, умный дом</td></tr><tr><td>Wi-Fi</td><td>десятки метров</td><td>быстро, но прожорливо</td></tr><tr><td>LoRaWAN</td><td>километры</td><td>очень мало данных, годы от батареи</td></tr><tr><td>NB-IoT, LTE-M</td><td>зона сотовой сети</td><td>нужен оператор</td></tr></table><p>Выбор — компромисс между дальностью, скоростью и энергией: всё сразу не получить.</p>
+<div class="test" data-ok="2"><p class="tq">Датчик в поле, до шлюза 5 км, батарея должна жить годы. Что выбрать?</p><div class="opts"><button type="button">Wi-Fi</button><button type="button">Bluetooth LE</button><button type="button">LoRaWAN</button></div><p class="why" aria-live="polite" hidden><b></b>Данных мало, зато дальность и экономия энергии большие.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Протокол MQTT</h2>
+<p>Лёгкий протокол «издатель — подписчик». Устройства не знают друг о друге, всё идёт через <b>брокер</b>.</p><ul><li><b>Топик</b> — адрес сообщения: <code>home/kitchen/temp</code>. Подписка <code>home/+/temp</code> ловит один любой уровень, <code>home/#</code> — всё ниже.</li><li><b>QoS 0</b> — отправил и забыл, <b>1</b> — дойдёт хотя бы раз, <b>2</b> — ровно один раз.</li><li><b>Порты:</b> 1883 без шифрования, 8883 с TLS.</li></ul><div class="box"><b>HTTP</b> удобен для запросов «спросил — ответили», <b>MQTT</b> — когда много мелких сообщений и слабая связь.</div>
+<div class="test" data-ok="0"><p class="tq">Через что в MQTT идут все сообщения?</p><div class="opts"><button type="button">Через брокер</button><button type="button">Напрямую между устройствами</button><button type="button">Через принтер</button></div><p class="why" aria-live="polite" hidden><b></b>Издатель и подписчик друг о друге не знают.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Пример: автополив</h2>
+<pre>const int SENSOR = A0, PUMP = 7;
+void setup() {
+  pinMode(PUMP, OUTPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int v = analogRead(SENSOR);     // 0…1023
+  Serial.println(v);
+  if (v &gt; 700) digitalWrite(PUMP, HIGH);  // сухо
+  if (v &lt; 500) digitalWrite(PUMP, LOW);   // влажно
+  delay(1000);
+}</pre><ul><li>Два порога вместо одного — это <b>гистерезис</b>: насос не щёлкает туда-сюда у границы.</li><li>У многих датчиков влажности сухая почва даёт большее число. Пороги подбирают калибровкой.</li><li>Насос подключают через реле или транзистор, а не прямо к выводу.</li></ul><div class="ex">Батарея 2 000 мА·ч, средний ток 1 мА: 2 000 ч ≈ 83 дня. Режим сна снижает средний ток и продлевает жизнь в разы.</div>
+<div class="test" data-ok="1"><p class="tq">Зачем автополиву два порога влажности?</p><div class="opts"><button type="button">Чтобы измерять температуру</button><button type="button">Чтобы насос не щёлкал у границы</button><button type="button">Чтобы экономить память</button></div><p class="why" aria-live="polite" hidden><b></b>Это гистерезис.</p></div></section>
+<section id="t6"><h2><span class="n">6</span>Безопасность</h2>
+<ul><li>Сменить заводской пароль: с таких паролей начинались сети заражённых камер (ботнет Mirai, 2016).</li><li>Шифровать связь (TLS) и проверять подпись обновлений.</li><li>Держать устройства в отдельной сети от ноутбуков и телефонов.</li><li>Не собирать лишнего: данные датчиков показывают, когда человек дома.</li></ul><div class="box">Устройство без обновлений — будущая дыра в сети. До покупки узнайте, сколько лет его будут поддерживать.</div>
+<div class="test" data-ok="2"><p class="tq">Что сделать первым с новой камерой?</p><div class="opts"><button type="button">Открыть доступ всем</button><button type="button">Отключить обновления</button><button type="button">Сменить заводской пароль</button></div><p class="why" aria-live="polite" hidden><b></b>С заводских паролей начиналась сеть Mirai.</p></div></section>
+<section id="itog" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<section id="q" class="quiz"><h2>Проверь себя</h2><p class="hint">Ответьте сами, потом нажмите на вопрос.</p>
+<ol><li><details><summary><span>Назовите четыре уровня IoT-системы.</span></summary><p class="ans">Устройства, сеть, обработка, приложение</p></details></li>
+<li><details><summary><span>Что выбрать для датчика в поле за 5 км?</span></summary><p class="ans">LoRaWAN или NB-IoT</p></details></li>
+<li><details><summary><span>АЦП 10 бит, 5 В, значение 256. Напряжение?</span></summary><p class="ans">1,25 В</p></details></li>
+<li><details><summary><span>Что гарантирует QoS 1?</span></summary><p class="ans">Сообщение дойдёт хотя бы раз, возможны повторы</p></details></li>
+<li><details><summary><span>Зачем нужен гистерезис?</span></summary><p class="ans">Чтобы устройство не переключалось постоянно у порога</p></details></li>
+<li><details><summary><span>Батарея 1 000 мА·ч, средний ток 0,5 мА. Сколько проработает?</span></summary><p class="ans">2 000 часов, около 83 дней</p></details></li></ol></section>
+<div class="acts"><button type="button" class="done" data-f="iot" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=iot">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

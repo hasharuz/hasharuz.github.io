@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Линейная алгебра и геометрия — конспект и тест, 2 курс · Hashar</title><meta name="description" content="Линейная алгебра и геометрия: короткий конспект и тест, 2 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Линейная алгебра и геометрия — конспект и тест, 2 курс · Hashar"><meta property="og:description" content="Линейная алгебра и геометрия: короткий конспект и тест, 2 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Линейная алгебра и геометрия</h1>
+<p class="who">направление «Автоматизация», 2 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Матрицы</a><a href="#t2">Системы уравнений</a><a href="#t3">Векторы и пространства</a><a href="#t4">Прямые, плоскости, кривые</a><a href="#t5">Собственные числа</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Матрицы</h2>
+<ul><li><b>Умножение:</b> строка на столбец, число столбцов первой = число строк второй. AB ≠ BA.</li></ul>
+<div class="ex">(1 2; 3 4) · (5; 6) = (1·5 + 2·6; 3·5 + 4·6) = <b>(17; 39)</b>.</div>
+<ul><li><b>Определитель 2×2:</b> ad − bc. Ноль — матрица необратима.</li></ul>
+<p class="f">A⁻¹ = 1/(ad − bc) · (d −b; −c a)</p>
+<ul><li><b>Ранг</b> — число независимых строк.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Чему равен определитель (3 1; 4 2)?</p><div class="opts"><button type="button">10</button><button type="button">2</button><button type="button">−2</button></div><p class="why" aria-live="polite" hidden><b></b>3·2 − 1·4.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Системы уравнений</h2>
+<ul><li><b>Гаусс:</b> привести к ступеням и подняться обратно.</li><li><b>Крамер:</b> x = Δx / Δ, если Δ ≠ 0.</li><li><b>Кронекер — Капелли:</b> решение есть, если ранг A равен рангу расширенной матрицы. Ранг меньше числа неизвестных — решений бесконечно много.</li></ul>
+<div class="ex">x + y = 5, x − y = 1: <b>x = 3, y = 2</b>.</div>
+<div class="test" data-ok="2"><p class="tq">Ранг A = 2, ранг расширенной = 3. Сколько решений?</p><div class="opts"><button type="button">Одно</button><button type="button">Бесконечно много</button><button type="button">Ни одного</button></div><p class="why" aria-live="polite" hidden><b></b>Одно из уравнений превратилось в «0 = число».</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Векторы и пространства</h2>
+<ul><li><b>Линейная независимость:</b> ни один вектор не выражается через другие. <b>Базис</b> — независимые, через которые выражаются все.</li><li><b>Скалярное:</b> a·b = Σaᵢbᵢ. <b>Векторное</b> — перпендикулярно обоим, <b>смешанное</b> — объём.</li><li><b>Угол:</b> cos φ = a·b / (|a||b|).</li></ul>
+<div class="test" data-ok="0"><p class="tq">Могут ли 4 вектора в трёхмерном пространстве быть независимыми?</p><div class="opts"><button type="button">Нет</button><button type="button">Да</button><button type="button">Да, если они единичные</button></div><p class="why" aria-live="polite" hidden><b></b>Размерность 3, больше трёх независимых не бывает.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Прямые, плоскости, кривые</h2>
+<ul><li><b>Плоскость:</b> Ax + By + Cz + D = 0, нормаль (A, B, C).</li></ul>
+<p class="f">Расстояние = |Ax₀ + By₀ + Cz₀ + D| / √(A² + B² + C²)</p>
+<div class="ex">Точка (1, 1, 1), плоскость 2x + 2y + z + 1 = 0: 6 / 3 = <b>2</b>.</div>
+<ul><li><b>Эллипс</b> x²/a² + y²/b² = 1, <b>гипербола</b> с минусом, <b>парабола</b> y² = 2px.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Нормаль к плоскости 3x − y + 2z = 7?</p><div class="opts"><button type="button">(3, 1, 2)</button><button type="button">(3, −1, 2)</button><button type="button">(7, 0, 0)</button></div><p class="why" aria-live="polite" hidden><b></b>Коэффициенты при x, y, z.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Собственные числа</h2>
+<p class="f">det(A − λE) = 0</p>
+<div class="ex">A = (2 1; 1 2): (2 − λ)² − 1 = 0, <b>λ = 1 и 3</b>.</div>
+<ul><li><b>Собственный вектор</b> не меняет направления: Av = λv.</li><li><b>Проверка:</b> сумма λ — след, произведение — определитель.</li><li><b>Для чего:</b> устойчивость системы, колебания, сжатие данных.</li></ul>
+<div class="test" data-ok="2"><p class="tq">След матрицы 7, определитель 10. Каковы собственные числа?</p><div class="opts"><button type="button">7 и 10</button><button type="button">1 и 10</button><button type="button">2 и 5</button></div><p class="why" aria-live="polite" hidden><b></b>2 + 5 = 7, 2 · 5 = 10.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="linalg" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=linalg">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

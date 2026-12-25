@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Программирование на Java — конспект и тест, 2 курс · Hashar</title><meta name="description" content="Программирование на Java: короткий конспект и тест, 2 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Программирование на Java — конспект и тест, 2 курс · Hashar"><meta property="og:description" content="Программирование на Java: короткий конспект и тест, 2 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Программирование на Java</h1>
+<p class="who">направление «ИТ», 2 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Платформа</a><a href="#t2">Классы и интерфейсы</a><a href="#t3">Коллекции</a><a href="#t4">Исключения и потоки данных</a><a href="#t5">Многопоточность и экосистема</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Платформа</h2>
+<ul><li><b>Исходник</b> → <span class="f">javac</span> → байт-код <span class="f">.class</span> → <b>JVM</b> исполняет на любой системе.</li><li><b>JDK</b> — для разработки, <b>JVM</b> — машина. <b>JIT</b> ускоряет частый код.</li><li><b>Типы:</b> 8 примитивных (<span class="f">int</span>, <span class="f">double</span>, <span class="f">boolean</span>…) и ссылочные.</li><li><span class="f">==</span> сравнивает ссылки, <span class="f">equals()</span> — содержание.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Как сравнить две строки по содержанию?</p><div class="opts"><button type="button">a == b</button><button type="button">a = b</button><button type="button">a.equals(b)</button></div><p class="why" aria-live="polite" hidden><b></b>== проверит, один ли это объект, а не одинаков ли текст.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Классы и интерфейсы</h2>
+<ul><li><span class="f">extends</span> — один класс, <span class="f">implements</span> — много интерфейсов.</li><li><span class="f">final</span>: переменную не изменить, метод не переопределить, класс не наследовать.</li><li><b>record</b> — короткий неизменяемый класс: <span class="f">record Point(int x, int y) {}</span>.</li><li><b>Переопределил <span class="f">equals</span> — переопредели <span class="f">hashCode</span></b>, иначе сломается <span class="f">HashMap</span>.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Что надо переопределить вместе с equals?</p><div class="opts"><button type="button">hashCode</button><button type="button">toString обязательно</button><button type="button">main</button></div><p class="why" aria-live="polite" hidden><b></b>Равные объекты обязаны иметь одинаковый хеш.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Коллекции</h2>
+<table><tr><th>Что</th><th>Когда</th></tr>
+<tr><td><span class="f">ArrayList</span></td><td>доступ по номеру, частый выбор</td></tr>
+<tr><td><span class="f">HashMap</span></td><td>быстрый поиск по ключу</td></tr>
+<tr><td><span class="f">HashSet</span></td><td>без повторов</td></tr>
+<tr><td><span class="f">TreeMap</span></td><td>ключи по порядку</td></tr>
+<tr><td><span class="f">ArrayDeque</span></td><td>стек и очередь</td></tr></table>
+<p><b>Обобщения:</b> <span class="f">List&lt;String></span>. Внутри работают только объекты: <span class="f">Integer</span>, а не <span class="f">int</span>.</p>
+<div class="test" data-ok="1"><p class="tq">Нужны уникальные имена без порядка. Что взять?</p><div class="opts"><button type="button">ArrayList</button><button type="button">HashSet</button><button type="button">int[]</button></div><p class="why" aria-live="polite" hidden><b></b>Множество само отбрасывает повторы.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Исключения и потоки данных</h2>
+<ul><li><b>Проверяемые</b> (<span class="f">IOException</span>) компилятор требует обработать, <b>непроверяемые</b> (<span class="f">NullPointerException</span>) — нет.</li><li><b>try-with-resources</b> сам закрывает файл.</li><li><b>Stream API:</b> <span class="f">list.stream().filter(x -> x > 0).mapToInt(x -> x).sum()</span>.</li><li><b>Optional</b> вместо <span class="f">null</span> честно говорит «может не быть».</li></ul>
+<div class="test" data-ok="2"><p class="tq">Как лучше открыть файл, чтобы он точно закрылся?</p><div class="opts"><button type="button">Не закрывать</button><button type="button">Закрыть в начале</button><button type="button">try-with-resources</button></div><p class="why" aria-live="polite" hidden><b></b>Ресурс закроется и при успехе, и при исключении.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Многопоточность и экосистема</h2>
+<ul><li><span class="f">ExecutorService</span> лучше, чем создавать потоки вручную. Виртуальные потоки (Java 21) лёгкие.</li><li><b>Гонка:</b> <span class="f">count++</span> из двух потоков теряет значения. Помогают <span class="f">synchronized</span>, <span class="f">AtomicInteger</span>.</li><li><b>Сборщик мусора</b> чистит сам, но утечки бывают: забытая коллекция.</li><li><b>Инструменты:</b> Maven, Gradle, JUnit, Spring Boot.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Почему count++ небезопасен в двух потоках?</p><div class="opts"><button type="button">Это три действия: прочитать, прибавить, записать</button><button type="button">Java не умеет складывать</button><button type="button">Потоки запрещены</button></div><p class="why" aria-live="polite" hidden><b></b>Потоки могут прочитать одно значение, и одно прибавление потеряется.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="java" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=java">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

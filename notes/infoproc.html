@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Технологии обработки информации — конспект и тест, 2 курс · Hashar</title><meta name="description" content="Технологии обработки информации: короткий конспект и тест, 2 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Технологии обработки информации — конспект и тест, 2 курс · Hashar"><meta property="og:description" content="Технологии обработки информации: короткий конспект и тест, 2 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Технологии обработки информации</h1>
+<p class="who">направление «ИТ», 2 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Информация и кодирование</a><a href="#t2">Сжатие</a><a href="#t3">Этапы обработки</a><a href="#t4">Сигналы и изображения</a><a href="#t5">Контроль ошибок</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Информация и кодирование</h2>
+<p class="f">N = 2ⁱ; I = log₂ N</p>
+<ul><li><b>Энтропия Шеннона:</b> средняя неожиданность. Монета — 1 бит, кость — 2,58 бита.</li><li><b>Текст:</b> UTF-8, кириллица по 2 байта. <b>Цвет:</b> 24 бита.</li></ul>
+<div class="ex"><b>Пример.</b> Картинка 100 × 200, 24 бита: 100 · 200 · 3 = <b>60 000 байт</b>.</div>
+<div class="test" data-ok="1"><p class="tq">Сколько бит нужно, чтобы закодировать 32 разных символа?</p><div class="opts"><button type="button">32</button><button type="button">5</button><button type="button">6</button></div><p class="why" aria-live="polite" hidden><b></b>2⁵ = 32.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Сжатие</h2>
+<ul><li><b>Без потерь:</b> Хаффман, LZ77 — ZIP, PNG. <b>С потерями:</b> JPEG, MP3 — убирает незаметное.</li><li><b>Хаффман:</b> частым символам короткий код.</li><li><b>RLE:</b> <span class="f">AAAAB</span> → <span class="f">4A1B</span>.</li><li><b>Коэффициент</b> = исходный / сжатый.</li></ul>
+<div class="ex"><b>Пример.</b> 60 МБ → 15 МБ: <b>4</b>.</div>
+<div class="test" data-ok="2"><p class="tq">Каким способом сжимать программу?</p><div class="opts"><button type="button">С потерями</button><button type="button">Любым</button><button type="button">Без потерь</button></div><p class="why" aria-live="polite" hidden><b></b>Один изменённый бит может сломать код.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Этапы обработки</h2>
+<ul><li><b>Сбор → очистка → преобразование → анализ → представление.</b></li><li><b>Пакетная</b> — ночью всё сразу, <b>потоковая</b> — по мере прихода (мошенничество с картой).</li><li><b>MapReduce:</b> разбить, посчитать части, собрать.</li><li><b>Регулярные выражения</b> достают телефоны и даты из текста.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Где нужна потоковая обработка?</p><div class="opts"><button type="button">Поиск мошеннических платежей</button><button type="button">Годовой отчёт</button><button type="button">Архив фото</button></div><p class="why" aria-live="polite" hidden><b></b>Решение требуется за доли секунды.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Сигналы и изображения</h2>
+<ul><li><b>Дискретизация:</b> частота не меньше удвоенной наибольшей (Котельников). Голос до 4 кГц — 8 кГц.</li><li><b>Квантование:</b> число уровней, больше бит — меньше шум.</li><li><b>Звук:</b> 44 100 · 16 бит · 2 канала · секунды.</li><li><b>Фильтры:</b> размытие, резкость, поиск границ (Собель).</li></ul>
+<div class="test" data-ok="1"><p class="tq">Какой минимум частоты записи для звука до 20 кГц?</p><div class="opts"><button type="button">20 кГц</button><button type="button">40 кГц</button><button type="button">10 кГц</button></div><p class="why" aria-live="polite" hidden><b></b>Теорема Котельникова требует вдвое больше.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Контроль ошибок</h2>
+<ul><li><b>Бит чётности</b> замечает одну ошибку, <b>код Хэмминга</b> исправляет её.</li><li><b>Контрольная сумма, CRC, хеш SHA-256</b> проверяют целостность.</li><li><b>Расстояние Хэмминга</b> — число разных позиций: 10110 и 11100 — 2.</li><li><b>Обнаружить d ошибок</b> — расстояние d + 1, исправить — 2d + 1.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Каково расстояние Хэмминга между 1010 и 0011?</p><div class="opts"><button type="button">1</button><button type="button">3</button><button type="button">2</button></div><p class="why" aria-live="polite" hidden><b></b>Отличаются первая и последняя позиции.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="infoproc" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=infoproc">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

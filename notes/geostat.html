@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Математика и статистика в геологии — конспект и тест, 2 курс · Hashar</title><meta name="description" content="Математика и статистика в геологии: короткий конспект и тест, 2 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Математика и статистика в геологии — конспект и тест, 2 курс · Hashar"><meta property="og:description" content="Математика и статистика в геологии: короткий конспект и тест, 2 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Математика и статистика в геологии</h1>
+<p class="who">направление «Геология», 2–4 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Вероятность</a><a href="#t2">Описание данных</a><a href="#t3">Проверка и связь</a><a href="#t4">Пространство</a><a href="#t5">Многомерность и модели</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Вероятность</h2>
+<ul><li><b>P(A или B)</b> = P(A) + P(B) − P(AB). <b>Независимые:</b> P(AB) = P(A)·P(B).</li></ul>
+<div class="ex">Ловушка 0,6, коллектор 0,5, нефть пришла 0,4: успех <b>0,12</b>.</div>
+<ul><li><b>Байес:</b> новая информация меняет оценку.</li><li><b>Биномиальное:</b> хотя бы одна удача = 1 − (1 − p)ⁿ.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Успех скважины 0,2. Вероятность хотя бы одной удачи из трёх?</p><div class="opts"><button type="button">0,488</button><button type="button">0,6</button><button type="button">0,008</button></div><p class="why" aria-live="polite" hidden><b></b>1 − 0,8³.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Описание данных</h2>
+<ul><li><b>Среднее, медиана, s, V = s/x̄.</b></li></ul>
+<div class="ex">2, 4, 4, 6, 14: среднее <b>6</b>, медиана <b>4</b>.</div>
+<ul><li><b>Содержания металла</b> часто логнормальны: работать с логарифмами.</li><li><b>Ураганные пробы</b> ограничивают: одна не должна «сделать» месторождение.</li><li><b>V</b> > 100% — очень неравномерное оруденение.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Среднее 5 г/т, s = 4. Каков V?</p><div class="opts"><button type="button">20%</button><button type="button">80%</button><button type="button">125%</button></div><p class="why" aria-live="polite" hidden><b></b>4 / 5.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Проверка и связь</h2>
+<ul><li><b>Доверительный интервал:</b> x̄ ± t·s/√n. Вчетверо больше проб — вдвое точнее.</li><li><b>Стьюдент, Фишер, χ², ранговые</b> критерии.</li><li><b>Корреляция</b> r и регрессия: пористость и проницаемость (в логарифме).</li><li><b>Замкнутые данные</b> (сумма 100%) дают ложную отрицательную связь.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Как сделать среднее вдвое точнее?</p><div class="opts"><button type="button">В 2 раза больше</button><button type="button">Округлить</button><button type="button">Взять в 4 раза больше проб</button></div><p class="why" aria-live="polite" hidden><b></b>Ошибка делится на корень из n.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Пространство</h2>
+<ul><li><b>Вариограмма:</b> как растёт разница с расстоянием.</li></ul>
+<p class="f">γ(h) = Σ(zᵢ − zᵢ₊ₕ)² / 2N</p>
+<div class="ex">1, 3, 2, 4 с шагом 1: (4 + 1 + 4)/6 = <b>1,5</b>.</div>
+<ul><li><b>Самородок, порог, радиус.</b> <b>Кригинг</b> — лучшая взвешенная оценка с ошибкой.</li><li><b>Обратные расстояния</b> проще, но без ошибки.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Что показывает радиус вариограммы?</p><div class="opts"><button type="button">На каком расстоянии пробы ещё связаны</button><button type="button">Размер бура</button><button type="button">Содержание золота</button></div><p class="why" aria-live="polite" hidden><b></b>Дальше пробы ничего не говорят друг о друге.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Многомерность и модели</h2>
+<ul><li><b>Кластеры</b> — группы проб, <b>главные компоненты</b> — несколько скрытых факторов, <b>дискриминант</b> — отнести к классу.</li><li><b>Тренд</b> — общая тенденция, остаток — местная аномалия.</li><li><b>Монте-Карло</b> — запасы с вероятностью P90, P50, P10.</li><li><b>Программы:</b> Python, R, Excel. Сначала карта и график, потом формулы.</li></ul>
+<div class="test" data-ok="1"><p class="tq">P90 запасов = 10 млн т. Что это значит?</p><div class="opts"><button type="button">Их ровно 90</button><button type="button">С вероятностью 90% запасов не меньше 10 млн т</button><button type="button">Ошибка 90%</button></div><p class="why" aria-live="polite" hidden><b></b>Осторожная оценка.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="geostat" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=geostat">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

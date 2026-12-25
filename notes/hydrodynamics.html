@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гидрогеодинамика и численное моделирование — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Гидрогеодинамика и численное моделирование: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Гидрогеодинамика и численное моделирование — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Гидрогеодинамика и численное моделирование: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Гидрогеодинамика и численное моделирование</h1>
+<p class="who">направление «Геология», 3–4 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Основы потока</a><a href="#t2">Приток к скважине</a><a href="#t3">Опытная откачка</a><a href="#t4">Численная модель</a><a href="#t5">Калибровка и прогноз</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Основы потока</h2>
+<ul><li><b>Напор</b> h = z + p/ρg. Вода идёт от большего напора к меньшему, даже вверх.</li><li><b>Установившийся</b> — не зависит от времени, <b>неустановившийся</b> — зависит.</li><li><b>Дарси</b> верен при медленном потоке (Re &lt; 1–10).</li></ul>
+<div class="ex">z = 100 м, давление 20 м столба: h = <b>120 м</b>.</div>
+<div class="test" data-ok="2"><p class="tq">Напор внизу 130, вверху 120 м. Куда течёт вода?</p><div class="opts"><button type="button">Вниз</button><button type="button">Стоит</button><button type="button">Вверх</button></div><p class="why" aria-live="polite" hidden><b></b>Решает напор, а не высота.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Приток к скважине</h2>
+<p class="f">Напорный (Дюпюи — Тим): Q = 2πT(s₁ − s₂) / ln(r₂/r₁)</p>
+<p class="f">Безнапорный: Q = πK(H² − h²) / ln(R/r)</p>
+<div class="ex">T = 100, s₁ − s₂ = 2 м, r₂/r₁ = 7,39 (ln = 2): Q = <b>628 м³/сут</b>.</div>
+<ul><li><b>Дебит</b> слабо зависит от радиуса скважины: он под логарифмом.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Радиус скважины увеличили вдвое. Что с дебитом?</p><div class="opts"><button type="button">Вырастет немного</button><button type="button">Вырастет вдвое</button><button type="button">Вчетверо</button></div><p class="why" aria-live="polite" hidden><b></b>Из-за логарифма, обычно на 5–15%.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Опытная откачка</h2>
+<ul><li><b>Тейс:</b> s = Q/(4πT) · W(u), u = r²S/(4Tt).</li><li><b>Джейкоб:</b> при малом u график s от lg t — прямая.</li></ul>
+<p class="f">T = 0,183 · Q / C (C — наклон за лог-цикл)</p>
+<div class="ex">Q = 500 м³/сут, C = 0,5 м: T = <b>183 м²/сут</b>.</div>
+<ul><li><b>Восстановление</b> уровня — надёжная проверка.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Q = 1000, C = 1. Чему равна T?</p><div class="opts"><button type="button">1000</button><button type="button">183</button><button type="button">18,3</button></div><p class="why" aria-live="polite" hidden><b></b>0,183 · 1000 / 1.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Численная модель</h2>
+<ul><li><b>Разбить</b> на ячейки, в каждой баланс: приток − отток = изменение запаса.</li><li><b>Конечные разности:</b> для однородной сетки h = среднее четырёх соседей.</li></ul>
+<div class="ex">Соседи 10, 12, 11, 9: <b>10,5 м</b>.</div>
+<ul><li><b>Границы:</b> заданный напор (река), заданный расход (водоупор — ноль), смешанные.</li><li><b>MODFLOW</b> — самая известная программа.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Соседние напоры 20, 22, 24, 22. Чему равен h в центре?</p><div class="opts"><button type="button">24</button><button type="button">88</button><button type="button">22</button></div><p class="why" aria-live="polite" hidden><b></b>88 / 4.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Калибровка и прогноз</h2>
+<ul><li><b>Калибровать</b> K по замерам, <b>проверить</b> на других данных.</li><li><b>Невязка баланса</b> — меньше 1%.</li><li><b>Перенос вещества:</b> адвекция, дисперсия, сорбция (замедление R).</li><li><b>Разные K</b> могут дать одинаковые уровни: нужны и расходы.</li><li><b>Прогноз</b> — диапазон сценариев, а не одно число.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Модель совпала с замерами, на которых её настроили. Достаточно?</p><div class="opts"><button type="button">Нет, нужна проверка на других данных</button><button type="button">Да</button><button type="button">Да, если красивая карта</button></div><p class="why" aria-live="polite" hidden><b></b>Подогнать можно почти любую модель.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="hydrodynamics" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=hydrodynamics">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

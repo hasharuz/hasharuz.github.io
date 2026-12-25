@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Электротехника, электроника, электроизмерения — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Электротехника, электроника, электроизмерения: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Электротехника, электроника, электроизмерения — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Электротехника, электроника, электроизмерения: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Электротехника, электроника, электроизмерения</h1>
+<p class="who">направление «Автоматизация», 3 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Постоянный ток</a><a href="#t2">Переменный ток</a><a href="#t3">Трёхфазная сеть и машины</a><a href="#t4">Электроника</a><a href="#t5">Измерения и безопасность</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Постоянный ток</h2>
+<p class="f">I = U / R; P = U · I; W = P · t</p>
+<ul><li><b>Последовательно:</b> R = R₁ + R₂, ток один. <b>Параллельно:</b> 1/R = 1/R₁ + 1/R₂, напряжение одно.</li></ul>
+<div class="ex">6 и 3 Ом параллельно: <b>2 Ом</b>. При 12 В ток 6 А.</div>
+<ul><li><b>Кирхгоф:</b> в узле ΣI = 0, в контуре ΣE = ΣIR.</li></ul>
+<div class="test" data-ok="2"><p class="tq">4 и 4 Ом параллельно, U = 10 В. Каков ток?</p><div class="opts"><button type="button">1,25 А</button><button type="button">2,5 А</button><button type="button">5 А</button></div><p class="why" aria-live="polite" hidden><b></b>R = 2 Ом, 10 / 2.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Переменный ток</h2>
+<ul><li>u = U<sub>m</sub> sin ωt, U = U<sub>m</sub>/√2. В розетке 220–230 В действующих, амплитуда около 325.</li><li>X<sub>L</sub> = ωL, X<sub>C</sub> = 1/(ωC), Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²).</li></ul>
+<div class="ex">R = 3, X = 4: Z = <b>5 Ом</b>.</div>
+<ul><li><b>cos φ</b> — коэффициент мощности: P = UI cos φ. <b>Резонанс:</b> X<sub>L</sub> = X<sub>C</sub>.</li></ul>
+<div class="test" data-ok="0"><p class="tq">U = 200 В, I = 5 А, cos φ = 0,8. Какова активная мощность?</p><div class="opts"><button type="button">800 Вт</button><button type="button">1000 Вт</button><button type="button">160 Вт</button></div><p class="why" aria-live="polite" hidden><b></b>200 · 5 · 0,8.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Трёхфазная сеть и машины</h2>
+<ul><li><b>Звезда:</b> U<sub>л</sub> = √3 U<sub>ф</sub> (220 → 380). <b>Треугольник:</b> U<sub>л</sub> = U<sub>ф</sub>.</li><li><b>P = √3 U<sub>л</sub> I<sub>л</sub> cos φ.</b></li><li><b>Трансформатор:</b> U₁/U₂ = N₁/N₂, только переменный ток.</li><li><b>Асинхронный двигатель:</b> n₁ = 60f/p, скольжение s = (n₁ − n)/n₁.</li></ul>
+<div class="ex">f = 50, p = 2: n₁ = 1500; n = 1440 → s = <b>4%</b>.</div>
+<div class="test" data-ok="1"><p class="tq">N₁ = 1000, N₂ = 100, U₁ = 220. Каково U₂?</p><div class="opts"><button type="button">2200 В</button><button type="button">22 В</button><button type="button">120 В</button></div><p class="why" aria-live="polite" hidden><b></b>Витков в 10 раз меньше.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Электроника</h2>
+<ul><li><b>Диод</b> — в одну сторону, <b>стабилитрон</b> держит напряжение, <b>светодиод</b> — через резистор.</li></ul>
+<div class="ex">5 В, диод 2 В, 15 мА: R = 3 / 0,015 = <b>200 Ом</b>.</div>
+<ul><li><b>Транзистор:</b> усилитель и ключ. I<sub>к</sub> = β · I<sub>б</sub>. <b>MOSFET</b> управляется напряжением.</li><li><b>Операционный усилитель:</b> инвертирующий K = −R₂/R₁.</li><li><b>Выпрямитель:</b> мост и конденсатор.</li></ul>
+<div class="test" data-ok="2"><p class="tq">R₁ = 1 кОм, R₂ = 10 кОм в инвертирующей схеме. Каково усиление?</p><div class="opts"><button type="button">10</button><button type="button">−0,1</button><button type="button">−10</button></div><p class="why" aria-live="polite" hidden><b></b>Знак минус — переворот фазы.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Измерения и безопасность</h2>
+<ul><li><b>Амперметр</b> — последовательно, малое сопротивление. <b>Вольтметр</b> — параллельно, большое.</li><li><b>Шунт</b> расширяет ток, <b>трансформатор тока</b> нельзя размыкать.</li><li><b>Осциллограф:</b> период = деления · время на деление.</li><li><b>Опасно:</b> ток через сердце. <b>Безопасно:</b> отключить → проверить отсутствие напряжения → заземлить.</li><li><b>УЗО</b> срабатывает на утечку (30 мА), автомат — на перегрузку.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Что защитит при касании провода с утечкой на землю?</p><div class="opts"><button type="button">УЗО</button><button type="button">Только автомат</button><button type="button">Вольтметр</button></div><p class="why" aria-live="polite" hidden><b></b>Ток утечки мал для автомата, но смертелен для человека.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="electro" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=electro">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

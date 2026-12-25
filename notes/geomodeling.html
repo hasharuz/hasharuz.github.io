@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Геологическое моделирование — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Геологическое моделирование: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Геологическое моделирование — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Геологическое моделирование: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Геологическое моделирование</h1>
+<p class="who">направление «Геология», 3–4 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Зачем</a><a href="#t2">Структура</a><a href="#t3">Фации и свойства</a><a href="#t4">Неопределённость</a><a href="#t5">Из модели в работу</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Зачем</h2>
+<p><b>Геологическая модель</b> — трёхмерное представление недр для подсчёта и решений.</p>
+<ul><li><b>Этапы:</b> данные → структура → сетка → фации → свойства → запасы → проверка.</li><li><b>Программы:</b> Petrel, IRAP RMS, tNavigator, Micromine, Leapfrog, GemPy (Python).</li><li><b>Вопрос</b> определяет подробность.</li></ul>
+<div class="test" data-ok="1"><p class="tq">С чего начинается модель?</p><div class="opts"><button type="button">С красивого цвета</button><button type="button">С цели и проверки данных</button><button type="button">С подсчёта запасов</button></div><p class="why" aria-live="polite" hidden><b></b>Плохие данные дадут плохую модель.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Структура</h2>
+<ul><li><b>Горизонты и разломы</b> — каркас. <b>Проверка:</b> скважина должна совпасть с поверхностью.</li><li><b>Сетка:</b> ячейки, например 50 × 50 × 0,5 м.</li></ul>
+<div class="ex">5 × 4 км, 50 м, 60 слоёв: 100 · 80 · 60 = <b>480 000</b>.</div>
+<ul><li><b>Слои:</b> параллельно кровле, подошве или пропорционально.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Площадь 2 × 2 км, ячейка 100 м, 10 слоёв. Сколько ячеек?</p><div class="opts"><button type="button">400</button><button type="button">40 000</button><button type="button">4000</button></div><p class="why" aria-live="polite" hidden><b></b>20 · 20 · 10.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Фации и свойства</h2>
+<ul><li><b>Перенести</b> каротаж в ячейки, сравнить гистограммы.</li><li><b>Пиксельное</b> (SIS), <b>объектное</b> (русла), <b>многоточечное</b> моделирование.</li><li><b>Пористость</b> — внутри своей фации, <b>проницаемость</b> — через связь с ней.</li><li><b>Кригинг</b> гладкий, <b>стохастика</b> сохраняет разброс.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Почему гладкая кригинговая карта опасна для расчёта потоков?</p><div class="opts"><button type="button">Скрывает лучшие и худшие зоны</button><button type="button">Её долго рисовать</button><button type="button">Она без цвета</button></div><p class="why" aria-live="polite" hidden><b></b>Вода прорывается именно по крайностям.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Неопределённость</h2>
+<ul><li><b>Много реализаций</b> → P90, P50, P10.</li><li><b>Реализация</b> — один возможный вариант недр, который согласуется со всеми скважинами.</li><li><b>Главное влияние</b> чаще: контакт, структура, пористость. Диаграмма «торнадо».</li><li><b>Сценарии</b> геологии, а не только случайное число.</li><li><b>Слепая проверка</b> на скважине.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Зачем делать 100 реализаций?</p><div class="opts"><button type="button">Найти единственную правильную</button><button type="button">Оценить разброс результата</button><button type="button">Занять компьютер</button></div><p class="why" aria-live="polite" hidden><b></b>Ни одна не верна точно, важен диапазон.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Из модели в работу</h2>
+<ul><li><b>Объёмы:</b> V = Σ ячеек · NTG · φ · S<sub>o</sub>.</li><li><b>Укрупнение</b> для гидродинамики: сохранить барьеры и каналы.</li><li><b>Обновлять</b> с каждой скважиной.</li><li><b>Отчёт:</b> источники, допущения, версии.</li><li><b>Самостоятельно:</b> GemPy и открытые данные Volve (Equinor).</li><li><b>Ошибка:</b> поверить картинке потому, что она трёхмерная.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Что теряется при слишком грубом укрупнении?</p><div class="opts"><button type="button">Цвет модели</button><button type="button">Ничего</button><button type="button">Тонкие барьеры и каналы</button></div><p class="why" aria-live="polite" hidden><b></b>А именно они управляют движением жидкости.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="geomodeling" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=geomodeling">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

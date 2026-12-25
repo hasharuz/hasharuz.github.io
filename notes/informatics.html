@@ -1,0 +1,80 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Информатика и Excel — конспект и тест, 1 курс · Hashar</title><meta name="description" content="Информатика и Excel: короткий конспект для повторения, 1 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Информатика и Excel — конспект и тест, 1 курс · Hashar"><meta property="og:description" content="Информатика и Excel: короткий конспект для повторения, 1 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Информатика и Excel</h1>
+<p class="who">все направления</p>
+<p class="meta">6 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Информация и её измерение</a><a href="#t2">Системы счисления</a><a href="#t3">Устройство компьютера</a><a href="#t4">Алгоритмы</a><a href="#t5">Excel: самое нужное</a><a href="#t6">Сети и безопасность</a><a href="#itog">Итог теста</a><a href="#q">Проверь себя</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Информация и её измерение</h2>
+<ul>
+<li><b>Бит</b> — минимальная единица (0 или 1). <b>Байт</b> = 8 бит.</li>
+<li>1 Кбайт = 1024 байта, 1 Мбайт = 1024 Кбайта, 1 Гбайт = 1024 Мбайта (в двоичных приставках: КиБ, МиБ, ГиБ; производители дисков считают по 1000).</li>
+<li><b>Формула Хартли:</b> <span class="f">N = 2<sup>i</sup></span> — алфавит из N символов требует i бит на символ. Объём текста = число символов × i.</li>
+<li>Объём растрового изображения = ширина × высота × глубина цвета (бит на пиксель).</li>
+</ul>
+<div class="ex"><b>Пример.</b> Алфавит из 64 символов: 64 = 2<sup>6</sup> → 6 бит на символ. Текст из 1000 символов: 6000 бит = <b>750 байт</b>.</div>
+<div class="test" data-ok="1"><p class="tq">В алфавите 32 символа. Сколько бит на символ?</p><div class="opts"><button type="button">32</button><button type="button">5</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>2⁵ = 32.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Системы счисления</h2>
+<ul>
+<li><b>Из двоичной в десятичную:</b> 1011₂ = 1·8 + 0·4 + 1·2 + 1·1 = <b>11</b>.</li>
+<li><b>Из десятичной в двоичную:</b> делим на 2 и записываем остатки снизу вверх: 13 → 1101₂.</li>
+<li><b>Восьмеричная</b> — группы по 3 бита, <b>шестнадцатеричная</b> — по 4 бита (A = 10 … F = 15): 1111 0101₂ = F5₁₆ = 245.</li>
+<li>Сложение в двоичной: 1 + 1 = 10.</li>
+</ul>
+<div class="test" data-ok="2"><p class="tq">Чему равно 1101₂ в десятичной системе?</p><div class="opts"><button type="button">11</button><button type="button">14</button><button type="button">13</button></div><p class="why" aria-live="polite" hidden><b></b>8 + 4 + 0 + 1.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Устройство компьютера</h2>
+<ul>
+<li><b>Принципы фон Неймана:</b> двоичное кодирование, программное управление, однородность памяти (программы и данные вместе), адресность.</li>
+<li><b>Процессор</b> (АЛУ + устройство управления + регистры), <b>оперативная память</b> (быстрая, энергозависимая), <b>внешняя память</b> (SSD, HDD), устройства ввода-вывода.</li>
+<li><b>ПО:</b> системное (ОС: Windows, Linux, Android), прикладное (офис, браузер), инструментальное (среды программирования).</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">Какая память теряет данные при выключении?</p><div class="opts"><button type="button">Оперативная</button><button type="button">SSD</button><button type="button">HDD</button></div><p class="why" aria-live="polite" hidden><b></b>Она быстрая, но энергозависимая.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Алгоритмы</h2>
+<ul>
+<li>Свойства алгоритма: дискретность, понятность, определённость, результативность, массовость.</li>
+<li>Базовые структуры: <b>следование</b>, <b>ветвление</b> (если–то–иначе), <b>цикл</b> (с предусловием, с постусловием, со счётчиком).</li>
+<li>Способы записи: словесный, блок-схема (овал — начало/конец, прямоугольник — действие, ромб — условие, параллелограмм — ввод/вывод), программа.</li>
+</ul>
+<div class="test" data-ok="1"><p class="tq">Какой фигурой в блок-схеме показывают условие?</p><div class="opts"><button type="button">Овалом</button><button type="button">Ромбом</button><button type="button">Прямоугольником</button></div><p class="why" aria-live="polite" hidden><b></b>Овал — начало и конец, прямоугольник — действие.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Excel: самое нужное</h2>
+<table><tr><th>Формула</th><th>Что делает</th></tr>
+<tr><td>=СУММ(A1:A10)</td><td>сумма диапазона</td></tr>
+<tr><td>=СРЗНАЧ(A1:A10)</td><td>среднее</td></tr>
+<tr><td>=МАКС(…) / =МИН(…)</td><td>максимум / минимум</td></tr>
+<tr><td>=СЧЁТ(…) / =СЧЁТЗ(…)</td><td>число ячеек с числами / непустых</td></tr>
+<tr><td>=ЕСЛИ(B2&gt;=60;"зачёт";"незачёт")</td><td>условие</td></tr>
+<tr><td>=СЧЁТЕСЛИ(C:C;"Джизак")</td><td>сколько ячеек равно значению</td></tr>
+<tr><td>=СУММЕСЛИ(A:A;"чай";B:B)</td><td>сумма по условию</td></tr>
+<tr><td>=ВПР(E2;A:C;3;0)</td><td>найти значение в таблице (0 — точное совпадение)</td></tr>
+<tr><td>=ОКРУГЛ(A1;2)</td><td>округлить до 2 знаков</td></tr></table>
+<ul>
+<li><b>Ссылки:</b> A1 — относительная (меняется при копировании), $A$1 — абсолютная, $A1 / A$1 — смешанные. Клавиша F4 переключает.</li>
+<li>Сортировка и фильтр — вкладка «Данные». <b>Сводная таблица</b> — «Вставка → Сводная таблица»: быстрые итоги по категориям.</li>
+<li>В английской версии: SUM, AVERAGE, IF, COUNTIF, SUMIF, VLOOKUP; разделитель аргументов — запятая.</li>
+</ul>
+<div class="test" data-ok="2"><p class="tq">Какая функция Excel сложит только продажи чая?</p><div class="opts"><button type="button">СРЗНАЧ</button><button type="button">СЧЁТЗ</button><button type="button">СУММЕСЛИ</button></div><p class="why" aria-live="polite" hidden><b></b>Она складывает ячейки по условию.</p></div></section>
+<section id="t6"><h2><span class="n">6</span>Сети и безопасность</h2>
+<ul>
+<li>Локальная сеть (LAN) и глобальная (WAN, интернет). <b>IP-адрес</b> — адрес устройства, <b>DNS</b> переводит имя сайта в IP. <b>HTTP/HTTPS</b> — протокол сайтов (S — шифрование).</li>
+<li><b>Безопасность:</b> разные сложные пароли, двухфакторная аутентификация, не переходить по подозрительным ссылкам (фишинг), обновлять систему, никому не сообщать коды из SMS.</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">Что делает DNS?</p><div class="opts"><button type="button">Переводит имя сайта в IP-адрес</button><button type="button">Шифрует пароль</button><button type="button">Ускоряет процессор</button></div><p class="why" aria-live="polite" hidden><b></b>Шифрование сайта обеспечивает HTTPS.</p></div></section>
+<section id="itog" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<section id="q" class="quiz"><h2>Проверь себя</h2><p class="hint">Ответьте сами, потом нажмите на вопрос.</p>
+<ol>
+<li><details><summary><span>Переведите 25 в двоичную систему.</span></summary><p class="ans">11001</p></details></li>
+<li><details><summary><span>Переведите 110110₂ в десятичную.</span></summary><p class="ans">54</p></details></li>
+<li><details><summary><span>Сколько бит нужно на символ алфавита из 32 букв?</span></summary><p class="ans">5</p></details></li>
+<li><details><summary><span>Сколько Кбайт в 2 Мбайтах?</span></summary><p class="ans">2048</p></details></li>
+<li><details><summary><span>Что изменится в формуле =A1*$B$1 при копировании вниз на 1 строку?</span></summary><p class="ans">=A2*$B$1</p></details></li>
+</ol></section>
+<div class="acts"><button type="button" class="done" data-f="informatics" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=informatics">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

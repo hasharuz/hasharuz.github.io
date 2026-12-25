@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Методы и средства проектирования информационных систем — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Методы и средства проектирования информационных систем: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Методы и средства проектирования информационных систем — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Методы и средства проектирования информационных систем: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Методы и средства проектирования информационных систем</h1>
+<p class="who">«ИТ», 3 курс · «Автоматизация», 4 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Жизненный цикл</a><a href="#t2">Требования</a><a href="#t3">UML</a><a href="#t4">CASE и процессы</a><a href="#t5">Проверка и внедрение</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Жизненный цикл</h2>
+<p><b>Этапы:</b> анализ → проектирование → разработка → тестирование → внедрение → сопровождение.</p>
+<ul><li><b>Каскад:</b> всё по очереди, если требования ясны и не изменятся.</li><li><b>Итерации (Agile, Scrum):</b> рабочая часть каждые 1–4 недели.</li><li><b>Спираль:</b> каждый виток уменьшает риск.</li><li><b>Ошибка в требованиях</b> обходится тем дороже, чем позже её нашли.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Заказчик сам ещё не знает, чего хочет. Какой подход лучше?</p><div class="opts"><button type="button">Строгий каскад</button><button type="button">Итеративный</button><button type="button">Не начинать</button></div><p class="why" aria-live="polite" hidden><b></b>Он увидит первую версию и уточнит желания.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Требования</h2>
+<ul><li><b>Сбор:</b> интервью, наблюдение, документы, прототип.</li><li><b>История пользователя:</b> «Как студент, я хочу искать по предмету, чтобы быстро найти конспект».</li><li><b>Критерии приёмки:</b> проверяемы.</li><li><b>MoSCoW:</b> must, should, could, won't.</li><li><b>Техническое задание:</b> ГОСТ 34 или 19 для официальных проектов.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Чего не хватает в «Система должна быть удобной»?</p><div class="opts"><button type="button">Цены</button><button type="button">Подписи</button><button type="button">Проверяемого критерия</button></div><p class="why" aria-live="polite" hidden><b></b>Удобство измеряют: «новый человек находит конспект за 30 секунд».</p></div></section>
+<section id="t3"><h2><span class="n">3</span>UML</h2>
+<table><tr><th>Диаграмма</th><th>Показывает</th></tr>
+<tr><td>Прецедентов</td><td>кто и что делает</td></tr>
+<tr><td>Классов</td><td>устройство</td></tr>
+<tr><td>Последовательности</td><td>порядок сообщений</td></tr>
+<tr><td>Деятельности</td><td>ход процесса</td></tr>
+<tr><td>Состояний</td><td>жизнь объекта</td></tr></table>
+<p><b>Рисуйте то, что помогает договориться</b>, а не все диаграммы подряд.</p>
+<div class="test" data-ok="0"><p class="tq">Какой диаграммой показать шаги обмена между браузером, сервером и базой?</p><div class="opts"><button type="button">Последовательности</button><button type="button">Классов</button><button type="button">Прецедентов</button></div><p class="why" aria-live="polite" hidden><b></b>Время идёт сверху вниз, стрелки — вызовы.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>CASE и процессы</h2>
+<ul><li><b>CASE-средства</b> рисуют модели, проверяют их и создают часть кода: Enterprise Architect, Visual Paradigm, draw.io для схем.</li><li><b>IDEF0:</b> функция, вход, выход, управление, механизм. <b>DFD:</b> потоки данных. <b>BPMN:</b> процесс с дорожками.</li><li><b>«Как есть» и «как будет»:</b> сначала поймите нынешний процесс.</li><li><b>Автоматизация беспорядка</b> даёт быстрый беспорядок.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Что в IDEF0 входит в блок сверху?</p><div class="opts"><button type="button">Вход</button><button type="button">Управление: правила и нормы</button><button type="button">Механизм</button></div><p class="why" aria-live="polite" hidden><b></b>Слева вход, справа выход, снизу механизм.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Проверка и внедрение</h2>
+<ul><li><b>Тесты:</b> модульные, интеграционные, системные, приёмочные.</li><li><b>Внедрение:</b> сразу, по частям, параллельно со старой системой, пилот.</li><li><b>Обучение</b> людей и перенос данных — чаще всего недооценивают.</li><li><b>Сопровождение</b> — большая часть стоимости за всю жизнь системы.</li><li><b>Документы:</b> руководство, схема, план отката.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Как внедрить систему с наименьшим риском потери данных?</p><div class="opts"><button type="button">Выключить старую сразу</button><button type="button">Не говорить пользователям</button><button type="button">Какое-то время вести старую и новую параллельно</button></div><p class="why" aria-live="polite" hidden><b></b>Дороже по труду, зато можно сверить и вернуться.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="isdesign" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=isdesign">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>
