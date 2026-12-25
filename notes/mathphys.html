@@ -19,7 +19,7 @@
 <div class="test" data-ok="0"><p class="tq">Какого типа уравнение теплопроводности?</p><div class="opts"><button type="button">Параболического</button><button type="button">Гиперболического</button><button type="button">Эллиптического</button></div><p class="why" aria-live="polite" hidden><b></b>Вторая производная есть только по x, дискриминант равен нулю.</p></div></section>
 <section id="t2"><h2><span class="n">2</span>Условия</h2>
 <ul><li><b>Начальные</b> — что было при t = 0. Волне нужны два: форма и скорость, теплу — одно.</li><li><b>Граничные:</b> Дирихле (значение), Неймана (поток), Робена (смесь).</li><li><b>Корректность по Адамару:</b> решение есть, оно одно, и мало меняется от малой ошибки.</li></ul>
-<div class="test" data-ok="1"><p class="tq">Конец стержня теплоизолирован. Какое это условие?</p><div class="opts"><button type="button">Дирихле</button><button type="button">Неймана: поток равен нулю</button><button type="button">Начальное</button></div><p class="why" aria-live="polite" hidden><b></b>Изоляция запрещает поток, то есть производную по x.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Конец стержня теплоизолирован. Какое это условие?</p><div class="opts"><button type="button">Дирихле: температура задана</button><button type="button">Неймана: поток равен нулю</button><button type="button">Начальное: температура при t = 0</button></div><p class="why" aria-live="polite" hidden><b></b>Изоляция запрещает поток, то есть производную по x.</p></div></section>
 <section id="t3"><h2><span class="n">3</span>Волновое уравнение</h2>
 <p><b>Формула Даламбера</b> для бесконечной струны без начальной скорости:</p>
 <p class="f">u = [φ(x − at) + φ(x + at)] / 2</p>
@@ -30,11 +30,11 @@
 <ul><li><b>Для тепла на [0, l] с нулём на краях:</b></li></ul>
 <p class="f">u = Σ bₙ · sin(πnx / l) · e<sup>−(πna/l)²t</sup></p>
 <ul><li><b>Высокие гармоники</b> гаснут быстрее: острые углы температуры сглаживаются первыми.</li><li><b>bₙ</b> — коэффициенты ряда Фурье начальной формы.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Какая гармоника тепла затухает быстрее: n = 1 или n = 3?</p><div class="opts"><button type="button">n = 3, в показателе в 9 раз быстрее</button><button type="button">n = 1</button><button type="button">Одинаково</button></div><p class="why" aria-live="polite" hidden><b></b>В показателе стоит n².</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Какая гармоника тепла затухает быстрее: n = 1 или n = 3?</p><div class="opts"><button type="button">n = 3, в показателе в 9 раз быстрее</button><button type="button">n = 1, она самая сильная вначале</button><button type="button">Одинаково, показатель не зависит от n</button></div><p class="why" aria-live="polite" hidden><b></b>В показателе стоит n².</p></div></section>
 <section id="t5"><h2><span class="n">5</span>Лаплас и численное решение</h2>
 <ul><li><b>Гармоническая функция:</b> значение в точке — среднее по окружности. Максимум на границе.</li><li><b>Уравнение Пуассона</b> — с источниками.</li><li><b>Разностная схема для Лапласа:</b> среднее четырёх соседей.</li><li><b>Явная схема тепла устойчива</b> при a²τ / h² ≤ 1/2.</li></ul>
 <div class="ex"><b>Пример.</b> Соседи 10, 20, 30, 40: в узле <b>25</b>.</div>
-<div class="test" data-ok="1"><p class="tq">Где гармоническая функция достигает максимума?</p><div class="opts"><button type="button">В центре</button><button type="button">На границе области</button><button type="button">Нигде</button></div><p class="why" aria-live="polite" hidden><b></b>Внутри она всегда равна среднему вокруг.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Где гармоническая функция достигает максимума?</p><div class="opts"><button type="button">В центре области</button><button type="button">На границе области</button><button type="button">В любой внутренней точке</button></div><p class="why" aria-live="polite" hidden><b></b>Внутри она всегда равна среднему вокруг.</p></div></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="mathphys" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>

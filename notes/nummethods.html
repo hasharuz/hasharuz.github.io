@@ -20,10 +20,10 @@
 <p class="f">xₙ₊₁ = xₙ − f(xₙ) / f′(xₙ)</p>
 <div class="ex"><b>√2:</b> f = x² − 2, x₀ = 1,5: 1,5 − 0,25 / 3 = <b>1,4167</b>.</div>
 <ul><li><b>Простая итерация</b> x = φ(x) сходится при |φ′| &lt; 1.</li></ul>
-<div class="test" data-ok="1"><p class="tq">Отрезок длиной 1. Какой он после 10 делений пополам?</p><div class="opts"><button type="button">0,1</button><button type="button">Примерно 0,001</button><button type="button">0,5</button></div><p class="why" aria-live="polite" hidden><b></b>1 / 2¹⁰ = 1 / 1024.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Отрезок длиной 1. Какой он после 10 делений пополам?</p><div class="opts"><button type="button">Примерно 0,1</button><button type="button">Примерно 0,001</button><button type="button">Примерно 0,05</button></div><p class="why" aria-live="polite" hidden><b></b>1 / 2¹⁰ = 1 / 1024.</p></div></section>
 <section id="t3"><h2><span class="n">3</span>Системы линейных уравнений</h2>
 <ul><li><b>Гаусс</b> — около 2n³/3 операций, с выбором главного элемента.</li><li><b>LU-разложение</b> удобно при многих правых частях.</li><li><b>Итерации:</b> Якоби, Зейдель. Сходятся при диагональном преобладании.</li><li><b>Обусловленность</b> большая — решению нельзя верить.</li></ul>
-<div class="test" data-ok="2"><p class="tq">Когда метод Якоби точно сходится?</p><div class="opts"><button type="button">Всегда</button><button type="button">Никогда</button><button type="button">При строгом диагональном преобладании</button></div><p class="why" aria-live="polite" hidden><b></b>Элемент на диагонали больше суммы модулей остальных в строке.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Когда метод Якоби точно сходится?</p><div class="opts"><button type="button">При любой квадратной матрице</button><button type="button">При нулях на главной диагонали</button><button type="button">При строгом диагональном преобладании</button></div><p class="why" aria-live="polite" hidden><b></b>Элемент на диагонали больше суммы модулей остальных в строке.</p></div></section>
 <section id="t4"><h2><span class="n">4</span>Приближение функций</h2>
 <ul><li><b>Интерполяция</b> проходит через точки: Лагранж, Ньютон. <b>Сплайн</b> — гладкие куски.</li><li><b>Рунге:</b> многочлен высокой степени «болтается» у краёв.</li><li><b>Наименьшие квадраты:</b> не через точки, а рядом, для данных с шумом.</li></ul>
 <div class="ex"><b>Линейно</b> между (1; 2) и (3; 8) при x = 2: <b>5</b>.</div>
@@ -32,7 +32,7 @@
 <ul><li><b>Трапеции:</b> h · (f₀/2 + f₁ + … + fₙ/2), ошибка ~ h². <b>Симпсон</b> ~ h⁴.</li></ul>
 <div class="ex"><b>∫₀² x² dx</b>, h = 1, трапеции: 0 + 1 + 2 = <b>3</b> (точно 2,67).</div>
 <ul><li><b>Рунге — Кутта 4</b> — рабочая лошадка для дифференциальных уравнений.</li><li><b>Жёсткие задачи</b> — неявные методы.</li><li><b>Проверка:</b> уменьшите шаг вдвое и сравните.</li></ul>
-<div class="test" data-ok="1"><p class="tq">Шаг уменьшили вдвое в методе Симпсона. Во сколько раз упадёт ошибка?</p><div class="opts"><button type="button">В 2</button><button type="button">Примерно в 16</button><button type="button">В 4</button></div><p class="why" aria-live="polite" hidden><b></b>Ошибка пропорциональна h⁴, 2⁴ = 16.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Шаг уменьшили вдвое в методе Симпсона. Во сколько раз упадёт ошибка?</p><div class="opts"><button type="button">Примерно в 2</button><button type="button">Примерно в 16</button><button type="button">Примерно в 4</button></div><p class="why" aria-live="polite" hidden><b></b>Ошибка пропорциональна h⁴, 2⁴ = 16.</p></div></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="nummethods" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>

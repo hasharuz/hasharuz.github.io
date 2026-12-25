@@ -13,13 +13,13 @@
 <section id="t1"><h2><span class="n">1</span>Зачем</h2>
 <p><b>ГИС (каротаж)</b> — измерения в скважине: дешевле сплошного керна.</p>
 <ul><li><b>Зоны вокруг:</b> буровой раствор → глинистая корка → промытая → пластовая.</li><li><b>Задачи:</b> порода, коллектор, пористость, насыщение, состояние цемента.</li><li><b>Кривые</b> читают вместе, а не по одной.</li></ul>
-<div class="test" data-ok="1"><p class="tq">Почему прибор возле стенки видит не чистый пласт?</p><div class="opts"><button type="button">Там темно</button><button type="button">Туда проник фильтрат бурового раствора</button><button type="button">Там нет породы</button></div><p class="why" aria-live="polite" hidden><b></b>Поэтому нужны зонды разной глубинности.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Почему прибор возле стенки видит не чистый пласт?</p><div class="opts"><button type="button">Стенку закрывает слишком толстая труба</button><button type="button">Туда проник фильтрат бурового раствора</button><button type="button">Порода у стенки нагрета долотом</button></div><p class="why" aria-live="polite" hidden><b></b>Поэтому нужны зонды разной глубинности.</p></div></section>
 <section id="t2"><h2><span class="n">2</span>Литология</h2>
 <ul><li><b>Гамма (ГК):</b> глины высоко, чистый песок и известняк низко.</li></ul>
 <p class="f">I<sub>гк</sub> = (ГК − ГК<sub>min</sub>) / (ГК<sub>max</sub> − ГК<sub>min</sub>)</p>
 <div class="ex">60, min 20, max 120: <b>0,4</b>.</div>
 <ul><li><b>ПС (SP)</b> — против песка отклонение от линии глин.</li><li><b>Кавернометр:</b> каверна — глина, корка — проницаемый пласт.</li></ul>
-<div class="test" data-ok="2"><p class="tq">ГК низкая, на стенке глинистая корка. Что это?</p><div class="opts"><button type="button">Глина</button><button type="button">Соль без пор</button><button type="button">Проницаемый чистый коллектор</button></div><p class="why" aria-live="polite" hidden><b></b>Корка образуется там, где жидкость уходит в пласт.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">ГК низкая, на стенке глинистая корка. Что это?</p><div class="opts"><button type="button">Плотная глина без коллектора</button><button type="button">Каменная соль без пор</button><button type="button">Проницаемый чистый коллектор</button></div><p class="why" aria-live="polite" hidden><b></b>Корка образуется там, где жидкость уходит в пласт.</p></div></section>
 <section id="t3"><h2><span class="n">3</span>Пористость</h2>
 <ul><li><b>Плотностной:</b> φ = (ρ<sub>ма</sub> − ρ) / (ρ<sub>ма</sub> − ρ<sub>ж</sub>).</li></ul>
 <div class="ex">2,65, 2,32, 1,0: 0,33/1,65 = <b>20%</b>.</div>
@@ -33,7 +33,7 @@
 <div class="test" data-ok="1"><p class="tq">S_w = 0,3. Каково нефтенасыщение?</p><div class="opts"><button type="button">0,3</button><button type="button">0,7</button><button type="button">1,3</button></div><p class="why" aria-live="polite" hidden><b></b>S_o = 1 − S_w.</p></div></section>
 <section id="t5"><h2><span class="n">5</span>Другие методы и план</h2>
 <ul><li><b>ЯМР</b> — размер пор и подвижная жидкость, <b>имиджер</b> — трещины, <b>АКЦ</b> — качество цемента, термометр и расходомер — где приток.</li><li><b>Алгоритм:</b> качество → коллектор → пористость → насыщение → проверка керном.</li><li><b>Обычные границы</b> (φ > 10%, S<sub>w</sub> &lt; 50%) зависят от района.</li><li><b>LWD</b> — измерять прямо при бурении.</li></ul>
-<div class="test" data-ok="2"><p class="tq">Чем проверить, хорошо ли цемент держит колонну?</p><div class="opts"><button type="button">Гамма-каротажем</button><button type="button">Кавернометром</button><button type="button">Акустической цементометрией</button></div><p class="why" aria-live="polite" hidden><b></b>Звук по свободной трубе идёт громко, а в сцеплении с цементом затухает.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Чем проверить, хорошо ли цемент держит колонну?</p><div class="opts"><button type="button">Гамма-каротажем в колонне</button><button type="button">Кавернометром до спуска колонны</button><button type="button">Акустической цементометрией</button></div><p class="why" aria-live="polite" hidden><b></b>Звук по свободной трубе идёт громко, а в сцеплении с цементом затухает.</p></div></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="logging" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
