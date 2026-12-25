@@ -231,6 +231,101 @@
     mem.set('hashar-last', JSON.stringify({ f: file, h: h1 }));
   }
 
+  const AUDIO = 'audio/';
+// ---- listen to the note: voices, topics, speed. index.json = { note: { natasha: [topic starts…, length], dmitri: […] } }, only what is recorded
+  const player = marks => {
+    const secs = $('main section').filter(s => /^t\d+$/.test(s.id)), names = secs.map(s => s.querySelector('h2').lastChild.textContent.replace(/\u00ad/g, ''));
+    const icon = d => '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>';
+    const PLAY = icon('M7 4.600v14.800a1 1 0 0 0 1.500.9l12-7.400a1 1 0 0 0 0-1.800l-12-7.400A1 1 0 0 0 7 4.600z'), PAUSE = icon('M6.500 4h3.500v16H6.500zM14 4h3.500v16H14z');
+    const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const saved = json('hashar-audio', {}), rates = [1, 1.25, 1.5, 2, .75];
+    let voice = marks[saved.v] ? saved.v : Object.keys(marks)[0], rate = rates.includes(saved.r) ? saved.r : 1, at = -1, want = saved.p?.[file] || 0, wrote = 0, fresh = true; // fresh: the file is not at its place yet, trust "want"
+    const len = () => marks[voice].at(-1), starts = () => marks[voice].slice(0, -1);
+    const topic = t => Math.max(0, starts().findLastIndex(s => s <= t + .05));
+    const el = document.createElement('div');
+    el.className = 'player';
+    el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Озвучка конспекта');
+    el.innerHTML = '<div class="now"><button type="button" class="ttl"></button><span class="tm"></span><button type="button" class="off" aria-label="Закрыть плеер">' + icon('M6.400 5L12 10.600 17.600 5 19 6.400 13.400 12 19 17.600 17.600 19 12 13.400 6.400 19 5 17.600 10.600 12 5 6.400z') + '</button></div>'
+      + '<input type="range" class="seek" min="0" step="1" aria-label="Место в записи">'
+      + '<div class="ctl"><div class="voice" role="group" aria-label="Голос"><button type="button" data-v="natasha">Жен.</button><button type="button" data-v="dmitri">Муж.</button></div>'
+      + '<div class="mid"><button type="button" class="prev" aria-label="Предыдущая тема">' + icon('M6 5h2.500v14H6zM19 5.900v12.200a.9.9 0 0 1-1.400.7L9.500 12.700a.9.9 0 0 1 0-1.400l8.100-6.100a.9.9 0 0 1 1.400.7z') + '</button><button type="button" class="go"></button><button type="button" class="next" aria-label="Следующая тема">' + icon('M15.500 5H18v14h-2.500zM5 5.900v12.200a.9.9 0 0 0 1.400.7l8.100-6.100a.9.9 0 0 0 0-1.400L6.400 5.200A.9.9 0 0 0 5 5.900z') + '</button></div>'
+      + '<button type="button" class="spd"></button></div><p class="err" role="alert"></p>';
+    const p = s => el.querySelector(s), au = new Audio(), seek = p('.seek'), go = p('.go');
+    au.preload = 'none';
+    const pos = () => fresh ? want : au.currentTime;
+    const keep = () => { const a = json('hashar-audio', {}), q = a.p || {}, t = Math.floor(pos()); delete q[file]; if (t > 3 && t < len() - 5) q[file] = t; mem.set('hashar-audio', JSON.stringify({ v: voice, r: rate, p: Object.fromEntries(Object.entries(q).slice(-40)) })); };
+    const paint = () => {
+      const t = pos(), i = topic(t), open = el.classList.contains('open'), on = !au.paused;
+      if (seek !== document.activeElement || !seek.dataset.drag) seek.value = t;
+      seek.style.setProperty('--at', t / len() * 100 + '%');
+      seek.setAttribute('aria-valuetext', clock(t) + ' из ' + clock(len()) + ', ' + names[i]);
+      p('.tm').textContent = clock(t) + ' / ' + clock(len());
+      if (at !== i) {
+        at = i;
+        p('.ttl').textContent = names[i];
+        p('.ttl').setAttribute('aria-label', 'Показать в тексте: ' + names[i]);
+        if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: names[i], artist: h1, album: 'Hashar' });
+      }
+      secs.forEach((s, n) => s.classList.toggle('heard', open && n === i));
+    };
+    const state = () => {
+      const on = !au.paused && !au.error, open = el.classList.contains('open');
+      go.innerHTML = (on ? PAUSE : PLAY) + (open ? '' : '<span>' + (want ? 'Слушать дальше' : 'Слушать') + ', ' + Math.max(1, Math.round((len() - want) / 60 / rate)) + ' мин</span>');
+      open ? go.setAttribute('aria-label', on ? 'Пауза' : 'Слушать') : go.removeAttribute('aria-label');
+      $('.voice button', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === voice));
+      p('.spd').textContent = String(rate).replace('.', ',') + '×';
+      p('.spd').setAttribute('aria-label', 'Скорость ' + String(rate).replace('.', ','));
+      seek.max = Math.floor(len());
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
+      paint();
+    };
+    const load = () => { fresh = true; au.src = AUDIO + voice + '/' + file + '.mp3'; au.defaultPlaybackRate = au.playbackRate = rate; };
+    const play = () => {
+      p('.err').textContent = '';
+      if (!au.src || au.error) load();
+      el.classList.add('open');
+      au.play().catch(e => { if (e.name !== 'AbortError') fail(); });
+    };
+    const fail = () => { p('.err').textContent = navigator.onLine ? 'Звук не загрузился. Нажмите «Слушать» ещё раз.' : 'Нет интернета. Подключитесь и нажмите «Слушать».'; state(); };
+    const jump = t => { want = Math.max(0, Math.min(len() - .5, t)); if (!fresh) au.currentTime = want; paint(); keep(); };
+    const step = d => { const t = pos(), i = topic(t), s = starts(); jump(d < 0 ? (t - s[i] > 4 ? s[i] : s[Math.max(0, i - 1)]) : s[i + 1] ?? len() - .5); };
+    au.addEventListener('loadedmetadata', () => { if (want) au.currentTime = want; fresh = false; au.playbackRate = rate; });
+    au.addEventListener('timeupdate', () => { if (fresh || au.seeking) return; want = au.currentTime; paint(); if (Date.now() - wrote > 4000) { wrote = Date.now(); keep(); } });
+    au.addEventListener('play', state);
+    au.addEventListener('pause', () => { keep(); state(); });
+    au.addEventListener('waiting', () => el.classList.add('wait'));
+    ['playing', 'pause', 'error'].forEach(e => au.addEventListener(e, () => el.classList.remove('wait')));
+    au.addEventListener('error', () => { if (au.getAttribute('src')) fail(); });
+    au.addEventListener('ended', () => { want = 0; au.currentTime = 0; keep(); state(); });
+    go.addEventListener('click', () => { au.paused || au.error ? play() : au.pause(); });
+    p('.prev').addEventListener('click', () => step(-1));
+    p('.next').addEventListener('click', () => step(1));
+    p('.ttl').addEventListener('click', () => secs[at].scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }));
+    p('.off').addEventListener('click', () => { au.pause(); want = pos(); el.classList.remove('open'); state(); go.focus({ preventScroll: true }); });
+    p('.spd').addEventListener('click', () => { rate = rates[(rates.indexOf(rate) + 1) % rates.length]; au.defaultPlaybackRate = au.playbackRate = rate; keep(); state(); });
+    seek.addEventListener('pointerdown', () => { seek.dataset.drag = 1; });
+    seek.addEventListener('change', () => { delete seek.dataset.drag; });
+    seek.addEventListener('input', () => jump(+seek.value));
+    // the other voice reads at its own pace: go on from the same place of the same topic
+    $('.voice button', el).forEach(b => { b.hidden = !marks[b.dataset.v]; b.addEventListener('click', () => {
+      if (b.dataset.v === voice) return;
+      const t = pos(), i = topic(t), a = marks[voice], part = (t - a[i]) / (a[i + 1] - a[i]), on = !au.paused;
+      voice = b.dataset.v;
+      want = marks[voice][i] + part * (marks[voice][i + 1] - marks[voice][i]);
+      if (au.src) { load(); if (on) play(); }
+      keep(); state();
+    }); });
+    if ('mediaSession' in navigator) [['play', play], ['pause', () => au.pause()], ['previoustrack', () => step(-1)], ['nexttrack', () => step(1)]].forEach(([a, f]) => { try { navigator.mediaSession.setActionHandler(a, f); } catch {} });
+    addEventListener('pagehide', () => { if (au.src) keep(); });
+    document.body.append(el);
+    document.body.classList.add('has-player');
+    const by = document.createElement('p');
+    by.innerHTML = 'Озвучка синтезирована программой Piper. Женский голос: <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/natasha/medium/MODEL_CARD">Natasha, SOVA TTS</a>, лицензия <a href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC BY 4.0</a>.';
+    document.querySelector('footer').firstElementChild.after(by);
+    state();
+  };
+  if (file) fetch(AUDIO + 'index.json').then(r => r.json()).then(m => m[file] && player(m[file])).catch(() => {}); // no sound yet: the note works without it
+
   // ---- a question after every topic; the best teacher is the explanation, so it opens after any answer
   const tests = $('.test'), sum = document.querySelector('.sum'), again = document.querySelector('.again');
   if (tests.length) {
