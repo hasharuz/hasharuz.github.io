@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практикум по решению задач на ЭВМ — конспект и тест, 2 курс · Hashar</title><meta name="description" content="Практикум по решению задач на ЭВМ: короткий конспект и тест, 2 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Практикум по решению задач на ЭВМ — конспект и тест, 2 курс · Hashar"><meta property="og:description" content="Практикум по решению задач на ЭВМ: короткий конспект и тест, 2 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Практикум по решению задач на ЭВМ</h1>
+<p class="who">направление «ИТ», 2 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Как решать задачу</a><a href="#t2">Массивы и строки</a><a href="#t3">Сортировка и поиск</a><a href="#t4">Рекурсия и динамика</a><a href="#t5">Графы и сложность</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Как решать задачу</h2>
+<ul><li><b>Шаги:</b> понять условие → придумать примеры → алгоритм → код → тесты → улучшить.</li><li><b>Крайние случаи:</b> пусто, один элемент, отрицательные, очень большие.</li><li><b>Сначала простое решение</b>, потом быстрое.</li><li><b>Застряли:</b> решите меньшую задачу, объясните вслух.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Какие тесты проверяют крайние случаи поиска максимума?</p><div class="opts"><button type="button">Только 1, 2, 3</button><button type="button">Один элемент, все отрицательные, все равные</button><button type="button">Никакие</button></div><p class="why" aria-live="polite" hidden><b></b>Начали с max = 0 — на отрицательных числах ответ будет неверным.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Массивы и строки</h2>
+<ul><li><b>Два указателя:</b> в отсортированном массиве найти пару с суммой S за O(n).</li><li><b>Префиксные суммы:</b> сумма отрезка l..r = P[r] − P[l−1].</li><li><b>Скользящее окно</b> — лучший отрезок длины k.</li></ul>
+<div class="ex"><b>Пример.</b> 3, 1, 4, 2: P = 3, 4, 8, 10. Сумма 2..4 = 10 − 3 = <b>7</b>.</div>
+<div class="test" data-ok="2"><p class="tq">P = 0, 2, 5, 9, 14 (с нулём в начале). Чему равна сумма элементов со 2-го по 4-й?</p><div class="opts"><button type="button">14</button><button type="button">9</button><button type="button">12</button></div><p class="why" aria-live="polite" hidden><b></b>P[4] − P[1] = 14 − 2.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Сортировка и поиск</h2>
+<ul><li><b>Двоичный поиск:</b> O(log n), нужен порядок. 1 000 000 элементов — около 20 шагов.</li><li><b>Быстрая</b> O(n log n) в среднем, <b>слиянием</b> — всегда, но с памятью.</li><li><b>Словарь</b> считает повторы за O(n).</li><li><b>Сортировка по ключу:</b> <span class="f">sorted(a, key=lambda s: s.mark)</span>.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Сколько шагов двоичного поиска хватит для 1000 элементов?</p><div class="opts"><button type="button">10</button><button type="button">500</button><button type="button">1000</button></div><p class="why" aria-live="polite" hidden><b></b>2¹⁰ = 1024.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Рекурсия и динамика</h2>
+<ul><li><b>Рекурсия:</b> база и шаг. Без базы — переполнение стека.</li><li><b>Динамическое программирование:</b> запомнить ответы меньших задач.</li></ul>
+<div class="ex"><b>Лестница</b> по 1 или 2 ступени: f(n) = f(n−1) + f(n−2): 1, 2, 3, 5, <b>8</b> для n = 5.</div>
+<ul><li><b>Жадный выбор</b> не всегда верен: монеты 1, 3, 4 и сумма 6: жадно 4+1+1, лучше 3+3.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Сколькими способами подняться на 4 ступени шагами по 1 или 2?</p><div class="opts"><button type="button">4</button><button type="button">5</button><button type="button">8</button></div><p class="why" aria-live="polite" hidden><b></b>1, 2, 3, 5.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Графы и сложность</h2>
+<ul><li><b>Хранить:</b> список соседей. <b>BFS</b> — кратчайший путь без весов, <b>Дейкстра</b> — с неотрицательными весами, <b>DFS</b> — связность, циклы.</li></ul>
+<table><tr><th>Размер n</th><th>Подойдёт</th></tr>
+<tr><td>до 20</td><td>2ⁿ</td></tr>
+<tr><td>до 5000</td><td>n²</td></tr>
+<tr><td>до 10⁶</td><td>n log n</td></tr></table>
+<ul><li><b>Около 10⁸ простых действий</b> в секунду — грубая оценка.</li></ul>
+<div class="test" data-ok="2"><p class="tq">n = 100 000. Успеет ли решение O(n²) за секунду?</p><div class="opts"><button type="button">Да</button><button type="button">Да, если писать на Python</button><button type="button">Нет, это 10¹⁰ действий</button></div><p class="why" aria-live="polite" hidden><b></b>Нужно O(n log n) или лучше.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="progpractice" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=progpractice">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

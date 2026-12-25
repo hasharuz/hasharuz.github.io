@@ -1,0 +1,37 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автоматизация технологических процессов и производств — конспект и тест, 4 курс · Hashar</title><meta name="description" content="Автоматизация технологических процессов и производств: короткий конспект и тест, 4 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Автоматизация технологических процессов и производств — конспект и тест, 4 курс · Hashar"><meta property="og:description" content="Автоматизация технологических процессов и производств: короткий конспект и тест, 4 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Автоматизация технологических процессов и производств</h1>
+<p class="who">направление «Автоматизация», 4 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Зачем и что</a><a href="#t2">Объект управления</a><a href="#t3">Контуры регулирования</a><a href="#t4">Программная логика</a><a href="#t5">Внедрение</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Зачем и что</h2>
+<p><b>Автоматизация</b> передаёт управление машине: точнее, безопаснее, круглосуточно.</p>
+<ul><li><b>Уровни пирамиды:</b> датчики и механизмы → ПЛК → SCADA → MES (цех) → ERP (предприятие).</li><li><b>Виды:</b> частичная, комплексная, полная.</li><li><b>Окупаемость</b> = вложения / экономия в год.</li></ul>
+<div class="ex">600 млн / 200 млн = <b>3 года</b>.</div>
+<div class="test" data-ok="0"><p class="tq">На каком уровне работает оператор, глядя на мнемосхему?</p><div class="opts"><button type="button">SCADA</button><button type="button">Датчиков</button><button type="button">ERP</button></div><p class="why" aria-live="polite" hidden><b></b>Оператор наблюдает и управляет через человеко-машинный интерфейс.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Объект управления</h2>
+<ul><li><b>Вход, выход, возмущение.</b> Печь: газ → температура, а сквозняк мешает.</li><li><b>Свойства:</b> усиление, постоянная времени T, запаздывание τ.</li><li><b>Кривая разгона:</b> ступенька на входе, запись выхода.</li><li><b>63%</b> изменения за время T.</li><li><b>Большое τ/T</b> — трудно управлять.</li></ul>
+<div class="test" data-ok="1"><p class="tq">За какое время апериодический объект пройдёт 63% изменения?</p><div class="opts"><button type="button">За 3T</button><button type="button">За T</button><button type="button">За τ/2</button></div><p class="why" aria-live="polite" hidden><b></b>Это определение постоянной времени, 95% — за 3T.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Контуры регулирования</h2>
+<ul><li><b>По отклонению</b> (обратная связь), <b>по возмущению</b>, комбинированное.</li><li><b>Каскад:</b> внешний контур даёт задание внутреннему.</li><li><b>Функциональная схема:</b> TIC — температура, показание, регулирование; PT — датчик давления; FV — клапан расхода.</li><li><b>Клапан при аварии:</b> «нормально закрыт» для топлива.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Что значит LIC на схеме?</p><div class="opts"><button type="button">Лампа и кнопка</button><button type="button">Лицензия</button><button type="button">Регулирование уровня с показанием</button></div><p class="why" aria-live="polite" hidden><b></b>L — уровень, I — показание, C — управление.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Программная логика</h2>
+<ul><li><b>ПЛК:</b> цикл: читать входы → выполнить → записать выходы.</li><li><b>Языки МЭК 61131-3:</b> LD (лестница), FBD, ST, SFC, IL.</li><li><b>Самоподхват:</b> (ПУСК ИЛИ Мотор) И НЕ СТОП.</li><li><b>СТОП</b> — нормально замкнутый контакт: обрыв провода останавливает.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Почему кнопку СТОП делают нормально замкнутой?</p><div class="opts"><button type="button">Обрыв провода тоже остановит машину</button><button type="button">Она дешевле</button><button type="button">Так светится лампа</button></div><p class="why" aria-live="polite" hidden><b></b>Отказ должен вести в безопасную сторону.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Внедрение</h2>
+<ul><li><b>Этапы:</b> обследование → задание → проект → монтаж → наладка → испытания → обучение.</li><li><b>Безопасность:</b> SIL, аварийная остановка независимо от ПЛК.</li><li><b>Показатель OEE</b> = доступность · производительность · качество.</li></ul>
+<div class="ex">0,9 · 0,95 · 0,98 = <b>84%</b>.</div>
+<ul><li><b>Люди:</b> не «заменить», а переучить и убрать опасный труд.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Доступность 0,8, производительность 0,9, качество 1. Каков OEE?</p><div class="opts"><button type="button">90%</button><button type="button">72%</button><button type="button">80%</button></div><p class="why" aria-live="polite" hidden><b></b>0,8 · 0,9 · 1.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="processauto" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=processauto">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

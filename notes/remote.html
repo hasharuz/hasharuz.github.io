@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дистанционные методы исследований — конспект и тест, 4 курс · Hashar</title><meta name="description" content="Дистанционные методы исследований: короткий конспект и тест, 4 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Дистанционные методы исследований — конспект и тест, 4 курс · Hashar"><meta property="og:description" content="Дистанционные методы исследований: короткий конспект и тест, 4 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Дистанционные методы исследований</h1>
+<p class="who">направление «Геология», 4 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Основа</a><a href="#t2">Разрешение</a><a href="#t3">Геологическое дешифрирование</a><a href="#t4">Индексы и обработка</a><a href="#t5">Применение</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Основа</h2>
+<p><b>Дистанционное зондирование</b> — изучение без касания: спутник, самолёт, дрон.</p>
+<ul><li><b>Спектр:</b> видимый, ближний ИК, коротковолновый ИК, тепловой, радар.</li><li><b>Пассивные</b> ловят свет Солнца, <b>активные</b> (радар, лидар) светят сами.</li><li><b>Радар</b> видит ночью и сквозь облака.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Какой снимок получить в пасмурную ночь?</p><div class="opts"><button type="button">Обычное фото</button><button type="button">Инфракрасный отражённый</button><button type="button">Радарный</button></div><p class="why" aria-live="polite" hidden><b></b>Радар посылает собственную волну.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Разрешение</h2>
+<ul><li><b>Пространственное:</b> Landsat 30 м, Sentinel-2 10 м, дрон — сантиметры.</li><li><b>Спектральное</b> — число каналов, <b>временное</b> — как часто, <b>радиометрическое</b> — число уровней.</li></ul>
+<div class="ex">8 бит = <b>256</b> уровней, 12 бит = 4096.</div>
+<ul><li><b>Компромисс:</b> подробно или широко и часто.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Дорога шириной 5 м видна ли на Landsat 30 м чётко?</p><div class="opts"><button type="button">Нет</button><button type="button">Да</button><button type="button">Только зимой</button></div><p class="why" aria-live="polite" hidden><b></b>Она меньше пикселя, хотя может слегка изменить его цвет.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Геологическое дешифрирование</h2>
+<ul><li><b>Прямые признаки:</b> тон, форма, рисунок. <b>Косвенные:</b> рельеф, реки, растения.</li><li><b>Линеаменты</b> — часто разломы. Речная сеть: древовидная — однородно, решётчатая — складки.</li><li><b>Отношения каналов:</b> SWIR1/SWIR2 — глины, красный/синий — железо.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Русла в виде прямых углов. О чём это говорит?</p><div class="opts"><button type="button">О ровной глине</button><button type="button">О трещинах и разломах</button><button type="button">О пустыне</button></div><p class="why" aria-live="polite" hidden><b></b>Вода идёт по ослабленным зонам.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Индексы и обработка</h2>
+<p class="f">NDVI = (NIR − Red) / (NIR + Red)</p>
+<div class="ex">NIR 0,5, Red 0,1: <b>0,67</b> — густая зелень.</div>
+<ul><li><b>Поправки:</b> атмосфера, рельеф, привязка.</li><li><b>Классификация:</b> с обучением и без. Проверка: матрица ошибок, поле.</li><li><b>Google Earth Engine, QGIS</b> — доступны студенту.</li></ul>
+<div class="test" data-ok="2"><p class="tq">NIR 0,3, Red 0,3. Каков NDVI и что там?</p><div class="opts"><button type="button">1 — лес</button><button type="button">0,6 — поле</button><button type="button">0 — голая почва или камень</button></div><p class="why" aria-live="polite" hidden><b></b>Нет разницы каналов — нет живой зелени.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Применение</h2>
+<ul><li><b>InSAR:</b> смещения в миллиметры — проседание над добычей, вулканы, оползни.</li><li><b>Лидар</b> убирает деревья и показывает рельеф.</li><li><b>Дрон:</b> перекрытие 70–80%, фотограмметрия, 3D-модель обнажения.</li><li><b>Правила полётов и разрешения</b> узнать заранее.</li><li><b>Снимок не заменяет</b> молоток: вывод проверяют в поле.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Как заметить оседание города на 5 мм в год?</p><div class="opts"><button type="button">Радарной интерферометрией</button><button type="button">Одной фотографией</button><button type="button">Компасом</button></div><p class="why" aria-live="polite" hidden><b></b>Сравнивают фазу волны в разные даты.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="remote" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=remote">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

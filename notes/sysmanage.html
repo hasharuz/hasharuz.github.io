@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Управление системами — конспект и тест, 4 курс · Hashar</title><meta name="description" content="Управление системами: короткий конспект и тест, 4 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Управление системами — конспект и тест, 4 курс · Hashar"><meta property="og:description" content="Управление системами: короткий конспект и тест, 4 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Управление системами</h1>
+<p class="who">направление «Автоматизация», 4 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Система</a><a href="#t2">Управление</a><a href="#t3">Петли обратной связи</a><a href="#t4">Решения</a><a href="#t5">Проекты и команды</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Система</h2>
+<p><b>Система</b> — связанные части с общей целью. Целое имеет свойства, которых нет у частей (эмерджентность).</p>
+<ul><li><b>Понятия:</b> граница, среда, вход, выход, обратная связь.</li><li><b>Чёрный ящик:</b> знаем вход и выход, не знаем внутренности.</li><li><b>Декомпозиция</b> — разделить, <b>синтез</b> — собрать.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Велосипед едет, а его детали в коробке — нет. Что это показывает?</p><div class="opts"><button type="button">Энтропию</button><button type="button">Декомпозицию</button><button type="button">Эмерджентность</button></div><p class="why" aria-live="polite" hidden><b></b>Свойство «ехать» есть только у собранной системы.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Управление</h2>
+<ul><li><b>Цикл:</b> цель → измерить → сравнить → решить → действовать.</li><li><b>Закон Эшби:</b> разнообразие управляющего не меньше разнообразия возмущений.</li><li><b>Иерархия и децентрализация.</b></li><li><b>Запаздывание</b> опасно: душ с медленной водой — то кипяток, то лёд.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Почему в душе с длинной трубой температура «качается»?</p><div class="opts"><button type="button">Человек действует раньше, чем видит результат прошлого действия</button><button type="button">Вода испорчена</button><button type="button">Мало напора</button></div><p class="why" aria-live="polite" hidden><b></b>Запаздывание и резкие действия дают колебания.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Петли обратной связи</h2>
+<ul><li><b>Усиливающая (R):</b> проценты, слухи. <b>Уравновешивающая (B):</b> термостат.</li><li><b>Запас и поток:</b> вода в ванне и кран.</li></ul>
+<div class="ex">Запас 100, приход 12, расход 9 в день: через 5 дней <b>115</b>.</div>
+<ul><li><b>Рычаг</b> — малое действие с большим эффектом, часто не там, где болит.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Чем больше пользователей, тем полезнее сеть и тем больше новых. Какая петля?</p><div class="opts"><button type="button">Уравновешивающая</button><button type="button">Усиливающая</button><button type="button">Никакая</button></div><p class="why" aria-live="polite" hidden><b></b>Рост ускоряет рост, пока не появится предел.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Решения</h2>
+<ul><li><b>Критерии с весами:</b></li></ul>
+<div class="ex">Вес 0,6 и 0,4. A: 8 и 5 → <b>6,8</b>. B: 6 и 9 → 7,2. Лучше B.</div>
+<ul><li><b>Неопределённость:</b> Вальд (лучшее из худших), Сэвидж (меньше сожаления), Лаплас (среднее).</li><li><b>Дерево решений:</b> вероятность · выигрыш.</li><li><b>Проверить чувствительность</b> к весам.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Выигрыш 100 с вероятностью 0,3 или 20 наверняка. Каково ожидание первого?</p><div class="opts"><button type="button">100</button><button type="button">20</button><button type="button">30</button></div><p class="why" aria-live="polite" hidden><b></b>Среднее больше, но есть риск 70% получить ноль.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Проекты и команды</h2>
+<ul><li><b>Критический путь</b> — самая длинная цепь работ. Задержка на нём сдвигает конец.</li></ul>
+<div class="ex">A 3 → B 5 → D 2 = 10; A 3 → C 4 → D 2 = 9. Критический A-B-D, запас C — <b>1 день</b>.</div>
+<ul><li><b>Гант, канбан.</b></li><li><b>RACI:</b> исполняет, отвечает, консультирует, знает.</li><li><b>Закон Брукса:</b> добавить людей в опаздывающий проект — опоздать сильнее.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Работу не на критическом пути с запасом 3 дня задержали на 2. Что с проектом?</p><div class="opts"><button type="button">Срок не изменится</button><button type="button">Сдвинется на 2 дня</button><button type="button">Остановится</button></div><p class="why" aria-live="polite" hidden><b></b>Запаса хватило.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="sysmanage" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=sysmanage">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

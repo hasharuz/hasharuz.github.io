@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сейсморазведка — конспект и тест, 2 курс · Hashar</title><meta name="description" content="Сейсморазведка: короткий конспект и тест, 2 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Сейсморазведка — конспект и тест, 2 курс · Hashar"><meta property="og:description" content="Сейсморазведка: короткий конспект и тест, 2 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Сейсморазведка</h1>
+<p class="who">направление «Геология», 2–3 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Волны</a><a href="#t2">Отражение</a><a href="#t3">Съёмка</a><a href="#t4">Обработка</a><a href="#t5">Интерпретация</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Волны</h2>
+<ul><li><b>Источник:</b> взрыв, вибратор, кувалда. <b>Приёмники</b> — геофоны, на море гидрофоны.</li><li><b>Отражённые, преломлённые, поверхностные</b> (помеха).</li><li><b>Закон Снеллиуса:</b> sin i / sin r = v₁ / v₂.</li></ul>
+<p class="f">Глубина h = v · t / 2</p>
+<div class="ex">v = 3000 м/с, t = 2 с: <b>3000 м</b>.</div>
+<div class="test" data-ok="0"><p class="tq">Скорость 2500 м/с, двойное время 1,6 с. Какова глубина?</p><div class="opts"><button type="button">2000 м</button><button type="button">4000 м</button><button type="button">1000 м</button></div><p class="why" aria-live="polite" hidden><b></b>2500 · 1,6 / 2.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Отражение</h2>
+<p class="f">Акустическая жёсткость Z = ρ · v; R = (Z₂ − Z₁) / (Z₂ + Z₁)</p>
+<div class="ex">Z₁ = 5, Z₂ = 7: R = <b>0,17</b>.</div>
+<ul><li><b>Нет разницы Z</b> — нет отражения, даже если породы разные.</li><li><b>Газ</b> резко снижает скорость — «яркое пятно».</li><li><b>Трасса</b> = коэффициенты отражения * импульс (свёртка).</li></ul>
+<div class="test" data-ok="1"><p class="tq">Z₁ = 6, Z₂ = 6. Каков R?</p><div class="opts"><button type="button">1</button><button type="button">0</button><button type="button">0,5</button></div><p class="why" aria-live="polite" hidden><b></b>Граница для волны невидима.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Съёмка</h2>
+<ul><li><b>МОГТ:</b> одну точку освещают много раз. Кратность повышает сигнал/шум в √n раз.</li></ul>
+<div class="ex">Кратность 36: в <b>6</b> раз.</div>
+<ul><li><b>2D</b> — профили, <b>3D</b> — куб, <b>4D</b> — повтор во времени (движение нефти).</li><li><b>МПВ</b> — преломлённые, для верхних слоёв.</li><li><b>ВСП</b> — приёмники в скважине.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Кратность 100. Во сколько раз лучше сигнал/шум?</p><div class="opts"><button type="button">В 100</button><button type="button">В 50</button><button type="button">В 10</button></div><p class="why" aria-live="polite" hidden><b></b>√100.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Обработка</h2>
+<ul><li><b>Граф:</b> геометрия → фильтр → деконволюция → скорости → кинематическая поправка → суммирование → миграция.</li></ul>
+<p class="f">t² = t₀² + x² / v²</p>
+<div class="ex">t₀ = 1 с, x = 1500, v = 2000: t = <b>1,25 с</b>.</div>
+<ul><li><b>Миграция</b> ставит наклонные границы на место и собирает дифракции.</li><li><b>Кратные волны</b> подавляют.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Зачем нужна миграция?</p><div class="opts"><button type="button">Вернуть отражения на настоящее место</button><button type="button">Перевезти технику</button><button type="button">Ускорить волну</button></div><p class="why" aria-live="polite" hidden><b></b>Без неё наклонные слои искажены.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Интерпретация</h2>
+<ul><li><b>Привязка</b> к скважине: синтетическая трасса. <b>Прослеживание</b> горизонта. <b>Разломы</b> по разрыву.</li><li><b>Карта времени → глубины</b> через скорости.</li><li><b>Разрешение</b> ≈ λ/4 = v/(4f).</li></ul>
+<div class="ex">v = 3000, f = 30 Гц: λ = 100, предел <b>25 м</b>.</div>
+<ul><li><b>Атрибуты:</b> амплитуда, когерентность. <b>Инверсия</b> — к жёсткости.</li></ul>
+<div class="test" data-ok="1"><p class="tq">v = 4000 м/с, f = 40 Гц. Каков самый тонкий различимый пласт?</p><div class="opts"><button type="button">100 м</button><button type="button">25 м</button><button type="button">10 м</button></div><p class="why" aria-live="polite" hidden><b></b>100 / 4.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="seismic" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=seismic">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Диагностика и надёжность автоматизированных систем — конспект и тест, 4 курс · Hashar</title><meta name="description" content="Диагностика и надёжность автоматизированных систем: короткий конспект и тест, 4 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Диагностика и надёжность автоматизированных систем — конспект и тест, 4 курс · Hashar"><meta property="og:description" content="Диагностика и надёжность автоматизированных систем: короткий конспект и тест, 4 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Диагностика и надёжность автоматизированных систем</h1>
+<p class="who">направление «Автоматизация», 4 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Понятия</a><a href="#t2">Показатели</a><a href="#t3">Структуры</a><a href="#t4">Диагностика</a><a href="#t5">Обслуживание</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Понятия</h2>
+<p><b>Надёжность</b> — способность работать заданное время в заданных условиях.</p>
+<ul><li><b>Состоит из:</b> безотказности, долговечности, ремонтопригодности, сохраняемости.</li><li><b>Отказ</b> — потеря работоспособности. Внезапный и постепенный.</li><li><b>«Ванна»:</b> приработка → нормальная работа → износ.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Почему новые приборы отказывают чаще, чем через месяц?</p><div class="opts"><button type="button">Они устали</button><button type="button">Так задумано</button><button type="button">Проявляются дефекты изготовления</button></div><p class="why" aria-live="polite" hidden><b></b>Это период приработки, поэтому делают прогон до отправки.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Показатели</h2>
+<ul><li><b>λ</b> — интенсивность отказов, <b>MTBF</b> — среднее время между отказами, <b>MTTR</b> — среднее время ремонта.</li></ul>
+<p class="f">P(t) = e<sup>−λt</sup>; MTBF = 1/λ</p>
+<p class="f">Готовность = MTBF / (MTBF + MTTR)</p>
+<div class="ex">MTBF 990 ч, ремонт 10 ч: <b>99%</b>.</div>
+<div class="ex">λ = 0,001, t = 100: P = e<sup>−0,1</sup> ≈ <b>0,905</b>.</div>
+<div class="test" data-ok="0"><p class="tq">MTBF 480 ч, ремонт 20 ч. Какова готовность?</p><div class="opts"><button type="button">96%</button><button type="button">4%</button><button type="button">99%</button></div><p class="why" aria-live="polite" hidden><b></b>480 / 500.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Структуры</h2>
+<ul><li><b>Последовательно:</b> P = P₁ · P₂. Самое слабое звено решает.</li><li><b>Параллельно:</b> P = 1 − (1 − P₁)(1 − P₂).</li></ul>
+<div class="ex">Два по 0,9: последовательно <b>0,81</b>, параллельно <b>0,99</b>.</div>
+<ul><li><b>Резерв:</b> горячий, холодный. Общая причина (вода, питание) губит обоих.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Два параллельных блока по 0,8. Какова надёжность?</p><div class="opts"><button type="button">0,64</button><button type="button">0,96</button><button type="button">1,6</button></div><p class="why" aria-live="polite" hidden><b></b>1 − 0,2 · 0,2.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Диагностика</h2>
+<ul><li><b>Признаки:</b> вибрация, температура, ток, шум, масло.</li><li><b>Вибрация:</b> частота 1× — дисбаланс, 2× — несоосность, высокие — подшипник.</li><li><b>Поиск половинным делением:</b> проверить середину цепи.</li></ul>
+<div class="ex">32 блока — не больше <b>5</b> проверок.</div>
+<ul><li><b>Дерево отказов</b> — от аварии к причинам, <b>FMEA</b> — от деталей к последствиям.</li></ul>
+<div class="test" data-ok="2"><p class="tq">64 последовательных блока, один неисправен. Сколько проверок хватит?</p><div class="opts"><button type="button">32</button><button type="button">63</button><button type="button">6</button></div><p class="why" aria-live="polite" hidden><b></b>2⁶ = 64.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Обслуживание</h2>
+<ul><li><b>По отказу, по графику, по состоянию, по прогнозу.</b> Выбирают по цене и опасности отказа.</li><li><b>RCM:</b> что случится, если откажет?</li><li><b>Запасные части:</b> критичные держать.</li><li><b>Журнал:</b> дата, признак, причина, что сделали.</li><li><b>Программы</b> тоже отказывают: проверка, копия, сторожевой таймер.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Лампочка в коридоре. Какое обслуживание разумно?</p><div class="opts"><button type="button">По отказу</button><button type="button">Ежедневная вибродиагностика</button><button type="button">Замена каждую неделю</button></div><p class="why" aria-live="polite" hidden><b></b>Отказ дёшев и не опасен.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="reliability" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=reliability">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

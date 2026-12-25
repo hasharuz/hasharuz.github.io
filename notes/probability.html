@@ -1,0 +1,55 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Теория вероятностей и математическая статистика — конспект и тест, 2 курс · Hashar</title><meta name="description" content="Теория вероятностей и математическая статистика: короткий конспект и тест, 2 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Теория вероятностей и математическая статистика — конспект и тест, 2 курс · Hashar"><meta property="og:description" content="Теория вероятностей и математическая статистика: короткий конспект и тест, 2 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Теория вероятностей и математическая статистика</h1>
+<p class="who">«Экономика», 2 курс · «ИТ», 2 курс · «Автоматизация», 4 курс</p>
+<p class="meta">6 тем · около 4 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Вероятность события</a><a href="#t2">Сложение и умножение</a><a href="#t3">Полная вероятность и формула Байеса</a><a href="#t4">Случайные величины</a><a href="#t5">Нормальное распределение</a><a href="#t6">Оценки и проверка гипотез</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Вероятность события</h2>
+<p><b>Вероятность</b> — число от 0 до 1. Ноль — невозможно, единица — точно произойдёт.</p>
+<p class="f">P(A) = m / n</p>
+<p>Здесь m — благоприятные исходы, n — все равновозможные.</p>
+<ul><li><b>Противоположное событие:</b> P(не A) = 1 − P(A).</li><li><b>Сочетания</b> (порядок не важен): C(n, k) = n! / (k!(n − k)!). <b>Размещения</b> — порядок важен.</li></ul>
+<div class="ex"><b>Пример.</b> Из 5 студентов выбирают 2 дежурных: C(5, 2) = 10 способов.</div>
+<div class="test" data-ok="0"><p class="tq">В коробке 3 красных и 7 синих ручек. Какова вероятность вынуть не красную?</p><div class="opts"><button type="button">0,7</button><button type="button">0,3</button><button type="button">0,43</button></div><p class="why" aria-live="polite" hidden><b></b>Не красных 7 из 10, или 1 − 0,3.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Сложение и умножение</h2>
+<ul><li><b>Сумма:</b> P(A или B) = P(A) + P(B) − P(A и B). Для несовместных последнее слагаемое равно нулю.</li><li><b>Произведение независимых:</b> P(A и B) = P(A) · P(B).</li><li><b>Условная вероятность:</b> P(A | B) = P(A и B) / P(B).</li><li><b>«Хотя бы один»</b> проще через противоположное: 1 − P(ни одного).</li></ul>
+<div class="ex"><b>Пример.</b> Два стрелка попадают с вероятностями 0,8 и 0,7. Хотя бы один попадёт: 1 − 0,2 · 0,3 = <b>0,94</b>.</div>
+<div class="box">Монета не помнит прошлого: после пяти орлов вероятность решки всё те же 0,5.</div>
+<div class="test" data-ok="1"><p class="tq">Два независимых прибора ломаются с вероятностями 0,1 и 0,2. Какова вероятность, что сломаются оба?</p><div class="opts"><button type="button">0,3</button><button type="button">0,02</button><button type="button">0,28</button></div><p class="why" aria-live="polite" hidden><b></b>Для независимых событий умножаем: 0,1 · 0,2.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Полная вероятность и формула Байеса</h2>
+<p>Когда есть несколько причин-гипотез H, вероятность результата складывают по ним.</p>
+<p class="f">P(A) = Σ P(H<sub>i</sub>) · P(A | H<sub>i</sub>)</p>
+<p><b>Формула Байеса</b> пересматривает причину после результата: P(H | A) = P(H) · P(A | H) / P(A).</p>
+<div class="ex"><b>Пример.</b> Завод 1 даёт 60% деталей (брак 2%), завод 2 — 40% (брак 5%). P(брак) = 0,012 + 0,02 = <b>0,032</b>. Бракованная деталь со второго завода: 0,02 / 0,032 = <b>0,625</b>.</div>
+<p>Второй завод выпускает меньше, но большая часть брака его.</p>
+<div class="test" data-ok="2"><p class="tq">Первый станок делает 50% деталей с браком 2%, второй 50% с браком 4%. Какова общая доля брака?</p><div class="opts"><button type="button">6%</button><button type="button">2%</button><button type="button">3%</button></div><p class="why" aria-live="polite" hidden><b></b>0,5 · 0,02 + 0,5 · 0,04 = 0,03.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Случайные величины</h2>
+<p><b>Дискретная</b> принимает отдельные значения (число звонков), <b>непрерывная</b> — любые в промежутке (рост).</p>
+<ul><li><b>Математическое ожидание</b> — среднее при большом числе опытов: E(X) = Σ x·p.</li><li><b>Дисперсия</b> — мера разброса: D(X) = E(X²) − (E(X))².</li></ul>
+<div class="ex"><b>Пример.</b> Выигрыш 100 с вероятностью 0,1, иначе 0. E = 10. Билет за 15 в среднем убыточен на 5.</div>
+<p><b>Биномиальное</b> распределение — число успехов в n независимых опытах: E = np, D = np(1 − p).</p>
+<div class="test" data-ok="0"><p class="tq">Проводят 100 независимых опытов, вероятность успеха 0,3. Чему равно ожидаемое число успехов?</p><div class="opts"><button type="button">30</button><button type="button">21</button><button type="button">3</button></div><p class="why" aria-live="polite" hidden><b></b>E = np = 100 · 0,3. Число 21 — это дисперсия.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Нормальное распределение</h2>
+<p><b>Нормальное распределение</b> — кривая-колокол вокруг среднего μ, ширину задаёт σ. Так ведут себя рост, ошибки измерений, суммы многих причин.</p>
+<ul><li>В пределах 1σ около 68% значений, 2σ — 95%, 3σ — 99,7%.</li><li><b>Стандартизация:</b> z = (x − μ) / σ показывает, на сколько σ значение отстоит от среднего.</li><li><b>Центральная предельная теорема:</b> среднее большой выборки распределено почти нормально.</li></ul>
+<div class="ex"><b>Пример.</b> μ = 100, σ = 15. Значение 130: z = 2, выше него лишь около 2,5%.</div>
+<div class="test" data-ok="1"><p class="tq">Среднее 50, σ = 5. В каком промежутке лежит примерно 95% значений?</p><div class="opts"><button type="button">От 45 до 55</button><button type="button">От 40 до 60</button><button type="button">От 35 до 65</button></div><p class="why" aria-live="polite" hidden><b></b>Это среднее плюс-минус 2σ, то есть 50 ± 10.</p></div></section>
+<section id="t6"><h2><span class="n">6</span>Оценки и проверка гипотез</h2>
+<p>По выборке судят обо всей совокупности.</p>
+<ul><li><b>Точечная оценка</b> — одно число, <b>доверительный интервал</b> — границы с заданной надёжностью.</li></ul>
+<p class="f">x̄ ± 1,96 · σ / √n</p>
+<ul><li><b>Нулевая гипотеза H<sub>0</sub></b> — «разницы нет». <b>p-значение</b> — вероятность увидеть такие или более сильные отличия, если H<sub>0</sub> верна.</li><li>p &lt; 0,05: H<sub>0</sub> обычно отвергают.</li><li><b>Ошибка I рода</b> — отвергли верную, <b>II рода</b> — не заметили неверную.</li></ul>
+<p>Чтобы сузить интервал вдвое, выборку увеличивают в 4 раза.</p>
+<div class="test" data-ok="2"><p class="tq">При уровне 0,05 получили p = 0,01. Каков вывод?</p><div class="opts"><button type="button">Нулевая гипотеза доказана</button><button type="button">Данных недостаточно, вывода нет</button><button type="button">Отвергаем нулевую гипотезу</button></div><p class="why" aria-live="polite" hidden><b></b>p меньше уровня значимости, такие данные при верной H₀ маловероятны.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="probability" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=probability">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

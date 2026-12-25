@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Производственная логистика — конспект и тест, 4 курс · Hashar</title><meta name="description" content="Производственная логистика: короткий конспект и тест, 4 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Производственная логистика — конспект и тест, 4 курс · Hashar"><meta property="og:description" content="Производственная логистика: короткий конспект и тест, 4 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Производственная логистика</h1>
+<p class="who">направление «Экономика», 4 курс</p>
+<p class="meta">6 тем · около 4 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Логистика и её место</a><a href="#t2">Толкающие и тянущие системы</a><a href="#t3">Организация движения партии</a><a href="#t4">Запасы на производстве</a><a href="#t5">Склад и внутренний транспорт</a><a href="#t6">Показатели логистики</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Логистика и её место</h2>
+<p><b>Логистика</b> управляет потоками: материалы, информация, деньги — от сырья до клиента.</p>
+<ul><li><b>Семь правил:</b> нужный товар, качество, количество, время, место, клиент, затраты.</li><li><b>Виды:</b> закупочная, производственная, распределительная, транспортная, складская.</li><li><b>Производственная</b> ведёт материал внутри завода: от склада сырья до склада готовой продукции.</li></ul>
+<p><b>Общие затраты</b> важнее отдельных: дешёвая перевозка большими партиями может раздуть склад.</p>
+<div class="test" data-ok="1"><p class="tq">Перемещение деталей между цехами — какая это логистика?</p><div class="opts"><button type="button">Закупочная</button><button type="button">Производственная</button><button type="button">Распределительная</button></div><p class="why" aria-live="polite" hidden><b></b>Поток идёт внутри предприятия.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Толкающие и тянущие системы</h2>
+<table><tr><th></th><th>Толкающая (push)</th><th>Тянущая (pull)</th></tr>
+<tr><td>Сигнал</td><td>план и прогноз</td><td>запрос следующего участка</td></tr>
+<tr><td>Запасы</td><td>большие</td><td>малые</td></tr>
+<tr><td>Пример</td><td>MRP</td><td>канбан, «точно вовремя»</td></tr>
+<tr><td>Риск</td><td>перепроизводство</td><td>остановка при сбое</td></tr></table>
+<p>Супермаркет — образ канбана: товар на полку добавляют тогда, когда его взяли.</p>
+<p class="f">Число карточек = Спрос · Время цикла · (1 + Запас) / Вместимость тары</p>
+<div class="ex"><b>Пример.</b> 100 деталей в час, цикл 2 часа, запас 20%, тара 40: 240 / 40 = <b>6 карточек</b>.</div>
+<div class="test" data-ok="2"><p class="tq">Участок делает детали, только когда следующий прислал карточку. Какая это система?</p><div class="opts"><button type="button">Толкающая</button><button type="button">Случайная</button><button type="button">Тянущая</button></div><p class="why" aria-live="polite" hidden><b></b>Работу запускает реальная потребность, а не план.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Организация движения партии</h2>
+<p>Партия n деталей проходит m операций. Обозначим t — время операции.</p>
+<ul><li><b>Последовательное:</b> T = n · Σt. Вся партия ждёт конца операции.</li><li><b>Параллельное:</b> T = Σt + (n − 1) · t<sub>max</sub>. Деталь сразу идёт дальше.</li></ul>
+<div class="ex"><b>Пример.</b> 10 деталей, операции 2, 4 и 3 минуты. Последовательно 10 · 9 = <b>90 минут</b>, параллельно 9 + 9 · 4 = <b>45 минут</b>.</div>
+<p>Параллельное быстрее, но короткие операции простаивают и растёт число перевозок. Смешанный вариант ищет середину.</p>
+<div class="test" data-ok="0"><p class="tq">5 деталей, операции 1 и 3 минуты. Сколько займёт параллельное движение?</p><div class="opts"><button type="button">16 минут</button><button type="button">20 минут</button><button type="button">4 минуты</button></div><p class="why" aria-live="polite" hidden><b></b>1 + 3 + (5 − 1) · 3 = 16. Последовательно было бы 20.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Запасы на производстве</h2>
+<ul><li><b>Виды:</b> сырьё, незавершённое производство, готовая продукция; текущий, страховой, сезонный.</li><li><b>ABC-анализ</b> по стоимости: А — около 20% позиций и 80% стоимости, В — средние, С — мелочь.</li><li><b>XYZ</b> по постоянству спроса: X — ровный, Z — непредсказуемый.</li><li><b>AX</b> — точный частый контроль, <b>CZ</b> — заказывать по необходимости.</li></ul>
+<p><b>Закон Литтла:</b> незавершённое производство = скорость выпуска · время в процессе.</p>
+<div class="ex"><b>Пример.</b> Выпуск 20 в день, изделие проходит за 5 дней: в работе <b>100 изделий</b>.</div>
+<div class="test" data-ok="1"><p class="tq">В цехе в работе 60 изделий, в день выпускают 15. Сколько дней изделие находится в процессе?</p><div class="opts"><button type="button">900</button><button type="button">4</button><button type="button">45</button></div><p class="why" aria-live="polite" hidden><b></b>60 / 15 = 4 дня.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Склад и внутренний транспорт</h2>
+<ul><li><b>Зоны:</b> приёмка, хранение, комплектация, отгрузка.</li><li><b>Размещение:</b> ходовой товар ближе к выходу. <b>Адресное хранение:</b> у каждой ячейки номер.</li><li><b>FIFO</b> — раньше пришёл, раньше ушёл. <b>FEFO</b> — раньше истекает срок (еда, лекарства).</li><li><b>Транспорт:</b> тележки, погрузчики, конвейеры, роботы.</li><li><b>Диаграмма спагетти</b> рисует путь людей и показывает лишнюю ходьбу.</li></ul>
+<div class="test" data-ok="2"><p class="tq">По какому правилу выдавать со склада лекарства?</p><div class="opts"><button type="button">LIFO, последним пришёл</button><button type="button">По размеру упаковки</button><button type="button">FEFO, по сроку годности</button></div><p class="why" aria-live="polite" hidden><b></b>Важно выдать раньше то, что раньше испортится.</p></div></section>
+<section id="t6"><h2><span class="n">6</span>Показатели логистики</h2>
+<ul><li><b>Доля заказов точно в срок и полностью (OTIF).</b></li><li><b>Оборачиваемость запасов</b>, <b>длительность цикла</b>, <b>затраты на логистику в выручке</b>.</li><li><b>Эффективность потока</b> = время обработки / общее время. Часто меньше 10%.</li></ul>
+<div class="ex"><b>Пример.</b> Обработка 2 часа, а изделие проходит завод за 40 часов: эффективность <b>5%</b>. Ускорять надо ожидание, а не станки.</div>
+<p><b>Штрихкод, RFID и датчики</b> показывают, где деталь прямо сейчас.</p>
+<div class="test" data-ok="0"><p class="tq">Обработка занимает 6 часов из 60. Какова эффективность потока?</p><div class="opts"><button type="button">10%</button><button type="button">90%</button><button type="button">6%</button></div><p class="why" aria-live="polite" hidden><b></b>6 / 60 = 0,1. Остальное — ожидание и перемещения.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="prodlogistics" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=prodlogistics">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>
