@@ -1,0 +1,164 @@
+/* Hashar notes. A hashar is neighbours building together: every note is a brick in one wall. */
+:root{--bg:#f7f9fb;--fg:#17202b;--hint:#566273;--line:#d9e0e8;--card:#fff;--tint:9%;--c:#1d5f8a;--link:#17639a;--edge:#8b97a6}
+@media (prefers-color-scheme:dark){:root{--bg:#11161d;--fg:#e8edf3;--hint:#9fabba;--line:#2a333f;--card:#1a212b;--tint:26%;--link:#79bdf0;--edge:#66748a;color-scheme:dark}}
+/* one glaze per programme: its bricks and its notes */
+.lech{--c:#8f2637;--tex:url(b-lech.jpg)}.stom{--c:#0b6a70;--tex:url(b-stom.jpg)}.farm{--c:#2a663a;--tex:url(b-farm.jpg)}.bioh{--c:#653a89;--tex:url(b-bioh.jpg)}.eco{--c:#7d530a;--tex:url(b-eco.jpg)}.it{--c:#2550a8;--tex:url(b-it.jpg)}.avto{--c:#475b6f;--tex:url(b-avto.jpg)}.geo{--c:#6f4329;--tex:url(b-geo.jpg)}.ling{--c:#962e68;--tex:url(b-ling.jpg)}.jour{--c:#a0421d;--tex:url(b-jour.jpg)}.gen{--c:#5d4f42;--tex:url(b-gen.jpg)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+::selection{background:var(--c);color:#fff}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:4px}
+main,.in{max-width:720px;margin:0 auto;padding:0 16px}
+h1,h2{text-wrap:balance;letter-spacing:-.02em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.brand,.back{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;text-decoration:none;min-height:44px;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts button{min-height:46px;padding:0 18px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:700 15px Manrope,sans-serif;cursor:pointer}
+.acts button:first-child{background:var(--c);border-color:var(--c);color:#fff}
+.acts .done[aria-pressed="true"]{background:var(--card);color:var(--fg);border-color:var(--edge)}
+.acts button:active{filter:brightness(.88)}
+.acts button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+footer{margin-top:32px;padding:14px 0 32px;border-top:1px solid var(--line);color:var(--hint);font-size:14px}
+footer p{margin:0 0 8px}
+
+/* ---- index: one real wall. Textures are baked (relief, shadow, mortar); every labelled brick sits exactly on the bond of the wall behind it ---- */
+.index main{max-width:none;padding:0;container-type:inline-size;overflow-x:clip}
+.index header{padding-top:8px;padding-bottom:18px}
+.index .brand{font-size:17px;font-weight:800}
+.index h1{font-size:34px;line-height:1.1;font-weight:800;margin:0}
+.lead{margin:6px 0 16px;color:var(--hint);max-width:60ch}
+.bar{display:flex;gap:8px}
+.bar>div{flex:1;min-width:0}
+.bar select,.bar input{width:100%;height:48px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:inherit;caret-color:var(--link)}
+.bar select{font-weight:700}
+.bar input::placeholder{color:var(--hint);opacity:1}
+.pick{display:none}
+.pick .all{--c:#c08a62}
+.index .in{max-width:1032px}
+.wall{--w:50cqw;--h:calc(var(--w)*.3125)}
+.bond{list-style:none;margin:0;padding:0;justify-content:center;display:grid;grid-template-columns:repeat(4,calc(var(--w)/2));grid-auto-rows:var(--h);background:url(wall.jpg) 50% 0/calc(var(--w)*4) calc(var(--h)*6)}
+.bond li{grid-column:span 2;display:flex;min-width:0}
+.k{--v:0;position:relative;flex:1;min-width:0;display:grid;place-items:center;padding:4px 11px;text-align:center;font:800 clamp(12px,3.75cqw,17px)/1.1 "Shantell Sans",Manrope,sans-serif;text-decoration:none;overflow-wrap:break-word;color:#fffaf0;background:var(--tex) 0 calc(var(--v)*50%)/100% 300%;transition:filter .16s,transform .16s}
+.bond li:nth-child(3n+2) .k{--v:1}.bond li:nth-child(3n) .k{--v:2}
+/* lettering is brushed on: the filter roughens the edge and lets the pores of the brick show through */
+.k.gen,.k.eco{color:#1a0b03}
+.k span{text-wrap:balance;filter:url(#paint)}
+.k span{max-width:100%}
+.k:focus-visible{outline:3px solid #fff;outline-offset:-5px;z-index:2;box-shadow:0 0 0 3px #17202b}
+@media (hover:hover){.k:hover{filter:brightness(1.12);transform:translateY(-2px)}}
+.k:active{filter:brightness(.86);transform:scale(.975)}
+/* an empty place in the bond: a student's note goes here */
+.niche{flex:1;min-width:0;margin:calc(var(--h)*.045) calc(var(--w)*.018);display:grid;place-items:center;border-radius:4px;text-align:center;text-decoration:none;color:#f6ead6;font:800 clamp(12px,3.75cqw,17px)/1.1 "Shantell Sans",Manrope,sans-serif;background:linear-gradient(#21150d,#3b2819);box-shadow:inset 0 11px 12px -2px rgb(0 0 0/.85),inset 9px 0 9px -4px rgb(0 0 0/.7),inset -2px -3px 3px rgb(255 214 168/.28);transition:background .16s}
+.niche span{filter:url(#paint)}
+.niche:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+@media (hover:hover){.niche:hover{background:linear-gradient(#33210f,#553a22)}}
+.k small{display:block;font-size:.8em;margin-top:2px}
+.k.guest span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* read: a chalk tick in the corner */
+.k.read::after{content:"";position:absolute;right:7%;top:14%;width:clamp(15px,4.4cqw,20px);aspect-ratio:1;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat;filter:url(#paint)}
+.wall{--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13.5c2 1.200 4 3.500 5.300 6C11 13 15.500 7 21.500 3.500' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* a brick on its way out of the wall: the hole stays behind it. The texture carries baked mortar at its edge, so the moving brick is trimmed */
+.bond li{position:relative}
+.bond li.out{z-index:5}
+.bond li.out::before{content:"";position:absolute;inset:calc(var(--h)*.045) calc(var(--w)*.018);border-radius:4px;background:linear-gradient(#150c07,#33231a);box-shadow:inset 0 11px 12px -2px #000,inset 9px 0 9px -4px rgb(0 0 0/.8)}
+.bond li.out .k{clip-path:inset(5% 1.8% 6% 1.8% round 5px);transition:none}
+.crumb{position:absolute;z-index:6;width:5px;height:4px;border-radius:1px;background:#a9714a;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.top{view-transition-name:brick}
+::view-transition-group(brick){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
+/* test result, chalked in the other corner */
+.k .sc{position:absolute;left:7%;top:13%;font-size:clamp(11px,3cqw,14px)}
+/* where you stopped */
+.cont{display:flex;align-items:center;gap:12px;margin:14px 0 0;min-height:56px;padding:8px 14px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);text-decoration:none}
+.cont span{flex:1;min-width:0}
+.cont b,.cont small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cont small{font-size:14px;color:var(--hint)}
+.cont::after{content:"";flex:none;width:9px;height:9px;border:solid var(--link);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.days{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--hint)}
+/* course switch: four stones in the slab */
+.years{justify-content:flex-start;gap:0;min-height:56px;padding-top:5px;padding-bottom:5px;outline:none}
+.years button{flex:1;max-width:150px;min-height:46px;border:0;border-bottom:4px solid transparent;background:none;color:#40372b;font:700 16px Manrope,sans-serif;cursor:pointer;padding:0 4px}
+.years button[aria-pressed="true"]{color:#1d1710;font-weight:800;border-color:#7d530a}
+.years button:focus-visible{outline:3px solid #143f66;outline-offset:-3px}
+.years button:active{transform:translateY(1px)}
+.ask,.teach{padding-top:26px}
+.ask h2,.teach h2{font-size:22px;font-weight:800;margin:0 0 6px}
+.ask p,.teach p{margin:0 0 10px;max-width:68ch}
+.ask .from{font-size:14px}
+.ask .qq{font-size:18px;font-weight:600;min-height:3em}
+.ask .aa{padding:9px 14px;border-radius:5px;background:var(--c);color:#fff;font-weight:600}
+.teach ul{margin:0;padding-left:20px;max-width:68ch}.teach li{margin:6px 0}
+/* a course of dressed stone: caps the wall and separates its parts */
+.slab{position:relative;z-index:1;margin:0;min-height:50px;padding:8px max(16px,calc(50cqw - var(--w)*var(--n,1) + 16px));display:flex;align-items:center;justify-content:space-between;gap:12px;color:#2a231a;text-shadow:0 1px 0 rgb(255 255 255/.55);background:linear-gradient(rgb(255 255 255/.34),transparent 16%,transparent 78%,rgb(40 26 12/.42)),url(slab.jpg) 50% 50%/auto 100%;box-shadow:0 9px 12px -3px rgb(24 13 5/.72),0 2px 2px rgb(24 13 5/.5);outline:none}
+h2.slab{font-size:20px;font-weight:800;min-height:58px;line-height:1.15}
+h3.slab{font-size:16px;font-weight:800;min-height:44px}
+.slab small{font-size:14px;font-weight:700;white-space:nowrap}
+.slab a{color:#143f66}
+.later,.none{font-size:14px;font-weight:600}
+.base{height:22px;background:linear-gradient(rgb(24 13 5/.5),transparent)}
+.index footer{margin-top:6px;border:0}
+@media (prefers-reduced-motion:no-preference){
+  .lay .bond li{animation:lay .34s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--i)*22ms)}
+  @keyframes lay{from{transform:translateY(-26px) scale(1.12);opacity:0}}
+}
+
+/* ---- a note ---- */
+.top{background:var(--c);color:#fff;padding:4px 0 0}
+.course{height:36px;margin-top:16px;background:var(--tex) 50% 0/115px 108px;box-shadow:inset 0 7px 7px -4px rgb(0 0 0/.55)}
+.top .brand{color:#fff}
+.top h1{font-size:28px;line-height:1.15;font-weight:800;margin:4px 0 6px;overflow-wrap:break-word}
+.who,.meta{margin:0;font-size:14px;color:color-mix(in srgb,var(--c) 12%,#fff)}
+.note-page .top p{margin:0 0 2px}
+.who::first-letter{text-transform:uppercase}
+.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.toc div{max-width:720px;margin:0 auto;padding:0 16px;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;position:relative;scroll-behavior:smooth}
+.toc div::-webkit-scrollbar{display:none}
+.toc a{flex:none;display:flex;align-items:center;min-height:46px;font-size:14px;font-weight:600;color:var(--hint);text-decoration:none;border-bottom:3px solid transparent}
+.toc a[aria-current]{color:var(--fg);border-color:var(--c)}
+.note-page section{padding-top:24px}
+.note-page h2{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.25;font-weight:800;margin:0 0 8px}
+.n{flex:none;min-width:34px;height:24px;border-radius:4px;background:var(--c);color:#fff;font-size:14px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.note-page p{margin:8px 0}
+.note-page ul,.note-page ol{margin:8px 0;padding-left:20px}.note-page li{margin:5px 0}
+.note-page li::marker{color:var(--hint)}
+.box,.ex{border-radius:6px;padding:11px 14px;margin:12px 0;overflow-wrap:break-word}
+.box{background:color-mix(in srgb,var(--c) var(--tint),var(--card))}
+.ex{background:var(--card);border:1px solid var(--line)}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif}
+p.f{font-size:18px;text-align:center;margin:10px 0}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{padding:7px 14px 7px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--hint);font-weight:700;border-bottom:2px solid var(--c)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 14px;overflow-x:auto;font:14px/1.5 Consolas,Menlo,monospace}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em}pre code{font-size:1em}
+/* a question after every topic */
+.test{margin:16px 0 0;padding:13px 14px;border:1px solid var(--edge);border-radius:6px;background:var(--card)}
+.note-page .tq{margin:0 0 10px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opts button{min-height:46px;padding:9px 13px;border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--fg);font:500 16px/1.35 Manrope,sans-serif;text-align:left;cursor:pointer}
+.opts button:not(:disabled):active{transform:translateY(1px)}
+.opts button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.opts button:disabled{cursor:default;opacity:1;color:var(--hint)}
+.opts .good{background:#1f6b3a;border-color:#1f6b3a;color:#fff!important;font-weight:700}
+.opts .bad{border-color:#b3261e;color:var(--fg)!important;text-decoration:line-through}
+.note-page .why{margin:10px 0 0}
+.sum{font-size:20px;font-weight:800}
+.quiz ol{list-style:none;padding:0;margin:0}
+.quiz li{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+.quiz li:has(details){padding:0}
+.quiz li:last-child{border:0}
+summary{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:46px;padding:9px 0;cursor:pointer;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--hint);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg)}
+.note-page .ans{margin:0 0 11px;padding:8px 13px;border-radius:4px;background:var(--c);color:#fff;font-weight:600}
+@media (min-width:640px){.index h1{font-size:46px}.top h1{font-size:36px}.index header{padding-top:16px;padding-bottom:24px}.bar{max-width:340px}.sel{display:none}
+  .pick{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}.pick a{display:flex;align-items:center;gap:8px;min-height:40px;color:var(--fg);font-weight:600;text-decoration:none;border-bottom:3px solid transparent}.pick a::before{content:"";width:26px;height:9px;border-radius:2px;background:var(--c,#c79a74)}.pick a:hover,.pick a[aria-current]{border-color:var(--c,#c79a74)}.pick a[aria-current]{font-weight:800}
+  .wall{--w:min(25cqw,250px);--n:2}.bond{grid-template-columns:repeat(8,calc(var(--w)/2))}.k{font-size:clamp(11px,1.7cqw,17px);padding:4px clamp(9px,1.6cqw,18px)}h2.slab{font-size:24px;min-height:66px}h3.slab{font-size:18px;min-height:50px}}
+/* running bond: every other course starts half a brick in */
+@media (max-width:639.98px){.bond li:nth-child(3n){grid-column:2/4}}
+@media (min-width:640px){.bond li:nth-child(7n+5){grid-column:2/4}}
+@media (prefers-color-scheme:dark){.wall{filter:brightness(.86)}}
+@media print{.test{break-inside:avoid}.why[hidden]{display:block!important}.toc,footer,.brand,.course,.acts{display:none}.top{background:none;color:#000}.who,.meta{color:#444}body{font-size:11pt;background:#fff;color:#000}details::details-content{content-visibility:visible;height:auto}section{break-inside:avoid-page}}

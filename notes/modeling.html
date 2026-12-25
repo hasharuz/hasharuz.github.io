@@ -1,0 +1,58 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Моделирование экономических процессов — конспект и тест, 4 курс · Hashar</title><meta name="description" content="Моделирование экономических процессов: короткий конспект и тест, 4 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Моделирование экономических процессов — конспект и тест, 4 курс · Hashar"><meta property="og:description" content="Моделирование экономических процессов: короткий конспект и тест, 4 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Моделирование экономических процессов</h1>
+<p class="who">«Экономика», 4 курс · «ИТ», 4 курс</p>
+<p class="meta">6 тем · около 4 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Модель и её виды</a><a href="#t2">Линейное программирование</a><a href="#t3">Двойственность и транспортная задача</a><a href="#t4">Сетевые модели и очереди</a><a href="#t5">Управление запасами</a><a href="#t6">Решения при неопределённости и имитация</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Модель и её виды</h2>
+<p><b>Модель</b> — упрощённая копия реальности, которая сохраняет главное для вопроса.</p>
+<ul><li><b>Виды:</b> графические, табличные, математические, имитационные.</li><li><b>Детерминированные</b> (результат точный) и <b>стохастические</b> (есть случайность).</li><li><b>Статические</b> (один момент) и <b>динамические</b> (во времени).</li><li><b>Этапы:</b> постановка, допущения, построение, решение, проверка, применение.</li></ul>
+<p>Все модели неточны, но некоторые полезны: важно помнить, что вы упростили.</p>
+<div class="test" data-ok="2"><p class="tq">Модель показывает изменение запасов по неделям. Какая она?</p><div class="opts"><button type="button">Статическая</button><button type="button">Только графическая</button><button type="button">Динамическая</button></div><p class="why" aria-live="polite" hidden><b></b>Она описывает состояние системы во времени.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Линейное программирование</h2>
+<p>Ищем лучший план при ограниченных ресурсах: максимум прибыли или минимум затрат.</p>
+<ul><li><b>Целевая функция</b> — что улучшаем. <b>Ограничения</b> — ресурсы. Обе части линейны.</li><li><b>Решение</b> лежит в вершине многоугольника допустимых планов. Большие задачи решает симплекс-метод или «Поиск решения» в Excel.</li></ul>
+<div class="ex"><b>Пример.</b> Прибыль 3x + 2y, ограничения x + y ≤ 4, x ≤ 3, x и y ≥ 0. Вершины: (0; 4) = 8, (3; 1) = <b>11</b>, (3; 0) = 9. Лучший план — 3 и 1.</div>
+<div class="test" data-ok="0"><p class="tq">Прибыль 5x + 4y, вершины (0; 6), (4; 3), (5; 0). Какая лучшая?</p><div class="opts"><button type="button">(4; 3)</button><button type="button">(0; 6)</button><button type="button">(5; 0)</button></div><p class="why" aria-live="polite" hidden><b></b>24, 32 и 25: больше всего даёт (4; 3).</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Двойственность и транспортная задача</h2>
+<p><b>Теневая цена</b> (двойственная оценка) — насколько вырастет прибыль, если добавить единицу ресурса. У ресурса с остатком она равна нулю.</p>
+<p><b>Транспортная задача:</b> как развезти груз от поставщиков к потребителям с наименьшими затратами.</p>
+<ul><li><b>Закрытая:</b> запасы = потребности. Если нет, вводят фиктивного поставщика или потребителя.</li><li><b>Начальный план:</b> северо-западный угол или наименьшая стоимость. Улучшают методом потенциалов.</li></ul>
+<div class="ex"><b>Пример.</b> Теневая цена часа станка 40 тысяч. Аренда лишнего часа за 30 выгодна, за 50 — нет.</div>
+<div class="test" data-ok="1"><p class="tq">На складе остался неиспользованный металл. Какова его теневая цена?</p><div class="opts"><button type="button">Равна рыночной цене</button><button type="button">Ноль</button><button type="button">Бесконечность</button></div><p class="why" aria-live="polite" hidden><b></b>Ещё одна тонна ничего не добавит, металла и так хватает.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Сетевые модели и очереди</h2>
+<p><b>Сетевая модель</b> показывает работы и их зависимости. Критический путь — самый длинный.</p>
+<ul><li><b>PERT:</b> ожидаемое время = (оптимистичное + 4 · вероятное + пессимистичное) / 6.</li></ul>
+<p><b>Теория очередей:</b> λ — сколько клиентов приходит в час, μ — сколько обслуживает один работник.</p>
+<p class="f">ρ = λ / μ</p>
+<div class="ex"><b>Пример.</b> Приходит 8 в час, касса обслуживает 10: загрузка 0,8. В простейшей модели среднее время в системе 1 / (10 − 8) = <b>0,5 часа</b>.</div>
+<p>При ρ, близком к 1, очередь растёт очень быстро, поэтому загрузка 100% — плохая цель.</p>
+<div class="test" data-ok="2"><p class="tq">Оценки времени: 2, 5 и 14 дней. Каково ожидаемое время по PERT?</p><div class="opts"><button type="button">7 дней</button><button type="button">5 дней</button><button type="button">6 дней</button></div><p class="why" aria-live="polite" hidden><b></b>(2 + 4·5 + 14) / 6 = 36 / 6 = 6.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Управление запасами</h2>
+<p>Много запасов — дорогое хранение, мало — частые заказы.</p>
+<p class="f">EOQ = √(2 · D · S / H)</p>
+<p>D — годовой спрос, S — цена одного заказа, H — хранение единицы за год.</p>
+<div class="ex"><b>Пример.</b> D = 1000, S = 50, H = 10: √10 000 = <b>100 штук</b>, 10 заказов в год.</div>
+<ul><li><b>Точка заказа</b> = дневной спрос · срок поставки + страховой запас.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Дневной спрос 20, поставка идёт 5 дней, страховой запас 30. При каком остатке заказывать?</p><div class="opts"><button type="button">130</button><button type="button">100</button><button type="button">50</button></div><p class="why" aria-live="polite" hidden><b></b>20 · 5 + 30 = 130.</p></div></section>
+<section id="t6"><h2><span class="n">6</span>Решения при неопределённости и имитация</h2>
+<table><tr><th>Правило</th><th>Как выбираем</th></tr>
+<tr><td>Вальд (максимин)</td><td>лучший из худших результатов</td></tr>
+<tr><td>Максимакс</td><td>лучший из лучших</td></tr>
+<tr><td>Сэвидж</td><td>наименьшее сожаление</td></tr>
+<tr><td>Лаплас</td><td>лучшее среднее</td></tr></table>
+<ul><li><b>При известных вероятностях</b> считают ожидаемую прибыль, удобно деревом решений.</li><li><b>Метод Монте-Карло:</b> компьютер тысячи раз разыгрывает случайности и показывает распределение результата.</li></ul>
+<div class="ex"><b>Пример.</b> План А: 100 или −20. План Б: 40 или 30. Вальд выберет <b>Б</b> (30 больше −20), максимакс — А.</div>
+<div class="test" data-ok="1"><p class="tq">Проект даёт 200 с вероятностью 0,4 и −50 с вероятностью 0,6. Каков ожидаемый результат?</p><div class="opts"><button type="button">150</button><button type="button">50</button><button type="button">80</button></div><p class="why" aria-live="polite" hidden><b></b>0,4 · 200 − 0,6 · 50 = 80 − 30.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="modeling" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=modeling">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

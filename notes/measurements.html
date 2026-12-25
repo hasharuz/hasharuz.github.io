@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Технические измерения и приборы — конспект и тест, 4 курс · Hashar</title><meta name="description" content="Технические измерения и приборы: короткий конспект и тест, 4 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Технические измерения и приборы — конспект и тест, 4 курс · Hashar"><meta property="og:description" content="Технические измерения и приборы: короткий конспект и тест, 4 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Технические измерения и приборы</h1>
+<p class="who">направление «Автоматизация», 4 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Датчик</a><a href="#t2">Температура</a><a href="#t3">Давление и уровень</a><a href="#t4">Расход и состав</a><a href="#t5">Положение и обслуживание</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Датчик</h2>
+<p><b>Датчик</b> превращает величину в сигнал.</p>
+<ul><li><b>Характеристики:</b> диапазон, чувствительность, погрешность, быстродействие, гистерезис.</li><li><b>Сигналы:</b> 4–20 мА, 0–10 В, цифровой.</li></ul>
+<div class="ex">Диапазон 0–100 °C, ток 12 мА: (12 − 4)/16 · 100 = <b>50 °C</b>.</div>
+<ul><li><b>4 мА, а не 0:</b> обрыв видно сразу.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Датчик 0–10 бар, ток 8 мА. Каково давление?</p><div class="opts"><button type="button">5 бар</button><button type="button">2,5 бар</button><button type="button">8 бар</button></div><p class="why" aria-live="polite" hidden><b></b>(8 − 4) / 16 · 10.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Температура</h2>
+<table><tr><th>Датчик</th><th>Диапазон</th><th>Особенность</th></tr>
+<tr><td>Термопара K</td><td>до 1200 °C</td><td>холодный спай</td></tr>
+<tr><td>Pt100</td><td>−200…600 °C</td><td>точный, 100 Ом при 0 °C</td></tr>
+<tr><td>Термистор</td><td>−50…150 °C</td><td>чувствительный, нелинейный</td></tr>
+<tr><td>Пирометр</td><td>высокие</td><td>без касания, важна ε</td></tr></table>
+<p><b>Pt100:</b> R ≈ 100(1 + 0,00385t). 138,5 Ом — <b>100 °C</b>.</p>
+<ul><li><b>Трёхпроводная</b> схема убирает сопротивление проводов.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Чем измерить 1000 °C в печи?</p><div class="opts"><button type="button">Pt100</button><button type="button">Термистором</button><button type="button">Термопарой K</button></div><p class="why" aria-live="polite" hidden><b></b>Платина и термистор там выйдут из строя или потеряют точность.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Давление и уровень</h2>
+<ul><li><b>Давление:</b> абсолютное, избыточное, перепад. Трубка Бурдона, тензодатчик, ёмкостный.</li><li><b>Гидростатика:</b> p = ρgh.</li></ul>
+<div class="ex">Вода, 20 кПа: h = 20 000/(1000 · 9,81) ≈ <b>2,04 м</b>.</div>
+<ul><li><b>Уровень:</b> поплавок, гидростатика, ультразвук, радар (пар и пыль не мешают).</li></ul>
+<div class="test" data-ok="0"><p class="tq">Манометр показывает 3 бар избыточного. Абсолютное?</p><div class="opts"><button type="button">Около 4 бар</button><button type="button">3 бар</button><button type="button">2 бар</button></div><p class="why" aria-live="polite" hidden><b></b>Плюс атмосферное, примерно 1 бар.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Расход и состав</h2>
+<ul><li><b>Расход:</b> диафрагма (Q ~ √Δp), электромагнитный (проводящая жидкость), ультразвук, кориолисов (масса).</li></ul>
+<div class="ex">Перепад вырос в 4 раза — расход <b>вдвое</b>.</div>
+<ul><li><b>Прямой участок:</b> 10 диаметров до и 5 после прибора — ориентир.</li><li><b>Состав:</b> pH, газоанализатор, влажность, проводимость.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Чем измерить расход дистиллированной воды?</p><div class="opts"><button type="button">Электромагнитным</button><button type="button">Ультразвуковым или кориолисовым</button><button type="button">pH-метром</button></div><p class="why" aria-live="polite" hidden><b></b>Электромагнитному нужна проводимость, а у чистой воды её почти нет.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Положение и обслуживание</h2>
+<ul><li><b>Концевик, индуктивный (металл), ёмкостный (любое), оптический, энкодер.</b></li><li><b>PNP и NPN</b> — разный выход: проверьте вход ПЛК.</li><li><b>Помехи:</b> экран заземлить с одной стороны, сигнальный кабель подальше от силового.</li><li><b>Поверка</b> по графику, паспорт, запас.</li><li><b>Прибор врёт?</b> Сравните с эталоном, проверьте питание и контакт.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Чем обнаружить пластиковую бутылку?</p><div class="opts"><button type="button">Индуктивным</button><button type="button">Термопарой</button><button type="button">Оптическим или ёмкостным датчиком</button></div><p class="why" aria-live="polite" hidden><b></b>Индуктивный реагирует только на металл.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="measurements" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=measurements">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

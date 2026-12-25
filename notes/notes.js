@@ -1,0 +1,278 @@
+// Hashar notes. Wall: programme and course picker, search, living bricks, students' bricks, read marks and test scores, a random question.
+// Note: a test after every topic, read mark, print, current topic. Everything personal stays in localStorage.
+(() => {
+  const $ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mem = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const readSet = () => { try { return new Set(JSON.parse(mem.get('hashar-read')) || []); } catch { return new Set(); } };
+  const walls = $('.wall');
+  const json = (k, d) => { try { return JSON.parse(mem.get(k)) || d; } catch { return d; } };
+  const day = (shift = 0) => { const d = new Date(); d.setDate(d.getDate() + shift); return d.toLocaleDateString('sv'); };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+
+  // ---- the brick comes out of the wall: pushed in, neighbours shiver, crumbs fall, then it slides towards you
+  const pull = li => {
+    const k = li.querySelector('.k'), h = li.offsetHeight, w = li.offsetWidth;
+    li.classList.add('out');
+    navigator.vibrate?.(14);
+    if (calm.matches) return 120;
+    k.animate([
+      { transform: 'none', filter: 'brightness(1)' },
+      { transform: 'scale(.94)', filter: 'brightness(.7)', offset: .24, easing: 'cubic-bezier(.2,.9,.3,1.2)' },
+      { transform: `translateY(${-h * .2}px) scale(1.17) rotate(-1.4deg)`, filter: 'brightness(1.08) drop-shadow(0 14px 9px rgb(0 0 0/.55))' },
+    ], { duration: 430, fill: 'forwards' });
+    const a = li.getBoundingClientRect();
+    $('li', li.parentNode).forEach(n => {
+      if (n === li) return;
+      const b = n.getBoundingClientRect(), dx = (b.left - a.left) / w, dy = (b.top - a.top) / h, far = Math.hypot(dx, dy);
+      if (far > 1.7) return;
+      n.animate([{ transform: 'none' }, { transform: `translate(${dx / far * 5}px,${dy / far * 4}px)` }, { transform: 'none' }], { duration: 300, delay: 90 + far * 40, easing: 'ease-out' });
+    });
+    for (let i = 0; i < 9; i++) {
+      const c = document.createElement('i');
+      c.className = 'crumb';
+      c.style.left = 8 + Math.random() * 84 + '%'; c.style.top = '88%';
+      li.append(c);
+      c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.random() * 40 - 20}px,${h * (1 + Math.random())}px) rotate(${Math.random() * 400}deg)`, opacity: 0 }], { duration: 420 + Math.random() * 260, delay: 60 + Math.random() * 90, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'both' });
+      setTimeout(() => c.remove(), 900);
+    }
+    return 430;
+  };
+  const putBack = li => {
+    const k = li.querySelector('.k'), h = li.offsetHeight;
+    k.getAnimations().forEach(x => x.cancel());
+    k.style.viewTransitionName = '';
+    const off = () => li.classList.remove('out');
+    if (calm.matches) return off();
+    li.classList.add('out');
+    k.animate([{ transform: `translateY(${-h * .2}px) scale(1.17) rotate(-1.4deg)` }, { transform: 'scale(.97)', offset: .75 }, { transform: 'none' }], { duration: 380, easing: 'ease-in' });
+    setTimeout(off, 380);
+  };
+
+  if (walls.length) {
+    const all = document.getElementById('all'), input = document.getElementById('s'), sel = document.getElementById('d');
+    const list = all.querySelector('.bond'), none = all.querySelector('.none'), free = list.querySelector('.free');
+    let items = $('li:not(.free)', list);
+    const norm = s => s.toLowerCase().replace(/\u00ad/g, '').replace(/ё/g, 'е');
+    const known = id => walls.some(w => w.id === id);
+    const number = () => walls.forEach(w => $('.bond li', w).forEach((li, i) => li.style.setProperty('--i', Math.min(i, 24))));
+    number();
+    const show = (id, lay) => walls.forEach(w => { w.hidden = w.id !== id; w.classList.toggle('lay', !!lay && w.id === id); });
+    // bricks that do not match leave the wall, so the bond closes up without holes
+    const filter = () => {
+      const q = norm(input.value.trim());
+      const hit = items.filter(li => norm(li.textContent + ' ' + li.firstElementChild.dataset.t).includes(q));
+      list.replaceChildren(...hit, free);
+      none.hidden = hit.length > 0;
+    };
+    const current = () => { const h = location.hash.slice(1), s = mem.get('hashar-prog'); return known(h) ? h : known(s) ? s : 'all'; };
+    const route = moved => {
+      const id = current();
+      if (input.value) { input.value = ''; filter(); }
+      show(id, moved);
+      sel.value = id;
+      mem.set('hashar-prog', id);
+      $('.pick a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      if (quiz) ask();
+    };
+
+    // ---- read marks
+    const inYear = w => $('.k[data-f]', w.querySelector('.yr:not([hidden])') || w);
+    const marks = () => {
+      const read = readSet(), tests = json('hashar-test', {});
+      walls.forEach(w => {
+        const bricks = inYear(w);
+        let n = 0;
+        $('.k[data-f]', w).forEach(k => {
+          const r = Object.values(tests[k.dataset.f] || {});
+          let sc = k.querySelector('.sc');
+          if (r.length && !sc) { sc = document.createElement('span'); sc.className = 'sc'; k.append(sc); }
+          if (sc) r.length ? (sc.textContent = r.filter(Boolean).length + '/' + (k.dataset.n || r.length), sc.setAttribute('aria-label', 'тест: ' + sc.textContent)) : sc.remove();
+          const on = read.has(k.dataset.f);
+          n += on && bricks.includes(k);
+          k.classList.toggle('read', on);
+          let vh = k.querySelector('.vh');
+          if (on && !vh) { vh = document.createElement('span'); vh.className = 'vh'; vh.textContent = ', прочитано'; k.append(vh); }
+          if (!on && vh) vh.remove();
+        });
+        const label = w.querySelector('.slab small');
+        const m = bricks.length, tail = m % 10 === 1 && m % 100 !== 11 ? '' : m % 10 > 1 && m % 10 < 5 && (m % 100 < 10 || m % 100 > 20) ? 'а' : 'ов';
+        label.textContent = n ? `Прочитано ${n} из ${m}` : `${m} конспект${tail}`;
+      });
+    };
+
+    // ---- one random question from the chosen programme
+    let quiz = null, last = '';
+    const box = document.getElementById('ask'), part = s => box.querySelector(s);
+    const ask = () => {
+      const wall = document.getElementById(current());
+      const pool = inYear(wall).flatMap(k => (quiz[k.dataset.f] || []).map(q => [k, q])).filter(([, q]) => q[0] !== last);
+      if (!pool.length) return;
+      const [k, [q, a]] = pool[Math.floor(Math.random() * pool.length)];
+      last = q;
+      const link = document.createElement('a');
+      link.href = k.getAttribute('href');
+      link.textContent = k.firstElementChild.textContent.replace(/\u00ad/g, '');
+      part('.from').replaceChildren(link);
+      part('.qq').innerHTML = q; // our own markup from quiz.json
+      part('.aa').innerHTML = a;
+      part('.aa').hidden = true;
+      part('.show').hidden = false;
+    };
+    part('.show').addEventListener('click', () => { part('.aa').hidden = false; part('.show').hidden = true; part('.next').focus({ preventScroll: true }); });
+    part('.next').addEventListener('click', () => quiz && ask());
+    const loadQuiz = () => fetch('quiz.json?v=10').then(r => r.json()).then(j => { quiz = j; ask(); }).catch(() => { box.hidden = true; });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); loadQuiz(); } }, { rootMargin: '600px' });
+      io.observe(box);
+    } else loadQuiz();
+
+    // ---- bricks laid by students (accepted by a curator). The wall works without them
+    const guest = m => {
+      const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span');
+      a.className = 'k guest ' + (document.querySelector(`.wall[data-p="${m.prog}"]`) ? m.prog : 'gen');
+      a.href = m.url; a.target = '_blank'; a.rel = 'noopener nofollow ugc';
+      a.title = m.title; a.dataset.t = m.title + ' ' + m.subj;
+      s.textContent = m.subj;
+      if (m.author) { const by = document.createElement('small'); by.textContent = m.author; s.append(by); }
+      a.append(s); li.append(a);
+      return li;
+    };
+    fetch('https://kfu-work-api.kfu-work-api.workers.dev/wall').then(r => r.json()).then(ms => {
+      ms = ms.filter(m => /^https:\/\//i.test(m.url) && /^[a-z]+$/.test(m.prog));
+      if (!ms.length) return;
+      ms.forEach(m => {
+        document.querySelector(`.wall[data-p="${m.prog}"] .free`)?.before(guest(m));
+        items.push(guest(m));
+      });
+      filter(); number();
+    }).catch(() => {});
+
+    // ---- course switch
+    const year = y => {
+      $('.years').forEach(g => {
+        const w = g.closest('.wall'), has = w.querySelector(`.yr[data-y="${y}"]`) ? y : '1';
+        $('button', g).forEach(b => b.setAttribute('aria-pressed', b.dataset.y === has));
+        $('.yr', w).forEach(d => { d.hidden = d.dataset.y !== has; });
+      });
+    };
+    $('.years button').forEach(b => b.addEventListener('click', () => {
+      mem.set('hashar-year', b.dataset.y);
+      year(b.dataset.y);
+      const w = b.closest('.wall');
+      w.classList.remove('lay'); void w.offsetWidth; w.classList.add('lay');
+      marks();
+      if (quiz) ask();
+    }));
+    year(mem.get('hashar-year') || '1');
+
+    // ---- a tap moves the brick, then opens the note
+    let leaving = null;
+    document.addEventListener('pointerdown', e => {
+      const k = e.target.closest?.('.k[data-f]');
+      if (!k || k.dataset.pre) return;
+      k.dataset.pre = 1;
+      const l = document.createElement('link'); l.rel = 'prefetch'; l.href = k.href; document.head.append(l);
+    });
+    document.addEventListener('click', e => {
+      const k = e.target.closest?.('.k');
+      if (!k || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      const li = k.parentNode, away = k.target === '_blank';
+      if (leaving && !away) return e.preventDefault();
+      const wait = pull(li);
+      if (away) return setTimeout(() => putBack(li), wait + 500);
+      e.preventDefault();
+      leaving = li;
+      k.style.viewTransitionName = 'brick';
+      setTimeout(() => { location.href = k.href; }, wait);
+    });
+    addEventListener('pageshow', () => { if (leaving) { putBack(leaving); leaving = null; } });
+
+    // ---- where you stopped, and days in a row
+    const cont = document.querySelector('.cont'), days = document.querySelector('.days');
+    const resume = () => {
+      const l = json('hashar-last', null), d = json('hashar-days', {});
+      cont.hidden = !(l && /^[a-z0-9]+$/.test(l.f) && document.querySelector(`.k[data-f="${l.f}"]`));
+      if (!cont.hidden) {
+        cont.href = l.f + '.html' + (/^t\d+$/.test(l.id) ? '#' + l.id : '');
+        cont.querySelector('b').textContent = 'Продолжить: ' + l.h;
+        cont.querySelector('small').textContent = l.t || 'с начала';
+      }
+      days.hidden = !(d.n > 1 && (d.d === day() || d.d === day(-1)));
+      days.textContent = `Занимаетесь ${d.n} ${d.n % 10 > 1 && d.n % 10 < 5 && (d.n % 100 < 10 || d.n % 100 > 20) ? 'дня' : d.n % 10 === 1 && d.n % 100 !== 11 ? 'день' : 'дней'} подряд`;
+    };
+    addEventListener('pageshow', resume);
+
+    // picking a programme must not scroll the page to the anchor
+    const go = id => { history.pushState(null, '', '#' + id); route(true); };
+    sel.addEventListener('change', () => go(sel.value));
+    $('.pick a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.getAttribute('href').slice(1)); }));
+    input.addEventListener('input', () => { filter(); show(input.value.trim() ? 'all' : current()); });
+    addEventListener('popstate', () => route(true));
+    addEventListener('pageshow', marks); // also when the page comes back from the back/forward cache
+    route(false);
+    // the hash only names the programme: undo the browser's jump to it, but keep the place on Back
+    const nav = performance.getEntriesByType('navigation')[0];
+    if (location.hash && nav?.type === 'navigate') addEventListener('load', () => setTimeout(() => scrollTo(0, 0)));
+    return;
+  }
+
+  // ---- a note
+  const done = document.querySelector('.done'), print = document.querySelector('.print');
+  if (done) {
+    const paint = () => { const on = readSet().has(done.dataset.f); done.setAttribute('aria-pressed', on); done.textContent = on ? 'Прочитано ✓' : 'Отметить прочитанным'; };
+    done.addEventListener('click', () => { const r = readSet(), f = done.dataset.f; r.has(f) ? r.delete(f) : r.add(f); mem.set('hashar-read', JSON.stringify([...r])); paint(); });
+    print.addEventListener('click', () => { $('details').forEach(d => { d.open = true; }); window.print(); }); // answers go on paper too
+    paint();
+  }
+  const file = done?.dataset.f, h1 = document.querySelector('h1')?.textContent;
+  if (file) {
+    const d = json('hashar-days', {});
+    if (d.d !== day()) mem.set('hashar-days', JSON.stringify({ d: day(), n: d.d === day(-1) ? d.n + 1 : 1 }));
+    mem.set('hashar-last', JSON.stringify({ f: file, h: h1 }));
+  }
+
+  // ---- a question after every topic; the best teacher is the explanation, so it opens after any answer
+  const tests = $('.test'), sum = document.querySelector('.sum'), again = document.querySelector('.again');
+  if (tests.length) {
+    const all = () => json('hashar-test', {});
+    const total = () => {
+      const r = Object.values(all()[file] || {}), ok = r.filter(Boolean).length;
+      sum.textContent = r.length < tests.length ? `Отвечено ${r.length} из ${tests.length}, верно ${ok}` : `Верно ${ok} из ${tests.length}. ` + (ok === tests.length ? 'Тема ваша!' : ok * 3 >= tests.length * 2 ? 'Хорошо. Перечитайте темы с ошибками.' : 'Прочитайте конспект ещё раз и повторите.');
+      again.hidden = !r.length;
+    };
+    const paint = (t, pick) => {
+      const why = t.querySelector('.why'), ok = +t.dataset.ok;
+      $('button', t).forEach((b, i) => {
+        b.disabled = pick != null;
+        b.classList.toggle('good', pick != null && i === ok);
+        b.classList.toggle('bad', pick != null && i === pick && i !== ok);
+      });
+      why.hidden = pick == null;
+      if (pick != null) why.firstElementChild.textContent = pick === ok ? 'Верно. ' : 'Неверно. ';
+    };
+    tests.forEach((t, n) => $('button', t).forEach((b, i) => b.addEventListener('click', () => {
+      const a = all();
+      (a[file] ??= {})[n] = i === +t.dataset.ok ? 1 : 0;
+      mem.set('hashar-test', JSON.stringify(a));
+      paint(t, i);
+      total();
+      navigator.vibrate?.(i === +t.dataset.ok ? 12 : [20, 40, 20]);
+    })));
+    again.addEventListener('click', () => { const a = all(); delete a[file]; mem.set('hashar-test', JSON.stringify(a)); tests.forEach(t => paint(t, null)); total(); tests[0].scrollIntoView({ block: 'center' }); });
+    total();
+  }
+  const links = $('.toc a'), strip = document.querySelector('.toc div');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.getAttribute('href') === '#' + e.target.id;
+      on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+      if (on) {
+        strip.scrollTo({ left: a.offsetLeft - 16 });
+        if (file) mem.set('hashar-last', JSON.stringify({ f: file, h: h1, id: e.target.id, t: a.textContent }));
+      }
+    });
+  }), { rootMargin: '-25% 0px -65% 0px' });
+  $('main section').forEach(s => io.observe(s));
+})();

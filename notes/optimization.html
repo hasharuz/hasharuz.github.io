@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Методы оптимизации — конспект и тест, 4 курс · Hashar</title><meta name="description" content="Методы оптимизации: короткий конспект и тест, 4 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Методы оптимизации — конспект и тест, 4 курс · Hashar"><meta property="og:description" content="Методы оптимизации: короткий конспект и тест, 4 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Методы оптимизации</h1>
+<p class="who">направление «ИТ», 4 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Постановка</a><a href="#t2">Градиентные методы</a><a href="#t3">Ограничения</a><a href="#t4">Линейное программирование</a><a href="#t5">Дискретные и эвристики</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Постановка</h2>
+<ul><li><b>Цель</b> f(x) → min или max, <b>ограничения</b>, допустимое множество.</li><li><b>Локальный минимум</b> — лучше соседей, <b>глобальный</b> — лучше всех.</li><li><b>Выпуклая функция:</b> любой локальный минимум — глобальный.</li><li><b>Условие:</b> ∇f = 0, матрица Гессе положительно определена.</li></ul>
+<div class="ex"><b>Пример.</b> f = x² − 6x + 10: f′ = 2x − 6 = 0, <b>x = 3</b>, f = 1.</div>
+<div class="test" data-ok="0"><p class="tq">Где минимум f = x² + 4x?</p><div class="opts"><button type="button">x = −2</button><button type="button">x = 2</button><button type="button">x = 0</button></div><p class="why" aria-live="polite" hidden><b></b>2x + 4 = 0.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Градиентные методы</h2>
+<p class="f">xₖ₊₁ = xₖ − α · ∇f(xₖ)</p>
+<div class="ex"><b>f = x²</b>, x₀ = 4, α = 0,1: 4 − 0,1 · 8 = <b>3,2</b>.</div>
+<ul><li><b>Шаг</b> велик — скачет, мал — ползёт.</li><li><b>Ньютон</b> использует вторую производную: быстрее, но дороже.</li><li><b>Стохастический (SGD)</b> — по части данных, основа обучения нейросетей.</li></ul>
+<div class="test" data-ok="1"><p class="tq">f = x², x = 5, α = 0,2. Каков следующий x?</p><div class="opts"><button type="button">4</button><button type="button">3</button><button type="button">1</button></div><p class="why" aria-live="polite" hidden><b></b>5 − 0,2 · 10.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Ограничения</h2>
+<ul><li><b>Множители Лагранжа:</b> ∇f = λ∇g.</li></ul>
+<div class="ex"><b>Max xy при x + y = 10:</b> y = λ, x = λ → x = y = <b>5</b>, xy = 25.</div>
+<ul><li><b>Условия Каруша — Куна — Таккера</b> — для неравенств.</li><li><b>Штраф:</b> нарушил ограничение — добавляем к цели большое число.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Max xy при x + y = 8?</p><div class="opts"><button type="button">8</button><button type="button">64</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>x = y = 4.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Линейное программирование</h2>
+<ul><li><b>Цель и ограничения линейны</b>, оптимум — в вершине многогранника.</li><li><b>Симплекс</b> идёт по вершинам. <b>Двойственная задача</b> даёт цену ресурса.</li></ul>
+<div class="ex"><b>Max 3x + 2y</b>, x + y ≤ 4, x ≤ 2: вершины (0;4) = 8, (2;2) = <b>10</b>, (2;0) = 6.</div>
+<ul><li><b>Транспортная задача, назначение</b> — частные случаи.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Где искать оптимум линейной задачи?</p><div class="opts"><button type="button">В вершинах допустимой области</button><button type="button">В её центре</button><button type="button">Где угодно внутри</button></div><p class="why" aria-live="polite" hidden><b></b>Линейная функция растёт в одну сторону до самого края.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Дискретные и эвристики</h2>
+<ul><li><b>Целочисленные:</b> ветви и границы. Просто округлить ответ нельзя.</li><li><b>Рюкзак</b> — динамическое программирование.</li><li><b>Эвристики:</b> генетический алгоритм, имитация отжига, муравьиный — хорошо, но без гарантии.</li><li><b>Коммивояжёр:</b> (n − 1)! / 2 маршрутов: при 10 городах 181 440.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Что гарантирует генетический алгоритм?</p><div class="opts"><button type="button">Точный оптимум</button><button type="button">Ничего строгого, но часто даёт хорошее решение</button><button type="button">Ответ за один шаг</button></div><p class="why" aria-live="polite" hidden><b></b>Его берут, когда точный перебор невозможен.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="optimization" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=optimization">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>

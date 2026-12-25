@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нейронные сети — конспект и тест, 3 курс · Hashar</title><meta name="description" content="Нейронные сети: короткий конспект и тест, 3 курс КФУ Джизак">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Нейронные сети — конспект и тест, 3 курс · Hashar"><meta property="og:description" content="Нейронные сети: короткий конспект и тест, 3 курс КФУ Джизак"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Нейронные сети</h1>
+<p class="who">направление «ИТ», 3 курс</p>
+<p class="meta">5 тем · около 3 мин · тест по каждой теме</p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Темы"><div><a href="#t1">Нейрон и сеть</a><a href="#t2">Обучение</a><a href="#t3">Свёрточные сети</a><a href="#t4">Последовательности и генерация</a><a href="#t5">Проблемы и практика</a><a href="#q">Итог теста</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Нейрон и сеть</h2>
+<p class="f">y = f(w₁x₁ + w₂x₂ + … + b)</p>
+<div class="ex"><b>Пример.</b> x = (1, 2), w = (0,5; −1), b = 2: 0,5 − 2 + 2 = 0,5, ReLU → <b>0,5</b>.</div>
+<ul><li><b>Активации:</b> ReLU max(0, x), сигмоида, tanh, softmax — вероятности классов.</li><li><b>Без нелинейности</b> много слоёв равны одному.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Чему равна ReLU(−3)?</p><div class="opts"><button type="button">−3</button><button type="button">0</button><button type="button">3</button></div><p class="why" aria-live="polite" hidden><b></b>Отрицательное превращается в ноль.</p></div></section>
+<section id="t2"><h2><span class="n">2</span>Обучение</h2>
+<ul><li><b>Прямой проход → ошибка → обратное распространение → шаг градиента.</b> Цепное правило производных.</li><li><b>Эпоха</b> — все данные один раз, <b>батч</b> — порция.</li></ul>
+<div class="ex"><b>1000 примеров</b>, батч 50: <b>20</b> шагов в эпохе.</div>
+<ul><li><b>Оптимизаторы:</b> SGD, Adam. <b>Скорость обучения</b> — самый важный параметр.</li><li><b>Потери:</b> MSE для чисел, кросс-энтропия для классов.</li></ul>
+<div class="test" data-ok="2"><p class="tq">6000 примеров, батч 60. Сколько шагов в эпохе?</p><div class="opts"><button type="button">60</button><button type="button">6000</button><button type="button">100</button></div><p class="why" aria-live="polite" hidden><b></b>6000 / 60.</p></div></section>
+<section id="t3"><h2><span class="n">3</span>Свёрточные сети</h2>
+<ul><li><b>Свёртка:</b> маленький фильтр скользит по картинке и ищет признак. <b>Пулинг</b> уменьшает.</li></ul>
+<p class="f">Размер выхода = (W − F + 2P) / S + 1</p>
+<div class="ex"><b>32 × 32</b>, фильтр 5, P = 0, S = 1: <b>28</b>.</div>
+<ul><li><b>ResNet:</b> обходные связи — можно сотни слоёв.</li><li><b>Перенос обучения:</b> взять готовую сеть и дообучить на своих фото.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Вход 28, фильтр 3, P = 1, S = 1. Каков выход?</p><div class="opts"><button type="button">28</button><button type="button">26</button><button type="button">30</button></div><p class="why" aria-live="polite" hidden><b></b>(28 − 3 + 2) / 1 + 1.</p></div></section>
+<section id="t4"><h2><span class="n">4</span>Последовательности и генерация</h2>
+<ul><li><b>RNN, LSTM</b> помнят прошлое, <b>трансформер</b> использует внимание и считает параллельно.</li><li><b>Автокодировщик</b> сжимает и восстанавливает. <b>GAN:</b> художник против критика. <b>Диффузия:</b> из шума шаг за шагом к картинке.</li><li><b>Диффузионные модели</b> создают большинство современных картинок ИИ.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Что делает дискриминатор в GAN?</p><div class="opts"><button type="button">Рисует картинки</button><button type="button">Отличает настоящее от созданного</button><button type="button">Сжимает файл</button></div><p class="why" aria-live="polite" hidden><b></b>Генератор учится его обманывать.</p></div></section>
+<section id="t5"><h2><span class="n">5</span>Проблемы и практика</h2>
+<ul><li><b>Затухание градиента:</b> ReLU, нормализация, обходные связи.</li><li><b>Переобучение:</b> dropout, аугментация (поворот, обрезка), ранняя остановка.</li><li><b>PyTorch:</b> <span class="f">loss.backward(); opt.step(); opt.zero_grad()</span>.</li><li><b>Проверка:</b> сеть должна запомнить 10 примеров. Не может — ошибка в коде.</li><li><b>Мало данных и таблица</b> — часто лучше бустинг, чем нейросеть.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Что такое dropout?</p><div class="opts"><button type="button">Удаление данных</button><button type="button">Конец программы</button><button type="button">Случайное отключение нейронов при обучении</button></div><p class="why" aria-live="polite" hidden><b></b>Сеть не может полагаться на один нейрон и лучше обобщает.</p></div></section>
+<section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="neural" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
+<footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=neural">Сообщить об ошибке</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Добавить свой конспект</a> · <a href="../privacy.html">Политика конфиденциальности</a></p>
+<p><a class="back" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Ко всем конспектам</span></a></p></footer>
+</main></body></html>
