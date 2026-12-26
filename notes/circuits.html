@@ -14,26 +14,31 @@
 <ul><li><b>И</b> — все 1, <b>ИЛИ</b> — хотя бы одна, <b>НЕ</b>, <b>исключающее ИЛИ</b> — разные.</li><li><b>Де Морган:</b> НЕ(A И B) = НЕ A ИЛИ НЕ B.</li><li><b>И-НЕ</b> достаточно, чтобы построить всё.</li></ul>
 <div class="ex">A = 1, B = 0: A⊕B = <b>1</b>, A·B = 0.</div>
 <ul><li><b>Карта Карно</b> упрощает функцию.</li></ul>
-<div class="test" data-ok="1"><p class="tq">A = 1, B = 1. Чему равно A⊕B?</p><div class="opts"><button type="button">1</button><button type="button">0</button><button type="button">2</button></div><p class="why" aria-live="polite" hidden><b></b>Входы одинаковы.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">A = 1, B = 1. Чему равно A⊕B?</p><div class="opts"><button type="button">1</button><button type="button">0</button><button type="button">2</button></div><p class="why" aria-live="polite" hidden><b></b>Входы одинаковы.</p></div>
+<script type="application/json" class="more">[["A = 1, B = 0. Чему равны И, ИЛИ, И-НЕ?","0, 1, 1."],["Раскройте НЕ(A ИЛИ B).","НЕ A И НЕ B."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Комбинационные схемы</h2>
 <ul><li><b>Дешифратор</b> (n входов, 2ⁿ выходов), <b>мультиплексор</b> (выбор), <b>сумматор</b>, компаратор.</li><li><b>Полусумматор:</b> S = A⊕B, C = A·B.</li><li><b>Выход</b> зависит только от входов сейчас.</li></ul>
 <div class="ex">Мультиплексору на 8 входов нужно <b>3</b> адресные линии.</div>
-<div class="test" data-ok="2"><p class="tq">Сколько выходов у дешифратора с 4 входами?</p><div class="opts"><button type="button">4</button><button type="button">8</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>2⁴.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Сколько выходов у дешифратора с 4 входами?</p><div class="opts"><button type="button">4</button><button type="button">8</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>2⁴.</p></div>
+<script type="application/json" class="more">[["Мультиплексор на 16 входов. Сколько адресных линий?","4."],["Полусумматор: 1 и 0. Каковы S и C?","1 и 0."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Схемы с памятью</h2>
 <ul><li><b>Триггеры:</b> RS, D (запоминает по фронту), JK, T (меняет каждый раз).</li><li><b>Регистр</b> хранит слово, <b>счётчик</b> делит частоту.</li></ul>
 <div class="ex">4 T-триггера делят частоту на <b>16</b>.</div>
 <ul><li><b>Дребезг кнопки</b> — RC, триггер или программа с задержкой 10–20 мс.</li><li><b>Время установки и удержания</b> нарушать нельзя.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Кнопка нажата один раз, а счётчик прибавил 5. Почему?</p><div class="opts"><button type="button">Дребезг контактов</button><button type="button">Плохая математика</button><button type="button">Мало напряжения всегда</button></div><p class="why" aria-live="polite" hidden><b></b>Контакты несколько раз замыкаются за миллисекунды.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Кнопка нажата один раз, а счётчик прибавил 5. Почему?</p><div class="opts"><button type="button">Дребезг контактов</button><button type="button">Плохая математика</button><button type="button">Мало напряжения всегда</button></div><p class="why" aria-live="polite" hidden><b></b>Контакты несколько раз замыкаются за миллисекунды.</p></div>
+<script type="application/json" class="more">[["3 T-триггера подряд. На сколько делится частота?","На 8."],["Чем триггер отличается от сумматора?","Триггер помнит состояние, сумматор зависит только от входов."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Аналоговые узлы</h2>
 <ul><li><b>Делитель:</b> U = U₀ · R₂/(R₁ + R₂).</li></ul>
 <div class="ex">12 В, R₁ = 7 кОм, R₂ = 5 кОм: <b>5 В</b>.</div>
 <ul><li><b>Фильтр RC:</b> f = 1/(2πRC). <b>ОУ:</b> повторитель, сумматор, компаратор.</li><li><b>АЦП:</b> n бит, шаг = U<sub>оп</sub>/2ⁿ.</li></ul>
 <div class="ex">10 бит, 5 В: 5/1024 ≈ <b>4,9 мВ</b>.</div>
 <ul><li><b>Стабилизатор:</b> линейный греется, импульсный эффективнее.</li></ul>
-<div class="test" data-ok="1"><p class="tq">АЦП 8 бит, опорное 2,56 В. Каков шаг?</p><div class="opts"><button type="button">32 мВ</button><button type="button">10 мВ</button><button type="button">1 мВ</button></div><p class="why" aria-live="polite" hidden><b></b>2,56 / 256.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">АЦП 8 бит, опорное 2,56 В. Каков шаг?</p><div class="opts"><button type="button">32 мВ</button><button type="button">10 мВ</button><button type="button">1 мВ</button></div><p class="why" aria-live="polite" hidden><b></b>2,56 / 256.</p></div>
+<script type="application/json" class="more">[["10 В, R₁ = 3 кОм, R₂ = 2 кОм. Какое напряжение на R₂?","4 В."],["АЦП 12 бит, опорное 4,096 В. Каков шаг?","1 мВ."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Плата и отладка</h2>
 <ul><li><b>Конденсатор 0,1 мкФ</b> у каждой микросхемы. Сплошная земля, широкие дорожки питания.</li><li><b>Гальваническая развязка</b> — оптрон.</li><li><b>Индуктивность</b> (реле) — обратный диод.</li><li><b>Порядок отладки:</b> питание → земля → тактирование → сигналы.</li><li><b>Программы:</b> KiCad, LTspice, Proteus.</li></ul>
-<div class="test" data-ok="2"><p class="tq">Зачем диод параллельно катушке реле?</p><div class="opts"><button type="button">Ускоряет срабатывание реле</button><button type="button">Уменьшает напряжение питания</button><button type="button">Гасит выброс напряжения при отключении</button></div><p class="why" aria-live="polite" hidden><b></b>Энергия катушки иначе пробьёт транзистор.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Зачем диод параллельно катушке реле?</p><div class="opts"><button type="button">Ускоряет срабатывание реле</button><button type="button">Уменьшает напряжение питания</button><button type="button">Гасит выброс напряжения при отключении</button></div><p class="why" aria-live="polite" hidden><b></b>Энергия катушки иначе пробьёт транзистор.</p></div>
+<script type="application/json" class="more">[["Плата не работает. Что проверить первым?","Питание, потом землю."],["Зачем оптрон между станком и контроллером?","Развязать цепи, чтобы помеха или высокое напряжение не прошли."]]</script></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="circuits" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>

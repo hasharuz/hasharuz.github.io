@@ -14,17 +14,20 @@
 <p><b>Дифференциальное уравнение</b> связывает функцию с её производными: рост, остывание, колебания.</p>
 <ul><li><b>Порядок</b> — старшая производная. <b>Общее решение</b> содержит постоянные C, <b>частное</b> — по начальным условиям.</li><li><b>Задача Коши:</b> уравнение и y(x₀) = y₀.</li></ul>
 <div class="ex"><b>Проверка.</b> y = e<sup>2x</sup> решает y′ = 2y: производная 2e<sup>2x</sup> = 2y.</div>
-<div class="test" data-ok="0"><p class="tq">Какой порядок у уравнения y″ + 3y′ − y = x?</p><div class="opts"><button type="button">Второй</button><button type="button">Первый</button><button type="button">Третий</button></div><p class="why" aria-live="polite" hidden><b></b>Старшая производная — вторая.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Какой порядок у уравнения y″ + 3y′ − y = x?</p><div class="opts"><button type="button">Второй</button><button type="button">Первый</button><button type="button">Третий</button></div><p class="why" aria-live="polite" hidden><b></b>Старшая производная — вторая.</p></div>
+<script type="application/json" class="more">[["Проверьте: y = x² решает y′ = 2x?","Да: производная 2x."],["Чем общее решение отличается от частного?","В общем есть C, в частном C найдено по условию."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>С разделяющимися переменными</h2>
 <p class="f">y′ = f(x) · g(y) → dy / g(y) = f(x) dx</p>
 <div class="ex"><b>Пример.</b> y′ = 2xy: dy/y = 2x dx, ln|y| = x² + C, y = <b>C · e<sup>x²</sup></b>.</div>
 <ul><li><b>Рост и распад:</b> y′ = ky → y = y₀e<sup>kt</sup>.</li><li><b>Не потеряйте</b> решение g(y) = 0.</li></ul>
-<div class="test" data-ok="1"><p class="tq">Решение y′ = 3y, y(0) = 2?</p><div class="opts"><button type="button">y = 3e²ˣ</button><button type="button">y = 2e³ˣ</button><button type="button">y = 2 + 3x</button></div><p class="why" aria-live="polite" hidden><b></b>Общее Ce³ˣ, а при x = 0 получаем C = 2.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Решение y′ = 3y, y(0) = 2?</p><div class="opts"><button type="button">y = 3e²ˣ</button><button type="button">y = 2e³ˣ</button><button type="button">y = 2 + 3x</button></div><p class="why" aria-live="polite" hidden><b></b>Общее Ce³ˣ, а при x = 0 получаем C = 2.</p></div>
+<script type="application/json" class="more">[["Решите y′ = 5y, y(0) = 4.","y = 4e<sup>5x<\/sup>."],["y′ = y². Делим на y². Какое решение можно потерять?","y = 0."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Линейные первого порядка</h2>
 <p class="f">y′ + p(x)y = q(x); множитель μ = e<sup>∫p dx</sup></p>
 <div class="ex"><b>Пример.</b> y′ + y = 1: μ = eˣ, (y·eˣ)′ = eˣ, y = <b>1 + Ce<sup>−x</sup></b>.</div>
 <ul><li><b>Способ вариации</b> постоянной даёт то же.</li><li><b>Бернулли</b> y′ + py = qyⁿ сводят заменой z = y<sup>1−n</sup>.</li><li><b>В полных дифференциалах:</b> ∂M/∂y = ∂N/∂x.</li></ul>
-<div class="test" data-ok="2"><p class="tq">К чему стремится y = 1 + Ce⁻ˣ при x → ∞?</p><div class="opts"><button type="button">К 0</button><button type="button">К бесконечности</button><button type="button">К 1</button></div><p class="why" aria-live="polite" hidden><b></b>Экспонента с минусом гаснет.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">К чему стремится y = 1 + Ce⁻ˣ при x → ∞?</p><div class="opts"><button type="button">К 0</button><button type="button">К бесконечности</button><button type="button">К 1</button></div><p class="why" aria-live="polite" hidden><b></b>Экспонента с минусом гаснет.</p></div>
+<script type="application/json" class="more">[["Каков множитель μ для y′ + 2y = 6?","e<sup>2x<\/sup>."],["К чему стремится решение y′ + 2y = 6?","К 3."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Второй порядок с постоянными коэффициентами</h2>
 <p><b>y″ + ay′ + by = 0</b> → k² + ak + b = 0.</p>
 <table><tr><th>Корни</th><th>Решение</th></tr>
@@ -33,11 +36,13 @@
 <tr><td>α ± βi</td><td>e<sup>αx</sup>(C₁cos βx + C₂sin βx)</td></tr></table>
 <div class="ex"><b>Пример.</b> y″ − 5y′ + 6y = 0: k = 2, 3.</div>
 <ul><li><b>Неоднородное:</b> общее однородного + частное. Подбирают по виду правой части.</li></ul>
-<div class="test" data-ok="0"><p class="tq">y″ + 4y = 0. Каково решение?</p><div class="opts"><button type="button">C₁cos 2x + C₂sin 2x</button><button type="button">C₁e²ˣ + C₂e⁻²ˣ</button><button type="button">C₁ + C₂x</button></div><p class="why" aria-live="polite" hidden><b></b>k² = −4, k = ±2i, получаются колебания.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">y″ + 4y = 0. Каково решение?</p><div class="opts"><button type="button">C₁cos 2x + C₂sin 2x</button><button type="button">C₁e²ˣ + C₂e⁻²ˣ</button><button type="button">C₁ + C₂x</button></div><p class="why" aria-live="polite" hidden><b></b>k² = −4, k = ±2i, получаются колебания.</p></div>
+<script type="application/json" class="more">[["y″ − 3y′ + 2y = 0. Каковы корни и решение?","1 и 2: C₁e<sup>x<\/sup> + C₂e<sup>2x<\/sup>."],["Корни равны: k = 3. Каков вид решения?","(C₁ + C₂x)e<sup>3x<\/sup>."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Системы и приложения</h2>
 <ul><li><b>Система</b> x′ = Ax: решение через собственные числа.</li><li><b>Устойчивость:</b> все действительные части отрицательны — решение гаснет.</li><li><b>Хищник — жертва, SIR (эпидемия), пружина mẍ + cẋ + kx = 0.</b></li><li><b>Численно, Эйлер:</b> yₙ₊₁ = yₙ + h·f(xₙ, yₙ).</li></ul>
 <div class="ex"><b>Пример.</b> y′ = y, y(0) = 1, h = 0,1: y₁ = <b>1,1</b>.</div>
-<div class="test" data-ok="1"><p class="tq">Собственные числа −1 и −3. Каково равновесие?</p><div class="opts"><button type="button">Неустойчивое</button><button type="button">Устойчивое</button><button type="button">Не существует</button></div><p class="why" aria-live="polite" hidden><b></b>Обе экспоненты затухают со временем.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Собственные числа −1 и −3. Каково равновесие?</p><div class="opts"><button type="button">Неустойчивое</button><button type="button">Устойчивое</button><button type="button">Не существует</button></div><p class="why" aria-live="polite" hidden><b></b>Обе экспоненты затухают со временем.</p></div>
+<script type="application/json" class="more">[["y′ = 2y, y(0) = 1, h = 0,1. Каков y₁ по Эйлеру?","1 + 0,1 · 2 = 1,2."],["Собственные числа −2 и 1. Устойчиво ли?","Нет: одно положительное, решение растёт."]]</script></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="diffeq" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>

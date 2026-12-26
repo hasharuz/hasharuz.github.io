@@ -24,7 +24,8 @@
 <li>Число подмножеств множества из n элементов: <b>2<sup>n</sup></b>.</li>
 </ul>
 <div class="ex"><b>Пример.</b> В группе 25 человек: 15 знают английский, 12 — русский, 5 — оба. Хотя бы один язык знают 15 + 12 − 5 = <b>22</b>, ни одного — <b>3</b>.</div>
-<div class="test" data-ok="2"><p class="tq">A = {1, 2, 3}, B = {2, 3, 4}. Чему равно A \ B?</p><div class="opts"><button type="button">{2, 3}</button><button type="button">{4}</button><button type="button">{1}</button></div><p class="why" aria-live="polite" hidden><b></b>Остаётся то, что есть в A и чего нет в B.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">A = {1, 2, 3}, B = {2, 3, 4}. Чему равно A \ B?</p><div class="opts"><button type="button">{2, 3}</button><button type="button">{4}</button><button type="button">{1}</button></div><p class="why" aria-live="polite" hidden><b></b>Остаётся то, что есть в A и чего нет в B.</p></div>
+<script type="application/json" class="more">[["30 студентов: 18 любят чай, 15 кофе, 8 оба. Сколько не любят ни то, ни другое?","18 + 15 − 8 = 25, значит 5."],["Сколько подмножеств у множества из 5 элементов?","32."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Логика высказываний</h2>
 <table><tr><th>A</th><th>B</th><th>¬A</th><th>A ∧ B</th><th>A ∨ B</th><th>A → B</th><th>A ↔ B</th><th>A ⊕ B</th></tr>
 <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
@@ -37,7 +38,8 @@
 <li><b>ДНФ</b> — дизъюнкция конъюнкций (строится по строкам, где функция = 1); <b>КНФ</b> — конъюнкция дизъюнкций (по строкам, где = 0). СДНФ и СКНФ — совершенные формы, в каждой скобке все переменные.</li>
 <li>Кванторы: ∀ — «для всех», ∃ — «существует». ¬∀x P(x) ≡ ∃x ¬P(x).</li>
 </ul>
-<div class="test" data-ok="0"><p class="tq">Когда импликация A → B ложна?</p><div class="opts"><button type="button">A истинно, B ложно</button><button type="button">A ложно, B истинно</button><button type="button">Оба ложны</button></div><p class="why" aria-live="polite" hidden><b></b>Из правды не может следовать ложь.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Когда импликация A → B ложна?</p><div class="opts"><button type="button">A истинно, B ложно</button><button type="button">A ложно, B истинно</button><button type="button">Оба ложны</button></div><p class="why" aria-live="polite" hidden><b></b>Из правды не может следовать ложь.</p></div>
+<script type="application/json" class="more">[["«Если дождь, возьму зонт». Дождя нет, зонт взял. Обещание нарушено?","Нет: импликация ложна только при дожде без зонта."],["Как звучит отрицание «Все сдали»?","«Кто-то не сдал»."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Комбинаторика</h2>
 <table><tr><th>Что считаем</th><th>Формула</th></tr>
 <tr><td>Перестановки n элементов</td><td>P<sub>n</sub> = n!</td></tr>
@@ -50,14 +52,16 @@
 <li><b>Бином Ньютона:</b> <span class="f">(a + b)<sup>n</sup> = Σ C<sub>n</sub><sup>k</sup> a<sup>n−k</sup> b<sup>k</sup></span>; коэффициенты — треугольник Паскаля.</li>
 </ul>
 <div class="ex"><b>Примеры.</b> Выбрать старосту и заместителя из 20: A = 20·19 = <b>380</b>. Выбрать 3 дежурных из 20: C = 20·19·18/6 = <b>1140</b>. Пароль из 4 цифр: 10<sup>4</sup> = <b>10 000</b>.</div>
-<div class="test" data-ok="1"><p class="tq">Сколькими способами выбрать 2 дежурных из 5?</p><div class="opts"><button type="button">20</button><button type="button">10</button><button type="button">25</button></div><p class="why" aria-live="polite" hidden><b></b>Порядок не важен: 5·4 / 2.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Сколькими способами выбрать 2 дежурных из 5?</p><div class="opts"><button type="button">20</button><button type="button">10</button><button type="button">25</button></div><p class="why" aria-live="polite" hidden><b></b>Порядок не важен: 5·4 / 2.</p></div>
+<script type="application/json" class="more">[["Из 6 человек выбирают старосту и заместителя. Сколько способов?","6 · 5 = 30: порядок важен."],["А двух дежурных из 6?","15: порядок не важен."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Отношения и функции</h2>
 <ul>
 <li>Бинарное отношение на A — подмножество A × A. Свойства: <b>рефлексивность</b> (aRa), <b>симметричность</b> (aRb → bRa), <b>антисимметричность</b>, <b>транзитивность</b> (aRb и bRc → aRc).</li>
 <li><b>Отношение эквивалентности</b> — рефлексивное, симметричное, транзитивное (разбивает множество на классы). <b>Частичный порядок</b> — рефлексивное, антисимметричное, транзитивное (≤, «делит»).</li>
 <li>Функция: <b>инъекция</b> (разные → разные), <b>сюръекция</b> (покрывает всё множество значений), <b>биекция</b> (и то, и другое — есть обратная).</li>
 </ul>
-<div class="test" data-ok="2"><p class="tq">Какое свойство не нужно отношению эквивалентности?</p><div class="opts"><button type="button">Рефлексивность</button><button type="button">Транзитивность</button><button type="button">Антисимметричность</button></div><p class="why" aria-live="polite" hidden><b></b>Нужны рефлексивность, симметричность и транзитивность.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Какое свойство не нужно отношению эквивалентности?</p><div class="opts"><button type="button">Рефлексивность</button><button type="button">Транзитивность</button><button type="button">Антисимметричность</button></div><p class="why" aria-live="polite" hidden><b></b>Нужны рефлексивность, симметричность и транзитивность.</p></div>
+<script type="application/json" class="more">[["«Учиться в одной группе». Какое это отношение?","Эквивалентность: рефлексивное, симметричное, транзитивное."],["f(x) = x² на всех числах. Это инъекция?","Нет: 2 и −2 дают 4."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Графы</h2>
 <ul>
 <li>Граф G = (V, E): вершины и рёбра. <b>Степень</b> вершины — число рёбер. <b>Лемма о рукопожатиях:</b> сумма степеней = 2|E| → число вершин нечётной степени чётно.</li>
@@ -67,7 +71,8 @@
 <li>Представление: матрица смежности, список смежности.</li>
 <li>Алгоритмы: обход в ширину (BFS) и глубину (DFS); <b>Дейкстра</b> — кратчайшие пути при неотрицательных весах; <b>Краскал / Прим</b> — минимальное остовное дерево.</li>
 </ul>
-<div class="test" data-ok="0"><p class="tq">Сколько рёбер в дереве с 8 вершинами?</p><div class="opts"><button type="button">7</button><button type="button">8</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>Всегда n − 1.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Сколько рёбер в дереве с 8 вершинами?</p><div class="opts"><button type="button">7</button><button type="button">8</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>Всегда n − 1.</p></div>
+<script type="application/json" class="more">[["Степени вершин 3, 3, 2, 2. Сколько рёбер?","10 / 2 = 5."],["Можно ли обойти каждое ребро по разу и вернуться, если есть вершины степени 3?","Нет: для эйлерова цикла все степени чётные."]]</script></section>
 <section id="itog" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <section id="q" class="quiz"><h2>Проверь себя</h2><p class="hint">Ответьте сами, потом нажмите на вопрос.</p>
 <ol>

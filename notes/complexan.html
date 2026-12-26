@@ -16,23 +16,27 @@
 <ul><li><b>Муавр:</b> zⁿ = rⁿ(cos nφ + i sin nφ).</li></ul>
 <div class="ex">(1 + i)⁴: r = √2, φ = 45°. r⁴ = 4, 180° → <b>−4</b>.</div>
 <ul><li><b>Корней</b> n-й степени ровно n, они на окружности.</li></ul>
-<div class="test" data-ok="2"><p class="tq">Чему равен модуль 3 + 4i?</p><div class="opts"><button type="button">7</button><button type="button">25</button><button type="button">5</button></div><p class="why" aria-live="polite" hidden><b></b>√(9 + 16).</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Чему равен модуль 3 + 4i?</p><div class="opts"><button type="button">7</button><button type="button">25</button><button type="button">5</button></div><p class="why" aria-live="polite" hidden><b></b>√(9 + 16).</p></div>
+<script type="application/json" class="more">[["Каковы модуль и аргумент числа i?","1 и 90°."],["Сколько корней у z³ = 8?","Три, на окружности радиуса 2."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Аналитические функции</h2>
 <ul><li>f(z) = u + iv, производная не зависит от направления.</li><li><b>Условия Коши — Римана:</b> u<sub>x</sub> = v<sub>y</sub>, u<sub>y</sub> = −v<sub>x</sub>.</li></ul>
 <div class="ex">z² = x² − y² + 2ixy: 2x = 2x, −2y = −2y — <b>аналитична</b>.</div>
 <ul><li><b>Сопряжение z̄</b> не аналитично.</li><li>u и v — гармонические.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Аналитична ли функция z̄ = x − iy?</p><div class="opts"><button type="button">Нет</button><button type="button">Да</button><button type="button">Только в нуле</button></div><p class="why" aria-live="polite" hidden><b></b>u_x = 1, а v_y = −1.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Аналитична ли функция z̄ = x − iy?</p><div class="opts"><button type="button">Нет</button><button type="button">Да</button><button type="button">Только в нуле</button></div><p class="why" aria-live="polite" hidden><b></b>u_x = 1, а v_y = −1.</p></div>
+<script type="application/json" class="more">[["u = x, v = y. Аналитична ли функция?","Да: это z."],["Что проверяют условия Коши и Римана?","Что производная не зависит от направления."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Интеграл</h2>
 <ul><li><b>Теорема Коши:</b> ∮ f dz = 0, если f аналитична внутри.</li><li><b>Формула Коши:</b> ∮ f(z)/(z − a) dz = 2πi · f(a).</li></ul>
 <div class="ex">∮ eᶻ / z dz вокруг 0 = 2πi · e⁰ = <b>2πi</b>.</div>
 <ul><li><b>Контур</b> можно деформировать, не задевая особых точек.</li></ul>
-<div class="test" data-ok="1"><p class="tq">∮ z² dz по окружности |z| = 1?</p><div class="opts"><button type="button">2πi</button><button type="button">0</button><button type="button">1</button></div><p class="why" aria-live="polite" hidden><b></b>Внутри нет особых точек.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">∮ z² dz по окружности |z| = 1?</p><div class="opts"><button type="button">2πi</button><button type="button">0</button><button type="button">1</button></div><p class="why" aria-live="polite" hidden><b></b>Внутри нет особых точек.</p></div>
+<script type="application/json" class="more">[["∮ eᶻ/(z − 1) dz вокруг 1?","2πi · e."],["∮ 1/(z − 5) dz по окружности радиуса 1 с центром в 0?","0: особая точка снаружи."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Ряды и вычеты</h2>
 <ul><li><b>Лоран:</b> есть отрицательные степени. <b>Особые точки:</b> устранимая, полюс, существенная.</li><li><b>Вычет</b> — коэффициент при 1/(z − a).</li></ul>
 <p class="f">Простой полюс: Res = lim (z − a)f(z)</p>
 <ul><li><b>Теорема:</b> ∮ f dz = 2πi · Σ Res.</li></ul>
 <div class="ex">1/(z(z − 2)) в нуле: Res = <b>−1/2</b>.</div>
-<div class="test" data-ok="2"><p class="tq">Вычет 1/(z − 3) в точке 3?</p><div class="opts"><button type="button">3</button><button type="button">0</button><button type="button">1</button></div><p class="why" aria-live="polite" hidden><b></b>Коэффициент при 1/(z − 3).</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Вычет 1/(z − 3) в точке 3?</p><div class="opts"><button type="button">3</button><button type="button">0</button><button type="button">1</button></div><p class="why" aria-live="polite" hidden><b></b>Коэффициент при 1/(z − 3).</p></div>
+<script type="application/json" class="more">[["Вычет 3/(z − 2) в точке 2?","3."],["Внутри контура вычеты 2 и −5. Чему равен интеграл?","2πi · (−3) = −6πi."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Преобразование Лапласа</h2>
 <p class="f">F(p) = ∫₀<sup>∞</sup> f(t)e<sup>−pt</sup> dt</p>
 <table><tr><th>f(t)</th><th>F(p)</th></tr>
@@ -42,7 +46,8 @@
 <tr><td>f′(t)</td><td>pF(p) − f(0)</td></tr></table>
 <p><b>Дифференциальное уравнение становится алгебраическим.</b> Так строят передаточные функции в автоматике.</p>
 <div class="ex">y′ + y = 0, y(0) = 3: Y = 3/(p + 1), <b>y = 3e<sup>−t</sup></b>.</div>
-<div class="test" data-ok="0"><p class="tq">Изображение e²ᵗ?</p><div class="opts"><button type="button">1/(p − 2)</button><button type="button">1/(p + 2)</button><button type="button">2/p</button></div><p class="why" aria-live="polite" hidden><b></b>По таблице, a = 2.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Изображение e²ᵗ?</p><div class="opts"><button type="button">1/(p − 2)</button><button type="button">1/(p + 2)</button><button type="button">2/p</button></div><p class="why" aria-live="polite" hidden><b></b>По таблице, a = 2.</p></div>
+<script type="application/json" class="more">[["Изображение e<sup>−4t<\/sup>?","1/(p + 4)."],["Зачем это преобразование автоматике?","Дифференциальное уравнение становится алгебраическим."]]</script></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="complexan" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>

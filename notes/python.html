@@ -18,7 +18,8 @@ print(f"{name}: {age} лет")         # f-строка</pre>
 <table><tr><th>Тип</th><th>Пример</th></tr>
 <tr><td>int</td><td>42</td></tr><tr><td>float</td><td>3.14</td></tr><tr><td>str</td><td>"текст"</td></tr><tr><td>bool</td><td>True / False</td></tr><tr><td>list</td><td>[1, 2, 3]</td></tr><tr><td>dict</td><td>{"a": 1}</td></tr></table>
 <p>Операции: <code>+ - * /</code> (деление всегда даёт float), <code>//</code> — целочисленное деление, <code>%</code> — остаток, <code>**</code> — степень. <code>7 // 2 = 3</code>, <code>7 % 2 = 1</code>, <code>2 ** 10 = 1024</code>.</p>
-<div class="test" data-ok="1"><p class="tq">Что возвращает input()?</p><div class="opts"><button type="button">Целое число</button><button type="button">Строку</button><button type="button">Список</button></div><p class="why" aria-live="polite" hidden><b></b>Для числа нужно int(input()).</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Что возвращает input()?</p><div class="opts"><button type="button">Целое число</button><button type="button">Строку</button><button type="button">Список</button></div><p class="why" aria-live="polite" hidden><b></b>Для числа нужно int(input()).</p></div>
+<script type="application/json" class="more">[["input() вернул \"5\". Что даст \"5\" + \"5\"?","\"55\": это строки. Для 10 нужен int()."],["Чему равны 17 // 5, 17 % 5 и 2 ** 3?","3, 2 и 8."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Условия</h2>
 <pre>x = int(input())
 if x > 0:
@@ -28,7 +29,8 @@ elif x == 0:
 else:
     print("отрицательное")</pre>
 <p>Сравнения: <code>== != &lt; &gt; &lt;= &gt;=</code>. Логика: <code>and or not</code>. Отступ (4 пробела) — часть синтаксиса.</p>
-<div class="test" data-ok="2"><p class="tq">Чем в Python выделяют блок кода?</p><div class="opts"><button type="button">Фигурными скобками</button><button type="button">Точкой с запятой</button><button type="button">Отступом</button></div><p class="why" aria-live="polite" hidden><b></b>Обычно это 4 пробела.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Чем в Python выделяют блок кода?</p><div class="opts"><button type="button">Фигурными скобками</button><button type="button">Точкой с запятой</button><button type="button">Отступом</button></div><p class="why" aria-live="polite" hidden><b></b>Обычно это 4 пробела.</p></div>
+<script type="application/json" class="more">[["Зачем elif, если есть if?","elif проверяется, только когда предыдущие условия ложны."],["Код внутри if без отступа. Что будет?","Ошибка: отступ часть синтаксиса."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Циклы</h2>
 <pre>for i in range(5):        # 0, 1, 2, 3, 4
     print(i)
@@ -48,7 +50,8 @@ while n > 0:
     s += n % 10
     n //= 10
 print(s)  # 10</pre></div>
-<div class="test" data-ok="0"><p class="tq">Что выведет цикл for i in range(3)?</p><div class="opts"><button type="button">0, 1, 2</button><button type="button">1, 2, 3</button><button type="button">0, 1, 2, 3</button></div><p class="why" aria-live="polite" hidden><b></b>Конец диапазона не входит.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Что выведет цикл for i in range(3)?</p><div class="opts"><button type="button">0, 1, 2</button><button type="button">1, 2, 3</button><button type="button">0, 1, 2, 3</button></div><p class="why" aria-live="polite" hidden><b></b>Конец диапазона не входит.</p></div>
+<script type="application/json" class="more">[["Какие числа даст range(3, 10, 3)?","3, 6, 9."],["Чем break отличается от continue?","break выходит из цикла, continue переходит к следующему шагу."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Строки и списки</h2>
 <pre>s = "Hashar"
 print(len(s), s[0], s[-1], s[1:4])   # 6 H r ash
@@ -62,7 +65,8 @@ a.sort()             # [1, 2, 5, 8]
 print(sum(a), max(a), min(a), a[::-1])
 squares = [x * x for x in range(5)]  # [0, 1, 4, 9, 16]</pre>
 <p>Строки неизменяемы, списки изменяемы. Срез <code>[начало:конец:шаг]</code>, конец не включается.</p>
-<div class="test" data-ok="1"><p class="tq">s = "Hashar". Чему равно s[-1]?</p><div class="opts"><button type="button">H</button><button type="button">r</button><button type="button">a</button></div><p class="why" aria-live="polite" hidden><b></b>Отрицательный индекс считает с конца.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">s = "Hashar". Чему равно s[-1]?</p><div class="opts"><button type="button">H</button><button type="button">r</button><button type="button">a</button></div><p class="why" aria-live="polite" hidden><b></b>Отрицательный индекс считает с конца.</p></div>
+<script type="application/json" class="more">[["s = \"Студент\". Чему равно s[0:3]?","\"Сту\"."],["Почему s[0] = \"A\" даёт ошибку, а a[0] = 1 нет?","Строки неизменяемы, списки изменяемы."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Словари и множества</h2>
 <pre>phones = {"Азиз": "901", "Нилуфар": "902"}
 phones["Жасур"] = "903"
@@ -77,7 +81,8 @@ for w in text.split():
 print(count)  # {'мама': 2, 'мыла': 1, 'раму': 1}
 
 uniq = set([1, 2, 2, 3])   # {1, 2, 3}</pre>
-<div class="test" data-ok="2"><p class="tq">Что вернёт d.get("x", 0), если ключа нет?</p><div class="opts"><button type="button">Ошибку</button><button type="button">None всегда</button><button type="button">0</button></div><p class="why" aria-live="polite" hidden><b></b>Второй аргумент — значение по умолчанию.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Что вернёт d.get("x", 0), если ключа нет?</p><div class="opts"><button type="button">Ошибку</button><button type="button">None всегда</button><button type="button">0</button></div><p class="why" aria-live="polite" hidden><b></b>Второй аргумент — значение по умолчанию.</p></div>
+<script type="application/json" class="more">[["Как убрать повторы из списка?","set(список), но порядок может пропасть."],["Чем d[\"x\"] отличается от d.get(\"x\")?","Без ключа первый даст ошибку, второй None."]]</script></section>
 <section id="t6"><h2><span class="n">6</span>Функции</h2>
 <pre>def is_prime(n):
     if n &lt; 2:
@@ -92,7 +97,8 @@ print([p for p in range(20) if is_prime(p)])  # [2, 3, 5, 7, 11, 13, 17, 19]
 def fact(n):          # рекурсия
     return 1 if n &lt;= 1 else n * fact(n - 1)
 print(fact(5))        # 120</pre>
-<div class="test" data-ok="0"><p class="tq">Что нужно рекурсивной функции, чтобы остановиться?</p><div class="opts"><button type="button">Базовый случай</button><button type="button">Цикл while</button><button type="button">Слово break</button></div><p class="why" aria-live="polite" hidden><b></b>В факториале это n &lt;= 1.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Что нужно рекурсивной функции, чтобы остановиться?</p><div class="opts"><button type="button">Базовый случай</button><button type="button">Цикл while</button><button type="button">Слово break</button></div><p class="why" aria-live="polite" hidden><b></b>В факториале это n &lt;= 1.</p></div>
+<script type="application/json" class="more">[["Почему is_prime проверяет делители до корня из n?","Если есть делитель больше корня, есть и парный меньше."],["Функция печатает ответ, но не возвращает. Что получит переменная?","None: нужен return."]]</script></section>
 <section id="t7"><h2><span class="n">7</span>Файлы и обработка ошибок</h2>
 <pre>with open("data.txt", "w", encoding="utf-8") as f:
     f.write("строка 1\nстрока 2\n")
@@ -108,7 +114,8 @@ except ValueError:
 except ZeroDivisionError:
     print("На ноль делить нельзя")</pre>
 <div class="box"><b>Сложность алгоритмов (O-нотация):</b> поиск в списке — O(n); в словаре или множестве — O(1) в среднем; сортировка <code>sort()</code> — O(n log n); двоичный поиск в отсортированном — O(log n).</div>
-<div class="test" data-ok="1"><p class="tq">Введено слово вместо числа. Какую ошибку ловить после int(input())?</p><div class="opts"><button type="button">ZeroDivisionError</button><button type="button">ValueError</button><button type="button">FileNotFoundError</button></div><p class="why" aria-live="polite" hidden><b></b>Строку нельзя превратить в целое.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Введено слово вместо числа. Какую ошибку ловить после int(input())?</p><div class="opts"><button type="button">ZeroDivisionError</button><button type="button">ValueError</button><button type="button">FileNotFoundError</button></div><p class="why" aria-live="polite" hidden><b></b>Строку нельзя превратить в целое.</p></div>
+<script type="application/json" class="more">[["Файл открыли режимом \"w\", а в нём были данные. Что с ними?","Стёрты. Чтобы дописать, нужен \"a\"."],["Зачем with при работе с файлом?","Он сам закроет файл, даже при ошибке."]]</script></section>
 <section id="itog" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <section id="q" class="quiz"><h2>Проверь себя</h2><p class="hint">Ответьте сами, потом нажмите на вопрос.</p>
 <ol>

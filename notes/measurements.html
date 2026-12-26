@@ -15,7 +15,8 @@
 <ul><li><b>Характеристики:</b> диапазон, чувствительность, погрешность, быстродействие, гистерезис.</li><li><b>Сигналы:</b> 4–20 мА, 0–10 В, цифровой.</li></ul>
 <div class="ex">Диапазон 0–100 °C, ток 12 мА: (12 − 4)/16 · 100 = <b>50 °C</b>.</div>
 <ul><li><b>4 мА, а не 0:</b> обрыв видно сразу.</li></ul>
-<div class="test" data-ok="1"><p class="tq">Датчик 0–10 бар, ток 8 мА. Каково давление?</p><div class="opts"><button type="button">5 бар</button><button type="button">2,5 бар</button><button type="button">8 бар</button></div><p class="why" aria-live="polite" hidden><b></b>(8 − 4) / 16 · 10.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Датчик 0–10 бар, ток 8 мА. Каково давление?</p><div class="opts"><button type="button">5 бар</button><button type="button">2,5 бар</button><button type="button">8 бар</button></div><p class="why" aria-live="polite" hidden><b></b>(8 − 4) / 16 · 10.</p></div>
+<script type="application/json" class="more">[["Датчик 0–50 бар, ток 16 мА. Каково давление?","12 / 16 · 50 = 37,5 бар."],["Чем чувствительность отличается от погрешности?","Чувствительность: насколько меняется сигнал. Погрешность: насколько он ошибается."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Температура</h2>
 <table><tr><th>Датчик</th><th>Диапазон</th><th>Особенность</th></tr>
 <tr><td>Термопара K</td><td>до 1200 °C</td><td>холодный спай</td></tr>
@@ -24,20 +25,24 @@
 <tr><td>Пирометр</td><td>высокие</td><td>без касания, важна ε</td></tr></table>
 <p><b>Pt100:</b> R ≈ 100(1 + 0,00385t). 138,5 Ом — <b>100 °C</b>.</p>
 <ul><li><b>Трёхпроводная</b> схема убирает сопротивление проводов.</li></ul>
-<div class="test" data-ok="2"><p class="tq">Чем измерить 1000 °C в печи?</p><div class="opts"><button type="button">Pt100</button><button type="button">Термистором</button><button type="button">Термопарой K</button></div><p class="why" aria-live="polite" hidden><b></b>Платина и термистор там выйдут из строя или потеряют точность.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Чем измерить 1000 °C в печи?</p><div class="opts"><button type="button">Pt100</button><button type="button">Термистором</button><button type="button">Термопарой K</button></div><p class="why" aria-live="polite" hidden><b></b>Платина и термистор там выйдут из строя или потеряют точность.</p></div>
+<script type="application/json" class="more">[["Pt100 показал 119,25 Ом. Какая температура?","0,1925 / 0,00385 = 50 °C."],["Расплавленный металл, касаться нельзя. Чем измерить?","Пирометром."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Давление и уровень</h2>
 <ul><li><b>Давление:</b> абсолютное, избыточное, перепад. Трубка Бурдона, тензодатчик, ёмкостный.</li><li><b>Гидростатика:</b> p = ρgh.</li></ul>
 <div class="ex">Вода, 20 кПа: h = 20 000/(1000 · 9,81) ≈ <b>2,04 м</b>.</div>
 <ul><li><b>Уровень:</b> поплавок, гидростатика, ультразвук, радар (пар и пыль не мешают).</li></ul>
-<div class="test" data-ok="0"><p class="tq">Манометр показывает 3 бар избыточного. Абсолютное?</p><div class="opts"><button type="button">Около 4 бар</button><button type="button">3 бар</button><button type="button">2 бар</button></div><p class="why" aria-live="polite" hidden><b></b>Плюс атмосферное, примерно 1 бар.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Манометр показывает 3 бар избыточного. Абсолютное?</p><div class="opts"><button type="button">Около 4 бар</button><button type="button">3 бар</button><button type="button">2 бар</button></div><p class="why" aria-live="polite" hidden><b></b>Плюс атмосферное, примерно 1 бар.</p></div>
+<script type="application/json" class="more">[["Столб воды 5 м. Какое давление у дна?","Около 49 кПа."],["В баке пар и пыль. Какой уровнемер?","Радарный."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Расход и состав</h2>
 <ul><li><b>Расход:</b> диафрагма (Q ~ √Δp), электромагнитный (проводящая жидкость), ультразвук, кориолисов (масса).</li></ul>
 <div class="ex">Перепад вырос в 4 раза — расход <b>вдвое</b>.</div>
 <ul><li><b>Прямой участок:</b> 10 диаметров до и 5 после прибора — ориентир.</li><li><b>Состав:</b> pH, газоанализатор, влажность, проводимость.</li></ul>
-<div class="test" data-ok="1"><p class="tq">Чем измерить расход дистиллированной воды?</p><div class="opts"><button type="button">Электромагнитным расходомером</button><button type="button">Ультразвуковым или кориолисовым</button><button type="button">Счётчиком по pH раствора</button></div><p class="why" aria-live="polite" hidden><b></b>Электромагнитному нужна проводимость, а у чистой воды её почти нет.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Чем измерить расход дистиллированной воды?</p><div class="opts"><button type="button">Электромагнитным расходомером</button><button type="button">Ультразвуковым или кориолисовым</button><button type="button">Счётчиком по pH раствора</button></div><p class="why" aria-live="polite" hidden><b></b>Электромагнитному нужна проводимость, а у чистой воды её почти нет.</p></div>
+<script type="application/json" class="more">[["Перепад на диафрагме вырос в 9 раз. Что с расходом?","Вырос втрое."],["Расходомер поставили сразу после колена трубы. Чем плохо?","Поток неровный: нужен прямой участок."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Положение и обслуживание</h2>
 <ul><li><b>Концевик, индуктивный (металл), ёмкостный (любое), оптический, энкодер.</b></li><li><b>PNP и NPN</b> — разный выход: проверьте вход ПЛК.</li><li><b>Помехи:</b> экран заземлить с одной стороны, сигнальный кабель подальше от силового.</li><li><b>Поверка</b> по графику, паспорт, запас.</li><li><b>Прибор врёт?</b> Сравните с эталоном, проверьте питание и контакт.</li></ul>
-<div class="test" data-ok="2"><p class="tq">Чем обнаружить пластиковую бутылку?</p><div class="opts"><button type="button">Индуктивным датчиком</button><button type="button">Магнитным герконом</button><button type="button">Оптическим или ёмкостным датчиком</button></div><p class="why" aria-live="polite" hidden><b></b>Индуктивный реагирует только на металл.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Чем обнаружить пластиковую бутылку?</p><div class="opts"><button type="button">Индуктивным датчиком</button><button type="button">Магнитным герконом</button><button type="button">Оптическим или ёмкостным датчиком</button></div><p class="why" aria-live="polite" hidden><b></b>Индуктивный реагирует только на металл.</p></div>
+<script type="application/json" class="more">[["Считать металлические крышки. Какой датчик?","Индуктивный."],["Сигнал шумит рядом с силовым кабелем. Что сделать?","Отвести кабель, экран заземлить с одной стороны."]]</script></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="measurements" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
