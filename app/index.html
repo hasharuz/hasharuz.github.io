@@ -211,6 +211,12 @@ body.no-tabs .tabs{display:none}
 .opt{display:block;width:100%;min-height:46px;border:1.5px solid var(--sep);border-radius:12px;background:var(--bg);color:var(--ink);font:600 15px/1.35 var(--f);text-align:left;padding:10px 13px;margin-bottom:8px;cursor:pointer}
 .opt:disabled{cursor:default;opacity:1;color:var(--ink)}.opt.good{border-color:#2b9d50;background:color-mix(in srgb,#2b9d50 16%,var(--card))}.opt.bad{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 13%,var(--card))}
 .qd .why{margin:4px 0 0;font-size:14px}.qd .two{display:flex;gap:8px;margin-top:12px}.qd .two .ghost{margin:0;min-height:44px}
+/* the school blackboard, the same as in the notes (notes.css) */
+.qd{--bg:#2a6451;--card:#1d4f3f;--ink:#f7f4e8;--hint:#cbe0d5;--sep:#8fbba8;color:var(--ink);border:9px solid transparent;border-radius:8px;background:radial-gradient(60% 45% at 78% 22%,rgb(255 255 255/.07),transparent) padding-box,linear-gradient(var(--card),var(--card)) padding-box,repeating-linear-gradient(93deg,rgb(74 40 14/.22) 0 2px,transparent 2px 9px,rgb(74 40 14/.12) 9px 10px,transparent 10px 17px) border-box,linear-gradient(#c08d58,#9c6a3a) border-box;box-shadow:0 5px 10px -4px rgb(24 13 5/.45)}
+.qd h2{color:#f4d774}.qd .qt{font:800 18px/1.35 "Shantell Sans",var(--f);text-wrap:pretty}
+.qd .opt{border-width:1px;border-radius:6px}.qd .opt.good{background:#cdebb0;border-color:#cdebb0;color:#173404}.qd .opt.bad{background:#f9d0c8;border-color:#f9d0c8;color:#501313;text-decoration:line-through}
+.qd .opt:focus-visible,.qd .ghost:focus-visible{outline:3px solid #f4d774;outline-offset:2px}
+.qd .two .ghost{border-radius:6px}.qd .two .ghost:last-child{background:#f4d774;color:#2a2207}
 #study .rt b{white-space:normal}.bk{display:grid;place-items:center;width:44px;height:44px;margin:-6px 0 -6px -10px;border:0;background:none;color:var(--ink);cursor:pointer}.top .bk+h1{flex:1}
 /* first start: every answer lays a brick */
 .laid{list-style:none;margin:8px -16px 18px;padding:0 16px;height:92px;display:flex;align-items:center;gap:5px;background:url(../notes/wall.jpg) 50% 0/660px auto;box-shadow:inset 0 10px 12px -6px rgb(0 0 0/.6),inset 0 -10px 12px -6px rgb(0 0 0/.6)}
