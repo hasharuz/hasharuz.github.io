@@ -13,27 +13,32 @@
 <section id="t1"><h2><span class="n">1</span>Основы потока</h2>
 <ul><li><b>Напор</b> h = z + p/ρg. Вода идёт от большего напора к меньшему, даже вверх.</li><li><b>Установившийся</b> — не зависит от времени, <b>неустановившийся</b> — зависит.</li><li><b>Дарси</b> верен при медленном потоке (Re &lt; 1–10).</li></ul>
 <div class="ex">z = 100 м, давление 20 м столба: h = <b>120 м</b>.</div>
-<div class="test" data-ok="2"><p class="tq">Напор внизу 130, вверху 120 м. Куда течёт вода?</p><div class="opts"><button type="button">Вниз</button><button type="button">Стоит</button><button type="button">Вверх</button></div><p class="why" aria-live="polite" hidden><b></b>Решает напор, а не высота.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Напор внизу 130, вверху 120 м. Куда течёт вода?</p><div class="opts"><button type="button">Вниз</button><button type="button">Стоит</button><button type="button">Вверх</button></div><p class="why" aria-live="polite" hidden><b></b>Решает напор, а не высота.</p></div>
+<script type="application/json" class="more">[["z = 50 м, давление 35 м столба. Каков напор?","85 м."],["Чем установившийся поток отличается от неустановившегося?","Не меняется со временем."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Приток к скважине</h2>
 <p class="f">Напорный (Дюпюи — Тим): Q = 2πT(s₁ − s₂) / ln(r₂/r₁)</p>
 <p class="f">Безнапорный: Q = πK(H² − h²) / ln(R/r)</p>
 <div class="ex">T = 100, s₁ − s₂ = 2 м, r₂/r₁ = 7,39 (ln = 2): Q = <b>628 м³/сут</b>.</div>
 <ul><li><b>Дебит</b> слабо зависит от радиуса скважины: он под логарифмом.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Радиус скважины увеличили вдвое. Что с дебитом?</p><div class="opts"><button type="button">Вырастет немного</button><button type="button">Вырастет вдвое</button><button type="button">Вчетверо</button></div><p class="why" aria-live="polite" hidden><b></b>Из-за логарифма, обычно на 5–15%.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Радиус скважины увеличили вдвое. Что с дебитом?</p><div class="opts"><button type="button">Вырастет немного</button><button type="button">Вырастет вдвое</button><button type="button">Вчетверо</button></div><p class="why" aria-live="polite" hidden><b></b>Из-за логарифма, обычно на 5–15%.</p></div>
+<script type="application/json" class="more">[["T = 50, s₁ − s₂ = 1 м, ln = 2. Каков Q?","Около 157 м³/сут."],["Чем напорный пласт отличается в формуле от безнапорного?","В безнапорном берут разность квадратов напоров."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Опытная откачка</h2>
 <ul><li><b>Тейс:</b> s = Q/(4πT) · W(u), u = r²S/(4Tt).</li><li><b>Джейкоб:</b> при малом u график s от lg t — прямая.</li></ul>
 <p class="f">T = 0,183 · Q / C (C — наклон за лог-цикл)</p>
 <div class="ex">Q = 500 м³/сут, C = 0,5 м: T = <b>183 м²/сут</b>.</div>
 <ul><li><b>Восстановление</b> уровня — надёжная проверка.</li></ul>
-<div class="test" data-ok="1"><p class="tq">Q = 1000, C = 1. Чему равна T?</p><div class="opts"><button type="button">1000</button><button type="button">183</button><button type="button">18,3</button></div><p class="why" aria-live="polite" hidden><b></b>0,183 · 1000 / 1.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Q = 1000, C = 1. Чему равна T?</p><div class="opts"><button type="button">1000</button><button type="button">183</button><button type="button">18,3</button></div><p class="why" aria-live="polite" hidden><b></b>0,183 · 1000 / 1.</p></div>
+<script type="application/json" class="more">[["Q = 200, C = 0,366. Какова T?","100 м²/сут."],["Зачем смотреть восстановление после откачки?","Это надёжная проверка: насос уже не мешает."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Численная модель</h2>
 <ul><li><b>Разбить</b> на ячейки, в каждой баланс: приток − отток = изменение запаса.</li><li><b>Конечные разности:</b> для однородной сетки h = среднее четырёх соседей.</li></ul>
 <div class="ex">Соседи 10, 12, 11, 9: <b>10,5 м</b>.</div>
 <ul><li><b>Границы:</b> заданный напор (река), заданный расход (водоупор — ноль), смешанные.</li><li><b>MODFLOW</b> — самая известная программа.</li></ul>
-<div class="test" data-ok="2"><p class="tq">Соседние напоры 20, 22, 24, 22. Чему равен h в центре?</p><div class="opts"><button type="button">24</button><button type="button">88</button><button type="button">22</button></div><p class="why" aria-live="polite" hidden><b></b>88 / 4.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Соседние напоры 20, 22, 24, 22. Чему равен h в центре?</p><div class="opts"><button type="button">24</button><button type="button">88</button><button type="button">22</button></div><p class="why" aria-live="polite" hidden><b></b>88 / 4.</p></div>
+<script type="application/json" class="more">[["Соседи 5, 7, 6, 6. Чему равен h?","6."],["Глина по краю модели. Какой расход задать?","Нулевой."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Калибровка и прогноз</h2>
 <ul><li><b>Калибровать</b> K по замерам, <b>проверить</b> на других данных.</li><li><b>Невязка баланса</b> — меньше 1%.</li><li><b>Перенос вещества:</b> адвекция, дисперсия, сорбция (замедление R).</li><li><b>Разные K</b> могут дать одинаковые уровни: нужны и расходы.</li><li><b>Прогноз</b> — диапазон сценариев, а не одно число.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Модель совпала с замерами, на которых её настроили. Достаточно?</p><div class="opts"><button type="button">Нет, нужна проверка на других данных</button><button type="button">Да, совпадение и есть доказательство</button><button type="button">Да, если карта выглядит правдоподобно</button></div><p class="why" aria-live="polite" hidden><b></b>Подогнать можно почти любую модель.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Модель совпала с замерами, на которых её настроили. Достаточно?</p><div class="opts"><button type="button">Нет, нужна проверка на других данных</button><button type="button">Да, совпадение и есть доказательство</button><button type="button">Да, если карта выглядит правдоподобно</button></div><p class="why" aria-live="polite" hidden><b></b>Подогнать можно почти любую модель.</p></div>
+<script type="application/json" class="more">[["Уровни совпали, а расход реки нет. Готова ли модель?","Нет, нужно настроить и по расходам."],["Вещество идёт медленнее воды. Почему?","Сорбция его задерживает."]]</script></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="hydrodynamics" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>

@@ -15,17 +15,20 @@
 <p class="f">КИН = K<sub>выт</sub> · K<sub>охв</sub></p>
 <div class="ex">0,6 · 0,7 = <b>0,42</b>.</div>
 <ul><li><b>Средний КИН</b> в мире около 30–35%.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Запасы 50 млн т, добудут 20. Каков КИН?</p><div class="opts"><button type="button">0,4</button><button type="button">2,5</button><button type="button">0,2</button></div><p class="why" aria-live="polite" hidden><b></b>20 / 50.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Запасы 50 млн т, добудут 20. Каков КИН?</p><div class="opts"><button type="button">0,4</button><button type="button">2,5</button><button type="button">0,2</button></div><p class="why" aria-live="polite" hidden><b></b>20 / 50.</p></div>
+<script type="application/json" class="more">[["K_выт 0,7, K_охв 0,5. Каков КИН?","0,35."],["Запасы 80 млн т, КИН 0,3. Сколько добудут?","24 млн т."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Объекты и сетки</h2>
 <ul><li><b>Эксплуатационный объект</b> — пласты с близкими свойствами вместе.</li><li><b>Сетки:</b> квадрат, треугольник; плотность — га на скважину.</li></ul>
 <div class="ex">1000 га, 25 га/скв.: <b>40</b> скважин.</div>
 <ul><li><b>Плохой коллектор</b> — гуще. <b>Горизонтальные</b> скважины заменяют несколько.</li></ul>
-<div class="test" data-ok="1"><p class="tq">Можно ли одной скважиной добывать из пластов с k = 5 и 1000 мД?</p><div class="opts"><button type="button">Да, так нефти будет вдвое больше</button><button type="button">Нежелательно: слабый пласт почти не будет работать</button><button type="button">Нет, это запрещено физически</button></div><p class="why" aria-live="polite" hidden><b></b>Лучше разделить объекты или оборудование.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Можно ли одной скважиной добывать из пластов с k = 5 и 1000 мД?</p><div class="opts"><button type="button">Да, так нефти будет вдвое больше</button><button type="button">Нежелательно: слабый пласт почти не будет работать</button><button type="button">Нет, это запрещено физически</button></div><p class="why" aria-live="polite" hidden><b></b>Лучше разделить объекты или оборудование.</p></div>
+<script type="application/json" class="more">[["600 га, 20 га на скважину. Сколько скважин?","30."],["Коллектор плохой. Сетку гуще или реже?","Гуще."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Заводнение</h2>
 <ul><li><b>Законтурное, внутриконтурное, рядное, площадное</b> (5-, 7-, 9-точечная).</li><li><b>Подвижность</b> M = (k<sub>w</sub>/μ<sub>w</sub>)/(k<sub>o</sub>/μ<sub>o</sub>): &lt; 1 хорошо, > 1 — «пальцы» воды.</li></ul>
 <div class="ex">0,3/1 к 0,6/6: M = <b>3</b> — неблагоприятно.</div>
 <ul><li><b>Компенсация</b> = закачка / отбор, около 100%.</li></ul>
-<div class="test" data-ok="2"><p class="tq">M = 0,5. Как вытесняется нефть?</p><div class="opts"><button type="button">Пальцами</button><button type="button">Никак</button><button type="button">Ровным фронтом</button></div><p class="why" aria-live="polite" hidden><b></b>Вода менее подвижна, чем нефть.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">M = 0,5. Как вытесняется нефть?</p><div class="opts"><button type="button">Пальцами</button><button type="button">Никак</button><button type="button">Ровным фронтом</button></div><p class="why" aria-live="polite" hidden><b></b>Вода менее подвижна, чем нефть.</p></div>
+<script type="application/json" class="more">[["k_w/μ_w = 0,2, k_o/μ_o = 0,1. Хорошо ли заводнение?","Нет: M = 2, вода пойдёт пальцами."],["Отбор 500, закачка 400. Какова компенсация?","80%: давление может падать."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Стадии</h2>
 <table><tr><th>Стадия</th><th>Признак</th></tr>
 <tr><td>I</td><td>рост добычи</td></tr>
@@ -34,10 +37,12 @@
 <tr><td>IV</td><td>долгий «хвост»</td></tr></table>
 <p><b>Материальный баланс</b> — запасы по падению давления. Для газа p/z — прямая.</p>
 <ul><li><b>Темп отбора</b> — % запасов в год.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Добыча падает, обводнённость растёт. Какая стадия?</p><div class="opts"><button type="button">III</button><button type="button">I</button><button type="button">II</button></div><p class="why" aria-live="polite" hidden><b></b>После неё наступает долгая IV.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Добыча падает, обводнённость растёт. Какая стадия?</p><div class="opts"><button type="button">III</button><button type="button">I</button><button type="button">II</button></div><p class="why" aria-live="polite" hidden><b></b>После неё наступает долгая IV.</p></div>
+<script type="application/json" class="more">[["Добыча ровная и наибольшая. Какая стадия?","II, полка."],["Как оценить запасы газа по давлению?","По прямой p/z."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Управление и контроль</h2>
 <ul><li><b>Меры:</b> изоляция воды, боковые стволы, ГРП, смена режимов, уплотнение сетки.</li><li><b>Карта остаточной нефти:</b> тупики, линзы, у разломов.</li><li><b>Гидродинамическая модель:</b> воспроизвести историю, потом прогноз.</li><li><b>Проект</b> пересматривают.</li><li><b>Газ не сжигать:</b> использовать или вернуть в пласт.</li></ul>
-<div class="test" data-ok="1"><p class="tq">Где чаще остаётся невыработанная нефть?</p><div class="opts"><button type="button">В трубах</button><button type="button">В линзах и между скважинами</button><button type="button">У нагнетательной скважины</button></div><p class="why" aria-live="polite" hidden><b></b>Вода туда не дошла.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Где чаще остаётся невыработанная нефть?</p><div class="opts"><button type="button">В трубах</button><button type="button">В линзах и между скважинами</button><button type="button">У нагнетательной скважины</button></div><p class="why" aria-live="polite" hidden><b></b>Вода туда не дошла.</p></div>
+<script type="application/json" class="more">[["Модель не повторяет прошлые годы. Верить прогнозу?","Нет, сначала настроить по истории."],["Попутный газ жгут на факеле. Что лучше?","Использовать или вернуть в пласт."]]</script></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="fielddev" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>

@@ -13,27 +13,32 @@
 <section id="t1"><h2><span class="n">1</span>Категории</h2>
 <ul><li><b>Россия:</b> A, B₁, B₂, C₁, C₂ — запасы; D — ресурсы.</li><li><b>SPE-PRMS:</b> 1P (доказанные), 2P (+ вероятные), 3P (+ возможные).</li><li><b>Геологические</b> — всё в пласте, <b>извлекаемые</b> — что достанем.</li></ul>
 <div class="ex">100 млн т · КИН 0,35 = <b>35 млн т</b>.</div>
-<div class="test" data-ok="2"><p class="tq">Какая оценка самая осторожная?</p><div class="opts"><button type="button">2P</button><button type="button">3P</button><button type="button">1P</button></div><p class="why" aria-live="polite" hidden><b></b>Доказанные — с вероятностью около 90%.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Какая оценка самая осторожная?</p><div class="opts"><button type="button">2P</button><button type="button">3P</button><button type="button">1P</button></div><p class="why" aria-live="polite" hidden><b></b>Доказанные — с вероятностью около 90%.</p></div>
+<script type="application/json" class="more">[["В пласте 60 млн т, КИН 0,4. Сколько извлекут?","24 млн т."],["Чем 1P отличается от 3P?","1P только доказанные, 3P с вероятными и возможными."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Объёмный метод</h2>
 <p class="f">Q = F · h · φ · S<sub>o</sub> · ρ / B<sub>o</sub></p>
 <div class="ex">F = 10 км² = 10⁷ м², h = 10, φ = 0,2, S = 0,7, ρ = 0,85, B = 1,2: 10⁷·10·0,2·0,7 = 1,4·10⁷ м³ → <b>9,9 млн т</b>.</div>
 <ul><li><b>B<sub>o</sub>:</b> нефть сжимается, когда из неё выходит газ.</li><li><b>h</b> — эффективная нефтенасыщенная.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Почему делят на B_o?</p><div class="opts"><button type="button">На поверхности нефти меньше из-за выхода газа</button><button type="button">На поверхности нефти больше из-за нагрева</button><button type="button">Часть нефти всегда остаётся в скважине</button></div><p class="why" aria-live="polite" hidden><b></b>Объём в пласте больше, чем в резервуаре.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Почему делят на B_o?</p><div class="opts"><button type="button">На поверхности нефти меньше из-за выхода газа</button><button type="button">На поверхности нефти больше из-за нагрева</button><button type="button">Часть нефти всегда остаётся в скважине</button></div><p class="why" aria-live="polite" hidden><b></b>Объём в пласте больше, чем в резервуаре.</p></div>
+<script type="application/json" class="more">[["F = 10⁶ м², h = 5, φ = 0,2, S = 0,8. Каков объём нефти в пласте?","800 тыс. м³."],["Общая толщина 20 м, нефтенасыщенная 8. Какую брать?","8."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Газ</h2>
 <p class="f">V = F · h · φ · S<sub>g</sub> · (p·T<sub>ст</sub>) / (p<sub>ст</sub>·T·z)</p>
 <ul><li><b>p/z — накопленная добыча:</b> прямая до нуля даёт запасы.</li></ul>
 <div class="ex">p/z: 30 → 24 после 10 млрд м³: на 6 единиц 10 млрд, значит всего <b>50 млрд</b>.</div>
 <ul><li><b>Приток воды</b> искривит линию — завышение.</li></ul>
-<div class="test" data-ok="1"><p class="tq">p/z упало с 20 до 15 после 5 млрд м³. Каковы запасы?</p><div class="opts"><button type="button">5 млрд</button><button type="button">20 млрд</button><button type="button">15 млрд</button></div><p class="why" aria-live="polite" hidden><b></b>5 на 5 единиц, всего 20 единиц.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">p/z упало с 20 до 15 после 5 млрд м³. Каковы запасы?</p><div class="opts"><button type="button">5 млрд</button><button type="button">20 млрд</button><button type="button">15 млрд</button></div><p class="why" aria-live="polite" hidden><b></b>5 на 5 единиц, всего 20 единиц.</p></div>
+<script type="application/json" class="more">[["p/z упало с 40 до 30 после 20 млрд м³. Каковы запасы?","80 млрд м³."],["Линия p/z пошла вверх от прямой. Что подозревать?","Приток воды, запасы завысим."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Другие методы</h2>
 <ul><li><b>Аналогия</b> (мало данных) → <b>объёмный</b> → <b>материальный баланс</b> → <b>кривые падения</b> → модель.</li><li><b>Арпс:</b> экспонента, гипербола, гармоника.</li></ul>
 <p class="f">N<sub>p</sub> = (q₀ − q) / D</p>
 <div class="ex">100 → 20 т/сут, D = 0,001 в сут: <b>80 000 т</b>.</div>
 <ul><li><b>Два метода</b> должны быть близки.</li></ul>
-<div class="test" data-ok="2"><p class="tq">q₀ = 50, q = 10 т/сут, D = 0,0005 в сут. Сколько ещё добудут?</p><div class="opts"><button type="button">40 т</button><button type="button">20 000 т</button><button type="button">80 000 т</button></div><p class="why" aria-live="polite" hidden><b></b>40 / 0,0005.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">q₀ = 50, q = 10 т/сут, D = 0,0005 в сут. Сколько ещё добудут?</p><div class="opts"><button type="button">40 т</button><button type="button">20 000 т</button><button type="button">80 000 т</button></div><p class="why" aria-live="polite" hidden><b></b>40 / 0,0005.</p></div>
+<script type="application/json" class="more">[["q₀ = 80, q = 20, D = 0,001 в сут. Сколько добудут?","60 000 т."],["Нет ни одной своей скважины. Какой метод остаётся?","Аналогия."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Неопределённость</h2>
 <ul><li><b>Монте-Карло:</b> каждый параметр — распределение. P90 / P50 / P10.</li><li><b>Ошибки складываются:</b> проверить контакт и площадь прежде всего.</li><li><b>Экономика</b> — часть запасов: невыгодно — уже ресурсы.</li><li><b>Обновление</b> каждый год.</li><li><b>Сводная таблица:</b> значение, источник, диапазон.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Площадь ошиблись на 30%, остальное верно. Ошибка запасов?</p><div class="opts"><button type="button">30%</button><button type="button">3%</button><button type="button">0</button></div><p class="why" aria-live="polite" hidden><b></b>Формула — произведение, ошибка переходит полностью.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Площадь ошиблись на 30%, остальное верно. Ошибка запасов?</p><div class="opts"><button type="button">30%</button><button type="button">3%</button><button type="button">0</button></div><p class="why" aria-live="polite" hidden><b></b>Формула — произведение, ошибка переходит полностью.</p></div>
+<script type="application/json" class="more">[["Пористость взяли 0,22 вместо 0,20. Какая ошибка запасов?","10%."],["Цена упала, добыча невыгодна. Это ещё запасы?","Нет, уже ресурсы."]]</script></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="reserves" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
