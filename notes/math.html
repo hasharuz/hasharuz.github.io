@@ -25,7 +25,8 @@
 <div class="ex"><b>Пример.</b> lim<sub>x→2</sub> (x² − 4)/(x − 2) = lim (x − 2)(x + 2)/(x − 2) = lim (x + 2) = <b>4</b>.<br>
 lim<sub>x→∞</sub> (3x² + 1)/(2x² − x) = <b>3/2</b> (степени равны).</div>
 <p><b>Непрерывность:</b> f непрерывна в точке a, если lim<sub>x→a</sub> f(x) = f(a).</p>
-<div class="test" data-ok="1"><p class="tq">Чему равен предел (x² − 4)/(x − 2) при x → 2?</p><div class="opts"><button type="button">0</button><button type="button">4</button><button type="button">Не существует</button></div><p class="why" aria-live="polite" hidden><b></b>(x − 2)(x + 2)/(x − 2) = x + 2 → 4.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Чему равен предел (x² − 4)/(x − 2) при x → 2?</p><div class="opts"><button type="button">0</button><button type="button">4</button><button type="button">Не существует</button></div><p class="why" aria-live="polite" hidden><b></b>(x − 2)(x + 2)/(x − 2) = x + 2 → 4.</p></div>
+<script type="application/json" class="more">[["Найдите предел (5x² − 1)/(x² + 3x) при x → ∞.","5: степени равны, берём отношение старших коэффициентов."],["При подстановке получилось 6/0 или 0/0. Где неопределённость?","0/0 нужно преобразовывать. 6/0 это бесконечность, а не неопределённость."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Производная</h2>
 <p><b>Определение:</b> <span class="f">f′(x) = lim<sub>Δx→0</sub> Δy/Δx</span> — скорость изменения функции; геометрически — угловой коэффициент касательной.</p>
 <table><tr><th>Функция</th><th>Производная</th></tr>
@@ -46,7 +47,8 @@ lim<sub>x→∞</sub> (3x² + 1)/(2x² − x) = <b>3/2</b> (степени ра�
 <div class="ex"><b>Пример.</b> y = (3x² + 1)<sup>5</sup> → y′ = 5(3x² + 1)<sup>4</sup>·6x = 30x(3x² + 1)<sup>4</sup>.<br>
 y = x·ln x → y′ = ln x + 1.</div>
 <p><b>Правило Лопиталя:</b> при неопределённости 0/0 или ∞/∞ <span class="f">lim f/g = lim f′/g′</span>.</p>
-<div class="test" data-ok="2"><p class="tq">Чему равна производная x³?</p><div class="opts"><button type="button">x²</button><button type="button">3x</button><button type="button">3x²</button></div><p class="why" aria-live="polite" hidden><b></b>Степень выносим вперёд и уменьшаем на единицу.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Чему равна производная x³?</p><div class="opts"><button type="button">x²</button><button type="button">3x</button><button type="button">3x²</button></div><p class="why" aria-live="polite" hidden><b></b>Степень выносим вперёд и уменьшаем на единицу.</p></div>
+<script type="application/json" class="more">[["Найдите производную (2x + 1)³.","3(2x + 1)² · 2 = 6(2x + 1)²."],["Чему равна производная x·e<sup>x<\/sup>? Почему не просто e<sup>x<\/sup>?","e<sup>x<\/sup> + x·e<sup>x<\/sup>. Это произведение, нужны оба слагаемых: u′v + uv′."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Исследование функции</h2>
 <ol>
 <li>Область определения.</li>
@@ -56,7 +58,8 @@ y = x·ln x → y′ = ln x + 1.</div>
 <li>Асимптоты, пересечения с осями, график.</li>
 </ol>
 <div class="ex"><b>Пример.</b> f(x) = x³ − 3x. f′ = 3x² − 3 = 0 → x = ±1. На (−∞; −1) f′ &gt; 0, на (−1; 1) f′ &lt; 0, на (1; ∞) f′ &gt; 0 → максимум в x = −1 (f = 2), минимум в x = 1 (f = −2).</div>
-<div class="test" data-ok="0"><p class="tq">Производная меняет знак с плюса на минус. Что в этой точке?</p><div class="opts"><button type="button">Максимум</button><button type="button">Минимум</button><button type="button">Перегиб</button></div><p class="why" aria-live="polite" hidden><b></b>Функция росла, а потом стала убывать.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Производная меняет знак с плюса на минус. Что в этой точке?</p><div class="opts"><button type="button">Максимум</button><button type="button">Минимум</button><button type="button">Перегиб</button></div><p class="why" aria-live="polite" hidden><b></b>Функция росла, а потом стала убывать.</p></div>
+<script type="application/json" class="more">[["f(x) = x² − 6x. Где минимум и чему он равен?","f′ = 2x − 6 = 0, x = 3, f = −9."],["f′ = 0 в точке, но знак не меняется, как у x³ в нуле. Это экстремум?","Нет. Для максимума или минимума производная должна сменить знак."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Производная в экономике</h2>
 <ul>
 <li><b>Предельные издержки:</b> MC = TC′(Q). <b>Предельный доход:</b> MR = TR′(Q).</li>
@@ -64,7 +67,8 @@ y = x·ln x → y′ = ln x + 1.</div>
 <li><b>Эластичность:</b> <span class="f">E<sub>x</sub>(y) = y′ · x / y</span>.</li>
 </ul>
 <div class="ex"><b>Пример.</b> TR = 100Q − Q², TC = 20Q + Q². MR = 100 − 2Q, MC = 20 + 2Q → 100 − 2Q = 20 + 2Q → <b>Q = 20</b>, прибыль = 2000 − 400 − (400 + 400) = <b>800</b>.</div>
-<div class="test" data-ok="1"><p class="tq">TC = Q² + 10Q. Чему равны предельные издержки при Q = 5?</p><div class="opts"><button type="button">75</button><button type="button">20</button><button type="button">15</button></div><p class="why" aria-live="polite" hidden><b></b>MC = 2Q + 10.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">TC = Q² + 10Q. Чему равны предельные издержки при Q = 5?</p><div class="opts"><button type="button">75</button><button type="button">20</button><button type="button">15</button></div><p class="why" aria-live="polite" hidden><b></b>MC = 2Q + 10.</p></div>
+<script type="application/json" class="more">[["TR = 60Q − Q², TC = 10Q + 100. При каком Q прибыль наибольшая?","60 − 2Q = 10, Q = 25."],["Чем MC отличается от ATC?","MC это расход на ещё одну единицу, производная TC. ATC это средний расход, TC / Q."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Интегралы</h2>
 <p><b>Первообразная</b> F(x): F′(x) = f(x). <b>Неопределённый интеграл</b> ∫f(x)dx = F(x) + C.</p>
 <table><tr><th>Интеграл</th><th>Ответ</th></tr>
@@ -76,7 +80,8 @@ y = x·ln x → y′ = ln x + 1.</div>
 <p><b>Формула Ньютона–Лейбница:</b> <span class="f">∫<sub>a</sub><sup>b</sup> f(x)dx = F(b) − F(a)</span> — площадь под графиком.</p>
 <p>Методы: замена переменной, по частям <span class="f">∫u dv = uv − ∫v du</span>.</p>
 <div class="ex"><b>Пример.</b> ∫<sub>0</sub><sup>2</sup> 3x² dx = x³ |<sub>0</sub><sup>2</sup> = 8 − 0 = <b>8</b>.</div>
-<div class="test" data-ok="2"><p class="tq">Чему равен интеграл от 2x на отрезке от 0 до 3?</p><div class="opts"><button type="button">6</button><button type="button">3</button><button type="button">9</button></div><p class="why" aria-live="polite" hidden><b></b>Первообразная x²: 9 − 0.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Чему равен интеграл от 2x на отрезке от 0 до 3?</p><div class="opts"><button type="button">6</button><button type="button">3</button><button type="button">9</button></div><p class="why" aria-live="polite" hidden><b></b>Первообразная x²: 9 − 0.</p></div>
+<script type="application/json" class="more">[["Чему равен интеграл от (4x + 1) на отрезке от 0 до 2?","2x² + x от 0 до 2: 8 + 2 = 10."],["Чем неопределённый интеграл отличается от определённого?","Неопределённый это функции F(x) + C. Определённый это число: F(b) − F(a)."]]</script></section>
 <section id="t6"><h2><span class="n">6</span>Матрицы и определители</h2>
 <ul>
 <li><b>Сложение</b> — поэлементно, матрицы одного размера.</li>
@@ -86,14 +91,16 @@ y = x·ln x → y′ = ln x + 1.</div>
 <li><b>Обратная матрица</b> существует, только если det A ≠ 0: <span class="f">A<sup>−1</sup> = (1/det A)·A*</span> (A* — присоединённая: транспонированная матрица алгебраических дополнений). Для 2×2: поменять a и d местами, у b и c сменить знак, разделить на det.</li>
 </ul>
 <div class="ex"><b>Пример.</b> A = (2 1; 1 −1): det A = 2·(−1) − 1·1 = <b>−3</b>.</div>
-<div class="test" data-ok="0"><p class="tq">Чему равен определитель |3 1; 2 4|?</p><div class="opts"><button type="button">10</button><button type="button">14</button><button type="button">5</button></div><p class="why" aria-live="polite" hidden><b></b>3·4 − 1·2.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Чему равен определитель |3 1; 2 4|?</p><div class="opts"><button type="button">10</button><button type="button">14</button><button type="button">5</button></div><p class="why" aria-live="polite" hidden><b></b>3·4 − 1·2.</p></div>
+<script type="application/json" class="more">[["Матрица A размера 2×3, B размера 3×4. Можно ли найти A·B и B·A?","A·B можно, получится 2×4. B·A нельзя: в B 4 столбца, а в A 2 строки."],["Есть ли обратная матрица у |2 4; 1 2|?","Нет: определитель 2·2 − 4·1 = 0."]]</script></section>
 <section id="t7"><h2><span class="n">7</span>Системы линейных уравнений</h2>
 <p><b>Метод Крамера</b> (когда det ≠ 0): x = Δ<sub>x</sub>/Δ, y = Δ<sub>y</sub>/Δ, где Δ<sub>x</sub> — определитель, в котором столбец x заменён столбцом свободных членов.</p>
 <div class="ex"><b>Пример.</b> 2x + y = 5, x − y = 1.<br>
 Δ = 2·(−1) − 1·1 = −3; Δ<sub>x</sub> = 5·(−1) − 1·1 = −6; Δ<sub>y</sub> = 2·1 − 5·1 = −3.<br>
 x = −6/−3 = <b>2</b>, y = −3/−3 = <b>1</b>. Проверка: 2·2 + 1 = 5 ✓, 2 − 1 = 1 ✓.</div>
 <p><b>Метод Гаусса</b> — приводим систему к ступенчатому виду (обнуляем коэффициенты под диагональю), потом решаем снизу вверх. Работает всегда, даже если решений нет или бесконечно много.</p>
-<div class="test" data-ok="1"><p class="tq">Когда можно применять метод Крамера?</p><div class="opts"><button type="button">Всегда</button><button type="button">Когда определитель системы не равен нулю</button><button type="button">Когда все коэффициенты положительны</button></div><p class="why" aria-live="polite" hidden><b></b>На определитель приходится делить.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Когда можно применять метод Крамера?</p><div class="opts"><button type="button">Всегда</button><button type="button">Когда определитель системы не равен нулю</button><button type="button">Когда все коэффициенты положительны</button></div><p class="why" aria-live="polite" hidden><b></b>На определитель приходится делить.</p></div>
+<script type="application/json" class="more">[["x + y = 7, x − y = 3. Решите по Крамеру.","Δ = −2, Δ<sub>x<\/sub> = −10, Δ<sub>y<\/sub> = −4. x = 5, y = 2."],["Определитель системы равен 0. Каким методом решать?","Методом Гаусса: он покажет, решений нет или их бесконечно много. Крамер здесь не работает."]]</script></section>
 <section id="itog" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <section id="q" class="quiz"><h2>Проверь себя</h2><p class="hint">Ответьте сами, потом нажмите на вопрос.</p>
 <ol>

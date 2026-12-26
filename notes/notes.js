@@ -8,6 +8,65 @@
   const json = (k, d) => { try { return JSON.parse(mem.get(k)) || d; } catch { return d; } };
   const day = (shift = 0) => { const d = new Date(); d.setDate(d.getDate() + shift); return d.toLocaleDateString('sv'); };
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const API = 'https://kfu-work-api.kfu-work-api.workers.dev/';
+  const many = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c);
+
+  // ---- repeat by days. hashar-rep = { "note:question": [step, date] }: a right answer moves it to the next gap, a wrong one back to tomorrow
+  const GAP = [1, 3, 7, 21];
+  const cards = () => json('hashar-rep', {});
+  const put = r => { mem.set('hashar-rep', JSON.stringify(r)); remind(); };
+  const Rep = window.Rep = {
+    many,
+    due: () => Object.entries(cards()).filter(([, v]) => v[1] <= day()).sort((a, b) => a[1][1] < b[1][1] ? -1 : 1).map(([k, v]) => ({ f: k.split(':')[0], n: +k.split(':')[1], step: v[0] })),
+    next: () => Object.values(cards()).map(v => v[1]).filter(d => d > day()).sort()[0],
+    // answered in a note or in the exam test: a known question keeps its place, a mistake starts again
+    seen(f, n, ok) { const r = cards(), k = f + ':' + n; if (ok && r[k]) return; r[k] = [0, day(1)]; put(r); },
+    // answered in the daily repeat
+    done(f, n, ok) { const r = cards(), k = f + ':' + n, s = ok ? (r[k]?.[0] ?? 0) + 1 : 0; s < GAP.length ? r[k] = [s, day(GAP[s])] : delete r[k]; mem.set('hashar-rday', day()); put(r); },
+    drop(f, n) { const r = cards(); delete r[f + ':' + n]; put(r); },
+    // reminders: the server gets only the push address and the times; the text is put together on the phone (sw.js)
+    can: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
+    ready: () => fetch(API + 'push/key').then(r => r.ok, () => false), // is the server able to remind
+    hour: () => Rep.can() && Notification.permission === 'granted' ? +mem.get('hashar-bell') || 0 : 0,
+    async on(hour) {
+      if (await Notification.requestPermission() !== 'granted') return false;
+      await navigator.serviceWorker.register('sw.js');
+      const reg = await navigator.serviceWorker.ready, r = await fetch(API + 'push/key');
+      if (!r.ok) throw Error('key');
+      await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: await r.text() });
+      mem.set('hashar-bell', hour);
+      if (!await remind(true)) throw Error('save');
+      return true;
+    },
+    async off() {
+      mem.set('hashar-bell', '');
+      const s = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+      if (s) { await tell(s.endpoint, []).catch(() => {}); await s.unsubscribe(); }
+      mem.set('hashar-sent', '');
+    },
+  };
+  const tell = (endpoint, times) => fetch(API + 'push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint, times }), keepalive: true });
+  // at most three reminders without an answer: on the day, in 2 days, in 6 days; then silence until the student comes back
+  async function remind(force) {
+    const hour = Rep.hour();
+    if (!hour) return false;
+    try {
+      const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+      if (!sub) return false;
+      const dates = Object.values(cards()).map(v => v[1]).sort(), last = json('hashar-last', {});
+      await (await caches.open('hashar-rep')).put('state', new Response(JSON.stringify({ dates, last })));
+      const at = n => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(hour, 0, 0, 0); return +d; };
+      let from = dates.length ? Math.max(0, Math.round((new Date(dates[0] + 'T12:00') - new Date(day() + 'T12:00')) / 864e5)) : Infinity;
+      if (last.left) from = Math.min(from, 1);
+      if (from === 0 && (at(0) <= Date.now() || mem.get('hashar-rday') === day())) from = 1;
+      const times = from === Infinity ? [] : [from, from + 2, from + 6].map(at), key = sub.endpoint + times;
+      if (!force && mem.get('hashar-sent') === key) return true;
+      const r = await tell(sub.endpoint, times);
+      if (r.ok) mem.set('hashar-sent', key);
+      return r.ok;
+    } catch { return false; }
+  }
+  remind();
 
   // ---- the brick comes out of the wall: pushed in, neighbours shiver, crumbs fall, then it slides towards you
   const pull = li => {
@@ -189,7 +248,14 @@
 
     // ---- where you stopped, and days in a row
     const cont = document.querySelector('.cont'), days = document.querySelector('.days');
+    const again = cont.cloneNode(true); // what to repeat today
+    again.href = 'repeat.html';
+    cont.before(again);
     const resume = () => {
+      const due = Rep.due().length, next = Rep.next();
+      again.hidden = !due && !next;
+      again.querySelector('b').textContent = due ? 'Повторить сегодня: ' + many(due, 'вопрос', 'вопроса', 'вопросов') : 'На сегодня всё повторено';
+      again.querySelector('small').textContent = due ? 'Чтобы не забыть к экзамену' : 'Следующий повтор ' + (next === day(1) ? 'завтра' : next && new Date(next + 'T12:00').toLocaleDateString('ru', { day: 'numeric', month: 'long' }));
       const l = json('hashar-last', null), d = json('hashar-days', {});
       cont.hidden = !(l && /^[a-z0-9]+$/.test(l.f) && document.querySelector(`.k[data-f="${l.f}"]`));
       if (!cont.hidden) {
@@ -225,13 +291,14 @@
     paint();
   }
   const file = done?.dataset.f, h1 = document.querySelector('h1')?.textContent;
+  const last = { f: file, h: h1 }, stop = o => { Object.assign(last, o); mem.set('hashar-last', JSON.stringify(last)); };
   if (file) {
     const d = json('hashar-days', {});
     if (d.d !== day()) mem.set('hashar-days', JSON.stringify({ d: day(), n: d.d === day(-1) ? d.n + 1 : 1 }));
-    mem.set('hashar-last', JSON.stringify({ f: file, h: h1 }));
+    stop({});
   }
 
-  const AUDIO = 'https://kfu-work-api.kfu-work-api.workers.dev/audio/';
+  const AUDIO = API + 'audio/';
 // ---- listen to the note: voices, topics, speed. index.json = { note: { natasha: [topic starts…, length], dmitri: […] } }, only what is recorded
   const player = marks => {
     const secs = $('main section').filter(s => /^t\d+$/.test(s.id)), names = secs.map(s => s.querySelector('h2').lastChild.textContent.replace(/\u00ad/g, ''));
@@ -330,10 +397,47 @@
   const tests = $('.test'), sum = document.querySelector('.sum'), again = document.querySelector('.again');
   if (tests.length) {
     const all = () => json('hashar-test', {});
+    // first recall the answer yourself, then see the options
+    const hide = t => {
+      const o = t.querySelector('.opts'), b = document.createElement('button');
+      t.querySelector('.recall')?.remove();
+      b.type = 'button'; b.className = 'recall'; b.textContent = 'Есть ответ? Показать варианты';
+      b.addEventListener('click', () => { b.remove(); o.hidden = false; o.querySelector('button').focus({ preventScroll: true }); });
+      o.hidden = true; o.before(b);
+    };
+    // mistakes come back at the end of the note until they are answered right
+    const fix = document.createElement('div'), missed = [];
+    fix.className = 'fix';
+    sum.after(fix);
+    const retry = () => {
+      fix.replaceChildren();
+      if (!missed.length) return;
+      const t = missed[0], c = t.cloneNode(true), why = c.querySelector('.why'), o = c.querySelector('.opts'), h = document.createElement('p');
+      h.className = 'fixh'; h.textContent = 'Вернёмся к ошибкам: ' + many(missed.length, 'вопрос', 'вопроса', 'вопросов');
+      why.hidden = true; o.hidden = false;
+      const list = $('button', o).map((b, i) => { b.disabled = false; b.className = ''; b.dataset.i = i; return b; });
+      list.sort(() => Math.random() - .5).forEach(b => o.append(b));
+      list.forEach(b => b.addEventListener('click', () => {
+        const ok = b.dataset.i === t.dataset.ok, go = document.createElement('button');
+        list.forEach(x => { x.disabled = true; x.classList.toggle('good', x.dataset.i === t.dataset.ok); });
+        if (!ok) b.classList.add('bad');
+        why.firstElementChild.textContent = ok ? 'Верно. ' : 'Неверно. '; why.hidden = false;
+        missed.shift(); if (!ok) missed.push(t);
+        go.type = 'button'; go.className = 'recall'; go.textContent = missed.length ? 'Дальше' : 'Готово';
+        go.addEventListener('click', () => { retry(); (fix.querySelector('.opts button') || again).focus({ preventScroll: true }); });
+        c.append(go);
+      }));
+      fix.append(h, c);
+    };
+    const soon = document.createElement('p');
+    soon.innerHTML = 'Завтра спросим эти темы ещё раз, чтобы вы их не забыли. <a href="repeat.html">Повтор и напоминания</a>';
+    fix.after(soon);
     const total = () => {
       const r = Object.values(all()[file] || {}), ok = r.filter(Boolean).length;
       sum.textContent = r.length < tests.length ? `Отвечено ${r.length} из ${tests.length}, верно ${ok}` : `Верно ${ok} из ${tests.length}. ` + (ok === tests.length ? 'Тема ваша!' : ok * 3 >= tests.length * 2 ? 'Хорошо. Перечитайте темы с ошибками.' : 'Прочитайте конспект ещё раз и повторите.');
       again.hidden = !r.length;
+      soon.hidden = r.length < tests.length;
+      stop({ left: r.length ? tests.length - r.length : 0 });
     };
     const paint = (t, pick) => {
       const why = t.querySelector('.why'), ok = +t.dataset.ok;
@@ -351,9 +455,12 @@
       mem.set('hashar-test', JSON.stringify(a));
       paint(t, i);
       total();
+      Rep.seen(file, n, i === +t.dataset.ok);
+      if (i !== +t.dataset.ok) { missed.push(t); if (missed.length === 1 || !fix.querySelector('.good')) retry(); }
       navigator.vibrate?.(i === +t.dataset.ok ? 12 : [20, 40, 20]);
     })));
-    again.addEventListener('click', () => { const a = all(); delete a[file]; mem.set('hashar-test', JSON.stringify(a)); tests.forEach(t => paint(t, null)); total(); tests[0].scrollIntoView({ block: 'center' }); });
+    again.addEventListener('click', () => { const a = all(); delete a[file]; mem.set('hashar-test', JSON.stringify(a)); tests.forEach(t => { paint(t, null); hide(t); }); missed.length = 0; retry(); total(); tests[0].scrollIntoView({ block: 'center' }); });
+    tests.forEach(hide);
     total();
   }
   const links = $('.toc a'), strip = document.querySelector('.toc div');
@@ -365,7 +472,7 @@
       on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
       if (on) {
         strip.scrollTo({ left: a.offsetLeft - 16 });
-        if (file) mem.set('hashar-last', JSON.stringify({ f: file, h: h1, id: e.target.id, t: a.textContent }));
+        if (file) stop({ id: e.target.id, t: a.textContent });
       }
     });
   }), { rootMargin: '-25% 0px -65% 0px' });

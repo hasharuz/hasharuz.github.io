@@ -1,0 +1,162 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Повтор по дням · Hashar</title><meta name="description" content="Вопросы по пройденным темам через 1, 3, 7 и 21 день, чтобы помнить их к экзамену">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Повтор по дням · Hashar"><meta property="og:description" content="Вопросы по пройденным темам через 1, 3, 7 и 21 день"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../app/icon-192.png">
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10"></script>
+<style>
+.from{color:var(--hint);font-size:14px;margin:0}
+.from a{color:inherit}
+#run h2{display:block;outline:none;margin:6px 0 14px}
+#run .why{margin:14px 0 0}
+#run .ans{margin:0}
+.set{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+.set label{font-weight:700}
+.set select{height:46px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:inherit}
+.set input{width:22px;height:22px;margin:0 8px 0 0;vertical-align:-5px;accent-color:var(--link)}
+.set label:has(input){min-height:44px;display:flex;align-items:center;font-weight:500}
+select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+details p{margin:0 0 10px!important}
+</style></head><body class="note-page gen">
+<header class="top"><div class="in"><a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
+<h1>Повтор по дням</h1>
+<p class="who">пройденные темы возвращаются через 1, 3, 7 и 21 день</p></div><div class="course" aria-hidden="true"></div></header>
+<main>
+<section id="home"><p class="sum" role="status"></p><p class="tip"></p>
+<div class="acts"><button type="button" class="go" hidden>Начать</button></div></section>
+<section id="run" hidden><p class="from"></p><h2 tabindex="-1"></h2><div class="body"></div><p class="why" aria-live="polite" hidden></p>
+<div class="acts"><button type="button" class="next" hidden>Дальше</button></div></section>
+<section id="bell"><h2>Напоминания</h2>
+<p class="state" role="status"></p>
+<div class="set" id="set"><label for="hour">Во сколько</label><select id="hour"><option value="8">8:00</option><option value="13">13:00</option><option value="17">17:00</option><option value="19" selected>19:00</option><option value="21">21:00</option></select>
+<div class="acts" style="margin:0"><button type="button" class="on">Включить</button><button type="button" class="off" hidden>Выключить</button></div></div>
+<div class="set"><label><input type="checkbox" id="snd">Школьный звонок в начале повтора</label><div class="acts" style="margin:0"><button type="button" class="play" style="background:var(--card);color:var(--fg);border-color:var(--edge)">Послушать</button></div></div>
+<details><summary><span>Как поставить этот звонок на уведомления</span></summary>
+<p><b>Android.</b> Сайту нельзя самому выбрать звук уведомления, это делает владелец телефона, один раз. <a href="chime.mp3" download="hashar-zvonok.mp3">Скачайте звонок</a>, включите напоминания, потом откройте: Настройки → Приложения → Chrome → Уведомления → hasharuz.github.io → Звук и выберите скачанный файл. Названия пунктов на разных телефонах немного отличаются.</p>
+<p><b>iPhone.</b> Звук уведомлений от сайтов поменять нельзя, будет обычный. Звонок прозвучит, когда вы начнёте повтор.</p></details></section>
+<footer><p>Вопросы составлены Hashar с помощью ИИ, преподаватели их не проверяли: сверяйтесь с лекциями. Что вы прошли, хранится только в этом браузере. Для напоминаний сервер получает адрес доставки уведомления и время, без имени и ваших ответов.</p>
+<p><a href="../privacy.html">Политика конфиденциальности</a></p></footer>
+</main>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), SET = 10, Rep = window.Rep;
+  const mem = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const btn = (html, f, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = html; b.className = cls; b.addEventListener('click', f); return b; };
+  const go = $('.go'), next = $('.next'), why = $('#run .why'), body = $('#run .body');
+
+  // ---- the bell
+  const bell = new Audio('chime.mp3'); bell.preload = 'none'; bell.volume = .7;
+  const ring = () => { bell.currentTime = 0; return bell.play().catch(() => {}); };
+  const snd = $('#snd'); snd.checked = mem.get('hashar-chime') !== '0';
+  snd.addEventListener('change', () => mem.set('hashar-chime', snd.checked ? '1' : '0'));
+  const playb = $('.play');
+  playb.addEventListener('click', () => { bell.paused ? ring() : bell.pause(); });
+  bell.addEventListener('play', () => { playb.textContent = 'Остановить'; });
+  ['pause', 'ended'].forEach(e => bell.addEventListener(e, () => { playb.textContent = 'Послушать'; }));
+  let rung = false; // opened from a reminder: most browsers allow sound only after a tap, then it rings on "Начать"
+  if (location.search === '?bell' && snd.checked) { bell.addEventListener('playing', () => { rung = true; }, { once: true }); ring(); }
+
+  // ---- reminders
+  const st = $('.state'), on = $('.on'), off = $('.off'), hour = $('#hour');
+  const paint = () => {
+    const h = Rep.hour(), ios = /iPhone|iPad/.test(navigator.userAgent), can = Rep.can();
+    $('#set').hidden = !can;
+    if (h) hour.value = h;
+    on.hidden = !!h; off.hidden = !h;
+    st.textContent = !can ? (ios ? 'На iPhone напоминания работают с экрана «Домой»: откройте сайт в Safari, нажмите «Поделиться», потом «На экран „Домой“» и включите их оттуда.' : 'Этот браузер не умеет напоминать. Откройте сайт в Chrome.')
+      : h ? `Включены на ${h}:00. Придёт, когда пора повторить темы или вы не закончили конспект. Не больше одного в день.`
+      : Notification.permission === 'denied' ? 'Уведомления для этого сайта запрещены. Разрешите их в настройках браузера и нажмите «Включить».'
+      : 'Телефон напомнит, когда пора повторить темы или вы не закончили конспект. Не больше одного раза в день.';
+  };
+  const enable = async () => {
+    on.disabled = hour.disabled = true; st.textContent = 'Включаем…';
+    let ok = true;
+    try { await Rep.on(+hour.value); } catch { ok = false; await Rep.off().catch(() => {}); }
+    on.disabled = hour.disabled = false; paint();
+    if (!ok) st.textContent = 'Не получилось включить. Проверьте интернет и попробуйте ещё раз.';
+  };
+  on.addEventListener('click', enable);
+  hour.addEventListener('change', () => { if (Rep.hour()) enable(); });
+  off.addEventListener('click', async () => { await Rep.off().catch(() => {}); paint(); on.focus(); });
+  paint();
+  if (Rep.can() && !Rep.hour()) {
+    $('#set').hidden = true;
+    Rep.ready().then(ok => { if (ok) paint(); else st.textContent = 'Напоминания скоро появятся. Пока заходите сюда сами: повтор уже работает.'; });
+  }
+
+  // ---- today's questions
+  let list = [], at = 0, first = 0, right = 0;
+  const home = done => {
+    const n = Rep.due().length, d = Rep.next();
+    $('#home').hidden = $('#bell').hidden = false; $('#run').hidden = true;
+    go.hidden = !n; go.disabled = false; go.textContent = done ? 'Ещё ' + Math.min(n, SET) : 'Начать';
+    const date = d && new Date(d + 'T12:00').toLocaleDateString('ru', { day: 'numeric', month: 'long' });
+    $('#home .sum').textContent = done ? `С первого раза верно ${right} из ${first}.` : n ? 'Сегодня: ' + Rep.many(n, 'вопрос', 'вопроса', 'вопросов') : d ? 'На сегодня всё повторено' : 'Повторять пока нечего';
+    $('.tip').innerHTML = n ? (done ? 'Осталось на сегодня: ' + n + '.' : n > SET ? `Начнём с ${SET}, это 2–3 минуты.` : 'Сначала вспомните ответ сами, потом проверьте себя.')
+      : d ? `Следующий повтор: ${date}.` : 'Откройте любой <a href="./">конспект</a> и ответьте на вопросы после тем. Завтра они появятся здесь.';
+  };
+  const page = async f => { const r = await fetch(f + '.html'); if (!r.ok) throw r.status; return new DOMParser().parseFromString(await r.text(), 'text/html'); };
+  const load = async due => {
+    const files = [...new Set(due.map(d => d.f))], docs = {};
+    await Promise.all(files.map(f => page(f).then(d => { docs[f] = d; }, e => { if (e === 404) due.forEach(d => d.f === f && Rep.drop(f, d.n)); }))); // 404: the note is gone for good
+    return due.flatMap(d => {
+      const doc = docs[d.f]; if (!doc) return [];
+      const t = doc.querySelectorAll('.test')[d.n]; if (!t) { Rep.drop(d.f, d.n); return []; } // the note has changed
+      const s = t.closest('section'), h = s.querySelector('h2').cloneNode(true), w = t.querySelector('.why').cloneNode(true);
+      h.querySelector('.n')?.remove(); w.querySelector('b')?.remove();
+      let more = []; try { more = JSON.parse(s.querySelector('.more').textContent); } catch {}
+      const c = more[(d.step - 1) % more.length]; // first repeat: the same question; later ones: the same topic from another side
+      return [{ ...d, id: s.id, name: doc.querySelector('h1').textContent, topic: h.textContent, q: d.step && c ? c[0] : t.querySelector('.tq').innerHTML, open: d.step && c ? c[1] : null,
+        a: [...t.querySelectorAll('.opts button')].map(b => b.innerHTML), ok: +t.dataset.ok, why: w.innerHTML }];
+    });
+  };
+  go.addEventListener('click', async () => {
+    if (snd.checked && !rung) ring();
+    rung = false;
+    go.disabled = true; $('.tip').textContent = 'Собираем вопросы…';
+    list = mix(await load(Rep.due().slice(0, SET)));
+    if (!list.length) { home(); if (Rep.due().length) $('.tip').textContent = 'Вопросы не загрузились. Проверьте интернет и нажмите «Начать» ещё раз.'; return; }
+    at = right = 0; first = list.length;
+    $('#home').hidden = $('#bell').hidden = true; $('#run').hidden = false;
+    ask();
+  });
+  const ask = () => {
+    const q = list[at], from = $('#run .from'), a = document.createElement('a');
+    a.href = `${q.f}.html#${q.id}`; a.textContent = `${q.name}: ${q.topic}`;
+    from.replaceChildren(q.again ? 'Ещё раз · ' : `${at + 1} из ${first} · `, a);
+    $('#run h2').innerHTML = q.q; // our own markup from the notes
+    why.hidden = next.hidden = true;
+    const show = btn(q.open ? 'Есть ответ? Проверить' : 'Есть ответ? Показать варианты', () => q.open ? self(q) : options(q), 'recall');
+    body.replaceChildren(show);
+    scrollTo(0, 0);
+    $('#run h2').focus({ preventScroll: true });
+  };
+  const options = q => {
+    const o = document.createElement('div'); o.className = 'opts';
+    o.append(...mix(q.a.map((t, i) => [t, i])).map(([t, i]) => { const b = btn(t, () => {
+      [...o.children].forEach(x => { x.disabled = true; x.classList.toggle('good', +x.dataset.i === q.ok); x.classList.toggle('bad', i !== q.ok && +x.dataset.i === i); });
+      why.innerHTML = `<b>${i === q.ok ? 'Верно. ' : 'Неверно. '}</b>${q.why}`; why.hidden = false;
+      mark(q, i === q.ok);
+    }); b.dataset.i = i; return b; }));
+    body.replaceChildren(o); o.firstChild.focus({ preventScroll: true });
+  };
+  const self = q => {
+    const p = document.createElement('p'), o = document.createElement('div');
+    p.className = 'ans'; p.innerHTML = q.open; o.className = 'acts';
+    o.append(btn('Помню', () => { o.remove(); mark(q, true); step(); }), btn('Не помню', () => { o.remove(); mark(q, false); step(); }));
+    body.replaceChildren(p, o); o.firstChild.focus({ preventScroll: true });
+  };
+  // the first answer decides when the question returns; a mistake also comes back in this round
+  const mark = (q, ok) => {
+    if (!q.again) { Rep.done(q.f, q.n, ok); if (ok) right++; }
+    if (!ok) list.push({ ...q, again: true });
+    next.textContent = at + 1 < list.length ? 'Дальше' : 'Готово';
+    next.hidden = false; next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' });
+  };
+  const step = () => { if (++at < list.length) return ask(); home(true); scrollTo(0, 0); };
+  next.addEventListener('click', step);
+  home();
+})();
+</script></body></html>
