@@ -9,6 +9,7 @@
   const day = (shift = 0) => { const d = new Date(); d.setDate(d.getDate() + shift); return d.toLocaleDateString('sv'); };
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
   const API = 'https://kfu-work-api.kfu-work-api.workers.dev/';
+  const App = window.HasharApp; // inside the Android app (android/): the phone rings by itself, the server is not needed
   const many = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c);
 
   // ---- days in a row: opening a note or answering in the daily repeat counts
@@ -36,10 +37,17 @@
       laid.forEach((v, i) => { const b = el.children[i]; b.className = [v && 'laid', i === at && !v && 'at', v && !first && (!b.classList.contains('laid') || b.classList.contains('drop')) && 'drop'].filter(Boolean).join(' '); });
     },
     // reminders: the server gets only the push address and the times; the text is put together on the phone (sw.js)
-    can: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
-    ready: () => fetch(API + 'push/key').then(r => r.ok, () => false), // is the server able to remind
-    hour: () => Rep.can() && Notification.permission === 'granted' ? +mem.get('hashar-bell') || 0 : 0,
+    app: !!App,
+    allowed: () => App ? App.permission() : Notification.permission,
+    can: () => !!App || 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
+    ready: async () => !!App || fetch(API + 'push/key').then(r => r.ok, () => false), // is the server able to remind
+    hour: () => Rep.can() && Rep.allowed() === 'granted' ? +mem.get('hashar-bell') || 0 : 0,
     async on(hour) {
+      if (App) {
+        const ok = await new Promise(done => { window.HasharAsked = done; App.ask(); });
+        if (ok) { mem.set('hashar-bell', hour); if (!await remind(true)) throw Error('save'); }
+        return ok;
+      }
       if (await Notification.requestPermission() !== 'granted') return false;
       await navigator.serviceWorker.register('sw.js');
       const reg = await navigator.serviceWorker.ready, r = await fetch(API + 'push/key');
@@ -51,6 +59,7 @@
     },
     async off() {
       mem.set('hashar-bell', '');
+      if (App) return void App.remind('{"times":[]}');
       const s = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
       if (s) { await tell(s.endpoint, []).catch(() => {}); await s.unsubscribe(); }
       mem.set('hashar-sent', '');
@@ -62,15 +71,17 @@
     const hour = Rep.hour();
     if (!hour) return false;
     try {
-      const sub = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
-      if (!sub) return false;
+      const sub = !App && await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
+      if (!App && !sub) return false;
       const dates = Object.values(cards()).map(v => v[1]).sort(), last = json('hashar-last', {});
-      await (await caches.open('hashar-rep')).put('state', new Response(JSON.stringify({ dates, last })));
+      if (!App) await (await caches.open('hashar-rep')).put('state', new Response(JSON.stringify({ dates, last })));
       const at = n => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(hour, 0, 0, 0); return +d; };
       let from = dates.length ? Math.max(0, Math.round((new Date(dates[0] + 'T12:00') - new Date(day() + 'T12:00')) / 864e5)) : Infinity;
       if (last.left) from = Math.min(from, 1);
       if (from === 0 && (at(0) <= Date.now() || mem.get('hashar-rday') === day())) from = 1;
-      const times = from === Infinity ? [] : [from, from + 2, from + 6].map(at), key = sub.endpoint + times;
+      const times = from === Infinity ? [] : [from, from + 2, from + 6].map(at);
+      if (App) return App.remind(JSON.stringify({ times, dates, last }));
+      const key = sub.endpoint + times;
       if (!force && mem.get('hashar-sent') === key) return true;
       const r = await tell(sub.endpoint, times);
       if (r.ok) mem.set('hashar-sent', key);
