@@ -13,7 +13,8 @@
 <section id="t1"><h2><span class="n">1</span>Понятие</h2>
 <p><b>Логика</b> — наука о правильном мышлении.</p>
 <ul><li><b>Понятие:</b> содержание (признаки) и объём (предметы). Больше признаков — меньше объём.</li><li><b>Отношения:</b> тождество, подчинение, пересечение, противоположность.</li><li><b>Определение:</b> род + отличие, без круга и отрицания.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Как относятся «студент» и «спортсмен»?</p><div class="opts"><button type="button">Пересекаются</button><button type="button">Тождественны</button><button type="button">Подчинены</button></div><p class="why" aria-live="polite" hidden><b></b>Некоторые студенты — спортсмены.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Как относятся «студент» и «спортсмен»?</p><div class="opts"><button type="button">Пересекаются</button><button type="button">Тождественны</button><button type="button">Подчинены</button></div><p class="why" aria-live="polite" hidden><b></b>Некоторые студенты — спортсмены.</p></div>
+<script type="application/json" class="more">[["«Студент» и «студент КФУ». Где больше признаков, а где объём?","Признаков больше у второго, объём больше у первого."],["«Рыба это не птица». Чем плохо определение?","Оно через отрицание."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Суждение</h2>
 <ul><li><b>A</b> все есть, <b>E</b> ни один, <b>I</b> некоторые, <b>O</b> некоторые не.</li><li><b>Отрицание «все»</b> — «некоторые не», а не «ни один».</li></ul>
 <table><tr><th>A</th><th>B</th><th>A→B</th></tr>
@@ -21,14 +22,17 @@
 <tr><td>1</td><td>0</td><td>0</td></tr>
 <tr><td>0</td><td>1</td><td>1</td></tr>
 <tr><td>0</td><td>0</td><td>1</td></tr></table>
-<div class="test" data-ok="1"><p class="tq">Отрицание «Все сдали экзамен»?</p><div class="opts"><button type="button">Никто не сдал</button><button type="button">Некоторые не сдали</button><button type="button">Все не сдавали экзамен</button></div><p class="why" aria-live="polite" hidden><b></b>Достаточно одного исключения.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">Отрицание «Все сдали экзамен»?</p><div class="opts"><button type="button">Никто не сдал</button><button type="button">Некоторые не сдали</button><button type="button">Все не сдавали экзамен</button></div><p class="why" aria-live="polite" hidden><b></b>Достаточно одного исключения.</p></div>
+<script type="application/json" class="more">[["Отрицание «Некоторые опоздали»?","Никто не опоздал."],["Когда ложно «Если сдам, угощу»?","Когда сдал и не угостил."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Умозаключение</h2>
 <ul><li><b>Дедукция</b> — от общего, <b>индукция</b> — от частного (вероятно), <b>аналогия</b>.</li><li><b>Верно:</b> A→B, A ⇒ B (модус поненс); A→B, не B ⇒ не A (толленс).</li><li><b>Ошибка:</b> A→B, B ⇒ A.</li></ul>
 <div class="ex">Если дождь, то мокро. Мокро. Значит дождь? <b>Нет</b> — полили.</div>
-<div class="test" data-ok="2"><p class="tq">Если он болен, его нет. Его нет. Значит болен?</p><div class="opts"><button type="button">Да</button><button type="button">Да, всегда</button><button type="button">Не обязательно</button></div><p class="why" aria-live="polite" hidden><b></b>Утверждение следствия — ошибка.</p></div></section>
+<div class="test" data-ok="2"><p class="tq">Если он болен, его нет. Его нет. Значит болен?</p><div class="opts"><button type="button">Да</button><button type="button">Да, всегда</button><button type="button">Не обязательно</button></div><p class="why" aria-live="polite" hidden><b></b>Утверждение следствия — ошибка.</p></div>
+<script type="application/json" class="more">[["Если есть ток, лампа горит. Лампа не горит. Вывод (лампа исправна)?","Тока нет: толленс."],["Три маршрутки опоздали, значит, все опаздывают. Какой это вывод?","Индукция, только вероятный."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Законы</h2>
 <ul><li><b>Тождество:</b> слово в одном смысле. <b>Непротиворечие:</b> не A и не-A сразу. <b>Исключённое третье:</b> A или не-A. <b>Достаточное основание:</b> докажи.</li><li><b>Силлогизм:</b> Все люди смертны. Сократ — человек. Сократ смертен.</li><li><b>Верная форма</b> и <b>истинные посылки</b> — нужны обе.</li></ul>
-<div class="test" data-ok="0"><p class="tq">Все птицы летают. Пингвин — птица. Пингвин летает. В чём ошибка?</p><div class="opts"><button type="button">Ложная посылка</button><button type="button">Неверная форма</button><button type="button">Ошибки нет</button></div><p class="why" aria-live="polite" hidden><b></b>Форма правильна, но не все птицы летают.</p></div></section>
+<div class="test" data-ok="0"><p class="tq">Все птицы летают. Пингвин — птица. Пингвин летает. В чём ошибка?</p><div class="opts"><button type="button">Ложная посылка</button><button type="button">Неверная форма</button><button type="button">Ошибки нет</button></div><p class="why" aria-live="polite" hidden><b></b>Форма правильна, но не все птицы летают.</p></div>
+<script type="application/json" class="more">[["Все рыбы плавают. Мой друг плавает. Он рыба?","Нет, неверная форма."],["«Он дома и не дома в один момент». Какой закон нарушен?","Непротиворечия."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Спор и уловки</h2>
 <table><tr><th>Ошибка</th><th>Пример</th></tr>
 <tr><td>К личности</td><td>«Ты сам двоечник»</td></tr>
@@ -38,7 +42,8 @@
 <tr><td>К авторитету</td><td>«актёр сказал»</td></tr>
 <tr><td>Скользкая дорожка</td><td>«сегодня чай, завтра…»</td></tr></table>
 <p><b>Хороший спор:</b> тезис ясен, один и не меняется.</p>
-<div class="test" data-ok="1"><p class="tq">«Ты против парковки? Значит, ненавидишь машины!»</p><div class="opts"><button type="button">Правильная дедукция</button><button type="button">Соломенное чучело</button><button type="button">Аргумент к авторитету</button></div><p class="why" aria-live="polite" hidden><b></b>Позицию заменили удобной карикатурой.</p></div></section>
+<div class="test" data-ok="1"><p class="tq">«Ты против парковки? Значит, ненавидишь машины!»</p><div class="opts"><button type="button">Правильная дедукция</button><button type="button">Соломенное чучело</button><button type="button">Аргумент к авторитету</button></div><p class="why" aria-live="polite" hidden><b></b>Позицию заменили удобной карикатурой.</p></div>
+<script type="application/json" class="more">[["«Не слушай его, он второгодник». Какая уловка?","К личности."],["«Или сдаёшь деньги, или тебе плевать на группу». Что это?","Ложный выбор."]]</script></section>
 <section id="q" class="quiz"><h2>Итог теста</h2><p class="sum" aria-live="polite">Ответьте на вопросы после тем.</p><div class="acts"><button type="button" class="again" hidden>Пройти заново</button></div></section>
 <div class="acts"><button type="button" class="done" data-f="logic" aria-pressed="false">Отметить прочитанным</button><button type="button" class="print">Распечатать</button></div>
 <footer><p>Конспект и тест составлены Hashar с помощью ИИ, преподаватели их не проверяли. Программа вашего курса может отличаться: сверяйтесь с лекциями.</p>
