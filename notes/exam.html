@@ -2,7 +2,7 @@
 <title>Экзамен завтра — тест по предмету или курсу · Hashar</title><meta name="description" content="До 20 вопросов по предмету или всему курсу КФУ Джизак и список тем, которые стоит перечитать">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Экзамен завтра · Hashar"><meta property="og:description" content="До 20 вопросов по предмету или всему курсу и список тем, которые стоит перечитать"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Shantell+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10"></script>
 <style>
 form label{display:block;margin:14px 0 6px;font-weight:700}
@@ -27,7 +27,7 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 <label for="f">Предмет</label><select id="f"></select>
 <div class="acts"><button type="submit" disabled>Начать</button></div></form>
 <p id="msg" role="status">Загружаем предметы…</p></section>
-<section id="run" hidden><p class="from"></p><h2 tabindex="-1"></h2><div class="opts"></div><p class="why" aria-live="polite" hidden></p>
+<section id="run" class="board" hidden><div class="row"></div><p class="from"></p><h2 tabindex="-1"></h2><div class="opts"></div><p class="why" aria-live="polite" hidden></p>
 <div class="acts"><button type="button" class="next" hidden>Дальше</button></div></section>
 <section id="end" hidden><h2 tabindex="-1">Результат</h2><p class="sum"></p><div class="plan"><p>Перечитайте эти темы. Ссылка открывает нужное место конспекта.</p><ul class="redo"></ul></div>
 <div class="acts"><button type="button" class="wrong">Повторить ошибки</button><button type="button" class="fresh">Новый набор</button><button type="button" class="other">Другой предмет</button></div>
@@ -46,7 +46,7 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
   const clean = e => e.textContent.replace(/\u00ad/g, '').trim();
   const only = id => ['setup', 'run', 'end'].forEach(x => { $('#' + x).hidden = x !== id; });
   const P = $('#p'), Y = $('#y'), F = $('#f'), go = $('form button'), msg = $('#msg');
-  let walls, pool = [], set20 = [], at = 0, miss = [], right = 0;
+  let walls, pool = [], set20 = [], laid = [], at = 0, miss = [], right = 0;
 
   // ---- choice: programmes, courses and subjects are read from the wall itself
   const year = () => walls[P.value].querySelector(`.yr[data-y="${Y.value}"]`);
@@ -88,9 +88,10 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
     for (let i = 0; out.length < MAX && rows.some(r => r[i]); i++) for (const r of rows) if (r[i] && out.length < MAX) out.push(r[i]);
     return mix(out);
   };
-  const start = qs => { set20 = qs; at = right = 0; miss = []; only('run'); ask(); };
+  const start = qs => { set20 = qs; laid = qs.map(() => false); at = right = 0; miss = []; only('run'); ask(); };
   const ask = () => {
     const q = set20[at];
+    Rep.row($('#run .row'), laid, at);
     $('#run .from').textContent = `Вопрос ${at + 1} из ${set20.length} · ${q.name}`;
     $('#run h2').innerHTML = q.q; // our own markup from the notes
     $('#run .why').hidden = $('.next').hidden = true;
@@ -109,8 +110,9 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
     set('hashar-test', JSON.stringify(all));
     window.Rep?.seen(q.f, q.n, ok);
     ok ? right++ : miss.push(q);
+    laid[at] = ok; Rep.row($('#run .row'), laid, at);
     document.querySelectorAll('#run .opts button').forEach(b => { b.disabled = true; b.classList.toggle('good', +b.dataset.i === q.ok); b.classList.toggle('bad', !ok && +b.dataset.i === i); });
-    why.innerHTML = `<b>${ok ? 'Верно. ' : 'Неверно. '}</b>${q.why}`;
+    why.innerHTML = `<b>${ok ? 'Верно. ' : 'Пока нет. '}</b>${q.why}`;
     why.hidden = $('.next').hidden = false;
     $('.next').textContent = at + 1 < set20.length ? 'Дальше' : 'Результат';
     $('.next').focus({ preventScroll: true });

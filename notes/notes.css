@@ -58,7 +58,7 @@ footer p{margin:0 0 8px}
 .k.guest span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 /* read: a chalk tick in the corner */
 .k.read::after{content:"";position:absolute;right:7%;top:14%;width:clamp(15px,4.4cqw,20px);aspect-ratio:1;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat;filter:url(#paint)}
-.wall{--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13.5c2 1.200 4 3.500 5.300 6C11 13 15.500 7 21.500 3.500' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root{--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13.5c2 1.200 4 3.500 5.300 6C11 13 15.500 7 21.500 3.500' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 /* a brick on its way out of the wall: the hole stays behind it. The texture carries baked mortar at its edge, so the moving brick is trimmed */
 .bond li{position:relative}
 .bond li.out{z-index:5}
@@ -134,18 +134,35 @@ th{font-size:13px;color:var(--hint);font-weight:700;border-bottom:2px solid var(
 pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:11px 14px;overflow-x:auto;font:14px/1.5 Consolas,Menlo,monospace}
 code{font-family:Consolas,Menlo,monospace;font-size:.92em}pre code{font-size:1em}
 /* a question after every topic */
-.test{margin:16px 0 0;padding:13px 14px;border:1px solid var(--edge);border-radius:6px;background:var(--card)}
-.note-page .tq{margin:0 0 10px;font-weight:700}
+/* the school blackboard: green in both themes, in a wooden frame, the question written in chalk */
+.test,.board{--bg:#2a6451;--card:#1d4f3f;--fg:#f7f4e8;--hint:#cbe0d5;--edge:#8fbba8;--link:#f4d774;--line:#3f7a67;
+  margin:18px 0 0;padding:14px;color:var(--fg);border:9px solid transparent;border-radius:8px;
+  background:radial-gradient(60% 45% at 78% 22%,rgb(255 255 255/.07),transparent) padding-box,radial-gradient(70% 40% at 20% 85%,rgb(255 255 255/.05),transparent) padding-box,linear-gradient(var(--card),var(--card)) padding-box,repeating-linear-gradient(93deg,rgb(74 40 14/.22) 0 2px,transparent 2px 9px,rgb(74 40 14/.12) 9px 10px,transparent 10px 17px) border-box,linear-gradient(#c08d58,#9c6a3a) border-box;
+  box-shadow:0 5px 10px -4px rgb(24 13 5/.45)}
+.note-page .board{padding-top:14px}
+.board a{color:inherit}
+.note-page .tq,.note-page .board h2{font:600 19px/1.35 "Shantell Sans",Manrope,sans-serif;letter-spacing:0}
+.note-page .tq{margin:0 0 12px;text-wrap:pretty}
+/* every right answer lays a brick */
+.row{display:flex;gap:3px;margin:0 0 12px}
+.row i{flex:1;height:11px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--edge)}
+.row .at{box-shadow:inset 0 0 0 2px #f4d774}
+.row .laid{background:#d98a5b;box-shadow:inset 0 -2px 0 rgb(60 22 4/.35)}
+.end.row{margin:0 0 10px;gap:4px}.end.row i{height:22px;border-radius:3px}
+@media (prefers-reduced-motion:no-preference){.row .drop{animation:drop .42s cubic-bezier(.2,.9,.3,1)}@keyframes drop{from{transform:translateY(-16px) rotate(-7deg);opacity:0}}}
 .opts{display:grid;gap:8px}
 .opts button{min-height:46px;padding:9px 13px;border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--fg);font:500 16px/1.35 Manrope,sans-serif;text-align:left;cursor:pointer}
 .opts button:not(:disabled):active{transform:translateY(1px)}
 .opts button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .opts button:disabled{cursor:default;opacity:1;color:var(--hint)}
-.opts .good{background:#1f6b3a;border-color:#1f6b3a;color:#fff!important;font-weight:700}
-.opts .bad{border-color:#b3261e;color:var(--fg)!important;text-decoration:line-through}
+.opts .good{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#cdebb0;border-color:#cdebb0;color:#173404!important;font-weight:700}
+.opts .good::after{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat}
+.opts .bad{background:#f9d0c8;border-color:#f9d0c8;color:#501313!important;text-decoration:line-through}
 .note-page .why{margin:10px 0 0}
 /* recall first, options second; mistakes again at the end */
-.recall{min-height:46px;padding:9px 16px;border:1px solid var(--c);border-radius:6px;background:var(--bg);color:var(--fg);font:700 16px/1.35 Manrope,sans-serif;cursor:pointer}
+.board .acts button:first-child{background:#f4d774;border-color:#f4d774;color:#2a2207}
+.note-page .board .ans{background:var(--bg);border:1px dashed var(--edge)}
+.recall{min-height:46px;padding:9px 16px;border:1px solid #f4d774;border-radius:6px;background:#f4d774;color:#2a2207;font:700 16px/1.35 Manrope,sans-serif;cursor:pointer}
 .test>.recall:last-child{margin-top:12px}
 .recall:active{transform:translateY(1px)}
 .recall:focus-visible{outline:3px solid var(--link);outline-offset:2px}
@@ -203,4 +220,4 @@ details[open] summary::after{transform:rotate(225deg)}
 @keyframes wait{to{opacity:.35}}
 .heard h2 .n{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c)}
 @media print{.player{display:none!important}.has-player{padding:0!important}}
-@media print{.opts[hidden]{display:grid!important}.recall,.fix{display:none}.test{break-inside:avoid}.why[hidden]{display:block!important}.toc,footer,.brand,.course,.acts{display:none}.top{background:none;color:#000}.who,.meta{color:#444}body{font-size:11pt;background:#fff;color:#000}details::details-content{content-visibility:visible;height:auto}section{break-inside:avoid-page}}
+@media print{.opts[hidden]{display:grid!important}.recall,.fix,.row{display:none}.test{--fg:#000;break-inside:avoid;background:none;border:1px solid #999;box-shadow:none}.opts button{background:none!important;color:#000!important}.why[hidden]{display:block!important}.toc,footer,.brand,.course,.acts{display:none}.top{background:none;color:#000}.who,.meta{color:#444}body{font-size:11pt;background:#fff;color:#000}details::details-content{content-visibility:visible;height:auto}section{break-inside:avoid-page}}

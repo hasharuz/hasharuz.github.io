@@ -2,7 +2,7 @@
 <title>Повтор по дням · Hashar</title><meta name="description" content="Вопросы по пройденным темам через 1, 3, 7 и 21 день, чтобы помнить их к экзамену">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Повтор по дням · Hashar"><meta property="og:description" content="Вопросы по пройденным темам через 1, 3, 7 и 21 день"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Shantell+Sans:wght@600&display=swap">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../app/icon-192.png">
 <link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10"></script>
 <style>
@@ -25,7 +25,7 @@ details p{margin:0 0 10px!important}
 <main>
 <section id="home"><p class="sum" role="status"></p><p class="tip"></p>
 <div class="acts"><button type="button" class="go" hidden>Начать</button></div></section>
-<section id="run" hidden><p class="from"></p><h2 tabindex="-1"></h2><div class="body"></div><p class="why" aria-live="polite" hidden></p>
+<section id="run" class="board" hidden><div class="row"></div><p class="from"></p><h2 tabindex="-1"></h2><div class="body"></div><p class="why" aria-live="polite" hidden></p>
 <div class="acts"><button type="button" class="next" hidden>Дальше</button></div></section>
 <section id="bell"><h2>Напоминания</h2>
 <p class="state" role="status"></p>
@@ -87,7 +87,7 @@ details p{margin:0 0 10px!important}
   }
 
   // ---- today's questions
-  let list = [], at = 0, first = 0, right = 0;
+  let list = [], laid = [], at = 0, first = 0, right = 0;
   const home = done => {
     const n = Rep.due().length, d = Rep.next();
     $('#home').hidden = $('#bell').hidden = false; $('#run').hidden = true;
@@ -118,12 +118,14 @@ details p{margin:0 0 10px!important}
     go.disabled = true; $('.tip').textContent = 'Собираем вопросы…';
     list = mix(await load(Rep.due().slice(0, SET)));
     if (!list.length) { home(); if (Rep.due().length) $('.tip').textContent = 'Вопросы не загрузились. Проверьте интернет и нажмите «Начать» ещё раз.'; return; }
-    at = right = 0; first = list.length;
+    at = right = 0; first = list.length; laid = list.map((q, i) => { q.k = i; return false; });
     $('#home').hidden = $('#bell').hidden = true; $('#run').hidden = false;
     ask();
   });
   const ask = () => {
-    const q = list[at], from = $('#run .from'), a = document.createElement('a');
+    const q = list[at];
+    Rep.row($('#run .row'), laid, q.k);
+    const from = $('#run .from'), a = document.createElement('a');
     a.href = `${q.f}.html#${q.id}`; a.textContent = `${q.name}: ${q.topic}`;
     from.replaceChildren(q.again ? 'Ещё раз · ' : `${at + 1} из ${first} · `, a);
     $('#run h2').innerHTML = q.q; // our own markup from the notes
@@ -137,7 +139,7 @@ details p{margin:0 0 10px!important}
     const o = document.createElement('div'); o.className = 'opts';
     o.append(...mix(q.a.map((t, i) => [t, i])).map(([t, i]) => { const b = btn(t, () => {
       [...o.children].forEach(x => { x.disabled = true; x.classList.toggle('good', +x.dataset.i === q.ok); x.classList.toggle('bad', i !== q.ok && +x.dataset.i === i); });
-      why.innerHTML = `<b>${i === q.ok ? 'Верно. ' : 'Неверно. '}</b>${q.why}`; why.hidden = false;
+      why.innerHTML = `<b>${i === q.ok ? 'Верно. ' : 'Пока нет, спросим ещё раз. '}</b>${q.why}`; why.hidden = false;
       mark(q, i === q.ok);
     }); b.dataset.i = i; return b; }));
     body.replaceChildren(o); o.firstChild.focus({ preventScroll: true });
@@ -152,6 +154,7 @@ details p{margin:0 0 10px!important}
   const mark = (q, ok) => {
     if (!q.again) { Rep.done(q.f, q.n, ok); if (ok) right++; }
     if (!ok) list.push({ ...q, again: true });
+    laid[q.k] = ok; Rep.row($('#run .row'), laid, q.k);
     next.textContent = at + 1 < list.length ? 'Дальше' : 'Готово';
     next.hidden = false; next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' });
   };

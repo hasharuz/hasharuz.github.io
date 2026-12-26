@@ -24,6 +24,13 @@
     // answered in the daily repeat
     done(f, n, ok) { const r = cards(), k = f + ':' + n, s = ok ? (r[k]?.[0] ?? 0) + 1 : 0; s < GAP.length ? r[k] = [s, day(GAP[s])] : delete r[k]; mem.set('hashar-rday', day()); put(r); },
     drop(f, n) { const r = cards(); delete r[f + ':' + n]; put(r); },
+    // the strip of bricks over a question: a brick per question, laid when it is answered right
+    row(el, laid, at) {
+      const first = el.children.length !== laid.length;
+      if (first) el.replaceChildren(...laid.map(() => document.createElement('i')));
+      el.setAttribute('aria-hidden', 'true');
+      laid.forEach((v, i) => { const b = el.children[i]; b.className = [v && 'laid', i === at && !v && 'at', v && !first && (!b.classList.contains('laid') || b.classList.contains('drop')) && 'drop'].filter(Boolean).join(' '); });
+    },
     // reminders: the server gets only the push address and the times; the text is put together on the phone (sw.js)
     can: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
     ready: () => fetch(API + 'push/key').then(r => r.ok, () => false), // is the server able to remind
@@ -406,6 +413,7 @@
   // ---- a question after every topic; the best teacher is the explanation, so it opens after any answer
   const tests = $('.test'), sum = document.querySelector('.sum'), again = document.querySelector('.again');
   if (tests.length) {
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@600&display=swap' })); // the chalk
     const all = () => json('hashar-test', {});
     // first recall the answer yourself, then see the options
     const hide = t => {
@@ -419,6 +427,10 @@
     const fix = document.createElement('div'), missed = [];
     fix.className = 'fix';
     sum.after(fix);
+    const fixed = new Set(), strip = (cls, at) => { const d = document.createElement('div'); d.className = cls; d.dataset.at = at; return d; };
+    tests.forEach((t, n) => t.prepend(strip('row', n)));
+    sum.before(strip('end row', -1));
+    const rows = () => { const a = all()[file] || {}, laid = tests.map((t, n) => a[n] === 1 || fixed.has(n)); $('.row').forEach(r => Rep.row(r, laid, +r.dataset.at)); };
     const retry = () => {
       fix.replaceChildren();
       if (!missed.length) return;
@@ -431,8 +443,9 @@
         const ok = b.dataset.i === t.dataset.ok, go = document.createElement('button');
         list.forEach(x => { x.disabled = true; x.classList.toggle('good', x.dataset.i === t.dataset.ok); });
         if (!ok) b.classList.add('bad');
-        why.firstElementChild.textContent = ok ? 'Верно. ' : 'Неверно. '; why.hidden = false;
-        missed.shift(); if (!ok) missed.push(t);
+        why.firstElementChild.textContent = ok ? 'Верно. ' : 'Пока нет, спросим ещё раз. '; why.hidden = false;
+        missed.shift(); ok ? fixed.add(tests.indexOf(t)) : missed.push(t);
+        rows();
         go.type = 'button'; go.className = 'recall'; go.textContent = missed.length ? 'Дальше' : 'Готово';
         go.addEventListener('click', () => { retry(); (fix.querySelector('.opts button') || again).focus({ preventScroll: true }); });
         c.append(go);
@@ -445,6 +458,7 @@
     const total = () => {
       const r = Object.values(all()[file] || {}), ok = r.filter(Boolean).length;
       sum.textContent = r.length < tests.length ? `Отвечено ${r.length} из ${tests.length}, верно ${ok}` : `Верно ${ok} из ${tests.length}. ` + (ok === tests.length ? 'Тема ваша!' : ok * 3 >= tests.length * 2 ? 'Хорошо. Перечитайте темы с ошибками.' : 'Прочитайте конспект ещё раз и повторите.');
+      rows();
       again.hidden = !r.length;
       soon.hidden = r.length < tests.length;
       stop({ left: r.length ? tests.length - r.length : 0 });
@@ -457,7 +471,7 @@
         b.classList.toggle('bad', pick != null && i === pick && i !== ok);
       });
       why.hidden = pick == null;
-      if (pick != null) why.firstElementChild.textContent = pick === ok ? 'Верно. ' : 'Неверно. ';
+      if (pick != null) why.firstElementChild.textContent = pick === ok ? 'Верно. ' : 'Пока нет, вернёмся к этому в конце. ';
     };
     tests.forEach((t, n) => $('button', t).forEach((b, i) => b.addEventListener('click', () => {
       const a = all();
@@ -469,7 +483,7 @@
       if (i !== +t.dataset.ok) { missed.push(t); if (missed.length === 1 || !fix.querySelector('.good')) retry(); }
       navigator.vibrate?.(i === +t.dataset.ok ? 12 : [20, 40, 20]);
     })));
-    again.addEventListener('click', () => { const a = all(); delete a[file]; mem.set('hashar-test', JSON.stringify(a)); tests.forEach(t => { paint(t, null); hide(t); }); missed.length = 0; retry(); total(); tests[0].scrollIntoView({ block: 'center' }); });
+    again.addEventListener('click', () => { const a = all(); delete a[file]; mem.set('hashar-test', JSON.stringify(a)); tests.forEach(t => { paint(t, null); hide(t); }); missed.length = 0; fixed.clear(); retry(); total(); tests[0].scrollIntoView({ block: 'center' }); });
     tests.forEach(hide);
     total();
   }
