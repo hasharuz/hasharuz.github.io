@@ -69,6 +69,16 @@
   remind();
 
   // ---- the brick comes out of the wall: pushed in, neighbours shiver, crumbs fall, then it slides towards you
+  // a reminder came while this page is open: ring here and tell sw.js whether it worked
+  navigator.serviceWorker?.addEventListener('message', e => {
+    if (e.data !== 'ring') return;
+    const say = ok => e.ports[0].postMessage(ok);
+    if (mem.get('hashar-chime') === '0') return say(false);
+    const a = new Audio('zvonok.mp3'); a.volume = .7;
+    a.play().then(() => say(true), () => say(false));
+  });
+  navigator.serviceWorker?.startMessages();
+
   const pull = li => {
     const k = li.querySelector('.k'), h = li.offsetHeight, w = li.offsetWidth;
     li.classList.add('out');
