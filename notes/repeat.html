@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Shantell+Sans:wght@600&display=swap">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../app/icon-192.png">
-<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10"></script>
+<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=11"></script>
 <style>
 .from{color:var(--hint);font-size:14px;margin:0}
 .from a{color:inherit}
@@ -23,7 +23,7 @@ details p{margin:0 0 10px!important}
 <h1>Повтор по дням</h1>
 <p class="who">пройденные темы возвращаются через 1, 3, 7 и 21 день</p></div><div class="course" aria-hidden="true"></div></header>
 <main>
-<section id="home"><p class="sum" role="status"></p><p class="tip"></p>
+<section id="home"><p class="sum" role="status"></p><p class="tip"></p><p class="from" id="days" hidden></p>
 <div class="acts"><button type="button" class="go" hidden>Начать</button></div></section>
 <section id="run" class="board" hidden><div class="row"></div><p class="from"></p><h2 tabindex="-1"></h2><div class="body"></div><p class="why" aria-live="polite" hidden></p>
 <div class="acts"><button type="button" class="next" hidden>Дальше</button></div></section>
@@ -92,6 +92,7 @@ details p{margin:0 0 10px!important}
     const n = Rep.due().length, d = Rep.next();
     $('#home').hidden = $('#bell').hidden = false; $('#run').hidden = true;
     go.hidden = !n; go.disabled = false; go.textContent = done ? 'Ещё ' + Math.min(n, SET) : 'Начать';
+    const row = $('#days'); row.textContent = Rep.streak(); row.hidden = !row.textContent;
     const date = d && new Date(d + 'T12:00').toLocaleDateString('ru', { day: 'numeric', month: 'long' });
     $('#home .sum').textContent = done ? `С первого раза верно ${right} из ${first}.` : n ? 'Сегодня: ' + Rep.many(n, 'вопрос', 'вопроса', 'вопросов') : d ? 'На сегодня всё повторено' : 'Повторять пока нечего';
     $('.tip').innerHTML = n ? (done ? 'Осталось на сегодня: ' + n + '.' : n > SET ? `Начнём с ${SET}, это 2–3 минуты.` : 'Сначала вспомните ответ сами, потом проверьте себя.')

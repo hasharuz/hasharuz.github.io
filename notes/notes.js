@@ -11,18 +11,22 @@
   const API = 'https://kfu-work-api.kfu-work-api.workers.dev/';
   const many = (n, a, b, c) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c);
 
+  // ---- days in a row: opening a note or answering in the daily repeat counts
+  const studied = () => { const d = json('hashar-days', {}); if (d.d !== day()) mem.set('hashar-days', JSON.stringify({ d: day(), n: d.d === day(-1) ? d.n + 1 : 1 })); };
+  const streak = () => { const d = json('hashar-days', {}); return d.n > 1 && (d.d === day() || d.d === day(-1)) ? `Занимаетесь ${many(d.n, 'день', 'дня', 'дней')} подряд` : ''; };
+
   // ---- repeat by days. hashar-rep = { "note:question": [step, date] }: a right answer moves it to the next gap, a wrong one back to tomorrow
   const GAP = [1, 3, 7, 21];
   const cards = () => json('hashar-rep', {});
   const put = r => { mem.set('hashar-rep', JSON.stringify(r)); remind(); };
   const Rep = window.Rep = {
-    many,
+    many, streak,
     due: () => Object.entries(cards()).filter(([, v]) => v[1] <= day()).sort((a, b) => a[1][1] < b[1][1] ? -1 : 1).map(([k, v]) => ({ f: k.split(':')[0], n: +k.split(':')[1], step: v[0] })),
     next: () => Object.values(cards()).map(v => v[1]).filter(d => d > day()).sort()[0],
     // answered in a note or in the exam test: a known question keeps its place, a mistake starts again
     seen(f, n, ok) { const r = cards(), k = f + ':' + n; if (ok && r[k]) return; r[k] = [0, day(1)]; put(r); },
     // answered in the daily repeat
-    done(f, n, ok) { const r = cards(), k = f + ':' + n, s = ok ? (r[k]?.[0] ?? 0) + 1 : 0; s < GAP.length ? r[k] = [s, day(GAP[s])] : delete r[k]; mem.set('hashar-rday', day()); put(r); },
+    done(f, n, ok) { const r = cards(), k = f + ':' + n, s = ok ? (r[k]?.[0] ?? 0) + 1 : 0; s < GAP.length ? r[k] = [s, day(GAP[s])] : delete r[k]; mem.set('hashar-rday', day()); studied(); put(r); },
     drop(f, n) { const r = cards(); delete r[f + ':' + n]; put(r); },
     // the strip of bricks over a question: a brick per question, laid when it is answered right
     row(el, laid, at) {
@@ -273,15 +277,14 @@
       again.hidden = !due && !next;
       again.querySelector('b').textContent = due ? 'Повторить сегодня: ' + many(due, 'вопрос', 'вопроса', 'вопросов') : 'На сегодня всё повторено';
       again.querySelector('small').textContent = due ? 'Чтобы не забыть к экзамену' : 'Следующий повтор ' + (next === day(1) ? 'завтра' : next && new Date(next + 'T12:00').toLocaleDateString('ru', { day: 'numeric', month: 'long' }));
-      const l = json('hashar-last', null), d = json('hashar-days', {});
+      const l = json('hashar-last', null);
       cont.hidden = !(l && /^[a-z0-9]+$/.test(l.f) && document.querySelector(`.k[data-f="${l.f}"]`));
       if (!cont.hidden) {
         cont.href = l.f + '.html' + (/^t\d+$/.test(l.id) ? '#' + l.id : '');
         cont.querySelector('b').textContent = 'Продолжить: ' + l.h;
         cont.querySelector('small').textContent = l.t || 'с начала';
       }
-      days.hidden = !(d.n > 1 && (d.d === day() || d.d === day(-1)));
-      days.textContent = `Занимаетесь ${d.n} ${d.n % 10 > 1 && d.n % 10 < 5 && (d.n % 100 < 10 || d.n % 100 > 20) ? 'дня' : d.n % 10 === 1 && d.n % 100 !== 11 ? 'день' : 'дней'} подряд`;
+      days.textContent = streak(); days.hidden = !days.textContent;
     };
     addEventListener('pageshow', resume);
 
@@ -310,8 +313,7 @@
   const file = done?.dataset.f, h1 = document.querySelector('h1')?.textContent;
   const last = { f: file, h: h1 }, stop = o => { Object.assign(last, o); mem.set('hashar-last', JSON.stringify(last)); };
   if (file) {
-    const d = json('hashar-days', {});
-    if (d.d !== day()) mem.set('hashar-days', JSON.stringify({ d: day(), n: d.d === day(-1) ? d.n + 1 : 1 }));
+    studied();
     stop({});
   }
 
