@@ -231,7 +231,7 @@
     mem.set('hashar-last', JSON.stringify({ f: file, h: h1 }));
   }
 
-  const AUDIO = 'audio/';
+  const AUDIO = 'https://kfu-work-api.kfu-work-api.workers.dev/audio/';
 // ---- listen to the note: voices, topics, speed. index.json = { note: { natasha: [topic starts…, length], dmitri: […] } }, only what is recorded
   const player = marks => {
     const secs = $('main section').filter(s => /^t\d+$/.test(s.id)), names = secs.map(s => s.querySelector('h2').lastChild.textContent.replace(/\u00ad/g, ''));
