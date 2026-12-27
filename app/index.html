@@ -110,7 +110,7 @@ button{font-family:var(--f)}
 .tls li.d{color:var(--ink)}.tls li.d:before{background:var(--ok);border-color:var(--ok)}
 .tls li.c{color:var(--ink);font-weight:700}.tls li.c:before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--sep);padding:8px 0 calc(10px + env(safe-area-inset-bottom,0px))}
-.tabs .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
 .tab{min-height:44px;background:none;border:0;color:var(--hint);font:600 12px var(--f);cursor:pointer;display:grid;justify-items:center;gap:2px;padding:2px 0;position:relative}
 .tab[aria-current="page"]{color:var(--accent)}
 .dot{position:absolute;top:0;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:#c62f22;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
@@ -258,9 +258,10 @@ body.no-tabs .tabs{display:none}
   </section>
 
   <section class="view" id="v-work" hidden>
-    <div class="top"><h1 data-t="t_work"></h1></div>
+    <div class="top"><button class="bk" type="button" data-back data-ta="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 data-t="t_work"></h1></div>
     <div class="seg" role="group" aria-label="Role" id="roleSeg"><button type="button" data-role="student" data-t="r_st"></button><button type="button" data-role="client" data-t="r_cl"></button><button type="button" data-role="curator" data-t="r_cu"></button></div>
     <div id="homeBody"></div>
+    <div id="passBody"></div>
     <p class="demo-note" data-t="demo"></p>
   </section>
 
@@ -299,8 +300,7 @@ body.no-tabs .tabs{display:none}
 <nav class="tabs" aria-label="Menu"><div class="in">
   <button class="tab" type="button" data-tab="home" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span data-t="tb1"></span></button>
   <button class="tab" type="button" data-tab="mats"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg><span data-t="t_mats"></span></button>
-  <button class="tab" type="button" data-tab="work"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12.500h18"/></svg><span data-t="t_work"></span><span class="dot" id="mineDot" hidden>0</span></button>
-  <button class="tab" type="button" data-tab="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg><span data-t="tb4"></span></button>
+  <button class="tab" type="button" data-tab="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg><span data-t="tb4"></span><span class="dot" id="mineDot" hidden>0</span></button>
 </div></nav>
 
 <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rdT" hidden><header><button class="bk" type="button" data-back data-ta="back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b id="rdT"></b></header></div>
@@ -315,12 +315,12 @@ var $=function(id){return document.getElementById(id)};
 var T={
 w_gate:['Знания строим вместе','Bilimni birga quramiz','We build knowledge together'],w_gate_s:['65 конспектов для 1 курса','1-kurs uchun 65 ta konspekt','65 notes for year 1'],w_all:['Все направления','Barcha yoʻnalishlar','All programmes'],w_core:['Профильные предметы','Asosiy fanlar','Core subjects'],w_gen:['Общие предметы','Umumiy fanlar','General subjects'],w_add:['+ Твой конспект','+ Sening konspekting','+ Your note'],m_st_t:['Поделились студенты','Talabalar ulashgan','Shared by students'],
 m_prog:['Направление','Yoʻnalish','Programme'],m_named:['Показать моё имя на стене','Ismimni devorda koʻrsatish','Show my name on the wall'],m_sent:['Спасибо! После проверки конспект станет кирпичом на стене.','Rahmat! Tekshiruvdan soʻng konspekt devordagi gʻishtga aylanadi.','Thanks! Once checked, your note becomes a brick on the wall.'],m_wall1:['Поставить на стену','Devorga qoʻyish','Put on the wall'],m_wall0:['Снять со стены','Devordan olish','Take off the wall'],m_onwall:['На стене','Devorda','On the wall'],m_wait:['Ждёт проверки','Tekshiruvda','Awaiting review'],
-rp_t:['Ошибка в конспекте','Konspektdagi xato','A mistake in the note'],rp_l:['Что исправить?','Nimani tuzatish kerak?','What should be fixed?'],rp_ph:['Например: в теме 3 неверная формула, правильно так…','Masalan: 3-mavzuda formula xato, toʻgʻrisi…','E.g. the formula in topic 3 is wrong, it should be…'],rp_go:['Отправить','Yuborish','Send'],rp_ok:['Спасибо! Проверим и исправим.','Rahmat! Tekshirib, tuzatamiz.','Thanks! We will check and fix it.'],rp_demo:['Войдите через Telegram, чтобы отправить','Yuborish uchun Telegram orqali kiring','Log in with Telegram to send'],
-t_mats:['Материалы','Materiallar','Materials'],mats_p:['Конспекты, билеты и шпаргалки от однокурсников. Делитесь ссылками — это и есть хашар.','Kursdoshlardan konspekt, bilet va shpargalkalar. Havolalar bilan boʻlishing — bu hashar.','Notes, exam questions and cheat sheets from coursemates. Share links — that’s hashar.'],
+rp_t:['Ошибка в конспекте','Konspektdagi xato','A mistake in the note'],rp_l:['Что исправить?','Nimani tuzatish kerak?','What should be fixed?'],rp_ph:['Например: в теме 3 неверная формула, правильно так…','Masalan: 3-mavzuda formula xato, toʻgʻrisi…','E.g. the formula in topic 3 is wrong, it should be…'],rp_go:['Отправить','Yuborish','Send'],rp_ok:['Спасибо! Проверим и исправим.','Rahmat! Tekshirib, tuzatamiz.','Thanks! We will check and fix it.'],rp_demo:['Войди через Telegram, чтобы отправить','Yuborish uchun Telegram orqali kiring','Log in with Telegram to send'],
+t_mats:['Материалы','Materiallar','Materials'],mats_p:['Конспекты, билеты и шпаргалки от однокурсников. Делись ссылками — это и есть хашар.','Kursdoshlardan konspekt, bilet va shpargalkalar. Havolalar bilan boʻlishing — bu hashar.','Notes, exam questions and cheat sheets from coursemates. Share links — that’s hashar.'],
 mats_s:['Предмет или тема','Fan yoki mavzu','Subject or topic'],mat_add:['+ Поделиться материалом','+ Material ulashish','+ Share a material'],m_all:['Все','Hammasi','All'],m_mine:['Мой курс','Mening kursim','My year'],
-nomats:['Пока пусто. Поделитесь первым — конспектом, билетами или полезной ссылкой.','Hozircha boʻsh. Birinchi boʻlib konspekt, biletlar yoki foydali havola ulashing.','Nothing yet. Be the first to share notes, exam questions or a useful link.'],
+nomats:['Пока пусто. Поделись первым — конспектом, билетами или полезной ссылкой.','Hozircha boʻsh. Birinchi boʻlib konspekt, biletlar yoki foydali havola ulashing.','Nothing yet. Be the first to share notes, exam questions or a useful link.'],
 m_title:['Название','Nomi','Title'],m_title_ph:['Например: Билеты по микроэкономике 2026','Masalan: Mikroiqtisodiyot biletlari 2026','e.g. Microeconomics exam questions 2026'],m_subj:['Предмет','Fan','Subject'],m_url:['Ссылка (Telegram, Google Drive…)','Havola (Telegram, Google Drive…)','Link (Telegram, Google Drive…)'],m_course:['Курс','Kurs','Year'],
-m_send:['Опубликовать','Eʼlon qilish','Publish'],m_ok:['Спасибо! Материал опубликован','Rahmat! Material eʼlon qilindi','Thanks! Material published'],m_open:['Открыть','Ochish','Open'],m_help:['Полезно','Foydali','Helpful'],m_del:['Удалить','Oʻchirish','Delete'],m_by:['Добавил(а)','Qoʻshdi','Shared by'],m_note:['Только ссылки на свои или открытые материалы. Не выкладывайте чужое платное и личные данные.','Faqat oʻzingizning yoki ochiq materiallar havolasi. Pullik va shaxsiy maʼlumotlarni joylamang.','Only links to your own or open materials. No paid content of others or personal data.'],
+m_send:['Опубликовать','Eʼlon qilish','Publish'],m_ok:['Спасибо! Материал опубликован','Rahmat! Material eʼlon qilindi','Thanks! Material published'],m_open:['Открыть','Ochish','Open'],m_help:['Полезно','Foydali','Helpful'],m_del:['Удалить','Oʻchirish','Delete'],m_by:['Добавил(а)','Qoʻshdi','Shared by'],m_note:['Только ссылки на свои или открытые материалы. Не выкладывай чужое платное и личные данные.','Faqat oʻzingizning yoki ochiq materiallar havolasi. Pullik va shaxsiy maʼlumotlarni joylamang.','Only links to your own or open materials. No paid content of others or personal data.'],
 study:['Учёба','Oʻqish','Study'],s_uni:['Вуз','OTM','University'],s_fac:['Факультет','Fakultet','Faculty'],s_course:['Курс','Kurs','Year'],s_grp:['Группа','Guruh','Group'],
 r_st:['Студент','Talaba','Student'],r_cl:['Клиент','Mijoz','Client'],r_cu:['Куратор','Kurator','Curator'],
 demo:['Демо: данные хранятся только на этом устройстве. В боте @KFUhire_bot будут настоящие заказы.','Demo: maʼlumotlar faqat shu qurilmada saqlanadi. @KFUhire_bot botida haqiqiy buyurtmalar boʻladi.','Demo: data stays on this device. The @KFUhire_bot bot will have real orders.'],
@@ -330,15 +330,15 @@ m_st:['Отклики','Javoblar','Applied'],m_cl:['Мои заказы','Buyurt
 earned:['Баланс','Balans','Balance'],sum:['сум','soʻm','UZS'],goal:['Цель месяца','Oy maqsadi','Monthly goal'],
 a_find:['Найти','Topish','Find'],a_app:['Отклики','Javoblar','Applied'],a_pass:['Паспорт','Pasport','Passport'],a_wd:['Вывести','Yechish','Withdraw'],
 a_new:['Заказать','Buyurtma','New order'],a_ai:['ИИ-подбор','AI-tanlov','AI match'],a_my:['Мои','Meniki','Mine'],a_bot:['Бот','Bot','Bot'],
-ai_t:['ИИ-подбор','AI-tanlov','AI match'],ai_s:['Опишите задачу своими словами, подберём 3 студентов','Vazifani oʻz soʻzlaringiz bilan yozing, 3 talabani tanlaymiz','Describe the task in your own words, we’ll pick 3 students'],
+ai_t:['ИИ-подбор','AI-tanlov','AI match'],ai_s:['Опиши задачу своими словами, подберём 3 студентов','Vazifani oʻz soʻzlaringiz bilan yozing, 3 talabani tanlaymiz','Describe the task in your own words, we’ll pick 3 students'],
 tip_t:['Совет дня','Kun maslahati','Tip of the day'],next:['Ещё','Yana','Next'],
-for_you:['Подходят вам','Sizga mos','For you'],edit_sk:['Мои навыки','Koʻnikmalarim','My skills'],hist:['История','Tarix','History'],all:['Все','Hammasi','All'],
+for_you:['Подходят тебе','Sizga mos','For you'],edit_sk:['Мои навыки','Koʻnikmalarim','My skills'],hist:['История','Tarix','History'],all:['Все','Hammasi','All'],
 spent:['Потрачено на заказы','Buyurtmalarga sarflandi','Spent on orders'],active:['активных заказов','faol buyurtma','active orders'],
 how_cl:['Как это работает','Qanday ishlaydi','How it works'],
-how1:['Опишите задачу и узнайте цену в калькуляторе','Vazifani yozing va kalkulyatorda narxni biling','Describe the task and see the price'],
-how2:['Студенты откликаются, вы выбираете исполнителя или команду','Talabalar javob beradi, siz ijrochi yoki jamoani tanlaysiz','Students apply, you pick a person or a team'],
+how1:['Опиши задачу и узнай цену в калькуляторе','Vazifani yozing va kalkulyatorda narxni biling','Describe the task and see the price'],
+how2:['Студенты откликаются, ты выбираешь исполнителя или команду','Talabalar javob beradi, siz ijrochi yoki jamoani tanlaysiz','Students apply, you pick a person or a team'],
 how3:['Куратор-преподаватель проверяет работу до сдачи','Kurator-oʻqituvchi ishni topshirishdan oldin tekshiradi','A lecturer-curator checks the work before delivery'],
-how4:['Принимаете результат: один круг правок входит в цену','Natijani qabul qilasiz: bir marta tuzatish narxga kiradi','You accept it: one round of edits is included'],
+how4:['Принимаешь результат: один круг правок входит в цену','Natijani qabul qilasiz: bir marta tuzatish narxga kiradi','You accept it: one round of edits is included'],
 cu_earn:['Доход куратора (30% комиссии)','Kurator daromadi (komissiyaning 30%)','Curator income (30% of commission)'],cu_q:['на проверке','tekshiruvda','to review'],cu_fund:['в фонд стипендий (70%)','stipendiya fondiga (70%)','to scholarship fund (70%)'],
 cu_rules:['Правила проверки','Tekshirish qoidalari','Review rules'],cu_r1:['20–30 минут на работу','Har bir ishga 20–30 daqiqa','20–30 minutes per work'],cu_r2:['Принять: студент получает оплату и запись в Паспорт','Qabul: talaba toʻlov va Pasportga yozuv oladi','Approve: the student gets paid and a Passport entry'],cu_r3:['Вернуть: работа уходит на доработку','Qaytarish: ish qayta ishlashga ketadi','Return: the work goes back for fixes'],
 queue:['Очередь проверки','Tekshiruv navbati','Review queue'],
@@ -348,32 +348,32 @@ records:['Записи о работах','Ishlar yozuvlari','Work records'],chk
 settings:['Настройки','Sozlamalar','Settings'],s_name:['Имя','Ism','Name'],s_lang:['Язык','Til','Language'],s_theme:['Тема','Mavzu','Theme'],th_a:['Как в системе','Tizimdagidek','System'],th_l:['Светлая','Yorugʻ','Light'],th_d:['Тёмная','Qorongʻi','Dark'],
 s_notif:['Уведомления о новых заказах','Yangi buyurtmalar haqida xabarnoma','New order notifications'],s_bot:['Открыть бота @KFUhire_bot','@KFUhire_bot botini ochish','Open @KFUhire_bot'],s_site:['Сайт Hashar','Hashar sayti','Hashar website'],s_priv:['Политика конфиденциальности','Maxfiylik siyosati','Privacy policy'],s_reset:['Сбросить демо-данные','Demo-maʼlumotlarni tozalash','Reset demo data'],
 to_badge:['до бейджа «Надёжный»','«Ishonchli» nishonigacha','to the “Reliable” badge'],more:['Ещё','Yana',''],ord_w:['заказа','ta buyurtma','more orders'],
-apply:['Откликнуться','Javob berish','Apply'],tpl_l:['Сообщение заказчику','Buyurtmachiga xabar','Message to the client'],empty_msg:['Напишите пару слов заказчику','Buyurtmachiga bir-ikki soʻz yozing','Write a few words to the client'],
+apply:['Откликнуться','Javob berish','Apply'],tpl_l:['Сообщение заказчику','Buyurtmachiga xabar','Message to the client'],empty_msg:['Напиши пару слов заказчику','Buyurtmachiga bir-ikki soʻz yozing','Write a few words to the client'],
 ok_ap:['Отклик отправлен заказчику','Javob buyurtmachiga yuborildi','Application sent'],undo:['Отменить отклик','Javobni bekor qilish','Withdraw application'],undone:['Отклик отменён','Javob bekor qilindi','Application withdrawn'],
 fav1:['Добавлено в избранное','Saralanganlarga qoʻshildi','Saved'],fav0:['Убрано из избранного','Saralanganlardan olindi','Removed from saved'],saved:['Избранное ♥','Saralangan ♥','Saved ♥'],
-nores:['Ничего не нашлось. Попробуйте другой фильтр.','Hech narsa topilmadi. Boshqa filtrni sinab koʻring.','Nothing found. Try another filter.'],
+nores:['Ничего не нашлось. Попробуй другой фильтр.','Hech narsa topilmadi. Boshqa filtrni sinab koʻring.','Nothing found. Try another filter.'],
 nomine:['Пока пусто. Откликнитесь на заказ во вкладке «Заказы».','Hozircha boʻsh. «Buyurtmalar» boʻlimida javob bering.','Nothing yet. Apply to an order in the Orders tab.'],
-nofav:['Нажмите ♡ на заказе, чтобы сохранить его.','Saqlash uchun buyurtmadagi ♡ ni bosing.','Tap ♡ on an order to save it.'],
-noskill:['Выберите навыки в Профиле, и здесь появятся заказы для вас.','Profilda koʻnikmalarni tanlang, shu yerda sizga mos buyurtmalar chiqadi.','Pick skills in your Profile and matching orders will show up here.'],
+nofav:['Нажми ♡ на заказе, чтобы сохранить его.','Saqlash uchun buyurtmadagi ♡ ni bosing.','Tap ♡ on an order to save it.'],
+noskill:['Выбери навыки ниже, и здесь появятся заказы для тебя.','Pastda koʻnikmalarni tanla, shu yerda senga mos buyurtmalar chiqadi.','Pick skills below and matching orders will show up here.'],
 nomatch:['Пока нет заказов по вашим навыкам. Загляните во вкладку «Заказы» или добавьте навыки в Профиле.','Hozircha koʻnikmalaringiz boʻyicha buyurtma yoʻq. «Buyurtmalar» boʻlimiga qarang yoki Profilda koʻnikma qoʻshing.','No orders for your skills yet. Check the Orders tab or add skills in your Profile.'],
-nomy:['У вас пока нет заказов. Нажмите «Заказать».','Hozircha buyurtmangiz yoʻq. «Buyurtma» ni bosing.','No orders yet. Tap “New order”.'],
+nomy:['У тебя пока нет заказов. Нажми «Заказать».','Hozircha buyurtmangiz yoʻq. «Buyurtma» ni bosing.','No orders yet. Tap “New order”.'],
 noq:['Очередь пуста. Новые работы появятся, когда студенты их сдадут.','Navbat boʻsh. Talabalar ishni topshirganda yangi ishlar chiqadi.','The queue is empty. New works appear when students submit them.'],
 nohist:['Операций пока нет','Hozircha amallar yoʻq','No transactions yet'],
-stS:[['Отклик отправлен','Вас выбрали','В работе','Проверка куратором','Оплачено'],['Javob yuborildi','Sizni tanlashdi','Ishda','Kurator tekshiruvida','Toʻlandi'],['Applied','You’re selected','In progress','Curator review','Paid']],
+stS:[['Отклик отправлен','Тебя выбрали','В работе','Проверка куратором','Оплачено'],['Javob yuborildi','Sizni tanlashdi','Ishda','Kurator tekshiruvida','Toʻlandi'],['Applied','You’re selected','In progress','Curator review','Paid']],
 stC:[['Опубликован','Исполнитель выбран','В работе','Проверка куратором','Готово'],['Eʼlon qilindi','Ijrochi tanlandi','Ishda','Kurator tekshiruvida','Tayyor'],['Posted','Freelancer picked','In progress','Curator review','Done']],
-nx_s:[['Демо: клиент выбрал вас','Начать работу','Сдать работу куратору','Ждём проверку куратора',''],['Demo: mijoz sizni tanladi','Ishni boshlash','Ishni kuratorga topshirish','Kurator tekshiruvini kutamiz',''],['Demo: client picks you','Start work','Submit to curator','Waiting for the curator','']],
+nx_s:[['Демо: клиент выбрал тебя','Начать работу','Сдать работу куратору','Ждём проверку куратора',''],['Demo: mijoz sizni tanladi','Ishni boshlash','Ishni kuratorga topshirish','Kurator tekshiruvini kutamiz',''],['Demo: client picks you','Start work','Submit to curator','Waiting for the curator','']],
 nx_c:[['Смотреть отклики','Демо: студент сдал работу','Демо: студент сдал работу','Ждём проверку куратора','Принять и оценить'],['Javoblarni koʻrish','Demo: talaba ishni topshirdi','Demo: talaba ishni topshirdi','Kurator tekshiruvini kutamiz','Qabul qilish va baholash'],['See applicants','Demo: student delivered','Demo: student delivered','Waiting for the curator','Accept and rate']],
 as_cu:['Открыть как куратор','Kurator sifatida ochish','Open as curator'],
 lg_p:['Hashar — студенты помогают студентам: материалы к учёбе и подработка. Войдите через Telegram, и все ваши заказы, отклики и Паспорт будут здесь.','Hashar — talabalar bir-biriga yordam beradi: oʻqish uchun materiallar va qoʻshimcha ish. Telegram orqali kiring — barcha buyurtmalar, javoblar va Pasport shu yerda boʻladi.','Student services marketplace of KFU Jizzakh. Log in with Telegram and all your orders, applications and Passport will be here.'],
 lg_note:['Те же данные, что в боте @KFUhire_bot. Пароль не нужен.','@KFUhire_bot botidagi maʼlumotlar. Parol kerak emas.','Same data as in the @KFUhire_bot bot. No password needed.'],
 lg_demo:['Посмотреть демо без входа','Kirmasdan demoni koʻrish','Try the demo without logging in'],inst:['📲 Установить приложение','📲 Ilovani oʻrnatish','📲 Install the app'],
-ios:['На iPhone: нажмите «Поделиться» внизу Safari, затем «На экран Домой».','iPhone’da: Safari pastidagi «Ulashish» → «Bosh ekranga».','On iPhone: tap Share in Safari, then “Add to Home Screen”.'],
+ios:['На iPhone: нажми «Поделиться» внизу Safari, затем «На экран Домой».','iPhone’da: Safari pastidagi «Ulashish» → «Bosh ekranga».','On iPhone: tap Share in Safari, then “Add to Home Screen”.'],
 apk:['🤖 Скачать APK для Android','🤖 Android uchun APK yuklab olish','🤖 Download APK for Android'],
 del:['Удалить аккаунт','Akkauntni oʻchirish','Delete account'],del_q:['Удалить аккаунт?','Akkaunt oʻchirilsinmi?','Delete your account?'],
-del_1:['Удалятся профиль, конспекты, которыми вы поделились, их кирпичи на стене, отклики, открытые заказы и Паспорт. Вернуть их нельзя.','Profil, siz ulashgan konspektlar, ularning devordagi gʻishtlari, javoblar, ochiq buyurtmalar va Pasport oʻchadi. Ularni qaytarib boʻlmaydi.','Your profile, the notes you shared, their bricks on the wall, applications, open orders and Passport will be deleted. This cannot be undone.'],
-del_2:['Завершённые заказы останутся у второй стороны без вашего имени. Заявка на вывод сохранится до выплаты.','Yakunlangan buyurtmalar ikkinchi tomonda ismingizsiz qoladi. Pul yechish soʻrovi toʻlovgacha saqlanadi.','Finished orders stay with the other side without your name. A withdrawal request is kept until it is paid.'],
+del_1:['Удалятся профиль, твои конспекты, их кирпичи на стене, отклики, открытые заказы и Паспорт. Вернуть их нельзя.','Profil, siz ulashgan konspektlar, ularning devordagi gʻishtlari, javoblar, ochiq buyurtmalar va Pasport oʻchadi. Ularni qaytarib boʻlmaydi.','Your profile, the notes you shared, their bricks on the wall, applications, open orders and Passport will be deleted. This cannot be undone.'],
+del_2:['Завершённые заказы останутся у второй стороны без твоего имени. Заявка на вывод сохранится до выплаты.','Yakunlangan buyurtmalar ikkinchi tomonda ismingizsiz qoladi. Pul yechish soʻrovi toʻlovgacha saqlanadi.','Finished orders stay with the other side without your name. A withdrawal request is kept until it is paid.'],
 del_3:['Остаток на балансе пропадёт:','Balansdagi qoldiq yoʻqoladi:','You will lose the remaining balance:'],del_go:['Удалить навсегда','Butunlay oʻchirish','Delete forever'],del_no:['Отмена','Bekor qilish','Cancel'],
-del_ok:['Аккаунт удалён','Akkaunt oʻchirildi','Account deleted'],del_ok2:['Если снова откроете Hashar, создастся новый пустой аккаунт.','Hashar’ni yana ochsangiz, yangi boʻsh akkaunt yaratiladi.','If you open Hashar again, a new empty account will be created.'],
+del_ok:['Аккаунт удалён','Akkaunt oʻchirildi','Account deleted'],del_ok2:['Если снова откроешь Hashar, создастся новый пустой аккаунт.','Hashar’ni yana ochsangiz, yangi boʻsh akkaunt yaratiladi.','If you open Hashar again, a new empty account will be created.'],
 logout:['Выйти из аккаунта','Akkauntdan chiqish','Log out'],login_s:['Войти через Telegram','Telegram orqali kirish','Log in with Telegram'],
 paid:['Оплата получена','Toʻlov olindi','Payment received'],pend:['Заявка на вывод · в обработке','Yechish soʻrovi · koʻrib chiqilmoqda','Withdrawal · processing'],
 lost:['Клиент выбрал другого исполнителя','Mijoz boshqa ijrochini tanladi','The client picked someone else'],wait_pick:['Ждём, когда клиент выберет исполнителя','Mijoz ijrochini tanlashini kutamiz','Waiting for the client to pick'],
@@ -384,10 +384,10 @@ urg:['Срочно (до 3 дней), +30%','Shoshilinch (3 kungacha), +30%','Ur
 o_title_ph:['Например: логотип для кофейни','Masalan: qahvaxona uchun logotip','E.g. a logo for a coffee shop'],o_desc_ph:['Сроки, языки, пожелания, ссылки на примеры','Muddat, tillar, istaklar, namunalar','Deadline, languages, wishes, examples'],
 total:['Стоимость заказа','Buyurtma narxi','Order price'],to_st:['Студенту','Talabaga','To student'],comm:['Комиссия','Komissiya','Commission'],
 comm_n:['Из комиссии 70% идёт в фонд стипендий, 30% — куратору. Цены условные, итог согласуется с куратором.','Komissiyaning 70% stipendiya fondiga, 30% kuratorga. Narxlar taxminiy, yakuniy narx kurator bilan kelishiladi.','70% of the commission goes to the scholarship fund, 30% to the curator. Prices are indicative.'],
-publish:['Опубликовать заказ','Buyurtmani eʼlon qilish','Post the order'],need_t:['Опишите задачу хотя бы в 5 символах','Vazifani kamida 5 belgida yozing','Describe the task in at least 5 characters'],
+publish:['Опубликовать заказ','Buyurtmani eʼlon qilish','Post the order'],need_t:['Опиши задачу хотя бы в 5 символах','Vazifani kamida 5 belgida yozing','Describe the task in at least 5 characters'],
 posted:['Заказ опубликован. Студенты уже видят его.','Buyurtma eʼlon qilindi. Talabalar uni koʻrmoqda.','Order posted. Students can see it.'],
 pick_t:['Отклики студентов','Talabalar javoblari','Applicants'],pick:['Выбрать','Tanlash','Pick'],team:['Взять всю команду','Butun jamoani olish','Hire the whole team'],picked:['Исполнитель выбран','Ijrochi tanlandi','Freelancer picked'],
-rate_t:['Оцените работу','Ishni baholang','Rate the work'],rate_ok:['Спасибо! Отзыв попал в Паспорт студента.','Rahmat! Fikr talaba Pasportiga yozildi.','Thanks! Your review went to the student’s Passport.'],
+rate_t:['Оцени работу','Ishni baholang','Rate the work'],rate_ok:['Спасибо! Отзыв попал в Паспорт студента.','Rahmat! Fikr talaba Pasportiga yozildi.','Thanks! Your review went to the student’s Passport.'],
 redo:['Попросить правки (1 круг бесплатно)','Tuzatish soʻrash (1 marta bepul)','Request edits (1 round free)'],redo_ok:['Работа вернулась на доработку','Ish qayta ishlashga qaytdi','Sent back for edits'],redo_used:['Бесплатный круг правок уже использован','Bepul tuzatish allaqachon ishlatilgan','The free round of edits is used'],
 approve:['Принять и выдать бейдж','Qabul qilish va nishon berish','Approve and give a badge'],ret:['Вернуть на доработку','Qayta ishlashga qaytarish','Return for fixes'],
 appr_ok:['Принято. Студент получил оплату и бейдж.','Qabul qilindi. Talaba toʻlov va nishon oldi.','Approved. The student got paid and a badge.'],ret_ok:['Возвращено студенту','Talabaga qaytarildi','Returned to the student'],
@@ -397,9 +397,9 @@ wd_ok:['Отправлено на карту','Kartaga yuborildi','Sent to your 
 done_b:['Готово','Tayyor','Done'],
 ai_ph:['Например: нужен перевод меню кафе на английский','Masalan: kafe menyusini inglizchaga tarjima qilish kerak','E.g. I need a café menu translated into English'],
 ai_go:['Подобрать','Tanlash','Match'],ai_res:['Подходящее направление','Mos yoʻnalish','Best match'],ai_mk:['Создать заказ с этим','Shu bilan buyurtma yaratish','Create an order with this'],
-ai_none:['Не понял задачу. Добавьте подробностей: что, для кого, в каком виде.','Vazifani tushunmadim. Tafsilot qoʻshing: nima, kim uchun, qanday.','I didn’t get it. Add details: what, for whom, in what form.'],
+ai_none:['Не понял задачу. Добавь подробностей: что, для кого, в каком виде.','Vazifani tushunmadim. Tafsilot qoʻshing: nima, kim uchun, qanday.','I didn’t get it. Add details: what, for whom, in what form.'],
 ai_note:['Демо-подбор по ключевым словам. В боте будет ИИ и голос.','Kalit soʻzlar boʻyicha demo-tanlov. Botda AI va ovoz boʻladi.','Keyword demo. The bot will use AI and voice.'],
-shared:['Ссылка на паспорт скопирована','Pasport havolasi nusxalandi','Passport link copied'],reset_q:['Нажмите ещё раз, чтобы сбросить','Tozalash uchun yana bosing','Tap again to reset'],reset_ok:['Демо-данные сброшены','Demo-maʼlumotlar tozalandi','Demo data reset'],
+shared:['Ссылка на паспорт скопирована','Pasport havolasi nusxalandi','Passport link copied'],reset_q:['Нажми ещё раз, чтобы сбросить','Tozalash uchun yana bosing','Tap again to reset'],reset_ok:['Демо-данные сброшены','Demo-maʼlumotlar tozalandi','Demo data reset'],
 resp:['откликов','javob','applicants'],hot:['Горит','Shoshilinch','Urgent'],neu:['Новый','Yangi','New'],mine_b:['Мой','Meniki','Mine'],
 from:['от','dan','from'],cat_pre:['Направление','Yoʻnalish','Category'],
 tips:[['Отвечайте на заказ в первые 30 минут: так вас выбирают чаще.','Добавьте 2–3 работы в Паспорт: заказчики смотрят примеры.','Срочные заказы платят на 30% больше. Включите сортировку «Срочные».','Сдавайте работу куратору заранее: проверка занимает 20–30 минут.'],['Buyurtmaga dastlabki 30 daqiqada javob bering: shunda sizni koʻproq tanlashadi.','Pasportga 2–3 ta ish qoʻshing: buyurtmachilar namunalarni koʻradi.','Shoshilinch buyurtmalar 30% koʻproq toʻlaydi. «Shoshilinch» saralashini yoqing.','Ishni kuratorga oldinroq topshiring: tekshiruv 20–30 daqiqa oladi.'],['Reply within 30 minutes: clients pick fast responders.','Add 2–3 works to your Passport: clients look at examples.','Urgent orders pay 30% more. Try the “Urgent” sort.','Submit to the curator early: a review takes 20–30 minutes.']],
@@ -419,8 +419,8 @@ mln:[' млн',' mln','M']
 };
 var NEW={
 t_work:['Работа','Ish','Work'],t_mats:['Конспекты','Konspektlar','Notes'],active:['Активные заказы','Faol buyurtmalar','Active orders'],st3:['бейджи','nishon','badges'],nomine:['Пока пусто. Найди заказ в разделе «Работа» и откликнись.','Hozircha boʻsh. «Ish» boʻlimida buyurtma topib, javob ber.','Nothing yet. Find an order in Work and apply.'],nomatch:['Пока нет заказов по твоим навыкам. Посмотри все заказы кнопкой «Найти».','Hozircha koʻnikmalaring boʻyicha buyurtma yoʻq. «Topish» tugmasi bilan hammasini koʻr.','No orders for your skills yet. Tap Find to see all orders.'],back:['Назад','Orqaga','Back'],
-mats_p:['Короткие конспекты с тестами по каждой теме. Нажми на кирпич.','Har bir mavzu boʻyicha testli qisqa konspektlar. Gʻishtni bosing.','Short notes with a test on every topic. Tap a brick.'],
-hi:['Привет','Salom','Hi'],hi0:['Что учим сегодня?','Bugun nimani oʻrganamiz?','What are we studying today?'],me_set:['Выбери вуз, направление и курс','Oliygoh, yoʻnalish va kursni tanlang','Choose your university, programme and year'],edit:['Изменить','Oʻzgartirish','Change'],pickb:['Выбрать','Tanlash','Choose'],
+mats_p:['Короткие конспекты с тестами по каждой теме. Нажми на кирпич.','Har bir mavzu boʻyicha testli qisqa konspektlar. Gʻishtni bos.','Short notes with a test on every topic. Tap a brick.'],
+hi:['Привет','Salom','Hi'],hi0:['Что учим сегодня?','Bugun nimani oʻrganamiz?','What are we studying today?'],me_set:['Выбери направление','Yoʻnalishingni tanla','Pick your programme'],rep:['Повтор и напоминания','Takrorlash va eslatmalar','Review and reminders'],rep_s:['Пройденное вернётся через 1, 3, 7 и 21 день','Oʻtilganlar 1, 3, 7 va 21 kundan keyin qaytadi','What you studied returns after 1, 3, 7 and 21 days'],rep_due:['Повторить сегодня','Bugun takrorlash','Review today'],rep_due_s:['Чтобы не забыть к экзамену','Imtihongacha unutmaslik uchun','So you remember it for the exam'],ex_card:['Экзамен завтра?','Ertaga imtihonmi?','Exam tomorrow?'],ex_card_s:['Тест по курсу и что перечитать','Kurs boʻyicha test va nimani qayta oʻqish','A course test and what to reread'],edit:['Изменить','Oʻzgartirish','Change'],pickb:['Выбрать','Tanlash','Choose'],
 find:['Найти предмет или тему','Fan yoki mavzuni topish','Find a subject or topic'],cont:['Продолжить','Davom etish','Continue'],my_subj:['Твои предметы','Sening fanlaring','Your subjects'],gen_subj:['Общие предметы','Umumiy fanlar','General subjects'],more_n:['Ещё','Yana','More:'],
 of:['из','/','of'],q_t:['Вопрос дня','Kun savoli','Question of the day'],q_ok:['Верно.','Toʻgʻri.','Correct.'],q_no:['Не совсем.','Unchalik emas.','Not quite.'],q_more:['Ещё вопрос','Yana savol','Another one'],q_open:['Открыть конспект','Konspektni ochish','Open the note'],
 w_card:['Подработка для студентов','Talabalar uchun qoʻshimcha ish','Side jobs for students'],w_card_s:['Заказы, отклики и Паспорт работ','Buyurtmalar, javoblar va ishlar Pasporti','Orders, applications and your work Passport'],
@@ -474,7 +474,7 @@ var GUEST=!ONLINE&&!DEMO;
 function authHeader(){return INTG?{'x-init-data':tg.initData}:{'x-tg-login':LOGIN.replace(/[^\x20-\x7e]/g,function(c){return '\\u'+('000'+c.charCodeAt(0).toString(16)).slice(-4)})}}
 window.onTelegramAuth=function(u){try{localStorage.setItem('kw-login',JSON.stringify(u));sessionStorage.removeItem('kw-demo')}catch(e){}location.reload()};
 function logout(){try{localStorage.removeItem('kw-login');sessionStorage.removeItem('kw-demo')}catch(e){}location.reload()}
-var ERR={ru:{min:'Минимум 10 000 сум',balance:'Недостаточно средств',title:'Опишите задачу хотя бы в 5 символах',msg:'Напишите сообщение',closed:'Заказ уже закрыт',too_many:'Не больше 10 активных заказов',not_curator:'Вы не куратор',unauthorized:'Откройте приложение из бота',net:'Нет связи с сервером',mat_title:'Название слишком короткое',mat_subj:'Укажите предмет',mat_url:'Нужна ссылка, начинающаяся с https://',forbidden:'Нет доступа',many_reports:'Не больше 10 сообщений в день',del_orders:'Сначала завершите активные заказы',del_balance:'Сначала выведите деньги с баланса',del_curator:'Аккаунт куратора удаляется вручную'},
+var ERR={ru:{min:'Минимум 10 000 сум',balance:'Недостаточно средств',title:'Опиши задачу хотя бы в 5 символах',msg:'Напиши сообщение',closed:'Заказ уже закрыт',too_many:'Не больше 10 активных заказов',not_curator:'Ты не куратор',unauthorized:'Открой приложение из бота',net:'Нет связи с сервером',mat_title:'Название слишком короткое',mat_subj:'Укажи предмет',mat_url:'Нужна ссылка, начинающаяся с https://',forbidden:'Нет доступа',many_reports:'Не больше 10 сообщений в день',del_orders:'Сначала заверши активные заказы',del_balance:'Сначала выведи деньги с баланса',del_curator:'Аккаунт куратора удаляется вручную'},
  uz:{min:'Kamida 10 000 soʻm',balance:'Mablagʻ yetarli emas',title:'Vazifani kamida 5 belgida yozing',msg:'Xabar yozing',closed:'Buyurtma yopilgan',too_many:'10 tadan ortiq faol buyurtma boʻlmaydi',not_curator:'Siz kurator emassiz',unauthorized:'Ilovani botdan oching',net:'Server bilan aloqa yoʻq',mat_title:'Nomi juda qisqa',mat_subj:'Fanni yozing',mat_url:'https:// bilan boshlanadigan havola kerak',forbidden:'Ruxsat yoʻq',many_reports:'Kuniga 10 tadan koʻp emas',del_orders:'Avval faol buyurtmalarni yakunlang',del_balance:'Avval balansdagi pulni yeching',del_curator:'Kurator akkaunti qoʻlda oʻchiriladi'},
  en:{min:'Minimum 10,000 UZS',balance:'Not enough balance',title:'Describe the task in at least 5 characters',msg:'Write a message',closed:'The order is closed',too_many:'Max 10 active orders',not_curator:'You are not a curator',unauthorized:'Open the app from the bot',net:'No connection to the server',mat_title:'Title is too short',mat_subj:'Enter the subject',mat_url:'A link starting with https:// is required',forbidden:'Not allowed',many_reports:'Up to 10 reports a day',del_orders:'Finish your active orders first',del_balance:'Withdraw your balance first',del_curator:'A curator account is removed by hand'}};
 function api(action,body){var h=authHeader();h['content-type']='application/json';return fetch(API+'/api/'+action,{method:'POST',headers:h,body:JSON.stringify(body||{})})
@@ -519,7 +519,7 @@ function tl(stage,fin){var d=el('div','tl'+(fin?' fin':''));for(var i=0;i<5;i++)
 
 /* ---------- STUDY HOME ---------- */
 function svg(d,w){var s=document.createElement('span');s.innerHTML='<svg width="'+(w||22)+'" height="'+(w||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';return s.firstChild}
-var I={find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-4-4',ok:'M5 12l5 5L20 7',up:'M12 19V5M6 11l6-6 6 6',play:'M8 5l11 7-11 7z',bag:'M4 8h16v12H4zM9 8V4h6v4',share:'M12 15V4M8 8l4-4 4 4M5 14v6h14v-6'};
+var I={find:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20 20l-4-4',ok:'M5 12l5 5L20 7',up:'M12 19V5M6 11l6-6 6 6',play:'M8 5l11 7-11 7z',bag:'M4 8h16v12H4zM9 8V4h6v4',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',share:'M12 15V4M8 8l4-4 4 4M5 14v6h14v-6'};
 function btn(cls,fn){var b=el('button',cls);b.type='button';b.addEventListener('click',fn);return b}
 function progOf(id){return WALL?WALL.progs.filter(function(p){return p.id===id})[0]:null}
 function progName(id){var p=progOf(id);return p?p.name:id==='all'?t('oth_p'):''}
@@ -531,16 +531,21 @@ function subjects(pid,y){if(!WALL)return[];var p=progOf(pid);
   return p.core.map(function(x){return [x[0],x[1],p.id]}).concat(p.gen.map(function(x){return [x[0],x[1],'gen']}))}
 function readN(l){var r=mem('hashar-read',[]);return l.filter(function(x){return r.indexOf(x[0])>-1}).length}
 function streak(){var d=mem('hashar-days',{}),f=function(s){var x=new Date();x.setDate(x.getDate()+s);return x.toLocaleDateString('sv')};return d.n&&(d.d===f(0)||d.d===f(-1))?d.n:0}
-function renderStudy(){var h=$('study');h.textContent='';var mine=MY.prog&&progOf(MY.prog)?MY.prog:'all',l=subjects(mine,MY.course||1);
+// the first programme and year picked on the wall become the student's own
+function learn(o){saveMe({uni:MY.uni,prog:o.prog||MY.prog,course:o.course||MY.course});QD=null;renderStudy();loadQ();renderProfile();if(ONLINE)api('profile',{prog:MY.prog==='all'?null:MY.prog||null,course:MY.course}).catch(function(){})}
+function page(f){return function(){location.href=NOTES+f+'.html'}} // not in the reader: these pages ask for notifications
+function dueN(){var r=mem('hashar-rep',{}),d=new Date().toLocaleDateString('sv');return Object.keys(r).filter(function(k){return r[k][1]<=d}).length}
+function renderStudy(){var h=$('study');h.textContent='';var mine=MY.prog&&progOf(MY.prog)?MY.prog:'all',l=MY.prog?subjects(mine,MY.course||1):[];
   var nm=(GUEST?'':S.name||'').split(/\s+/)[0];h.appendChild(el('h1','hi',nm&&nm!=='—'?t('hi')+', '+nm+'!':t('hi0')));
-  var m=btn('me',openSetup);m.appendChild(el('span',null,MY.prog||MY.course?[progName(MY.prog),MY.course?MY.course+' '+t('kurs'):'',uniName(MY.uni)].filter(Boolean).join(' · '):t('me_set')));m.appendChild(el('u',null,t(MY.prog||MY.course?'edit':'pickb')));h.appendChild(m);
+  if(MY.prog){var m=btn('me',openSetup);m.appendChild(el('span',null,[progName(MY.prog),MY.course?MY.course+' '+t('kurs'):'',uniName(MY.uni)].filter(Boolean).join(' · ')));m.appendChild(el('u',null,t('edit')));h.appendChild(m)}
   var f=btn('search find',function(){go('mats');$('mq').focus()});f.appendChild(svg(I.find,18));f.appendChild(el('span',null,t('find')));h.appendChild(f);
   var last=mem('hashar-last',null);if(last&&/^[a-z0-9]+$/.test(last.f)&&WALL&&WALL.notes[last.f]){var c=btn('cont',function(){openNote(last.f,/^t\d+$/.test(last.id)?last.id:'')});c.appendChild(svg(I.play,26));var cd=el('div');cd.appendChild(el('b',null,t('cont')+': '+WALL.notes[last.f][0]));if(last.t)cd.appendChild(el('span',null,last.t));c.appendChild(cd);h.appendChild(c)}
+  if(!MY.prog&&WALL){var pw=el('div','wallw');pw.appendChild(slab(t('me_set')));pw.appendChild(bond(WALL.progs.concat([{id:'all',name:t('oth_p')}]).map(function(p){var li=el('li'),x=btn(p.id==='all'?'niche':'k '+p.id,function(){go('mats');if(p.id==='all')learn({prog:'all'});setProg(p.id)});x.appendChild(el('span',null,p.name));li.appendChild(x);return li})));h.appendChild(pw)}
   if(l.length){var w=el('div','wallw'),sl=slab(t(mine==='all'?'gen_subj':'my_subj')),n=readN(l),few=l.length>10?l.slice(0,8):l;sl.lastChild.after(el('small',null,n+' '+t('of')+' '+l.length));w.appendChild(sl);
     var u=bond(few.map(function(x){return brick(x[0],x[1],x[2])}));if(few.length<l.length){var li=el('li'),mb=btn('niche',function(){PROG=mine;YEAR=Math.min(MY.course||1,4);go('mats');renderMats()});mb.appendChild(el('span',null,t('more_n')+' '+(l.length-few.length)));li.appendChild(mb);u.appendChild(li)}
     w.appendChild(u);h.appendChild(w)}
   var qb=el('div','card qd');qb.id='qd';qb.hidden=true;h.appendChild(qb);renderQ();
-  var g=el('div','grp');[['bag','w_card',function(){go('work')}],['share','sh_card',function(){openAddMat(mine)}]].forEach(function(x){var i=el('span','ri');i.style.background='#a0421d';i.appendChild(svg(I[x[0]]));g.appendChild(row({icon:i,t:t(x[1]),s:t(x[1]+'_s'),click:x[2]}))});h.appendChild(g)}
+  var dn=dueN(),g=el('div','grp');[['ok',dn?'rep_due':'rep',page('repeat')],['cal','ex_card',page('exam')],['share','sh_card',function(){openAddMat(mine)}]].forEach(function(x){var i=el('span','ri');i.style.background='#a0421d';i.appendChild(svg(I[x[0]]));g.appendChild(row({icon:i,t:t(x[1])+(x[1]==='rep_due'?': '+dn:''),s:t(x[1]+'_s'),click:x[2]}))});h.appendChild(g)}
 // question of the day: same for everyone in the same year, taken from the tests inside the notes
 var QD=null,QN=0,QK='';
 function loadQ(){var l=subjects(MY.prog||'all',MY.course||1);if(!l.length)return;var key=new Date().toLocaleDateString('sv')+(MY.prog||'')+(MY.course||'')+QN;if(key===QK)return;QK=key;
@@ -567,7 +572,7 @@ function drawSetup(){var b=$('setBody'),s=OB.s;b.textContent='';marks();
   var h=el('h1',null,t('s'+(s+1)+'_h'));h.tabIndex=-1;b.appendChild(h);b.appendChild(el('p','hint',t(s===1&&OB.uni!==T.kfu[0]?'s2_o':'s'+(s+1)+'_p')));
   var next=function(k,v){return function(){OB[k]=v;OB.other=false;haptic();if(++OB.s>2)finishSetup();else drawSetup()}};
   var bk=function(n,cls,fn){var li=el('li'),x=btn(cls==='niche'?'niche':'k '+cls,fn);x.appendChild(el('span',null,n));li.appendChild(x);return li},it=[];
-  if(s===0){it=[bk(t('kfu'),'gen',next('uni',T.kfu[0])),bk(t('oth_u'),'it',function(){OB.other=true;drawSetup();$('uniIn').focus()}),bk(t('nostud'),'niche',function(){saveMe({});OB=null;go('work');setRole('client')})]}
+  if(s===0){it=[bk(t('kfu'),'gen',next('uni',T.kfu[0])),bk(t('oth_u'),'it',function(){OB.other=true;drawSetup();$('uniIn').focus()})]}
   else if(s===1)it=(WALL?WALL.progs:[]).map(function(p){return bk(p.name,p.id,next('prog',p.id))}).concat(bk(t('oth_p'),'niche',next('prog','all')));
   else for(var i=1;i<=({lech:6,all:6,stom:5,farm:5}[OB.prog]||4);i++)it.push(bk(i+' '+t('kurs'),tex,next('course',i)));
   var w=el('div','wallw');w.appendChild(bond(it));b.appendChild(w);
@@ -581,12 +586,12 @@ function marks(){document.querySelectorAll('.lg-lang button').forEach(function(b
 function openNote(f,hash){closeReader();var r=$('reader'),fr=el('iframe');$('rdT').textContent=WALL&&WALL.notes[f]?WALL.notes[f][2]:'';fr.title=$('rdT').textContent;fr.src=NOTES+f+'.html'+(hash?'#'+hash:'');
   fr.addEventListener('load',function(){var d;try{d=fr.contentDocument}catch(e){}if(!d)return;d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u=new URL(a.href),st=u.searchParams.get('start');
     if(a.getAttribute('href')[0]==='#'){e.preventDefault();fr.contentWindow.location.replace(a.href);return} // no extra Back steps
-    e.preventDefault();if(st==='report')openReport(f);else if(st==='addmat')openAddMat();else if(/\/notes\/$/.test(u.pathname)){closeReader();go('mats')}else openLink(a.href)})});
+    e.preventDefault();if(st==='report')openReport(f);else if(st==='addmat')openAddMat();else if(/\/notes\/$/.test(u.pathname)){closeReader();go('mats')}else if(/\/notes\/(repeat|exam)\.html$/.test(u.pathname))location.href=a.href;else openLink(a.href)})});
   r.appendChild(fr);r.hidden=false;document.body.style.overflow='hidden';try{history.pushState({r:1},'')}catch(e){}backBtn()}
 function closeReader(){var r=$('reader'),fr=r.querySelector('iframe');if(!fr)return;fr.remove();r.hidden=true;document.body.style.overflow='';renderStudy();renderWall();renderProfile();backBtn()}
 window.addEventListener('popstate',function(){if(!bg.hidden){close();if(!$('reader').hidden)try{history.pushState({r:1},'')}catch(e){}}else closeReader()});
-function backStep(){if(!bg.hidden)close();else if(!$('reader').hidden){closeReader();if(history.state&&history.state.r)history.back()}else if(!$('v-login').hidden)go(view);else if(view==='orders'||view==='mine')go('work')}
-function backBtn(){try{if(tg&&tg.BackButton)(!bg.hidden||!$('reader').hidden||view==='orders'||view==='mine')?tg.BackButton.show():tg.BackButton.hide()}catch(e){}}
+function backStep(){if(!bg.hidden)close();else if(!$('reader').hidden){closeReader();if(history.state&&history.state.r)history.back()}else if(!$('v-login').hidden)go(view);else if(view==='orders'||view==='mine')go('work');else if(view==='work')go('profile')}
+function backBtn(){try{if(tg&&tg.BackButton)(!bg.hidden||!$('reader').hidden||view==='orders'||view==='mine'||view==='work')?tg.BackButton.show():tg.BackButton.hide()}catch(e){}}
 var WIDGET=false;
 function showLogin(){close();closeReader();full('login');marks();if(WIDGET)return;WIDGET=true;var sc=document.createElement('script');sc.async=true;sc.src='https://telegram.org/js/telegram-widget.js?22';
   sc.setAttribute('data-telegram-login','KFUhire_bot');sc.setAttribute('data-size','large');sc.setAttribute('data-radius','12');sc.setAttribute('data-onauth','onTelegramAuth(user)');sc.setAttribute('data-request-access','write');$('tgLogin').appendChild(sc)}
@@ -603,7 +608,7 @@ function homeStudent(h){
   var e=el('div','earn');e.appendChild(el('small',null,t('earned')));var b=el('b',null,num(S.bal)+' ');b.appendChild(el('span',null,t('sum')));e.appendChild(b);
   h.appendChild(e);
   var a=el('div','acts');a.appendChild(actBtn(I.find,t('a_find'),function(){go('orders')}));a.appendChild(actBtn(I.ok,t('a_app'),function(){go('mine')}));a.appendChild(actBtn(I.up,t('a_wd'),openWithdraw));h.appendChild(a);
-  h.appendChild(gh(t('for_you'),t('edit_sk'),function(){go('profile')}));
+  h.appendChild(gh(t('for_you'),t('edit_sk'),toPass));
   var mine=ORDERS.filter(function(o){return S.sk[o.cat]&&!S.ap[o.id]}).slice(0,3);
   h.appendChild(list(mine.map(function(o){return orderRow(o,cname(o.cat)+' · '+t('dl')(o.days))}),Object.keys(S.sk).some(function(k){return S.sk[k]})?t('nomatch'):t('noskill')));
   if(!S.hist.length)return;h.appendChild(gh(t('hist')));
@@ -621,6 +626,7 @@ function homeClient(h){
   h.appendChild(list(S.my.slice(-3).reverse().map(myRow),t('nomy')));
   h.appendChild(gh(t('how_cl')));h.appendChild(howList());
 }
+function toPass(){$('passBody').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function homeCurator(h){
   var qn=queue().length,e=el('div','earn');e.appendChild(el('small',null,t('cu_earn')));var b=el('b',null,num(S.cu)+' ');b.appendChild(el('span',null,t('sum')));e.appendChild(b);
   e.appendChild(el('div','goal',qn+' '+t('cu_q')+' · '+num(S.fund)+' '+t('sum')+' '+t('cu_fund')));h.appendChild(e);
@@ -659,7 +665,7 @@ function bond(items,p){var u=el('ul','bond');items.forEach(function(i){u.appendC
 function renderWall(){var w=$('wall'),ps=$('mprog');w.textContent='';if(!WALL)return;
   ps.textContent='';[{id:'all',name:t('w_all')}].concat(WALL.progs).forEach(function(p){var o=el('option',null,p.name);o.value=p.id;ps.appendChild(o)});
   var p=WALL.progs.filter(function(x){return x.id===PROG})[0];ps.value=p?PROG:'all';
-  var yr=$('years');yr.textContent='';yr.hidden=!!mq||!p;if(p){YEAR=Math.min(YEAR,4);yr.style.gridTemplateColumns='repeat(4,1fr)';[1,2,3,4].forEach(function(y){var b=el('button',null,y+' '+t('kurs'));b.type='button';b.setAttribute('aria-pressed',String(y===YEAR));b.addEventListener('click',function(){YEAR=y;PSET=true;renderWall();lay(w.querySelector('.bond'));haptic();yr.children[y-1].focus({preventScroll:true})});yr.appendChild(b)})}
+  var yr=$('years');yr.textContent='';yr.hidden=!!mq||!p;if(p){YEAR=Math.min(YEAR,4);yr.style.gridTemplateColumns='repeat(4,1fr)';[1,2,3,4].forEach(function(y){var b=el('button',null,y+' '+t('kurs'));b.type='button';b.setAttribute('aria-pressed',String(y===YEAR));b.addEventListener('click',function(){YEAR=y;PSET=true;if(PROG===MY.prog&&!MY.course)learn({course:y});renderWall();lay(w.querySelector('.bond'));haptic();yr.children[y-1].focus({preventScroll:true})});yr.appendChild(b)})}
   if(mq||!p){var fs=Object.keys(WALL.notes).filter(function(f){return norm(WALL.notes[f][0]+' '+WALL.notes[f][2]).indexOf(norm(mq))>-1});
     w.appendChild(slab(t('w_all'),fs.length));if(!fs.length)w.appendChild(el('p','empty',t('nof')));w.appendChild(bond(fs.map(function(f){return brick(f,WALL.notes[f][0],WALL.notes[f][1])}),p?p.id:'gen'));return}
   if(YEAR>1){var l=subjects(p.id,YEAR);w.appendChild(slab(YEAR+' '+t('kurs'),readN(l)+' '+t('of')+' '+l.length));w.appendChild(bond(l.map(function(x){return brick(x[0],x[1],x[2])}),p.id));return}
@@ -668,9 +674,9 @@ function renderWall(){var w=$('wall'),ps=$('mprog');w.textContent='';if(!WALL)re
 function norm(s){return s.toLowerCase().replace(/\u00ad/g,'').replace(/ё/g,'е')}
 function renderMats(){renderWall();
   var l=MATS.filter(function(m){return !noteOf(m)&&(m.title+' '+m.subj).toLowerCase().indexOf(mq)>-1});
-  var c=$('matList');c.textContent='';var g=list(l.map(function(m){var ic=icon(null,false,'');ic.appendChild(svg('M6 3h12v18H6zM9 8h6M9 12h6'));ic.style.background='#a0421d';return row({icon:ic,t:m.title,badge:m.ok?[t('m_onwall'),'okb']:(m.mine||ME&&ME.curator)&&ONLINE?[t('m_wait'),'wb']:null,s:m.subj+(m.course?' · '+m.course+' '+t('m_course').toLowerCase():'')+' · '+(m.author||''),r:'♥ '+m.votes,click:function(){openMat(m)}})}),t('nomats'));while(g.firstChild)c.appendChild(g.firstChild);
+  var c=$('matList');c.textContent='';var g=list(l.map(function(m){var ic=icon(null,false,'');ic.appendChild(svg('M6 3h12v18H6zM9 8h6M9 12h6'));ic.style.background='#a0421d';return row({icon:ic,t:m.title,badge:m.ok?[t('m_onwall'),'okb']:(m.mine||ME&&ME.curator)&&ONLINE?[t('m_wait'),'wb']:null,s:m.subj+(m.course?' · '+m.course+' '+t('m_course').toLowerCase():'')+' · '+(m.author||''),r:GUEST?null:'♥ '+m.votes,click:function(){GUEST?openLink(m.url):openMat(m)}})}),t('nomats'));while(g.firstChild)c.appendChild(g.firstChild);
 }
-function setProg(v){PROG=v;PSET=true;renderWall();lay($('wall').querySelector('.bond'));haptic()}
+function setProg(v){if(!MY.prog&&v!=='all')learn({prog:v});PROG=v;PSET=true;renderWall();lay($('wall').querySelector('.bond'));haptic()}
 function openReport(f){if(guard())return;var nm=WALL&&WALL.notes[f]?WALL.notes[f][2]:f;open(function(s){s.appendChild(el('h3',null,t('rp_t')));s.appendChild(el('p',null,nm));s.appendChild(el('span','lbl',t('rp_l')));var ta=el('textarea','msg');ta.maxLength=600;ta.placeholder=t('rp_ph');ta.setAttribute('aria-label',t('rp_l'));s.appendChild(ta);
   s.appendChild(mainBtn(t('rp_go'),function(){var x=ta.value.trim();if(x.length<5){ta.focus();toast(t('rp_l'));return}if(!ONLINE){toast(t('rp_demo'));return}api('report',{note:f,txt:x}).then(function(){close();toast(t('rp_ok'));haptic('success')},function(){})}))})}
 function openMat(m){open(function(s){s.appendChild(el('h3',null,m.title));var mt=el('div','meta');[m.subj,m.course?m.course+' '+t('m_course').toLowerCase():null,t('m_by')+': '+(m.author||'—')].filter(Boolean).forEach(function(x){mt.appendChild(el('span',null,x))});s.appendChild(mt);
@@ -707,8 +713,8 @@ function renderOrders(){var l=allOrders().filter(function(o){return (cat==='all'
 /* ---------- PROFILE / PASSPORT ---------- */
 function renderProfile(){var b=$('profBody');b.textContent='';
   var ts=mem('hashar-test',{}),right=0;for(var tf in ts)for(var tk in ts[tf])if(ts[tf][tk])right++;
-  if(GUEST){studyCard();settingsCard();return}
-  passport();studyCard();if(S.jobs||S.role==='student')workCard();settingsCard();
+  studyCard();var wi=el('span','ri');wi.style.background='#a0421d';wi.appendChild(svg(I.bag));b.appendChild(list([row({icon:wi,t:t('w_card'),s:t('w_card_s'),click:function(){go('work')}})]));settingsCard();
+  b=$('passBody');b.textContent='';if(!GUEST&&S.role==='student'){passport();workCard()} // the Passport belongs to side jobs
   function passport(){
   var rated=S.rec.filter(function(r){return typeof r.r==='number'}),avg=rated.length?(rated.reduce(function(s,r){return s+r.r},0)/rated.length):0,p=el('div','pass'),h=el('div','ph');h.appendChild(el('span',null,'HASHAR · '+t('pass_no')));var kp='KP-'+(ONLINE&&ME?String(ME.id).slice(-6):'0001');h.appendChild(el('span',null,'№ '+kp));p.appendChild(h);
   var m=el('div','pm'),av=el('div','av',(S.name||'?').split(/\s+/).map(function(w){return w[0]||''}).join('').slice(0,2).toUpperCase());m.appendChild(av);var mt=el('div');mt.appendChild(el('h2',null,S.name||'—'));mt.appendChild(el('p',null,ONLINE?[progName(MY.prog)||S.fac,MY.course?MY.course+' '+t('kurs'):'',S.grp,uniName(MY.uni)].filter(Boolean).join(' · ')||t('me_set'):['Экономика · 3 курс · КФУ Джизак','Iqtisodiyot · 3-kurs · QFU Jizzax','Economics · Year 3 · KFU Jizzakh'][LI[lang]]));m.appendChild(mt);p.appendChild(m);
@@ -839,7 +845,7 @@ function openAI(){open(function(s){s.appendChild(el('h3',null,'✦ '+t('ai_t')))
 /* ---------- NAV / ROLE / LANG ---------- */
 function setRole(r){if(ONLINE){if(r==='curator'&&!(ME&&ME.curator))return;S.role=r;render();api('profile',{role:r}).catch(function(){});haptic();return}S.role=r;save();render();haptic()}
 document.querySelectorAll('[data-role]').forEach(function(b){b.addEventListener('click',function(){setRole(b.getAttribute('data-role'))})});
-function go(v){if(GUEST&&(v==='orders'||v==='mine'))v='work';view=v;full(v);document.body.classList.remove('no-tabs');backBtn();var tb=v==='orders'||v==='mine'?'work':v;document.querySelectorAll('.tab').forEach(function(x){if(x.getAttribute('data-tab')===tb)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});haptic()}
+function go(v){if(GUEST&&(v==='orders'||v==='mine'))v='work';view=v;full(v);document.body.classList.remove('no-tabs');backBtn();var tb=v==='orders'||v==='mine'||v==='work'?'profile':v;document.querySelectorAll('.tab').forEach(function(x){if(x.getAttribute('data-tab')===tb)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});haptic()}
 document.querySelectorAll('[data-tab]').forEach(function(x){x.addEventListener('click',function(){go(x.getAttribute('data-tab'))})});
 document.querySelectorAll('[data-back]').forEach(function(x){x.addEventListener('click',backStep)});
 document.querySelectorAll('[data-sort]').forEach(function(b){b.addEventListener('click',function(){sortBy=b.getAttribute('data-sort');document.querySelectorAll('[data-sort]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});render();haptic()})});
@@ -853,7 +859,7 @@ function render(){
   $('langBtn').textContent=lang.toUpperCase();
   document.querySelectorAll('[data-role]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-role')===S.role))});
   var cuB=document.querySelector('[data-role=curator]');cuB.hidden=ONLINE&&!(ME&&ME.curator);$('roleSeg').style.gridTemplateColumns=cuB.hidden?'1fr 1fr':'';
-  document.querySelector('.demo-note').textContent=GUEST?'':ONLINE?(LOADING?t('loading'):t('live')):t('demo');$('roleSeg').hidden=GUEST;$('matList').previousElementSibling.hidden=$('matList').hidden=GUEST;
+  document.querySelector('.demo-note').textContent=GUEST?'':ONLINE?(LOADING?t('loading'):t('live')):t('demo');$('roleSeg').hidden=GUEST;$('matList').previousElementSibling.hidden=$('matList').hidden=GUEST&&!MATS.length;
   var mk={student:'m_st',client:'m_cl',curator:'m_cu'}[S.role];$('mineTitle').textContent=t(mk);
   var h=$('homeBody');h.textContent='';(GUEST?homeGuest:{student:homeStudent,client:homeClient,curator:homeCurator}[S.role])(h);
   renderStudy();loadQ();renderMats();renderOrders();renderMine();renderProfile();
@@ -879,10 +885,11 @@ $('lgPriv').addEventListener('click',function(){this.hash=lang});
 $('demoBtn').addEventListener('click',startDemo);
 // bot buttons open a specific screen: ?start=new|student|mine|passport
 var START=null,SP='',SN='';try{var qp=new URLSearchParams(location.search);START=qp.get('start');SP=(qp.get('prog')||'').replace(/[^a-z]/g,'');SN=(qp.get('note')||'').replace(/[^a-z]/g,'');var ql=qp.get('lang');if(ql&&LI[ql]!=null&&ql!==lang)setLang(ql)}catch(e){}
-function applyStart(){var s=START;START=null;if(!s||s==='home'){if(!MY.done)openSetup();return}if(GUEST&&/^(student|mine|passport)$/.test(s)){showLogin();return}if(s==='note'){if(WALL&&WALL.notes[SN])openNote(SN);else go('mats');return}if(s==='setup'){openSetup();return}if(s==='work'){go('work');return}if(s==='new'){if(S.role!=='client')setRole('client');openNew()}else if(s==='student'){if(S.role!=='student')setRole('student');go('orders')}else if(s==='mine')go('mine');else if(s==='mats')go('mats');else if(s==='addmat'){go('mats');openAddMat(SP||PROG)}else if(s==='report'&&SN){go('mats');openReport(SN)}else if(s==='passport'){if(S.role!=='student')setRole('student');go('profile')}}
+function applyStart(){var s=START;START=null;if(DEMO){go('work');return}if(!s||s==='home')return;if(GUEST&&/^(student|mine|passport)$/.test(s)){showLogin();return}if(s==='note'){if(WALL&&WALL.notes[SN])openNote(SN);else go('mats');return}if(s==='setup'){openSetup();return}if(s==='work'){go('work');return}if(s==='new'){if(S.role!=='client')setRole('client');openNew()}else if(s==='student'){if(S.role!=='student')setRole('student');go('orders')}else if(s==='mine')go('mine');else if(s==='mats'){go('mats');if(SP==='all'&&!MY.prog)learn({prog:'all'});if(SP==='all'||progOf(SP))setProg(SP)}else if(s==='addmat'){go('mats');openAddMat(SP||PROG)}else if(s==='report'&&SN){go('mats');openReport(SN)}else if(s==='passport'){if(S.role!=='student')setRole('student');go('work');toPass()}}
 // the wall's list of subjects is shared with the notes site
 var READY=fetch(NOTES+'wall.json?v=10').then(function(r){return r.json()}).then(function(j){WALL=j;render()}).catch(function(){});
 if(!ONLINE)READY.then(applyStart);
+if(GUEST)fetch(API+'/wall').then(function(r){return r.json()}).then(function(l){MATS=l.filter(function(m){return /^https:\/\//i.test(m.url)}).map(function(m){return {subj:m.subj,title:m.title,url:m.url,author:m.author,prog:m.prog,ok:1}});if(MATS.length)render()}).catch(function(){});
 if(ONLINE){Promise.all([api('state').catch(function(){}),READY]).then(applyStart);
   // refresh when the user comes back to the app (e.g. after a bot notification)
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&bg.hidden&&$('reader').hidden&&!OB)api('state').catch(function(){})})}
