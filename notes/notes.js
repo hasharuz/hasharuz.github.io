@@ -14,7 +14,7 @@
 
   // ---- days in a row: opening a note or answering in the daily repeat counts
   const studied = () => { const d = json('hashar-days', {}); if (d.d !== day()) mem.set('hashar-days', JSON.stringify({ d: day(), n: d.d === day(-1) ? d.n + 1 : 1 })); };
-  const streak = () => { const d = json('hashar-days', {}); return d.n > 1 && (d.d === day() || d.d === day(-1)) ? `Занимаетесь ${many(d.n, 'день', 'дня', 'дней')} подряд` : ''; };
+  const streak = () => { const d = json('hashar-days', {}); return d.n > 1 && (d.d === day() || d.d === day(-1)) ? `Занимаешься ${many(d.n, 'день', 'дня', 'дней')} подряд` : ''; };
 
   // ---- repeat by days. hashar-rep = { "note:question": [step, date] }: a right answer moves it to the next gap, a wrong one back to tomorrow
   const GAP = [1, 3, 7, 21];
@@ -384,7 +384,7 @@
       el.classList.add('open');
       au.play().catch(e => { if (e.name !== 'AbortError') fail(); });
     };
-    const fail = () => { p('.err').textContent = navigator.onLine ? 'Звук не загрузился. Нажмите «Слушать» ещё раз.' : 'Нет интернета. Подключитесь и нажмите «Слушать».'; state(); };
+    const fail = () => { p('.err').textContent = navigator.onLine ? 'Звук не загрузился. Нажми «Слушать» ещё раз.' : 'Нет интернета. Подключись и нажми «Слушать».'; state(); };
     const jump = t => { want = Math.max(0, Math.min(len() - .5, t)); if (!fresh) au.currentTime = want; paint(); keep(); };
     const step = d => { const t = pos(), i = topic(t), s = starts(); jump(d < 0 ? (t - s[i] > 4 ? s[i] : s[Math.max(0, i - 1)]) : s[i + 1] ?? len() - .5); };
     au.addEventListener('loadedmetadata', () => { if (want) au.currentTime = want; fresh = false; au.playbackRate = rate; });
@@ -467,11 +467,11 @@
       fix.append(h, c);
     };
     const soon = document.createElement('p');
-    soon.innerHTML = 'Завтра спросим эти темы ещё раз, чтобы вы их не забыли. <a href="repeat.html">Повтор и напоминания</a>';
+    soon.innerHTML = 'Завтра спросим эти темы ещё раз, чтобы они не забылись. <a href="repeat.html">Повтор и напоминания</a>';
     fix.after(soon);
     const total = () => {
       const r = Object.values(all()[file] || {}), ok = r.filter(Boolean).length;
-      sum.textContent = r.length < tests.length ? `Отвечено ${r.length} из ${tests.length}, верно ${ok}` : `Верно ${ok} из ${tests.length}. ` + (ok === tests.length ? 'Тема ваша!' : ok * 3 >= tests.length * 2 ? 'Хорошо. Перечитайте темы с ошибками.' : 'Прочитайте конспект ещё раз и повторите.');
+      sum.textContent = r.length < tests.length ? `Отвечено ${r.length} из ${tests.length}, верно ${ok}` : `Верно ${ok} из ${tests.length}. ` + (ok === tests.length ? 'Тема твоя!' : ok * 3 >= tests.length * 2 ? 'Хорошо. Перечитай темы с ошибками.' : 'Прочитай конспект ещё раз и повтори.');
       rows();
       again.hidden = !r.length;
       soon.hidden = r.length < tests.length;
