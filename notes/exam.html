@@ -40,7 +40,7 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
   const $ = s => document.querySelector(s), MAX = 20;
   const json = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} window.HasharSync?.soon(); };
   const page = async u => { const r = await fetch(u); if (!r.ok) throw r.status; return new DOMParser().parseFromString(await r.text(), 'text/html'); };
   const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const clean = e => e.textContent.replace(/\u00ad/g, '').trim();

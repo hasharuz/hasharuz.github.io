@@ -1,8 +1,8 @@
 // Hashar notes. Wall: programme and course picker, search, living bricks, students' bricks, read marks and test scores, a random question.
-// Note: a test after every topic, read mark, print, current topic. Everything personal stays in localStorage.
+// Note: a test after every topic, read mark, print, current topic. Everything personal is in localStorage; sync.js copies it to the account of a logged-in student.
 (() => {
   const $ = (s, r = document) => [...r.querySelectorAll(s)];
-  const mem = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const mem = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} if (/^hashar-(read|test|rep|days|last)$/.test(k)) window.HasharSync?.soon(); } };
   const readSet = () => { try { return new Set(JSON.parse(mem.get('hashar-read')) || []); } catch { return new Set(); } };
   const walls = $('.wall');
   const json = (k, d) => { try { return JSON.parse(mem.get(k)) || d; } catch { return d; } };
@@ -89,6 +89,8 @@
     } catch { return false; }
   }
   remind();
+  addEventListener('hashar-sync', () => remind()); // marks came from the account
+  document.head?.append(Object.assign(document.createElement('script'), { src: 'sync.js', onload() { window.HasharSync.now(); } }));
 
   // ---- the brick comes out of the wall: pushed in, neighbours shiver, crumbs fall, then it slides towards you
   // a reminder came while this page is open: ring here and tell sw.js whether it worked
@@ -318,6 +320,7 @@
   if (done) {
     const paint = () => { const on = readSet().has(done.dataset.f); done.setAttribute('aria-pressed', on); done.textContent = on ? 'Прочитано ✓' : 'Отметить прочитанным'; };
     done.addEventListener('click', () => { const r = readSet(), f = done.dataset.f; r.has(f) ? r.delete(f) : r.add(f); mem.set('hashar-read', JSON.stringify([...r])); paint(); });
+    addEventListener('hashar-sync', paint);
     print.addEventListener('click', () => { $('details').forEach(d => { d.open = true; }); window.print(); }); // answers go on paper too
     paint();
   }
