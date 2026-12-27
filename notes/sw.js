@@ -23,9 +23,9 @@ self.addEventListener('push', e => e.waitUntil((async () => {
   const today = new Date().toLocaleDateString('sv'), n = (s.dates || []).filter(d => d <= today).length, l = s.last || {};
   const word = n % 10 === 1 && n % 100 !== 11 ? 'вопрос' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? 'вопроса' : 'вопросов';
   const open = l.left && /^[a-z0-9]+$/.test(l.f);
-  const [title, body, url] = n ? ['Звонок на повтор', `Сегодня ${n} ${word}, это пара минут.` + (open ? ` И вы не закончили «${l.h}».` : ''), 'repeat.html?bell']
+  const [title, body, url] = n ? ['Звонок на повтор', `Сегодня ${n} ${word}, это пара минут.` + (open ? ` И «${l.h}» ещё не закончен.` : ''), 'repeat.html?bell']
     : open ? ['Конспект ждёт', `«${l.h}»: осталось ответить на вопросы: ${l.left}.`, l.f + '.html' + (/^t\d+$/.test(l.id) ? '#' + l.id : '')]
-    : ['Hashar', 'Загляните на минуту: повторим пройденное.', 'repeat.html?bell'];
+    : ['Hashar', 'Загляни на минуту: повторим пройденное.', 'repeat.html?bell'];
   const silent = await rung();
   await self.registration.showNotification(title, { body, icon: '../app/icon-192.png', tag: 'repeat', renotify: !silent, silent, data: url });
 })()));
