@@ -329,14 +329,15 @@
   }
 
   const AUDIO = API + 'audio/';
-// ---- listen to the note: voices, topics, speed. index.json = { note: { natasha: [topic starts…, length], dmitri: […] } }, only what is recorded
+// ---- listen to the note: voices, topics, speed. index.json = { note: { female: [topic starts…, length], male: […] } }, only what is recorded
   const player = marks => {
     const secs = $('main section').filter(s => /^t\d+$/.test(s.id)), names = secs.map(s => s.querySelector('h2').lastChild.textContent.replace(/\u00ad/g, ''));
     const icon = d => '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>';
     const PLAY = icon('M7 4.600v14.800a1 1 0 0 0 1.500.9l12-7.400a1 1 0 0 0 0-1.800l-12-7.400A1 1 0 0 0 7 4.600z'), PAUSE = icon('M6.500 4h3.500v16H6.500zM14 4h3.500v16H14z');
     const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
     const saved = json('hashar-audio', {}), rates = [1, 1.25, 1.5, 2, .75];
-    let voice = marks[saved.v] ? saved.v : Object.keys(marks)[0], rate = rates.includes(saved.r) ? saved.r : 1, at = -1, want = saved.p?.[file] || 0, wrote = 0, fresh = true; // fresh: the file is not at its place yet, trust "want"
+    const kept = { natasha: 'female', dmitri: 'male' }[saved.v] || saved.v; // the voices before 2026-12-27
+    let voice = marks[kept] ? kept : Object.keys(marks)[0], rate = rates.includes(saved.r) ? saved.r : 1, at = -1, want = saved.p?.[file] || 0, wrote = 0, fresh = true; // fresh: the file is not at its place yet, trust "want"
     const len = () => marks[voice].at(-1), starts = () => marks[voice].slice(0, -1);
     const topic = t => Math.max(0, starts().findLastIndex(s => s <= t + .05));
     const el = document.createElement('div');
@@ -344,7 +345,7 @@
     el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Озвучка конспекта');
     el.innerHTML = '<div class="now"><button type="button" class="ttl"></button><span class="tm"></span><button type="button" class="off" aria-label="Закрыть плеер">' + icon('M6.400 5L12 10.600 17.600 5 19 6.400 13.400 12 19 17.600 17.600 19 12 13.400 6.400 19 5 17.600 10.600 12 5 6.400z') + '</button></div>'
       + '<input type="range" class="seek" min="0" step="1" aria-label="Место в записи">'
-      + '<div class="ctl"><div class="voice" role="group" aria-label="Голос"><button type="button" data-v="natasha">Жен.</button><button type="button" data-v="dmitri">Муж.</button></div>'
+      + '<div class="ctl"><div class="voice" role="group" aria-label="Голос"><button type="button" data-v="female">Жен.</button><button type="button" data-v="male">Муж.</button></div>'
       + '<div class="mid"><button type="button" class="prev" aria-label="Предыдущая тема">' + icon('M6 5h2.500v14H6zM19 5.900v12.200a.9.9 0 0 1-1.400.7L9.500 12.700a.9.9 0 0 1 0-1.400l8.100-6.100a.9.9 0 0 1 1.400.7z') + '</button><button type="button" class="go"></button><button type="button" class="next" aria-label="Следующая тема">' + icon('M15.500 5H18v14h-2.500zM5 5.900v12.200a.9.9 0 0 0 1.400.7l8.100-6.100a.9.9 0 0 0 0-1.400L6.400 5.200A.9.9 0 0 0 5 5.900z') + '</button></div>'
       + '<button type="button" class="spd"></button></div><p class="err" role="alert"></p>';
     const p = s => el.querySelector(s), au = new Audio(), seek = p('.seek'), go = p('.go');
@@ -417,7 +418,7 @@
     document.body.append(el);
     document.body.classList.add('has-player');
     const by = document.createElement('p');
-    by.innerHTML = 'Озвучка синтезирована программой Piper. Женский голос: <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/natasha/medium/MODEL_CARD">Natasha, SOVA TTS</a>, лицензия <a href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC BY 4.0</a>.';
+    by.innerHTML = 'Озвучка синтезирована программой <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (лицензия MIT), высота голоса изменена.';
     document.querySelector('footer').firstElementChild.after(by);
     state();
   };
