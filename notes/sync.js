@@ -17,7 +17,7 @@
     for (const f in t) for (const n in t[f]) o['t:' + f + ':' + n] = t[f][n] ? '1' : '0';
     for (const k in c) o['c:' + k] = c[k].join('|');
     if (d.d) o.d = d.d + '|' + d.n;
-    if (l.f) o.l = JSON.stringify({ f: l.f, h: cut(l.h, 120), id: l.id, t: cut(l.t, 160), left: l.left });
+    if (l.f) o.l = JSON.stringify({ f: l.f, h: cut(l.h, 120), id: l.id, t: cut(l.t, 160), left: l.left, uz: l.uz });
     for (const k in o) if (!KEY.test(k)) delete o[k];
     return o;
   };

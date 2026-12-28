@@ -5,6 +5,17 @@
   const mem = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} if (/^hashar-(read|test|rep|days|last)$/.test(k)) window.HasharSync?.soon(); } };
   const readSet = () => { try { return new Set(JSON.parse(mem.get('hashar-read')) || []); } catch { return new Set(); } };
   const walls = $('.wall');
+  // language: a note speaks its own (lang of the page), repeat and exam follow the one chosen in the app. HL.page puts Uzbek into data-uz elements
+  const BASE = new URL('.', document.currentScript.src).href;
+  const uz = document.documentElement.lang === 'uz' || !!document.documentElement.dataset.both && (() => { try { return JSON.parse(localStorage.getItem('kw-pref')).lang === 'uz'; } catch { return false; } })();
+  const L = (ru, u) => uz ? u : ru;
+  const HL = window.HL = {
+    uz, L, names: {}, // names: note -> [short, full], only the notes that exist in Uzbek
+    ready: uz && document.documentElement.dataset.both ? fetch(BASE + 'uz/list.json').then(r => r.json()).then(j => { HL.names = j; }).catch(() => {}) : Promise.resolve(),
+    note: f => (HL.names[f] ? 'uz/' : '') + f + '.html',
+    date: d => uz ? d.getDate() + '-' + ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'][d.getMonth()] : d.toLocaleDateString('ru', { day: 'numeric', month: 'long' }),
+    page() { if (uz) { document.documentElement.lang = 'uz'; $('[data-uz]').forEach(e => { e.innerHTML = e.dataset.uz; }); } },
+  };
   const json = (k, d) => { try { return JSON.parse(mem.get(k)) || d; } catch { return d; } };
   const day = (shift = 0) => { const d = new Date(); d.setDate(d.getDate() + shift); return d.toLocaleDateString('sv'); };
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
@@ -14,7 +25,7 @@
 
   // ---- days in a row: opening a note or answering in the daily repeat counts
   const studied = () => { const d = json('hashar-days', {}); if (d.d !== day()) mem.set('hashar-days', JSON.stringify({ d: day(), n: d.d === day(-1) ? d.n + 1 : 1 })); };
-  const streak = () => { const d = json('hashar-days', {}); return d.n > 1 && (d.d === day() || d.d === day(-1)) ? `Занимаешься ${many(d.n, 'день', 'дня', 'дней')} подряд` : ''; };
+  const streak = () => { const d = json('hashar-days', {}); return d.n > 1 && (d.d === day() || d.d === day(-1)) ? L(`Занимаешься ${many(d.n, 'день', 'дня', 'дней')} подряд`, `${d.n} kun ketma-ket oʻqiyapsan`) : ''; };
 
   // ---- repeat by days. hashar-rep = { "note:question": [step, date] }: a right answer moves it to the next gap, a wrong one back to tomorrow
   const GAP = [1, 3, 7, 21];
@@ -49,7 +60,7 @@
         return ok;
       }
       if (await Notification.requestPermission() !== 'granted') return false;
-      await navigator.serviceWorker.register('sw.js');
+      await navigator.serviceWorker.register(BASE + 'sw.js');
       const reg = await navigator.serviceWorker.ready, r = await fetch(API + 'push/key');
       if (!r.ok) throw Error('key');
       await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: await r.text() });
@@ -74,7 +85,7 @@
       const sub = !App && await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
       if (!App && !sub) return false;
       const dates = Object.values(cards()).map(v => v[1]).sort(), last = json('hashar-last', {});
-      if (!App) await (await caches.open('hashar-rep')).put('state', new Response(JSON.stringify({ dates, last })));
+      if (!App) await (await caches.open('hashar-rep')).put('state', new Response(JSON.stringify({ dates, last, uz })));
       const at = n => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(hour, 0, 0, 0); return +d; };
       let from = dates.length ? Math.max(0, Math.round((new Date(dates[0] + 'T12:00') - new Date(day() + 'T12:00')) / 864e5)) : Infinity;
       if (last.left) from = Math.min(from, 1);
@@ -90,7 +101,7 @@
   }
   remind();
   addEventListener('hashar-sync', () => remind()); // marks came from the account
-  document.head?.append(Object.assign(document.createElement('script'), { src: 'sync.js', onload() { window.HasharSync.now(); } }));
+  document.head?.append(Object.assign(document.createElement('script'), { src: BASE + 'sync.js', onload() { window.HasharSync.now(); } }));
 
   // ---- the brick comes out of the wall: pushed in, neighbours shiver, crumbs fall, then it slides towards you
   // a reminder came while this page is open: ring here and tell sw.js whether it worked
@@ -98,7 +109,7 @@
     if (e.data !== 'ring') return;
     const say = ok => e.ports[0].postMessage(ok);
     if (mem.get('hashar-chime') === '0') return say(false);
-    const a = new Audio('zvonok.mp3'); a.volume = .7;
+    const a = new Audio(BASE + 'zvonok.mp3'); a.volume = .7;
     a.play().then(() => say(true), () => say(false));
   });
   navigator.serviceWorker?.startMessages();
@@ -293,7 +304,7 @@
       const l = json('hashar-last', null);
       cont.hidden = !(l && /^[a-z0-9]+$/.test(l.f) && document.querySelector(`.k[data-f="${l.f}"]`));
       if (!cont.hidden) {
-        cont.href = l.f + '.html' + (/^t\d+$/.test(l.id) ? '#' + l.id : '');
+        cont.href = (l.uz ? 'uz/' : '') + l.f + '.html' + (/^t\d+$/.test(l.id) ? '#' + l.id : '');
         cont.querySelector('b').textContent = 'Продолжить: ' + l.h;
         cont.querySelector('small').textContent = l.t || 'с начала';
       }
@@ -318,14 +329,14 @@
   // ---- a note
   const done = document.querySelector('.done'), print = document.querySelector('.print');
   if (done) {
-    const paint = () => { const on = readSet().has(done.dataset.f); done.setAttribute('aria-pressed', on); done.textContent = on ? 'Прочитано ✓' : 'Отметить прочитанным'; };
+    const paint = () => { const on = readSet().has(done.dataset.f); done.setAttribute('aria-pressed', on); done.textContent = on ? L('Прочитано ✓', 'Oʻqilgan ✓') : L('Отметить прочитанным', 'Oʻqilgan deb belgilash'); };
     done.addEventListener('click', () => { const r = readSet(), f = done.dataset.f; r.has(f) ? r.delete(f) : r.add(f); mem.set('hashar-read', JSON.stringify([...r])); paint(); });
     addEventListener('hashar-sync', paint);
     print.addEventListener('click', () => { $('details').forEach(d => { d.open = true; }); window.print(); }); // answers go on paper too
     paint();
   }
   const file = done?.dataset.f, h1 = document.querySelector('h1')?.textContent;
-  const last = { f: file, h: h1 }, stop = o => { Object.assign(last, o); mem.set('hashar-last', JSON.stringify(last)); };
+  const last = { f: file, h: h1, ...(uz && { uz: 1 }) }, stop = o => { Object.assign(last, o); mem.set('hashar-last', JSON.stringify(last)); };
   if (file) {
     studied();
     stop({});
@@ -345,11 +356,11 @@
     const topic = t => Math.max(0, starts().findLastIndex(s => s <= t + .05));
     const el = document.createElement('div');
     el.className = 'player';
-    el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Озвучка конспекта');
-    el.innerHTML = '<div class="now"><button type="button" class="ttl"></button><span class="tm"></span><button type="button" class="off" aria-label="Закрыть плеер">' + icon('M6.400 5L12 10.600 17.600 5 19 6.400 13.400 12 19 17.600 17.600 19 12 13.400 6.400 19 5 17.600 10.600 12 5 6.400z') + '</button></div>'
-      + '<input type="range" class="seek" min="0" step="1" aria-label="Место в записи">'
-      + '<div class="ctl"><div class="voice" role="group" aria-label="Голос"><button type="button" data-v="female">Жен.</button><button type="button" data-v="male">Муж.</button></div>'
-      + '<div class="mid"><button type="button" class="prev" aria-label="Предыдущая тема">' + icon('M6 5h2.500v14H6zM19 5.900v12.200a.9.9 0 0 1-1.400.7L9.500 12.700a.9.9 0 0 1 0-1.400l8.100-6.100a.9.9 0 0 1 1.400.7z') + '</button><button type="button" class="go"></button><button type="button" class="next" aria-label="Следующая тема">' + icon('M15.500 5H18v14h-2.500zM5 5.900v12.200a.9.9 0 0 0 1.400.7l8.100-6.100a.9.9 0 0 0 0-1.400L6.400 5.200A.9.9 0 0 0 5 5.900z') + '</button></div>'
+    el.setAttribute('role', 'region'); el.setAttribute('aria-label', L('Озвучка конспекта', 'Konspekt ovozi, rus tilida'));
+    el.innerHTML = '<div class="now"><button type="button" class="ttl"></button><span class="tm"></span><button type="button" class="off" aria-label="' + L('Закрыть плеер', 'Pleyerni yopish') + '">' + icon('M6.400 5L12 10.600 17.600 5 19 6.400 13.400 12 19 17.600 17.600 19 12 13.400 6.400 19 5 17.600 10.600 12 5 6.400z') + '</button></div>'
+      + '<input type="range" class="seek" min="0" step="1" aria-label="' + L('Место в записи', 'Yozuvdagi joy') + '">'
+      + '<div class="ctl"><div class="voice" role="group" aria-label="' + L('Голос', 'Ovoz') + '"><button type="button" data-v="female">' + L('Жен.', 'Ayol') + '</button><button type="button" data-v="male">' + L('Муж.', 'Erkak') + '</button></div>'
+      + '<div class="mid"><button type="button" class="prev" aria-label="' + L('Предыдущая тема', 'Oldingi mavzu') + '">' + icon('M6 5h2.500v14H6zM19 5.900v12.200a.9.9 0 0 1-1.400.7L9.500 12.700a.9.9 0 0 1 0-1.400l8.100-6.100a.9.9 0 0 1 1.400.7z') + '</button><button type="button" class="go"></button><button type="button" class="next" aria-label="' + L('Следующая тема', 'Keyingi mavzu') + '">' + icon('M15.500 5H18v14h-2.500zM5 5.900v12.200a.9.9 0 0 0 1.400.7l8.100-6.100a.9.9 0 0 0 0-1.400L6.400 5.200A.9.9 0 0 0 5 5.900z') + '</button></div>'
       + '<button type="button" class="spd"></button></div><p class="err" role="alert"></p>';
     const p = s => el.querySelector(s), au = new Audio(), seek = p('.seek'), go = p('.go');
     au.preload = 'none';
@@ -359,23 +370,23 @@
       const t = pos(), i = topic(t), open = el.classList.contains('open'), on = !au.paused;
       if (seek !== document.activeElement || !seek.dataset.drag) seek.value = t;
       seek.style.setProperty('--at', t / len() * 100 + '%');
-      seek.setAttribute('aria-valuetext', clock(t) + ' из ' + clock(len()) + ', ' + names[i]);
+      seek.setAttribute('aria-valuetext', clock(t) + L(' из ', ' / ') + clock(len()) + ', ' + names[i]);
       p('.tm').textContent = clock(t) + ' / ' + clock(len());
       if (at !== i) {
         at = i;
         p('.ttl').textContent = names[i];
-        p('.ttl').setAttribute('aria-label', 'Показать в тексте: ' + names[i]);
+        p('.ttl').setAttribute('aria-label', L('Показать в тексте: ', 'Matnda koʻrsatish: ') + names[i]);
         if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: names[i], artist: h1, album: 'Hashar' });
       }
       secs.forEach((s, n) => s.classList.toggle('heard', open && n === i));
     };
     const state = () => {
       const on = !au.paused && !au.error, open = el.classList.contains('open');
-      go.innerHTML = (on ? PAUSE : PLAY) + (open ? '' : '<span>' + (want ? 'Слушать дальше' : 'Слушать') + ', ' + Math.max(1, Math.round((len() - want) / 60 / rate)) + ' мин</span>');
-      open ? go.setAttribute('aria-label', on ? 'Пауза' : 'Слушать') : go.removeAttribute('aria-label');
+      go.innerHTML = (on ? PAUSE : PLAY) + (open ? '' : '<span>' + (want ? L('Слушать дальше', 'Ruscha davomini tinglash') : L('Слушать', 'Ruscha tinglash')) + ', ' + Math.max(1, Math.round((len() - want) / 60 / rate)) + L(' мин', ' daq') + '</span>');
+      open ? go.setAttribute('aria-label', on ? L('Пауза', 'Pauza') : L('Слушать', 'Tinglash')) : go.removeAttribute('aria-label');
       $('.voice button', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === voice));
       p('.spd').textContent = String(rate).replace('.', ',') + '×';
-      p('.spd').setAttribute('aria-label', 'Скорость ' + String(rate).replace('.', ','));
+      p('.spd').setAttribute('aria-label', L('Скорость ', 'Tezlik ') + String(rate).replace('.', ','));
       seek.max = Math.floor(len());
       if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
       paint();
@@ -387,7 +398,7 @@
       el.classList.add('open');
       au.play().catch(e => { if (e.name !== 'AbortError') fail(); });
     };
-    const fail = () => { p('.err').textContent = navigator.onLine ? 'Звук не загрузился. Нажми «Слушать» ещё раз.' : 'Нет интернета. Подключись и нажми «Слушать».'; state(); };
+    const fail = () => { p('.err').textContent = navigator.onLine ? L('Звук не загрузился. Нажми «Слушать» ещё раз.', 'Ovoz yuklanmadi. Tinglash tugmasini yana bos.') : L('Нет интернета. Подключись и нажми «Слушать».', 'Internet yoʻq. Ulanib, tinglash tugmasini bos.'); state(); };
     const jump = t => { want = Math.max(0, Math.min(len() - .5, t)); if (!fresh) au.currentTime = want; paint(); keep(); };
     const step = d => { const t = pos(), i = topic(t), s = starts(); jump(d < 0 ? (t - s[i] > 4 ? s[i] : s[Math.max(0, i - 1)]) : s[i + 1] ?? len() - .5); };
     au.addEventListener('loadedmetadata', () => { if (want) au.currentTime = want; fresh = false; au.playbackRate = rate; });
@@ -421,7 +432,7 @@
     document.body.append(el);
     document.body.classList.add('has-player');
     const by = document.createElement('p');
-    by.innerHTML = 'Озвучка синтезирована программой <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (лицензия MIT), высота голоса изменена.';
+    by.innerHTML = L('Озвучка синтезирована программой <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (лицензия MIT), высота голоса изменена.', 'Ovoz hozircha faqat rus tilida. U <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> dasturida sintez qilingan (MIT litsenziyasi), ovoz balandligi oʻzgartirilgan.');
     document.querySelector('footer').firstElementChild.after(by);
     state();
   };
@@ -436,7 +447,7 @@
     const hide = t => {
       const o = t.querySelector('.opts'), b = document.createElement('button');
       t.querySelector('.recall')?.remove();
-      b.type = 'button'; b.className = 'recall'; b.textContent = 'Есть ответ? Показать варианты';
+      b.type = 'button'; b.className = 'recall'; b.textContent = L('Есть ответ? Показать варианты', 'Javobing bormi? Variantlarni koʻrsatish');
       b.addEventListener('click', () => { b.remove(); o.hidden = false; o.querySelector('button').focus({ preventScroll: true }); });
       o.hidden = true; o.before(b);
     };
@@ -452,7 +463,7 @@
       fix.replaceChildren();
       if (!missed.length) return;
       const t = missed[0], c = t.cloneNode(true), why = c.querySelector('.why'), o = c.querySelector('.opts'), h = document.createElement('p');
-      h.className = 'fixh'; h.textContent = 'Вернёмся к ошибкам: ' + many(missed.length, 'вопрос', 'вопроса', 'вопросов');
+      h.className = 'fixh'; h.textContent = L('Вернёмся к ошибкам: ' + many(missed.length, 'вопрос', 'вопроса', 'вопросов'), `Xatolarga qaytamiz: ${missed.length} ta savol`);
       why.hidden = true; o.hidden = false;
       const list = $('button', o).map((b, i) => { b.disabled = false; b.className = ''; b.dataset.i = i; return b; });
       list.sort(() => Math.random() - .5).forEach(b => o.append(b));
@@ -460,21 +471,21 @@
         const ok = b.dataset.i === t.dataset.ok, go = document.createElement('button');
         list.forEach(x => { x.disabled = true; x.classList.toggle('good', x.dataset.i === t.dataset.ok); });
         if (!ok) b.classList.add('bad');
-        why.firstElementChild.textContent = ok ? 'Верно. ' : 'Пока нет, спросим ещё раз. '; why.hidden = false;
+        why.firstElementChild.textContent = ok ? L('Верно. ', 'Toʻgʻri. ') : L('Пока нет, спросим ещё раз. ', 'Hali emas, yana bir bor soʻraymiz. '); why.hidden = false;
         missed.shift(); ok ? fixed.add(tests.indexOf(t)) : missed.push(t);
         rows();
-        go.type = 'button'; go.className = 'recall'; go.textContent = missed.length ? 'Дальше' : 'Готово';
+        go.type = 'button'; go.className = 'recall'; go.textContent = missed.length ? L('Дальше', 'Keyingisi') : L('Готово', 'Tayyor');
         go.addEventListener('click', () => { retry(); (fix.querySelector('.opts button') || again).focus({ preventScroll: true }); });
         c.append(go);
       }));
       fix.append(h, c);
     };
     const soon = document.createElement('p');
-    soon.innerHTML = 'Завтра спросим эти темы ещё раз, чтобы они не забылись. <a href="repeat.html">Повтор и напоминания</a>';
+    soon.innerHTML = L('Завтра спросим эти темы ещё раз, чтобы они не забылись. <a href="repeat.html">Повтор и напоминания</a>', 'Unutilmasligi uchun ertaga bu mavzularni yana soʻraymiz. <a href="../repeat.html">Takrorlash va eslatmalar</a>');
     fix.after(soon);
     const total = () => {
       const r = Object.values(all()[file] || {}), ok = r.filter(Boolean).length;
-      sum.textContent = r.length < tests.length ? `Отвечено ${r.length} из ${tests.length}, верно ${ok}` : `Верно ${ok} из ${tests.length}. ` + (ok === tests.length ? 'Тема твоя!' : ok * 3 >= tests.length * 2 ? 'Хорошо. Перечитай темы с ошибками.' : 'Прочитай конспект ещё раз и повтори.');
+      sum.textContent = r.length < tests.length ? L(`Отвечено ${r.length} из ${tests.length}, верно ${ok}`, `${tests.length} tadan ${r.length} tasiga javob berilgan, toʻgʻri: ${ok}`) : L(`Верно ${ok} из ${tests.length}. `, `${tests.length} tadan ${ok} tasi toʻgʻri. `) + (ok === tests.length ? L('Тема твоя!', 'Mavzu seniki!') : ok * 3 >= tests.length * 2 ? L('Хорошо. Перечитай темы с ошибками.', 'Yaxshi. Xato qilgan mavzularni qayta oʻqi.') : L('Прочитай конспект ещё раз и повтори.', 'Konspektni yana bir oʻqib, takrorla.'));
       rows();
       again.hidden = !r.length;
       soon.hidden = r.length < tests.length;
@@ -488,7 +499,7 @@
         b.classList.toggle('bad', pick != null && i === pick && i !== ok);
       });
       why.hidden = pick == null;
-      if (pick != null) why.firstElementChild.textContent = pick === ok ? 'Верно. ' : 'Пока нет, вернёмся к этому в конце. ';
+      if (pick != null) why.firstElementChild.textContent = pick === ok ? L('Верно. ', 'Toʻgʻri. ') : L('Пока нет, вернёмся к этому в конце. ', 'Hali emas, oxirida bunga qaytamiz. ');
     };
     tests.forEach((t, n) => $('button', t).forEach((b, i) => b.addEventListener('click', () => {
       const a = all();

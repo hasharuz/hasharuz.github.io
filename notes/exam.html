@@ -1,9 +1,9 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ru" data-both="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Экзамен завтра — тест по предмету или курсу · Hashar</title><meta name="description" content="До 20 вопросов по предмету или всему курсу КФУ Джизак и список тем, которые стоит перечитать">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Экзамен завтра · Hashar"><meta property="og:description" content="До 20 вопросов по предмету или всему курсу и список тем, которые стоит перечитать"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Shantell+Sans:wght@600&display=swap">
-<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=10"></script>
+<link rel="stylesheet" href="notes.css?v=11"><script src="notes.js?v=11"></script>
 <style>
 form label{display:block;margin:14px 0 6px;font-weight:700}
 form select{width:100%;height:48px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:inherit}
@@ -17,27 +17,28 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .redo p{margin:4px 0 0!important}
 #msg{min-height:1.55em}
 </style></head><body class="note-page gen">
-<header class="top"><div class="in"><a class="brand" href="../app/"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
-<h1>Экзамен завтра</h1>
-<p class="who">до 20 вопросов, а потом список тем, которые стоит перечитать</p></div><div class="course" aria-hidden="true"></div></header>
+<header class="top"><div class="in"><a class="brand" href="../app/"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span data-uz="Barcha konspektlar">Все конспекты</span></a>
+<h1 data-uz="Ertaga imtihon">Экзамен завтра</h1>
+<p class="who" data-uz="20 tagacha savol, keyin qayta oʻqishga arziydigan mavzular roʻyxati">до 20 вопросов, а потом список тем, которые стоит перечитать</p></div><div class="course" aria-hidden="true"></div></header>
 <main>
 <section id="setup"><form>
-<label for="p">Направление</label><select id="p"></select>
-<label for="y">Курс</label><select id="y"></select>
-<label for="f">Предмет</label><select id="f"></select>
-<div class="acts"><button type="submit" disabled>Начать</button></div></form>
-<p id="msg" role="status">Загружаем предметы…</p></section>
+<label for="p" data-uz="Yoʻnalish">Направление</label><select id="p"></select>
+<label for="y" data-uz="Kurs">Курс</label><select id="y"></select>
+<label for="f" data-uz="Fan">Предмет</label><select id="f"></select>
+<div class="acts"><button type="submit" disabled data-uz="Boshlash">Начать</button></div></form>
+<p id="msg" role="status" data-uz="Fanlarni yuklayapmiz…">Загружаем предметы…</p></section>
 <section id="run" class="board" hidden><div class="row"></div><p class="from"></p><h2 tabindex="-1"></h2><div class="opts"></div><p class="why" aria-live="polite" hidden></p>
-<div class="acts"><button type="button" class="next" hidden>Дальше</button></div></section>
-<section id="end" hidden><h2 tabindex="-1">Результат</h2><p class="sum"></p><div class="plan"><p>Перечитай эти темы. Ссылка открывает нужное место конспекта.</p><ul class="redo"></ul></div>
-<div class="acts"><button type="button" class="wrong">Повторить ошибки</button><button type="button" class="fresh">Новый набор</button><button type="button" class="other">Другой предмет</button></div>
-<div class="quiz cards"><h2 style="margin-top:28px">Проверь себя</h2><p>Ответь вслух, потом нажми на вопрос.</p><ol></ol></div></section>
-<footer><p>Вопросы составлены Hashar с помощью ИИ, преподаватели их не проверяли. Это не билеты твоего экзамена: сверяй их с лекциями.</p>
-<p><a href="../privacy.html">Политика конфиденциальности</a></p></footer>
+<div class="acts"><button type="button" class="next" hidden data-uz="Keyingisi">Дальше</button></div></section>
+<section id="end" hidden><h2 tabindex="-1" data-uz="Natija">Результат</h2><p class="sum"></p><div class="plan"><p data-uz="Bu mavzularni qayta oʻqi. Havola konspektning kerakli joyini ochadi.">Перечитай эти темы. Ссылка открывает нужное место конспекта.</p><ul class="redo"></ul></div>
+<div class="acts"><button type="button" class="wrong" data-uz="Xatolarni takrorlash">Повторить ошибки</button><button type="button" class="fresh" data-uz="Yangi toʻplam">Новый набор</button><button type="button" class="other" data-uz="Boshqa fan">Другой предмет</button></div>
+<div class="quiz cards"><h2 style="margin-top:28px" data-uz="Oʻzingni tekshir">Проверь себя</h2><p data-uz="Ovoz chiqarib javob ber, keyin savolni bos.">Ответь вслух, потом нажми на вопрос.</p><ol></ol></div></section>
+<footer><p data-uz="Savollarni Hashar sunʼiy intellekt yordamida tuzgan, oʻqituvchilar tekshirmagan. Bu sening imtihon biletlaring emas: ularni maʼruzalar bilan solishtir. Baʼzi fanlar hozircha rus tilida.">Вопросы составлены Hashar с помощью ИИ, преподаватели их не проверяли. Это не билеты твоего экзамена: сверяй их с лекциями.</p>
+<p><a href="../privacy.html" data-uz="Maxfiylik siyosati">Политика конфиденциальности</a></p></footer>
 </main>
 <script>
 (() => {
   const $ = s => document.querySelector(s), MAX = 20;
+  const { L, uz } = window.HL; window.HL.page();
   const json = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} window.HasharSync?.soon(); };
@@ -52,27 +53,27 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
   const year = () => walls[P.value].querySelector(`.yr[data-y="${Y.value}"]`);
   const subjects = () => {
     const seen = new Set();
-    F.replaceChildren(new Option('Все предметы курса', ''), ...[...year().querySelectorAll('.k[data-f]')].filter(k => !seen.has(k.dataset.f) && seen.add(k.dataset.f)).map(k => new Option(clean(k.querySelector('span')), k.dataset.f)));
+    F.replaceChildren(new Option(L('Все предметы курса', 'Kursning barcha fanlari'), ''), ...[...year().querySelectorAll('.k[data-f]')].filter(k => !seen.has(k.dataset.f) && seen.add(k.dataset.f)).map(k => new Option(window.HL.names[k.dataset.f]?.[0].replace(/\u00ad/g, '') || clean(k.querySelector('span')), k.dataset.f)));
   };
   const years = y => {
-    Y.replaceChildren(...[...walls[P.value].querySelectorAll('.yr')].map(d => new Option(d.dataset.y + ' курс', d.dataset.y)));
+    Y.replaceChildren(...[...walls[P.value].querySelectorAll('.yr')].map(d => new Option(d.dataset.y + L(' курс', '-kurs'), d.dataset.y)));
     if ([...Y.options].some(o => o.value === y)) Y.value = y;
     document.body.className = 'note-page ' + walls[P.value].dataset.p;
     subjects();
   };
   P.addEventListener('change', () => { set('hashar-prog', P.value); years(Y.value); });
   Y.addEventListener('change', () => { set('hashar-year', Y.value); subjects(); });
-  page('./').then(d => {
+  Promise.all([page('./'), window.HL.ready]).then(([d]) => {
     walls = Object.fromEntries([...d.querySelectorAll('.wall[data-p]')].filter(w => w.querySelector('.yr')).map(w => [w.id, w]));
     P.replaceChildren(...Object.values(walls).map(w => new Option(clean(w.querySelector('.slab span')), w.id)));
     if (walls[get('hashar-prog')]) P.value = get('hashar-prog');
     years(get('hashar-year') || '1');
     go.disabled = false; msg.textContent = '';
-  }).catch(() => { msg.textContent = 'Не удалось загрузить предметы. Проверь интернет и обнови страницу.'; });
+  }).catch(() => { msg.textContent = L('Не удалось загрузить предметы. Проверь интернет и обнови страницу.', 'Fanlar yuklanmadi. Internetni tekshirib, sahifani yangila.'); });
 
   // ---- questions come from the notes, so there is one place to correct them
   const load = async files => (await Promise.allSettled(files.map(async o => {
-    const d = await page(o.value + '.html');
+    const d = await page(window.HL.note(o.value));
     return [...d.querySelectorAll('.test')].map((t, n) => {
       const s = t.closest('section'), h = s.querySelector('h2').cloneNode(true);
       h.querySelector('.n')?.remove();
@@ -92,7 +93,7 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
   const ask = () => {
     const q = set20[at];
     Rep.row($('#run .row'), laid, at);
-    $('#run .from').textContent = `Вопрос ${at + 1} из ${set20.length} · ${q.name}`;
+    $('#run .from').textContent = L(`Вопрос ${at + 1} из ${set20.length} · ${q.name}`, `${at + 1}-savol, jami ${set20.length} · ${q.name}`);
     $('#run h2').innerHTML = q.q; // our own markup from the notes
     $('#run .why').hidden = $('.next').hidden = true;
     $('#run .opts').replaceChildren(...mix(q.a.map((t, i) => [t, i])).map(([t, i]) => {
@@ -112,9 +113,9 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
     ok ? right++ : miss.push(q);
     laid[at] = ok; Rep.row($('#run .row'), laid, at);
     document.querySelectorAll('#run .opts button').forEach(b => { b.disabled = true; b.classList.toggle('good', +b.dataset.i === q.ok); b.classList.toggle('bad', !ok && +b.dataset.i === i); });
-    why.innerHTML = `<b>${ok ? 'Верно. ' : 'Пока нет. '}</b>${q.why}`;
+    why.innerHTML = `<b>${ok ? L('Верно. ', 'Toʻgʻri. ') : L('Пока нет. ', 'Hali emas. ')}</b>${q.why}`;
     why.hidden = $('.next').hidden = false;
-    $('.next').textContent = at + 1 < set20.length ? 'Дальше' : 'Результат';
+    $('.next').textContent = at + 1 < set20.length ? L('Дальше', 'Keyingisi') : L('Результат', 'Natija');
     $('.next').focus({ preventScroll: true });
     $('.next').scrollIntoView({ block: 'nearest' });
   };
@@ -122,12 +123,12 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 
   const finish = async () => {
     only('end');
-    $('.sum').textContent = `Верно ${right} из ${set20.length}. ` + (!miss.length ? 'Ошибок нет.' : right * 3 >= set20.length * 2 ? 'Осталось повторить несколько тем.' : 'Начни с тем ниже, потом повтори ошибки.');
+    $('.sum').textContent = L(`Верно ${right} из ${set20.length}. `, `${set20.length} tadan ${right} tasi toʻgʻri. `) + (!miss.length ? L('Ошибок нет.', 'Xato yoʻq.') : right * 3 >= set20.length * 2 ? L('Осталось повторить несколько тем.', 'Bir nechta mavzuni takrorlash qoldi.') : L('Начни с тем ниже, потом повтори ошибки.', 'Quyidagi mavzulardan boshla, keyin xatolarni takrorla.'));
     $('.plan').hidden = $('.wrong').hidden = !miss.length;
     $('.redo').replaceChildren(...miss.map(q => {
       const li = document.createElement('li'), a = document.createElement('a'), p = document.createElement('p'), r = document.createElement('p');
-      a.href = `${q.f}.html#${q.id}`; a.textContent = `${q.name}: ${q.topic}`;
-      p.innerHTML = q.q; r.innerHTML = 'Ответ: <b>' + q.a[q.ok] + '</b>';
+      a.href = `${window.HL.note(q.f)}#${q.id}`; a.textContent = `${q.name}: ${q.topic}`;
+      p.innerHTML = q.q; r.innerHTML = L('Ответ', 'Javob') + ': <b>' + q.a[q.ok] + '</b>';
       li.append(a, p, r); return li;
     }));
     scrollTo(0, 0);
@@ -135,17 +136,17 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
     const box = $('.cards'), files = [...new Set((miss.length ? miss : set20).map(q => q.f))];
     box.hidden = true;
     try {
-      const all = await (await fetch('quiz.json?v=10')).json(), cards = mix(files.flatMap(f => all[f] || [])).slice(0, 10);
+      const get = u => fetch(u).then(r => r.json()), all = { ...await get('quiz.json?v=10'), ...(uz && await get('uz/quiz.json').catch(() => ({}))) }, cards = mix(files.flatMap(f => all[f] || [])).slice(0, 10);
       box.querySelector('ol').innerHTML = cards.map(([q, a]) => `<li><details><summary><span>${q}</span></summary><p class="ans">${a}</p></details></li>`).join('');
       box.hidden = !cards.length;
     } catch {}
   };
   $('form').addEventListener('submit', async e => {
     e.preventDefault();
-    go.disabled = true; msg.textContent = 'Собираем вопросы…';
+    go.disabled = true; msg.textContent = L('Собираем вопросы…', 'Savollarni yigʻyapmiz…');
     pool = await load(F.value ? [F.selectedOptions[0]] : [...F.options].slice(1));
     go.disabled = false; msg.textContent = '';
-    if (!pool.flat().length) { msg.textContent = 'Вопросы не загрузились. Проверь интернет и нажми «Начать» ещё раз.'; return; }
+    if (!pool.flat().length) { msg.textContent = L('Вопросы не загрузились. Проверь интернет и нажми «Начать» ещё раз.', 'Savollar yuklanmadi. Internetni tekshirib, «Boshlash» ni yana bos.'); return; }
     start(choose());
   });
   $('.wrong').addEventListener('click', () => start(mix([...miss])));

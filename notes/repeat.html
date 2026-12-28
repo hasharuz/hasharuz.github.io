@@ -1,10 +1,10 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ru" data-both="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Повтор по дням · Hashar</title><meta name="description" content="Вопросы по пройденным темам через 1, 3, 7 и 21 день, чтобы помнить их к экзамену">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Повтор по дням · Hashar"><meta property="og:description" content="Вопросы по пройденным темам через 1, 3, 7 и 21 день"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Shantell+Sans:wght@600&display=swap">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../app/icon-192.png">
-<link rel="stylesheet" href="notes.css?v=10"><script src="notes.js?v=12"></script>
+<link rel="stylesheet" href="notes.css?v=11"><script src="notes.js?v=12"></script>
 <style>
 .from{color:var(--hint);font-size:14px;margin:0}
 .from a{color:inherit}
@@ -19,28 +19,29 @@
 select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 details p{margin:0 0 10px!important}
 </style></head><body class="note-page gen">
-<header class="top"><div class="in"><a class="brand" href="../app/"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Все конспекты</span></a>
-<h1>Повтор по дням</h1>
-<p class="who">пройденные темы возвращаются через 1, 3, 7 и 21 день</p></div><div class="course" aria-hidden="true"></div></header>
+<header class="top"><div class="in"><a class="brand" href="../app/"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span data-uz="Barcha konspektlar">Все конспекты</span></a>
+<h1 data-uz="Kunlar boʻyicha takrorlash">Повтор по дням</h1>
+<p class="who" data-uz="oʻtilgan mavzular 1, 3, 7 va 21 kundan keyin qaytadi">пройденные темы возвращаются через 1, 3, 7 и 21 день</p></div><div class="course" aria-hidden="true"></div></header>
 <main>
 <section id="home"><p class="sum" role="status"></p><p class="tip"></p><p class="from" id="days" hidden></p>
-<div class="acts"><button type="button" class="go" hidden>Начать</button></div></section>
+<div class="acts"><button type="button" class="go" hidden data-uz="Boshlash">Начать</button></div></section>
 <section id="run" class="board" hidden><div class="row"></div><p class="from"></p><h2 tabindex="-1"></h2><div class="body"></div><p class="why" aria-live="polite" hidden></p>
-<div class="acts"><button type="button" class="next" hidden>Дальше</button></div></section>
-<section id="bell"><h2>Напоминания</h2>
+<div class="acts"><button type="button" class="next" hidden data-uz="Keyingisi">Дальше</button></div></section>
+<section id="bell"><h2 data-uz="Eslatmalar">Напоминания</h2>
 <p class="state" role="status"></p>
-<div class="set" id="set"><label for="hour">Во сколько</label><select id="hour"><option value="8">8:00</option><option value="13">13:00</option><option value="17">17:00</option><option value="19" selected>19:00</option><option value="21">21:00</option></select>
-<div class="acts" style="margin:0"><button type="button" class="on">Включить</button><button type="button" class="off" hidden>Выключить</button></div></div>
-<div class="set"><label><input type="checkbox" id="snd">Школьный звонок в Hashar</label><div class="acts" style="margin:0"><button type="button" class="play" style="background:var(--card);color:var(--fg);border-color:var(--edge)">Послушать</button></div></div>
-<details id="how"><summary><span>Как поставить этот звонок на уведомления</span></summary>
-<p><b>Android.</b> Сайту нельзя самому выбрать звук уведомления, это делает владелец телефона, один раз. <a href="zvonok.mp3" download="hashar-zvonok.mp3">Скачай звонок</a> (5 секунд), включи напоминания, потом открой: Настройки → Приложения → Chrome → Уведомления → hasharuz.github.io → Звук и выбери скачанный файл. Названия пунктов на разных телефонах немного отличаются.</p>
-<p><b>iPhone.</b> Звук уведомлений от сайтов поменять нельзя, будет обычный. Звонок прозвучит, когда начнётся повтор.</p><p>Если напоминание придёт, пока Hashar открыт, звонок обычно играет сам, без настройки.</p></details></section>
-<footer><p>Вопросы составлены Hashar с помощью ИИ, преподаватели их не проверяли: сверяй их с лекциями. <span id="keep">Твои ответы хранятся только в этом браузере. Для напоминаний сервер получает адрес доставки уведомления и время, без имени и твоих ответов.</span></p>
-<p><a href="../privacy.html">Политика конфиденциальности</a></p></footer>
+<div class="set" id="set"><label for="hour" data-uz="Soat nechada">Во сколько</label><select id="hour"><option value="8">8:00</option><option value="13">13:00</option><option value="17">17:00</option><option value="19" selected>19:00</option><option value="21">21:00</option></select>
+<div class="acts" style="margin:0"><button type="button" class="on" data-uz="Yoqish">Включить</button><button type="button" class="off" hidden data-uz="Oʻchirish">Выключить</button></div></div>
+<div class="set"><label><input type="checkbox" id="snd"><span data-uz="Hasharda maktab qoʻngʻirogʻi">Школьный звонок в Hashar</span></label><div class="acts" style="margin:0"><button type="button" class="play" style="background:var(--card);color:var(--fg);border-color:var(--edge)" data-uz="Tinglash">Послушать</button></div></div>
+<details id="how"><summary><span data-uz="Bu qoʻngʻiroqni bildirishnomaga qanday qoʻyish mumkin">Как поставить этот звонок на уведомления</span></summary>
+<p data-uz="<b>Android.</b> Sayt bildirishnoma ovozini oʻzi tanlay olmaydi, buni telefon egasi bir marta qiladi. <a href=&quot;zvonok.mp3&quot; download=&quot;hashar-zvonok.mp3&quot;>Qoʻngʻiroqni yuklab ol</a> (5 soniya), eslatmalarni yoq, keyin och: Sozlamalar → Ilovalar → Chrome → Bildirishnomalar → hasharuz.github.io → Ovoz va yuklangan faylni tanla. Bandlar nomi telefonlarda biroz farq qiladi."><b>Android.</b> Сайту нельзя самому выбрать звук уведомления, это делает владелец телефона, один раз. <a href="zvonok.mp3" download="hashar-zvonok.mp3">Скачай звонок</a> (5 секунд), включи напоминания, потом открой: Настройки → Приложения → Chrome → Уведомления → hasharuz.github.io → Звук и выбери скачанный файл. Названия пунктов на разных телефонах немного отличаются.</p>
+<p data-uz="<b>iPhone.</b> Saytlardan keladigan bildirishnoma ovozini oʻzgartirib boʻlmaydi, odatdagisi chiqadi. Qoʻngʻiroq takrorlash boshlanganda yangraydi."><b>iPhone.</b> Звук уведомлений от сайтов поменять нельзя, будет обычный. Звонок прозвучит, когда начнётся повтор.</p><p data-uz="Eslatma Hashar ochiq turganda kelsa, qoʻngʻiroq odatda sozlamasiz oʻzi chalinadi.">Если напоминание придёт, пока Hashar открыт, звонок обычно играет сам, без настройки.</p></details></section>
+<footer><p><span data-uz="Savollarni Hashar sunʼiy intellekt yordamida tuzgan, oʻqituvchilar tekshirmagan: ularni maʼruzalar bilan solishtir. Baʼzi savollar hozircha rus tilida.">Вопросы составлены Hashar с помощью ИИ, преподаватели их не проверяли: сверяй их с лекциями.</span> <span id="keep" data-uz="Javoblaring shu brauzerda, akkauntga kirgan boʻlsang, akkauntingda ham saqlanadi. Eslatma uchun serverga ismingsiz va javoblaringsiz faqat bildirishnoma manzili va vaqti yuboriladi.">Твои ответы хранятся в этом браузере, а если ты вошёл в аккаунт, то и в нём. Для напоминаний сервер получает адрес доставки уведомления и время, без имени и твоих ответов.</span></p>
+<p><a href="../privacy.html" data-uz="Maxfiylik siyosati">Политика конфиденциальности</a></p></footer>
 </main>
 <script>
 (() => {
   const $ = s => document.querySelector(s), SET = 10, Rep = window.Rep;
+  const { L, uz } = window.HL; window.HL.page();
   const mem = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
   const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const btn = (html, f, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = html; b.className = cls; b.addEventListener('click', f); return b; };
@@ -53,31 +54,31 @@ details p{margin:0 0 10px!important}
   snd.addEventListener('change', () => mem.set('hashar-chime', snd.checked ? '1' : '0'));
   const playb = $('.play');
   playb.addEventListener('click', () => { bell.paused ? ring() : bell.pause(); });
-  bell.addEventListener('play', () => { playb.textContent = 'Остановить'; });
-  ['pause', 'ended'].forEach(e => bell.addEventListener(e, () => { playb.textContent = 'Послушать'; }));
+  bell.addEventListener('play', () => { playb.textContent = L('Остановить', 'Toʻxtatish'); });
+  ['pause', 'ended'].forEach(e => bell.addEventListener(e, () => { playb.textContent = L('Послушать', 'Tinglash'); }));
   let rung = false; // opened from a reminder: most browsers allow sound only after a tap, then it rings on "Начать"
   if (location.search === '?bell' && snd.checked) { bell.addEventListener('playing', () => { rung = true; }, { once: true }); ring(); }
 
   // ---- reminders
   const st = $('.state'), on = $('.on'), off = $('.off'), hour = $('#hour');
   $('#how').hidden = Rep.app; // the app brings its own sound
-  if (Rep.app) $('#keep').textContent = 'Твои ответы хранятся в приложении на этом телефоне. Напоминания ставит сам телефон, на сервер о них ничего не уходит.';
+  if (Rep.app) $('#keep').textContent = L('Твои ответы хранятся в приложении на этом телефоне. Напоминания ставит сам телефон, на сервер о них ничего не уходит.', 'Javoblaring shu telefondagi ilovada saqlanadi. Eslatmani telefonning oʻzi qoʻyadi, serverga hech narsa yuborilmaydi.');
   const paint = () => {
     const h = Rep.hour(), ios = /iPhone|iPad/.test(navigator.userAgent), can = Rep.can();
     $('#set').hidden = !can;
     if (h) hour.value = h;
     on.hidden = !!h; off.hidden = !h;
-    st.textContent = !can ? (ios ? 'На iPhone напоминания работают с экрана «Домой»: открой сайт в Safari, нажми «Поделиться», потом «На экран „Домой“» и включи их оттуда.' : 'Этот браузер не умеет напоминать. Открой сайт в Chrome.')
-      : h ? `Включены на ${h}:00. Придёт, когда пора повторить темы или конспект не закончен. Не больше одного в день.`
-      : Rep.allowed() === 'denied' ? 'Уведомления для этого сайта запрещены. Разреши их в настройках браузера и нажми «Включить».'
-      : 'Телефон напомнит, когда пора повторить темы или конспект не закончен. Не больше одного раза в день.';
+    st.textContent = !can ? (ios ? L('На iPhone напоминания работают с экрана «Домой»: открой сайт в Safari, нажми «Поделиться», потом «На экран „Домой“» и включи их оттуда.', 'iPhone’da eslatmalar bosh ekrandan ishlaydi: saytni Safari’da och, «Ulashish», keyin «Bosh ekranga» ni bos va oʻsha yerdan yoq.') : L('Этот браузер не умеет напоминать. Открой сайт в Chrome.', 'Bu brauzer eslata olmaydi. Saytni Chrome’da och.'))
+      : h ? L(`Включены на ${h}:00. Придёт, когда пора повторить темы или конспект не закончен. Не больше одного в день.`, `Soat ${h}:00 ga yoqilgan. Takrorlash vaqti kelganda yoki konspekt tugamaganda keladi. Kuniga bittadan koʻp emas.`)
+      : Rep.allowed() === 'denied' ? L('Уведомления для этого сайта запрещены. Разреши их в настройках браузера и нажми «Включить».', 'Bu sayt uchun bildirishnomalar taqiqlangan. Brauzer sozlamalarida ruxsat ber va «Yoqish» ni bos.')
+      : L('Телефон напомнит, когда пора повторить темы или конспект не закончен. Не больше одного раза в день.', 'Takrorlash vaqti kelganda yoki konspekt tugamaganda telefon eslatadi. Kuniga bir martadan koʻp emas.');
   };
   const enable = async () => {
-    on.disabled = hour.disabled = true; st.textContent = 'Включаем…';
+    on.disabled = hour.disabled = true; st.textContent = L('Включаем…', 'Yoqyapmiz…');
     let ok = true;
     try { await Rep.on(+hour.value); } catch { ok = false; await Rep.off().catch(() => {}); }
     on.disabled = hour.disabled = false; paint();
-    if (!ok) st.textContent = 'Не получилось включить. Проверь интернет и попробуй ещё раз.';
+    if (!ok) st.textContent = L('Не получилось включить. Проверь интернет и попробуй ещё раз.', 'Yoqib boʻlmadi. Internetni tekshirib, yana urinib koʻr.');
   };
   on.addEventListener('click', enable);
   hour.addEventListener('change', () => { if (Rep.hour()) enable(); });
@@ -85,7 +86,7 @@ details p{margin:0 0 10px!important}
   paint();
   if (Rep.can() && !Rep.hour()) {
     $('#set').hidden = true;
-    Rep.ready().then(ok => { if (ok) paint(); else st.textContent = 'Напоминания скоро появятся. Пока заходи сюда без них: повтор уже работает.'; });
+    Rep.ready().then(ok => { if (ok) paint(); else st.textContent = L('Напоминания скоро появятся. Пока заходи сюда без них: повтор уже работает.', 'Eslatmalar tez orada paydo boʻladi. Hozircha ularsiz kir: takrorlash ishlayapti.'); });
   }
 
   // ---- today's questions
@@ -93,14 +94,14 @@ details p{margin:0 0 10px!important}
   const home = done => {
     const n = Rep.due().length, d = Rep.next();
     $('#home').hidden = $('#bell').hidden = false; $('#run').hidden = true;
-    go.hidden = !n; go.disabled = false; go.textContent = done ? 'Ещё ' + Math.min(n, SET) : 'Начать';
+    go.hidden = !n; go.disabled = false; go.textContent = done ? L('Ещё ', 'Yana ') + Math.min(n, SET) : L('Начать', 'Boshlash');
     const row = $('#days'); row.textContent = Rep.streak(); row.hidden = !row.textContent;
-    const date = d && new Date(d + 'T12:00').toLocaleDateString('ru', { day: 'numeric', month: 'long' });
-    $('#home .sum').textContent = done ? `С первого раза верно ${right} из ${first}.` : n ? 'Сегодня: ' + Rep.many(n, 'вопрос', 'вопроса', 'вопросов') : d ? 'На сегодня всё повторено' : 'Повторять пока нечего';
-    $('.tip').innerHTML = n ? (done ? 'Осталось на сегодня: ' + n + '.' : n > SET ? `Начнём с ${SET}, это 2–3 минуты.` : 'Сначала вспомни ответ, потом проверь себя.')
-      : d ? `Следующий повтор: ${date}.` : 'Открой любой <a href="./">конспект</a> и ответь на вопросы после тем. Завтра они появятся здесь.';
+    const date = d && window.HL.date(new Date(d + 'T12:00'));
+    $('#home .sum').textContent = done ? L(`С первого раза верно ${right} из ${first}.`, `Birinchi urinishda ${first} tadan ${right} tasi toʻgʻri.`) : n ? L('Сегодня: ' + Rep.many(n, 'вопрос', 'вопроса', 'вопросов'), `Bugun: ${n} ta savol`) : d ? L('На сегодня всё повторено', 'Bugun hammasi takrorlandi') : L('Повторять пока нечего', 'Hozircha takrorlaydigan narsa yoʻq');
+    $('.tip').innerHTML = n ? (done ? L('Осталось на сегодня: ', 'Bugunga qoldi: ') + n + '.' : n > SET ? L(`Начнём с ${SET}, это 2–3 минуты.`, `${SET} tadan boshlaymiz, bu 2–3 daqiqa.`) : L('Сначала вспомни ответ, потом проверь себя.', 'Avval javobni esla, keyin oʻzingni tekshir.'))
+      : d ? L(`Следующий повтор: ${date}.`, `Keyingi takrorlash: ${date}.`) : L('Открой любой <a href="./">конспект</a> и ответь на вопросы после тем. Завтра они появятся здесь.', 'Istalgan <a href="../app/">konspektni</a> och va mavzulardan keyingi savollarga javob ber. Ertaga ular shu yerda paydo boʻladi.');
   };
-  const page = async f => { const r = await fetch(f + '.html'); if (!r.ok) throw r.status; return new DOMParser().parseFromString(await r.text(), 'text/html'); };
+  const page = async f => { await window.HL.ready; const r = await fetch(window.HL.note(f)); if (!r.ok) throw r.status; return new DOMParser().parseFromString(await r.text(), 'text/html'); };
   const load = async due => {
     const files = [...new Set(due.map(d => d.f))], docs = {};
     await Promise.all(files.map(f => page(f).then(d => { docs[f] = d; }, e => { if (e === 404) due.forEach(d => d.f === f && Rep.drop(f, d.n)); }))); // 404: the note is gone for good
@@ -118,9 +119,9 @@ details p{margin:0 0 10px!important}
   go.addEventListener('click', async () => {
     if (snd.checked && !rung) ring();
     rung = false;
-    go.disabled = true; $('.tip').textContent = 'Собираем вопросы…';
+    go.disabled = true; $('.tip').textContent = L('Собираем вопросы…', 'Savollarni yigʻyapmiz…');
     list = mix(await load(Rep.due().slice(0, SET)));
-    if (!list.length) { home(); if (Rep.due().length) $('.tip').textContent = 'Вопросы не загрузились. Проверь интернет и нажми «Начать» ещё раз.'; return; }
+    if (!list.length) { home(); if (Rep.due().length) $('.tip').textContent = L('Вопросы не загрузились. Проверь интернет и нажми «Начать» ещё раз.', 'Savollar yuklanmadi. Internetni tekshirib, «Boshlash» ni yana bos.'); return; }
     at = right = 0; first = list.length; laid = list.map((q, i) => { q.k = i; return false; });
     $('#home').hidden = $('#bell').hidden = true; $('#run').hidden = false;
     ask();
@@ -129,11 +130,11 @@ details p{margin:0 0 10px!important}
     const q = list[at];
     Rep.row($('#run .row'), laid, q.k);
     const from = $('#run .from'), a = document.createElement('a');
-    a.href = `${q.f}.html#${q.id}`; a.textContent = `${q.name}: ${q.topic}`;
-    from.replaceChildren(q.again ? 'Ещё раз · ' : `${at + 1} из ${first} · `, a);
+    a.href = `${window.HL.note(q.f)}#${q.id}`; a.textContent = `${q.name}: ${q.topic}`;
+    from.replaceChildren(q.again ? L('Ещё раз · ', 'Yana bir bor · ') : L(`${at + 1} из ${first} · `, `${at + 1} / ${first} · `), a);
     $('#run h2').innerHTML = q.q; // our own markup from the notes
     why.hidden = next.hidden = true;
-    const show = btn(q.open ? 'Есть ответ? Проверить' : 'Есть ответ? Показать варианты', () => q.open ? self(q) : options(q), 'recall');
+    const show = btn(q.open ? L('Есть ответ? Проверить', 'Javobing bormi? Tekshirish') : L('Есть ответ? Показать варианты', 'Javobing bormi? Variantlarni koʻrsatish'), () => q.open ? self(q) : options(q), 'recall');
     body.replaceChildren(show);
     scrollTo(0, 0);
     $('#run h2').focus({ preventScroll: true });
@@ -142,7 +143,7 @@ details p{margin:0 0 10px!important}
     const o = document.createElement('div'); o.className = 'opts';
     o.append(...mix(q.a.map((t, i) => [t, i])).map(([t, i]) => { const b = btn(t, () => {
       [...o.children].forEach(x => { x.disabled = true; x.classList.toggle('good', +x.dataset.i === q.ok); x.classList.toggle('bad', i !== q.ok && +x.dataset.i === i); });
-      why.innerHTML = `<b>${i === q.ok ? 'Верно. ' : 'Пока нет, спросим ещё раз. '}</b>${q.why}`; why.hidden = false;
+      why.innerHTML = `<b>${i === q.ok ? L('Верно. ', 'Toʻgʻri. ') : L('Пока нет, спросим ещё раз. ', 'Hali emas, yana bir bor soʻraymiz. ')}</b>${q.why}`; why.hidden = false;
       mark(q, i === q.ok);
     }); b.dataset.i = i; return b; }));
     body.replaceChildren(o); o.firstChild.focus({ preventScroll: true });
@@ -150,7 +151,7 @@ details p{margin:0 0 10px!important}
   const self = q => {
     const p = document.createElement('p'), o = document.createElement('div');
     p.className = 'ans'; p.innerHTML = q.open; o.className = 'acts';
-    o.append(btn('Помню', () => { o.remove(); mark(q, true); step(); }), btn('Не помню', () => { o.remove(); mark(q, false); step(); }));
+    o.append(btn(L('Помню', 'Esladim'), () => { o.remove(); mark(q, true); step(); }), btn(L('Не помню', 'Eslay olmadim'), () => { o.remove(); mark(q, false); step(); }));
     body.replaceChildren(p, o); o.firstChild.focus({ preventScroll: true });
   };
   // the first answer decides when the question returns; a mistake also comes back in this round
@@ -158,7 +159,7 @@ details p{margin:0 0 10px!important}
     if (!q.again) { Rep.done(q.f, q.n, ok); if (ok) right++; }
     if (!ok) list.push({ ...q, again: true });
     laid[q.k] = ok; Rep.row($('#run .row'), laid, q.k);
-    next.textContent = at + 1 < list.length ? 'Дальше' : 'Готово';
+    next.textContent = at + 1 < list.length ? L('Дальше', 'Keyingisi') : L('Готово', 'Tayyor');
     next.hidden = false; next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' });
   };
   const step = () => { if (++at < list.length) return ask(); home(true); scrollTo(0, 0); };
