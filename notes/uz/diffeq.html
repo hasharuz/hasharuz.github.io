@@ -1,0 +1,51 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Differensial tenglamalar — konspekt va test, 2-kurs · Hashar</title><meta name="description" content="Differensial tenglamalar: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Differensial tenglamalar — konspekt va test, 2-kurs · Hashar"><meta property="og:description" content="Differensial tenglamalar: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Differensial tenglamalar</h1>
+<p class="who">«IT», 2-kurs · «Avtomatlashtirish», 2-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../diffeq.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Bu nima</a><a href="#t2">Oʻzgaruvchilari ajraladigan tenglamalar</a><a href="#t3">Birinchi tartibli chiziqli tenglamalar</a><a href="#t4">Oʻzgarmas koeffitsiyentli ikkinchi tartib</a><a href="#t5">Sistemalar va qoʻllanishi</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Bu nima</h2>
+<p><b>Differensial tenglama</b> funksiyani uning hosilalari bilan bogʻlaydi: oʻsish, sovish, tebranishlar.</p>
+<ul><li><b>Tartib</b> — eng yuqori hosila. <b>Umumiy yechim</b>da C oʻzgarmaslar bor, <b>xususiy</b> yechim boshlangʻich shartlardan topiladi.</li><li><b>Koshi masalasi:</b> tenglama va y(x₀) = y₀.</li></ul>
+<div class="ex"><b>Tekshirish.</b> y = e<sup>2x</sup> funksiya y′ = 2y ni yechadi: hosilasi 2e<sup>2x</sup> = 2y.</div>
+<div class="test" data-ok="0"><p class="tq">y″ + 3y′ − y = x tenglamaning tartibi qanday?</p><div class="opts"><button type="button">Ikkinchi</button><button type="button">Birinchi</button><button type="button">Uchinchi</button></div><p class="why" aria-live="polite" hidden><b></b>Eng yuqori hosila — ikkinchi.</p></div>
+<script type="application/json" class="more">[["Tekshiring: y = x² funksiya y′ = 2x ni yechadimi?","Ha: hosilasi 2x."],["Umumiy yechim xususiydan nimasi bilan farq qiladi?","Umumiyda C bor, xususiyda C shartdan topilgan."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Oʻzgaruvchilari ajraladigan tenglamalar</h2>
+<p class="f">y′ = f(x) · g(y) → dy / g(y) = f(x) dx</p>
+<div class="ex"><b>Misol.</b> y′ = 2xy: dy/y = 2x dx, ln|y| = x² + C, y = <b>C · e<sup>x²</sup></b>.</div>
+<ul><li><b>Oʻsish va yemirilish:</b> y′ = ky → y = y₀e<sup>kt</sup>.</li><li>g(y) = 0 yechimini <b>yoʻqotmang</b>.</li></ul>
+<div class="test" data-ok="1"><p class="tq">y′ = 3y, y(0) = 2 ning yechimi?</p><div class="opts"><button type="button">y = 3e²ˣ</button><button type="button">y = 2e³ˣ</button><button type="button">y = 2 + 3x</button></div><p class="why" aria-live="polite" hidden><b></b>Umumiysi Ce³ˣ, x = 0 da esa C = 2 ni olamiz.</p></div>
+<script type="application/json" class="more">[["Yeching: y′ = 5y, y(0) = 4.","y = 4e<sup>5x<\/sup>."],["y′ = y². y² ga boʻlamiz. Qaysi yechim yoʻqolishi mumkin?","y = 0."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Birinchi tartibli chiziqli tenglamalar</h2>
+<p class="f">y′ + p(x)y = q(x); koʻpaytuvchi μ = e<sup>∫p dx</sup></p>
+<div class="ex"><b>Misol.</b> y′ + y = 1: μ = eˣ, (y·eˣ)′ = eˣ, y = <b>1 + Ce<sup>−x</sup></b>.</div>
+<ul><li>Oʻzgarmasni <b>variatsiyalash usuli</b> ham xuddi shuni beradi.</li><li><b>Bernulli</b> tenglamasi y′ + py = qyⁿ z = y<sup>1−n</sup> almashtirish bilan keltiriladi.</li><li><b>Toʻliq differensialli:</b> ∂M/∂y = ∂N/∂x.</li></ul>
+<div class="test" data-ok="2"><p class="tq">x → ∞ da y = 1 + Ce⁻ˣ nimaga intiladi?</p><div class="opts"><button type="button">0 ga</button><button type="button">Cheksizlikka</button><button type="button">1 ga</button></div><p class="why" aria-live="polite" hidden><b></b>Minusli eksponenta soʻnadi.</p></div>
+<script type="application/json" class="more">[["y′ + 2y = 6 uchun μ koʻpaytuvchi qanday?","e<sup>2x<\/sup>."],["y′ + 2y = 6 yechimi nimaga intiladi?","3 ga."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Oʻzgarmas koeffitsiyentli ikkinchi tartib</h2>
+<p><b>y″ + ay′ + by = 0</b> → k² + ak + b = 0.</p>
+<table><tr><th>Ildizlar</th><th>Yechim</th></tr>
+<tr><td>har xil k₁, k₂</td><td>C₁e<sup>k₁x</sup> + C₂e<sup>k₂x</sup></td></tr>
+<tr><td>teng k</td><td>(C₁ + C₂x)e<sup>kx</sup></td></tr>
+<tr><td>α ± βi</td><td>e<sup>αx</sup>(C₁cos βx + C₂sin βx)</td></tr></table>
+<div class="ex"><b>Misol.</b> y″ − 5y′ + 6y = 0: k = 2, 3.</div>
+<ul><li><b>Bir jinsli boʻlmagan:</b> bir jinslining umumiysi + xususiy yechim. Oʻng tomon koʻrinishiga qarab tanlanadi.</li></ul>
+<div class="test" data-ok="0"><p class="tq">y″ + 4y = 0. Yechimi qanday?</p><div class="opts"><button type="button">C₁cos 2x + C₂sin 2x</button><button type="button">C₁e²ˣ + C₂e⁻²ˣ</button><button type="button">C₁ + C₂x</button></div><p class="why" aria-live="polite" hidden><b></b>k² = −4, k = ±2i, tebranishlar hosil boʻladi.</p></div>
+<script type="application/json" class="more">[["y″ − 3y′ + 2y = 0. Ildizlari va yechimi qanday?","1 va 2: C₁e<sup>x<\/sup> + C₂e<sup>2x<\/sup>."],["Ildizlar teng: k = 3. Yechim koʻrinishi qanday?","(C₁ + C₂x)e<sup>3x<\/sup>."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Sistemalar va qoʻllanishi</h2>
+<ul><li>x′ = Ax <b>sistema</b>: yechim xos sonlar orqali.</li><li><b>Turgʻunlik:</b> barcha haqiqiy qismlar manfiy boʻlsa, yechim soʻnadi.</li><li><b>Yirtqich — oʻlja, SIR (epidemiya), mẍ + cẋ + kx = 0 prujina.</b></li><li><b>Sonli usul, Eyler:</b> yₙ₊₁ = yₙ + h·f(xₙ, yₙ).</li></ul>
+<div class="ex"><b>Misol.</b> y′ = y, y(0) = 1, h = 0,1: y₁ = <b>1,1</b>.</div>
+<div class="test" data-ok="1"><p class="tq">Xos sonlar −1 va −3. Muvozanat qanday?</p><div class="opts"><button type="button">Turgʻun emas</button><button type="button">Turgʻun</button><button type="button">Mavjud emas</button></div><p class="why" aria-live="polite" hidden><b></b>Ikkala eksponenta vaqt oʻtishi bilan soʻnadi.</p></div>
+<script type="application/json" class="more">[["y′ = 2y, y(0) = 1, h = 0,1. Eyler boʻyicha y₁ qancha?","1 + 0,1 · 2 = 1,2."],["Xos sonlar −2 va 1. Turgʻunmi?","Yoʻq: bittasi musbat, yechim oʻsadi."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="diffeq" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=diffeq">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

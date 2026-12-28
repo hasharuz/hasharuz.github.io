@@ -1,0 +1,45 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geologiyada matematika va statistika — konspekt va test, 2-kurs · Hashar</title><meta name="description" content="Geologiyada matematika va statistika: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Geologiyada matematika va statistika — konspekt va test, 2-kurs · Hashar"><meta property="og:description" content="Geologiyada matematika va statistika: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Geologiyada matematika va statistika</h1>
+<p class="who">«Geologiya» yoʻnalishi, 2–4-kurslar</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../geostat.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Ehtimol</a><a href="#t2">Maʼlumotlarni tavsiflash</a><a href="#t3">Tekshirish va bogʻlanish</a><a href="#t4">Fazo</a><a href="#t5">Koʻp oʻlchovlilik va modellar</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Ehtimol</h2>
+<ul><li><b>P(A yoki B)</b> = P(A) + P(B) − P(AB). <b>Bogʻliqsizlar:</b> P(AB) = P(A)·P(B).</li></ul>
+<div class="ex">Tutqich 0,6, kollektor 0,5, neft kelgan 0,4: muvaffaqiyat <b>0,12</b>.</div>
+<ul><li><b>Bayes:</b> yangi maʼlumot bahoni oʻzgartiradi.</li><li><b>Binomial:</b> hech boʻlmasa bitta omad = 1 − (1 − p)ⁿ.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Quduq muvaffaqiyati 0,2. Uchtadan hech boʻlmasa bittasi omadli boʻlish ehtimoli?</p><div class="opts"><button type="button">0,488</button><button type="button">0,6</button><button type="button">0,008</button></div><p class="why" aria-live="polite" hidden><b></b>1 − 0,8³.</p></div>
+<script type="application/json" class="more">[["Tutqich 0,5, kollektor 0,8, qoplama 0,5. Imkoniyat qancha?","0,2."],["Muvaffaqiyat 0,5. Ikkitadan hech boʻlmasa bittasi omadli boʻlish imkoni qancha?","0,75."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Maʼlumotlarni tavsiflash</h2>
+<ul><li><b>Oʻrtacha, mediana, s, V = s/x̄.</b></li></ul>
+<div class="ex">2, 4, 4, 6, 14: oʻrtacha <b>6</b>, mediana <b>4</b>.</div>
+<ul><li><b>Metall miqdorlari</b> koʻpincha lognormal: logarifmlar bilan ishlash kerak.</li><li><b>Oʻta yuqori namunalar</b> cheklanadi: bittasi butun konni «yaratmasligi» kerak.</li><li><b>V</b> > 100% — rudalanish juda notekis.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Oʻrtacha 5 g/t, s = 4. V qancha?</p><div class="opts"><button type="button">20%</button><button type="button">80%</button><button type="button">125%</button></div><p class="why" aria-live="polite" hidden><b></b>4 / 5.</p></div>
+<script type="application/json" class="more">[["1, 2, 3, 4, 40. Oʻrtachami yoki mediana halolroq?","Mediana 3: oʻrtacha 10 ni bitta namuna surib yuborgan."],["Oʻrtacha 2, s = 3. V qancha va bu nimani bildiradi?","150%, rudalanish juda notekis."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Tekshirish va bogʻlanish</h2>
+<ul><li><b>Ishonch oraligʻi:</b> x̄ ± t·s/√n. Namuna toʻrt baravar koʻp — ikki baravar aniq.</li><li><b>Styudent, Fisher, χ², rangli</b> mezonlar.</li><li><b>Korrelyatsiya</b> r va regressiya: gʻovaklik va oʻtkazuvchanlik (logarifmda).</li><li><b>Yopiq maʼlumotlar</b> (yigʻindisi 100%) soxta manfiy bogʻlanish beradi.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Oʻrtachani ikki baravar aniqroq qilish uchun nima qilinadi?</p><div class="opts"><button type="button">2 baravar koʻp namuna olish</button><button type="button">Ikki baravar yirik namuna olish</button><button type="button">4 baravar koʻp namuna olish</button></div><p class="why" aria-live="polite" hidden><b></b>Xato n dan ildizga boʻlinadi.</p></div>
+<script type="application/json" class="more">[["Uch baravar aniqroq kerak. Namuna necha baravar koʻp boʻlishi kerak?","9 baravar."],["Kvars, shpat va slyuda 100% beradi. Korrelyatsiya nimasi bilan aldaydi?","Bittasi koʻpaysa, boshqasi kamayadi: bogʻlanish soxta boʻlishi mumkin."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Fazo</h2>
+<ul><li><b>Variogramma:</b> farq masofa bilan qanday oʻsishi.</li></ul>
+<p class="f">γ(h) = Σ(zᵢ − zᵢ₊ₕ)² / 2N</p>
+<div class="ex">1, 3, 2, 4, qadam 1: (4 + 1 + 4)/6 = <b>1,5</b>.</div>
+<ul><li><b>Nagget (tugʻma), chegara, radius.</b> <b>Kriging</b> — xatosi bilan eng yaxshi vaznli baho.</li><li><b>Teskari masofalar</b> soddaroq, lekin xatosiz.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Variogramma radiusi nimani koʻrsatadi?</p><div class="opts"><button type="button">Namunalar qanday masofagacha hali bogʻliqligini</button><button type="button">Ruda qanday chuqurlikda yotganini</button><button type="button">Miqdor qanday xato bilan oʻlchanganini</button></div><p class="why" aria-live="polite" hidden><b></b>Undan narida namunalar bir-biri haqida hech narsa aytmaydi.</p></div>
+<script type="application/json" class="more">[["Qiymatlar 2, 4, 3, qadam 1. γ(1) qancha?","(4 + 1) / 4 = 1,25."],["Kriging teskari masofalardan nimasi bilan yaxshi?","Bahoni ham, uning xatosini ham beradi."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Koʻp oʻlchovlilik va modellar</h2>
+<ul><li><b>Klasterlar</b> — namunalar guruhlari, <b>bosh komponentlar</b> — bir nechta yashirin omil, <b>diskriminant</b> — sinfga ajratish.</li><li><b>Trend</b> — umumiy yoʻnalish, qoldiq — mahalliy anomaliya.</li><li><b>Monte-Karlo</b> — P90, P50, P10 ehtimolli zaxiralar.</li><li><b>Dasturlar:</b> Python, R, Excel. Avval xarita va grafik, keyin formulalar.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Zaxiralarning P90 i = 10 mln t. Bu nimani bildiradi?</p><div class="opts"><button type="button">Zaxiralar 10 mln t ning 90% iga teng</button><button type="button">90% ehtimol bilan zaxiralar 10 mln t dan kam emas</button><button type="button">90% ehtimol bilan zaxiralar 10 mln t dan kam</button></div><p class="why" aria-live="polite" hidden><b></b>Ehtiyotkor baho.</p></div>
+<script type="application/json" class="more">[["Zaxiralarning P10 va P90 i. Qaysi son katta?","P10: bunday hajmning ehtimoli atigi 10%."],["Trend qoldiqdan nimasi bilan farq qiladi?","Trend umumiy yoʻnalish, qoldiq mahalliy anomaliya."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="geostat" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=geostat">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

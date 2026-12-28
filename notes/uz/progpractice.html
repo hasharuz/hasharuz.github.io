@@ -1,0 +1,46 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kompyuterda masala yechish praktikumi — konspekt va test, 2-kurs · Hashar</title><meta name="description" content="Kompyuterda masala yechish praktikumi: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Kompyuterda masala yechish praktikumi — konspekt va test, 2-kurs · Hashar"><meta property="og:description" content="Kompyuterda masala yechish praktikumi: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Kompyuterda masala yechish praktikumi</h1>
+<p class="who">«IT» yoʻnalishi, 2-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../progpractice.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Masalani qanday yechish kerak</a><a href="#t2">Massivlar va satrlar</a><a href="#t3">Saralash va qidirish</a><a href="#t4">Rekursiya va dinamika</a><a href="#t5">Graflar va murakkablik</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Masalani qanday yechish kerak</h2>
+<ul><li><b>Qadamlar:</b> shartni tushunish → misollar oʻylab topish → algoritm → kod → testlar → yaxshilash.</li><li><b>Chekka holatlar:</b> boʻsh, bitta element, manfiylar, juda kattalar.</li><li><b>Avval oddiy yechim</b>, keyin tezi.</li><li><b>Tiqilib qoldingizmi:</b> kichikroq masalani yeching, ovoz chiqarib tushuntiring.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Qaysi testlar maksimum qidirishning chekka holatlarini tekshiradi?</p><div class="opts"><button type="button">1, 2, 3 kabi koʻp oddiy toʻplamlar</button><button type="button">Bitta element, hammasi manfiy, hammasi teng</button><button type="button">Faqat oʻsish boʻyicha tartiblangan massivlar</button></div><p class="why" aria-live="polite" hidden><b></b>max = 0 dan boshlansa, manfiy sonlarda javob notoʻgʻri boʻladi.</p></div>
+<script type="application/json" class="more">[["«Massiv oʻrtachasi» funksiyasining chekka holatlari qaysilar?","Boʻsh massiv, bitta element, manfiylar, juda kattalar."],["Tez yechim ishlamayapti. Qaytadan nimadan boshlash kerak?","Oddiy toʻgʻri yechimdan, keyin tezlashtirish."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Massivlar va satrlar</h2>
+<ul><li><b>Ikki koʻrsatkich:</b> saralangan massivda yigʻindisi S boʻlgan juftlikni O(n) da topish.</li><li><b>Prefiks yigʻindilar:</b> l..r kesma yigʻindisi = P[r] − P[l−1].</li><li><b>Sirpanuvchi oyna</b> — k uzunlikdagi eng yaxshi kesma.</li></ul>
+<div class="ex"><b>Misol.</b> 3, 1, 4, 2: P = 3, 4, 8, 10. 2..4 yigʻindisi = 10 − 3 = <b>7</b>.</div>
+<div class="test" data-ok="2"><p class="tq">P = 0, 2, 5, 9, 14 (boshida nol bilan). 2-elementdan 4-elementgacha yigʻindi nechaga teng?</p><div class="opts"><button type="button">14</button><button type="button">9</button><button type="button">12</button></div><p class="why" aria-live="polite" hidden><b></b>P[4] − P[1] = 14 − 2.</p></div>
+<script type="application/json" class="more">[["P = 0, 3, 4, 8, 15. 3-elementdan 4-elementgacha yigʻindi qancha?","15 − 4 = 11."],["Massiv saralangan, yigʻindisi 10 boʻlgan juftlik kerak. Qaysi usul?","Chekkalardan ikki koʻrsatkich, O(n)."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Saralash va qidirish</h2>
+<ul><li><b>Ikkilik qidiruv:</b> O(log n), tartib kerak. 1 000 000 element — 20 qadamga yaqin.</li><li><b>Tez saralash</b> oʻrtacha O(n log n), <b>birlashtirib saralash</b> — doim shunday, lekin xotira oladi.</li><li><b>Lugʻat</b> takrorlarni O(n) da sanaydi.</li><li><b>Kalit boʻyicha saralash:</b> <span class="f">sorted(a, key=lambda s: s.mark)</span>.</li></ul>
+<div class="test" data-ok="0"><p class="tq">1000 element uchun ikkilik qidiruvning necha qadami yetadi?</p><div class="opts"><button type="button">10</button><button type="button">500</button><button type="button">1000</button></div><p class="why" aria-live="polite" hidden><b></b>2¹⁰ = 1024.</p></div>
+<script type="application/json" class="more">[["60 element uchun ikkilik qidiruvning necha qadami yetadi?","6: 2⁶ = 64."],["Qaysi soʻz eng koʻp uchrashini bilish kerak. Nima olinadi?","Lugʻat: O(n)."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Rekursiya va dinamika</h2>
+<ul><li><b>Rekursiya:</b> asos va qadam. Asossiz — stek toʻlib ketadi.</li><li><b>Dinamik dasturlash:</b> kichik masalalar javobini eslab qolish.</li></ul>
+<div class="ex">1 yoki 2 pogʻonadan <b>zinapoya</b>: f(n) = f(n−1) + f(n−2): 1, 2, 3, 5, <b>8</b>, n = 5 uchun.</div>
+<ul><li><b>Ochkoʻz tanlov</b> doim ham toʻgʻri emas: tangalar 1, 3, 4 va yigʻindi 6: ochkoʻz 4+1+1, yaxshisi 3+3.</li></ul>
+<div class="test" data-ok="1"><p class="tq">1 yoki 2 tadan qadamlab 4 pogʻonaga necha usulda chiqish mumkin?</p><div class="opts"><button type="button">4</button><button type="button">5</button><button type="button">8</button></div><p class="why" aria-live="polite" hidden><b></b>1, 2, 3, 5.</p></div>
+<script type="application/json" class="more">[["1 yoki 2 tadan 6 pogʻonaga necha usulda chiqish mumkin?","5 + 8 = 13."],["Tangalar 1, 5, 6, yigʻindi 10. Ochkoʻz tanlov nima beradi va qaysi biri yaxshi?","Ochkoʻz 6+1+1+1+1, yaxshisi 5+5."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Graflar va murakkablik</h2>
+<ul><li><b>Saqlash:</b> qoʻshnilar roʻyxati. <b>BFS</b> — vaznsiz eng qisqa yoʻl, <b>Deykstra</b> — manfiy boʻlmagan vaznlar bilan, <b>DFS</b> — bogʻlanish, sikllar.</li></ul>
+<table><tr><th>n oʻlcham</th><th>Mos keladi</th></tr>
+<tr><td>20 gacha</td><td>2ⁿ</td></tr>
+<tr><td>5000 gacha</td><td>n²</td></tr>
+<tr><td>10⁶ gacha</td><td>n log n</td></tr></table>
+<ul><li><b>Soniyasiga 10⁸ ga yaqin oddiy amal</b> — taxminiy baho.</li></ul>
+<div class="test" data-ok="2"><p class="tq">n = 100 000. O(n²) yechim bir soniyada ulguradimi?</p><div class="opts"><button type="button">Ha</button><button type="button">Ha, Python da yozilsa</button><button type="button">Yoʻq, bu 10¹⁰ amal</button></div><p class="why" aria-live="polite" hidden><b></b>O(n log n) yoki yaxshirogʻi kerak.</p></div>
+<script type="application/json" class="more">[["n = 1 000. O(n²) oʻtadimi?","Ha: million amal."],["Grafda sikl borligini bilish kerak. Qaysi aylanib chiqish?","DFS."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="progpractice" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=progpractice">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

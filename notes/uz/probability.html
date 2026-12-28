@@ -1,0 +1,61 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ehtimollar nazariyasi va matematik statistika — konspekt va test, 2-kurs · Hashar</title><meta name="description" content="Ehtimollar nazariyasi va matematik statistika: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Ehtimollar nazariyasi va matematik statistika — konspekt va test, 2-kurs · Hashar"><meta property="og:description" content="Ehtimollar nazariyasi va matematik statistika: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Ehtimollar nazariyasi va matematik statistika</h1>
+<p class="who">«Iqtisodiyot», 2-kurs · «IT», 2-kurs · «Avtomatlashtirish», 4-kurs</p>
+<p class="meta">6 mavzu · taxminan 4 daqiqa · har bir mavzuda test<br><a href="../probability.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Hodisa ehtimoli</a><a href="#t2">Qoʻshish va koʻpaytirish</a><a href="#t3">Toʻla ehtimol va Bayes formulasi</a><a href="#t4">Tasodifiy kattaliklar</a><a href="#t5">Normal taqsimot</a><a href="#t6">Baholar va gipotezalarni tekshirish</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Hodisa ehtimoli</h2>
+<p><b>Ehtimol</b> — 0 dan 1 gacha son. Nol — mumkin emas, bir — aniq yuz beradi.</p>
+<p class="f">P(A) = m / n</p>
+<p>Bu yerda m — qulay natijalar, n — barcha teng imkoniyatli natijalar.</p>
+<ul><li><b>Qarama-qarshi hodisa:</b> P(A emas) = 1 − P(A).</li><li><b>Kombinatsiyalar</b> (tartib muhim emas): C(n, k) = n! / (k!(n − k)!). <b>Oʻrinlashtirishlar</b> — tartib muhim.</li></ul>
+<div class="ex"><b>Misol.</b> 5 talabadan 2 navbatchi tanlanadi: C(5, 2) = 10 usul.</div>
+<div class="test" data-ok="0"><p class="tq">Qutida 3 qizil va 7 koʻk ruchka bor. Qizil boʻlmagan ruchka olish ehtimoli qancha?</p><div class="opts"><button type="button">0,7</button><button type="button">0,3</button><button type="button">0,43</button></div><p class="why" aria-live="polite" hidden><b></b>Qizil boʻlmagani 10 dan 7 ta, yoki 1 − 0,3.</p></div>
+<script type="application/json" class="more">[["6 talabadan 2 navbatchi tanlanadi. Nechta usul bor?","C(6, 2) = 6 · 5 / 2 = 15."],["Sardor va uning oʻrinbosarini yoki ikki navbatchini tanlash: qayerda tartib muhim?","Sardor va oʻrinbosar: rollar har xil, bu oʻrinlashtirish. Navbatchilar teng, bu kombinatsiya."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Qoʻshish va koʻpaytirish</h2>
+<ul><li><b>Yigʻindi:</b> P(A yoki B) = P(A) + P(B) − P(A va B). Birgalikda boʻlmaydigan hodisalarda oxirgi qoʻshiluvchi nolga teng.</li><li><b>Bogʻliqsizlar koʻpaytmasi:</b> P(A va B) = P(A) · P(B).</li><li><b>Shartli ehtimol:</b> P(A | B) = P(A va B) / P(B).</li><li><b>«Hech boʻlmasa bittasi»</b> qarama-qarshisi orqali osonroq: 1 − P(birortasi ham emas).</li></ul>
+<div class="ex"><b>Misol.</b> Ikki mergan 0,8 va 0,7 ehtimol bilan nishonga tegadi. Hech boʻlmasa bittasi tegadi: 1 − 0,2 · 0,3 = <b>0,94</b>.</div>
+<div class="box">Tanga oʻtmishni eslamaydi: beshta gerbdan keyin raqam ehtimoli baribir 0,5.</div>
+<div class="test" data-ok="1"><p class="tq">Ikki bogʻliqsiz asbob 0,1 va 0,2 ehtimol bilan buziladi. Ikkalasi ham buzilish ehtimoli qancha?</p><div class="opts"><button type="button">0,3</button><button type="button">0,02</button><button type="button">0,28</button></div><p class="why" aria-live="polite" hidden><b></b>Bogʻliqsiz hodisalarda koʻpaytiramiz: 0,1 · 0,2.</p></div>
+<script type="application/json" class="more">[["Ikki budilnik bir-biriga bogʻliqsiz 0,9 va 0,8 ehtimol bilan jiringlaydi. Hech boʻlmasa bittasi jiringlash ehtimoli qancha?","1 − 0,1 · 0,2 = 0,98."],["Gerb ketma-ket 7 marta tushdi. Raqam ehtimoli oshdimi?","Yoʻq, avvalgidek 0,5: tashlashlar bogʻliqsiz, tanga oʻtmishni eslamaydi."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Toʻla ehtimol va Bayes formulasi</h2>
+<p>Bir nechta sabab-gipoteza H boʻlsa, natija ehtimoli ular boʻyicha qoʻshiladi.</p>
+<p class="f">P(A) = Σ P(H<sub>i</sub>) · P(A | H<sub>i</sub>)</p>
+<p><b>Bayes formulasi</b> natijadan keyin sababni qayta baholaydi: P(H | A) = P(H) · P(A | H) / P(A).</p>
+<div class="ex"><b>Misol.</b> 1-zavod detallarning 60% ini (brak 2%), 2-zavod 40% ini (brak 5%) beradi. P(brak) = 0,012 + 0,02 = <b>0,032</b>. Brak detal ikkinchi zavoddan: 0,02 / 0,032 = <b>0,625</b>.</div>
+<p>Ikkinchi zavod kamroq chiqaradi, lekin brakning katta qismi uniki.</p>
+<div class="test" data-ok="2"><p class="tq">Birinchi stanok detallarning 50% ini 2% brak bilan, ikkinchisi 50% ini 4% brak bilan qiladi. Umumiy brak ulushi qancha?</p><div class="opts"><button type="button">6%</button><button type="button">2%</button><button type="button">3%</button></div><p class="why" aria-live="polite" hidden><b></b>0,5 · 0,02 + 0,5 · 0,04 = 0,03.</p></div>
+<script type="application/json" class="more">[["Birinchi zavod detallarning 80% ini 1% brak bilan, ikkinchisi 20% ini 6% brak bilan beradi. Detal brak. U ikkinchisidan boʻlish ehtimoli qancha?","P(brak) = 0,008 + 0,012 = 0,02. Bayes boʻyicha 0,012 / 0,02 = 0,6."],["Toʻla ehtimol formulasi Bayes formulasidan nimasi bilan farq qiladi?","Birinchisi natija ehtimolini barcha sabablar boʻyicha hisoblaydi. Ikkinchisi natijaga qarab sabab ehtimolini qayta baholaydi."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Tasodifiy kattaliklar</h2>
+<p><b>Diskret</b> kattalik alohida qiymatlarni (qoʻngʻiroqlar soni), <b>uzluksiz</b> kattalik oraliqdagi istalganini (boʻy) oladi.</p>
+<ul><li><b>Matematik kutilma</b> — tajribalar koʻp boʻlgandagi oʻrtacha: E(X) = Σ x·p.</li><li><b>Dispersiya</b> — tarqoqlik oʻlchovi: D(X) = E(X²) − (E(X))².</li></ul>
+<div class="ex"><b>Misol.</b> 0,1 ehtimol bilan 100 yutuq, aks holda 0. E = 10. 15 lik chipta oʻrtacha 5 zarar keltiradi.</div>
+<p><b>Binomial</b> taqsimot — n ta bogʻliqsiz tajribadagi muvaffaqiyatlar soni: E = np, D = np(1 − p).</p>
+<div class="test" data-ok="0"><p class="tq">100 ta bogʻliqsiz tajriba oʻtkazilyapti, muvaffaqiyat ehtimoli 0,3. Kutilayotgan muvaffaqiyatlar soni qancha?</p><div class="opts"><button type="button">30</button><button type="button">21</button><button type="button">3</button></div><p class="why" aria-live="polite" hidden><b></b>E = np = 100 · 0,3. 21 soni — bu dispersiya.</p></div>
+<script type="application/json" class="more">[["Lotereya: 0,01 ehtimol bilan 1 000, aks holda hech narsa. Chipta 20 turadi. Bu oʻrtacha foydalimi?","Yoʻq: kutilayotgan yutuq 10, har chiptadan oʻrtacha 10 yoʻqotasiz."],["Bir oydagi kechikishlar soni va avtobusni kutish vaqti. Qaysi kattalik diskret, qaysi biri uzluksiz?","Kechikishlar soni diskret, vaqt uzluksiz."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Normal taqsimot</h2>
+<p><b>Normal taqsimot</b> — oʻrtacha μ atrofidagi qoʻngʻiroqsimon egri chiziq, kengligini σ beradi. Boʻy, oʻlchash xatolari, koʻp sabablar yigʻindisi shunday taqsimlanadi.</p>
+<ul><li>1σ ichida qiymatlarning 68% ga yaqini, 2σ da — 95%, 3σ da — 99,7%.</li><li><b>Standartlashtirish:</b> z = (x − μ) / σ qiymat oʻrtachadan necha σ uzoqligini koʻrsatadi.</li><li><b>Markaziy limit teorema:</b> katta tanlanmaning oʻrtachasi deyarli normal taqsimlangan.</li></ul>
+<div class="ex"><b>Misol.</b> μ = 100, σ = 15. Qiymat 130: z = 2, undan yuqorisi atigi 2,5% ga yaqin.</div>
+<div class="test" data-ok="1"><p class="tq">Oʻrtacha 50, σ = 5. Qiymatlarning taxminan 95% i qaysi oraliqda yotadi?</p><div class="opts"><button type="button">45 dan 55 gacha</button><button type="button">40 dan 60 gacha</button><button type="button">35 dan 65 gacha</button></div><p class="why" aria-live="polite" hidden><b></b>Bu oʻrtacha plus-minus 2σ, yaʼni 50 ± 10.</p></div>
+<script type="application/json" class="more">[["Oʻrtacha ball 70, σ = 10. 90 ball uchun z nechaga teng va talabalarning qancha qismi koʻproq toʻplagan?","z = 2. Normal taqsimotda undan yuqorisi taxminan 2,5%."],["Alohida daromadlar notekis taqsimlangan. Nega katta tasodifiy tanlanmaning oʻrtachasi baribir deyarli normal?","Markaziy limit teorema shunday deydi: dastlabki maʼlumot shakli emas, tanlanma hajmi muhim."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Baholar va gipotezalarni tekshirish</h2>
+<p>Tanlanma boʻyicha butun toʻplam haqida xulosa qilinadi.</p>
+<ul><li><b>Nuqtaviy baho</b> — bitta son, <b>ishonch oraligʻi</b> — berilgan ishonchlilikdagi chegaralar.</li></ul>
+<p class="f">x̄ ± 1,96 · σ / √n</p>
+<ul><li><b>Nol gipoteza H<sub>0</sub></b> — «farq yoʻq». <b>p-qiymat</b> — H<sub>0</sub> toʻgʻri boʻlsa, shunday yoki kuchliroq farqni koʻrish ehtimoli.</li><li>p &lt; 0,05: H<sub>0</sub> odatda rad etiladi.</li><li><b>I tur xato</b> — toʻgʻrisini rad etish, <b>II tur</b> — notoʻgʻrisini payqamaslik.</li></ul>
+<p>Oraliqni ikki baravar toraytirish uchun tanlanma 4 baravar kattalashtiriladi.</p>
+<div class="test" data-ok="2"><p class="tq">0,05 darajada p = 0,01 chiqdi. Xulosa qanday?</p><div class="opts"><button type="button">Nol gipoteza isbotlandi</button><button type="button">Maʼlumot yetarli emas, xulosa yoʻq</button><button type="button">Nol gipotezani rad etamiz</button></div><p class="why" aria-live="polite" hidden><b></b>p ahamiyatlilik darajasidan kichik, H₀ toʻgʻri boʻlsa, bunday maʼlumot ehtimoli kam.</p></div>
+<script type="application/json" class="more">[["100 kishi soʻraldi. Oraliq uch baravar torayishi uchun qancha kerak?","900: kenglik √n ga bogʻliq, shuning uchun tanlanma 9 baravar kattalashtiriladi."],["Dori taʼsir qilmaydi, test esa taʼsir qiladi degan qarorga keldi. Bu qaysi tur xato?","I tur: toʻgʻri nol gipoteza rad etildi. Haqiqiy samara oʻtkazib yuborilsa, II tur boʻlardi."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="probability" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=probability">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

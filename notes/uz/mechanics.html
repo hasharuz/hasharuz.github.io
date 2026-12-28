@@ -1,0 +1,45 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amaliy mexanika — konspekt va test, 2-kurs · Hashar</title><meta name="description" content="Amaliy mexanika: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Amaliy mexanika — konspekt va test, 2-kurs · Hashar"><meta property="og:description" content="Amaliy mexanika: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Amaliy mexanika</h1>
+<p class="who">«Avtomatlashtirish» yoʻnalishi, 2–3-kurslar</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../mechanics.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Statika</a><a href="#t2">Mustahkamlik</a><a href="#t3">Egilish va buralish</a><a href="#t4">Mexanizmlar va uzatmalar</a><a href="#t5">Detallar va hisoblash</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Statika</h2>
+<ul><li><b>Muvozanat:</b> kuchlar yigʻindisi 0 va momentlar yigʻindisi 0.</li></ul>
+<p class="f">M = F · l</p>
+<div class="ex">Ikki tayanchdagi 4 m toʻsin, chapdan 1 m da 100 N yuk: oʻngdagisi 100 · 1 / 4 = <b>25 N</b>, chapdagisi 75 N.</div>
+<ul><li><b>Bogʻlanishlar:</b> sharnir — ikki reaksiya, qistirib mahkamlash — ikki reaksiya va moment.</li><li><b>Ishqalanish:</b> F ≤ μN.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Kuch 20 N, yelka 0,5 m. Moment qancha?</p><div class="opts"><button type="button">40 N·m</button><button type="button">10 N·m</button><button type="button">20,5 N·m</button></div><p class="why" aria-live="polite" hidden><b></b>20 · 0,5.</p></div>
+<script type="application/json" class="more">[["30 kg bola argʻimchoq tayanchidan 2 m da oʻtiribdi. 60 kg ota qayerga oʻtirishi kerak?","1 m ga: momentlar teng."],["Sharnir qistirib mahkamlashdan nimasi bilan farq qiladi?","Qistirib mahkamlash momentni ham ushlaydi."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Mustahkamlik</h2>
+<p class="f">σ = F / A; ε = Δl / l; σ = E · ε</p>
+<div class="ex">100 mm² ga 10 000 N: σ = <b>100 MPa</b>.</div>
+<ul><li><b>Diagramma:</b> elastiklik → oquvchanlik → mustahkamlanish → yemirilish.</li><li><b>Mustahkamlik zaxirasi</b> n = σ chegaraviy / σ ishchi, odatda 1,5–3.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Oquvchanlik chegarasi 240 MPa, kuchlanish 120 MPa. Zaxira qancha?</p><div class="opts"><button type="button">0,5</button><button type="button">120</button><button type="button">2</button></div><p class="why" aria-live="polite" hidden><b></b>240 / 120.</p></div>
+<script type="application/json" class="more">[["Kuch 6 000 N, kesim 50 mm². Kuchlanish qancha?","120 MPa."],["Oquvchanlik chegarasi 300, 2 zaxira kerak. Ruxsat etilgan kuchlanish qancha?","150 MPa."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Egilish va buralish</h2>
+<ul><li><b>Egilish:</b> σ = M / W. Toʻgʻri toʻrtburchak W = bh²/6: balandlik kenglikdan muhimroq. Shuning uchun qoʻshtavr.</li><li><b>Buralish:</b> τ = T / Wₚ, doiraviy val Wₚ ≈ 0,2d³.</li><li><b>Turgʻunlik</b> (Eyler): uzun ingichka sterjen mustahkamligi tugaguncha shaklini yoʻqotadi.</li><li><b>Toliqish:</b> oʻzgaruvchan yuklama kichik kuchlanishda ham sindiradi.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Toʻsin balandligi ikki baravar oshirildi. W necha baravar oʻsdi?</p><div class="opts"><button type="button">4</button><button type="button">2</button><button type="button">8</button></div><p class="why" aria-live="polite" hidden><b></b>h kvadratda qatnashadi.</p></div>
+<script type="application/json" class="more">[["Taxta yotqizib va qirrasi bilan qoʻyildi. Egilishga qaysi biri mustahkamroq?","Qirrasi bilan: balandlik kvadratda qatnashadi."],["Qisqich oʻn marta bukilgandan keyin sindi. Bu nima deyiladi?","Toliqish."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Mexanizmlar va uzatmalar</h2>
+<p class="f">i = n₁ / n₂ = z₂ / z₁; T₂ = T₁ · i · η</p>
+<div class="ex">z₁ = 20, z₂ = 60, n₁ = 1500: i = 3, n₂ = <b>500 ayl/min</b>, moment deyarli 3 baravar katta.</div>
+<ul><li><b>Tishli</b> uzatma aniq, <b>tasmali</b> — tinch va sirpanadi, <b>chervyakli</b> — katta i, oʻzini tormozlash.</li><li><b>Erkinlik darajalari (Chebishyov):</b> W = 3n − 2p₅ − p₄.</li></ul>
+<div class="test" data-ok="1"><p class="tq">z₁ = 15, z₂ = 45, n₁ = 900. n₂ qancha?</p><div class="opts"><button type="button">2700</button><button type="button">300</button><button type="button">450</button></div><p class="why" aria-live="polite" hidden><b></b>i = 3.</p></div>
+<script type="application/json" class="more">[["z₁ = 25, z₂ = 100, n₁ = 1 200. n₂ qancha?","i = 4, 300 ayl/min."],["Yuk uzatmani orqaga aylantirmasligi kerak. Qaysi biri mos?","Oʻzini tormozlaydigan chervyakli."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Detallar va hisoblash</h2>
+<ul><li><b>Birikmalar:</b> bolt (ajraladigan), payvand, parchin mix, shponka.</li><li><b>Podshipniklar:</b> dumalash va sirpanish. Resurs yuklama kubi boʻyicha kamayadi.</li><li><b>Val, mufta, prujina.</b></li><li><b>Tartib:</b> kuchlar sxemasi → epyura → xavfli kesim → oʻlcham → tekshirish.</li><li><b>CAE:</b> chekli elementlar usuli, lekin avval qoʻlda baholash.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Dasturdan oldin qoʻlda baholash nima uchun kerak?</p><div class="opts"><button type="button">Vaqt sarflash uchun</button><button type="button">Usiz dastur ishga tushmaydi</button><button type="button">Modeldagi qoʻpol xatoni payqash uchun</button></div><p class="why" aria-live="polite" hidden><b></b>Dastur notoʻgʻri berilgan masalani ham chiroyli hisoblab beradi.</p></div>
+<script type="application/json" class="more">[["Podshipnikka yuklama ikki baravar oshirildi. Resursi nima boʻladi?","Taxminan 8 baravar kamayadi."],["Qopqoq tez-tez ochiladi. Boltmi yoki payvand?","Bolt: birikma ajraladigan."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="mechanics" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=mechanics">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>
