@@ -1,0 +1,47 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektr mashinalar va elektr yuritma — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Elektr mashinalar va elektr yuritma: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Elektr mashinalar va elektr yuritma — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Elektr mashinalar va elektr yuritma: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Elektr mashinalar va elektr yuritma</h1>
+<p class="who">«Avtomatlashtirish» yoʻnalishi, 3-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../drives.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Dvigatellar</a><a href="#t2">Elektr yuritma</a><a href="#t3">Chastotali boshqaruv</a><a href="#t4">Ishga tushirish va tormozlash</a><a href="#t5">Tanlash va himoya</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Dvigatellar</h2>
+<table><tr><th>Tur</th><th>Plyusi</th><th>Qayerda</th></tr>
+<tr><td>Oʻzgarmas tokli</td><td>tezligini oʻzgartirish oson</td><td>oʻyinchoqlar, eski stanoklar</td></tr>
+<tr><td>Asinxron</td><td>oddiy, arzon</td><td>nasoslar, ventilyatorlar</td></tr>
+<tr><td>Magnitli sinxron</td><td>aniq, FIK</td><td>robotlar, elektromobillar</td></tr>
+<tr><td>Qadamli</td><td>datchiksiz qadamlar</td><td>3D-printer</td></tr></table>
+<p class="f">P = M · ω; ω = 2πn/60</p>
+<div class="ex">M = 10 N·m, n = 1500: ω = 157, P = <b>1,57 kVt</b>.</div>
+<div class="test" data-ok="0"><p class="tq">Oddiy ventilyator uchun qaysi dvigatelni tanlash kerak?</p><div class="opts"><button type="button">Asinxron</button><button type="button">Qadamli</button><button type="button">Servodvigatel</button></div><p class="why" aria-live="polite" hidden><b></b>Aniqlik kerak emas, narx va ishonchlilik muhim.</p></div>
+<script type="application/json" class="more">[["M = 20 N·m, ω = 100 rad/s. Quvvat qancha?","2 kVt."],["3D-printer va nasos uchun. Qaysi dvigatellar?","Qadamli va asinxron."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Elektr yuritma</h2>
+<p><b>Tarkibi:</b> tarmoq → oʻzgartirgich → dvigatel → uzatma → mexanizm, datchiklar va regulyator.</p>
+<p class="f">M<sub>dv</sub> − M<sub>q</sub> = J · dω/dt</p>
+<ul><li><b>Moment yukdan katta</b> — tezlanish, teng — oʻzgarmas tezlik.</li><li><b>Yuk:</b> oʻzgarmas (kran), ventilyatorli (~ n²).</li><li><b>Rejimlar:</b> S1 uzoq, S2 qisqa, S3 takroriy.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Dvigatel momenti yuk momentiga teng. Tezlik nima boʻladi?</p><div class="opts"><button type="button">Oshadi</button><button type="button">Oʻzgarmas</button><button type="button">Doim nol</button></div><p class="why" aria-live="polite" hidden><b></b>Tezlanish yoʻq, lekin val aylanayotgan boʻlishi mumkin.</p></div>
+<script type="application/json" class="more">[["Yuk momenti dvigatel momentidan katta. Tezlik nima boʻladi?","Tushadi."],["Kran va ventilyator: qaysining yuki tezlik bilan oʻsadi?","Ventilyatorniki, taxminan kvadrat kabi."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Chastotali boshqaruv</h2>
+<ul><li><b>n₁ = 60f/p</b>, f chastotani oʻzgartiramiz. <b>U/f = const</b> — oqim oʻzgarmas.</li><li><b>Oʻzgartirgich:</b> toʻgʻrilagich → oʻzgarmas tok zvenosi → KIM li invertor.</li><li><b>Vektorli</b> — oqim va moment alohida.</li><li><b>Nasos:</b> quvvat ~ n³.</li></ul>
+<div class="ex">Tezlik 80%: 0,8³ = quvvatning <b>51%</b> i.</div>
+<div class="test" data-ok="2"><p class="tq">Ventilyator tezligi 50% gacha tushirildi. Quvvat qancha?</p><div class="opts"><button type="button">50%</button><button type="button">25%</button><button type="button">12,5%</button></div><p class="why" aria-live="polite" hidden><b></b>0,5³.</p></div>
+<script type="application/json" class="more">[["Nasos 90% tezlikda. Quvvat qancha?","0,9³ ≈ 73%."],["U/f nega oʻzgarmas ushlab turiladi?","Magnit oqimi oʻzgarmasligi uchun."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Ishga tushirish va tormozlash</h2>
+<ul><li><b>Toʻgʻridan-toʻgʻri ishga tushirish:</b> tok nominaldan 5–7 marta koʻp. <b>Yulduz — uchburchak:</b> tarmoqdan tok uch barobar kam. <b>Silliq ishga tushirish, chastotali oʻzgartirgich.</b></li><li><b>Tormozlash:</b> dinamik, rekuperatsiya (energiya ortga), qarshi ulash, mexanik tormoz.</li><li><b>Revers:</b> ikki fazani almashtirish, kontaktorlar bir-birini bloklaydi.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Asinxron dvigatel yoʻnalishini qanday oʻzgartirish mumkin?</p><div class="opts"><button type="button">Ikki fazaning oʻrnini almashtirish</button><button type="button">Uchalasini aylana boʻyicha almashtirish</button><button type="button">Tokni kamaytirish</button></div><p class="why" aria-live="polite" hidden><b></b>Maydon boshqa tomonga aylana boshlaydi.</p></div>
+<script type="application/json" class="more">[["Nominal 10 A. Toʻgʻridan-toʻgʻri ishga tushirishda tok qancha?","50–70 A."],["Elektromobil tormozlanib, batareyani zaryadlaydi. Bu nima deyiladi?","Rekuperatsiya."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Tanlash va himoya</h2>
+<ul><li><b>Moment, tezlik, rejim va qizish boʻyicha.</b> Ishga tushishini tekshirish.</li><li><b>Yuk inersiyasi</b> i² orqali qayta hisoblanadi.</li><li><b>Himoya:</b> avtomat, issiqlik relesi, faza nazorati, termistor.</li><li><b>Enkoder</b> — holat va tezlik. 1024 belgi × 4 = 4096 sanoq.</li><li><b>IP sinfi:</b> IP54 — chang va sachratqi. <b>FIK:</b> IE3, IE4.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Reduktor i = 10. Dvigatel validagi yuk inersiyasi necha marta kamayadi?</p><div class="opts"><button type="button">10 marta</button><button type="button">100 marta</button><button type="button">1000 marta</button></div><p class="why" aria-live="polite" hidden><b></b>Uzatish sonining kvadrati orqali hisoblanadi.</p></div>
+<script type="application/json" class="more">[["Enkoder 500 belgi, sanash ×4. Nechta sanoq?","Bir aylanishda 2 000."],["Reduktor i = 5. Validagi yuk inersiyasi necha marta kam?","25 marta."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="drives" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=drives">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

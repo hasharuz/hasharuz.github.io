@@ -1,0 +1,43 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modulli hisoblashlar va kriptografiya — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Modulli hisoblashlar va kriptografiya: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Modulli hisoblashlar va kriptografiya — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Modulli hisoblashlar va kriptografiya: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Modulli hisoblashlar va kriptografiya</h1>
+<p class="who">«IT» yoʻnalishi, 3-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../crypto.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Modul boʻyicha arifmetika</a><a href="#t2">Ferma va Eyler</a><a href="#t3">Simmetrik shifrlash</a><a href="#t4">Ochiq kalit</a><a href="#t5">Xesh, imzo, amaliyot</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Modul boʻyicha arifmetika</h2>
+<ul><li><b>a ≡ b (mod n)</b>, agar n a − b ni boʻlsa. 17 ≡ 2 (mod 5).</li><li>Qoldiqlarni <b>qoʻshish va koʻpaytirish</b> mumkin.</li><li><b>EKUB, Yevklid:</b> EKUB(48, 18): 48 = 2·18 + 12, 18 = 12 + 6 → <b>6</b>.</li><li><b>Teskari</b> a⁻¹ EKUB(a, n) = 1 boʻlsa mavjud: 3 · 7 = 21 ≡ 1 (mod 10).</li></ul>
+<div class="test" data-ok="2"><p class="tq">7 moduli boʻyicha 3 ga teskari son nechaga teng?</p><div class="opts"><button type="button">3</button><button type="button">4</button><button type="button">5</button></div><p class="why" aria-live="polite" hidden><b></b>3 · 5 = 15 ≡ 1 (mod 7).</p></div>
+<script type="application/json" class="more">[["38 mod 7 nechaga teng?","3."],["10 moduli boʻyicha 4 ga teskari son bormi?","Yoʻq: EKUB(4, 10) = 2."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Ferma va Eyler</h2>
+<ul><li><b>Fermaning kichik teoremasi:</b> a<sup>p−1</sup> ≡ 1 (mod p).</li><li><b>φ(n)</b> — n bilan oʻzaro tub sonlar soni: φ(p) = p − 1, φ(pq) = (p − 1)(q − 1).</li></ul>
+<div class="ex"><b>2¹⁰⁰ mod 7:</b> 2³ ≡ 1, 100 = 33·3 + 1 → <b>2</b>.</div>
+<ul><li><b>Tez darajaga koʻtarish:</b> darajani ikkilash, log n qadam.</li><li><b>Qoldiqlar haqidagi Xitoy teoremasi</b> sonni qoldiqlardan yigʻadi.</li></ul>
+<div class="test" data-ok="0"><p class="tq">φ(15) nechaga teng?</p><div class="opts"><button type="button">8</button><button type="button">14</button><button type="button">15</button></div><p class="why" aria-live="polite" hidden><b></b>(3 − 1)(5 − 1).</p></div>
+<script type="application/json" class="more">[["φ(21) nechaga teng?","2 · 6 = 12."],["3⁴ ≡ 1 (mod 5). 3¹⁰ mod 5 nechaga teng?","3² = 9, qoldiq 4."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Simmetrik shifrlash</h2>
+<ul><li>Ikkalasida <b>bitta kalit</b>. <b>AES</b> — standart, kalit 128–256 bit.</li><li><b>Sezar</b> saralab, oddiy almashtirish harflar chastotasi bilan buziladi.</li><li><b>Rejimlar:</b> ECB naqshni qoldiradi, GCM shifrlaydi va butunlikni tekshiradi.</li><li><b>Bir martalik bloknot</b> buzilmaydi, agar kalit tasodifiy, matn uzunligida va bir marta ishlatilsa.</li></ul>
+<div class="test" data-ok="1"><p class="tq">ECB rejimining nimasi yomon?</p><div class="opts"><button type="button">U ikkita turli kalit talab qiladi</button><button type="button">Bir xil bloklar bir xil shifr beradi</button><button type="button">U boshqa rejimlardan sekin ishlaydi</button></div><p class="why" aria-live="polite" hidden><b></b>Rasm chizgilari shifrlangandan keyin ham koʻrinadi.</p></div>
+<script type="application/json" class="more">[["Nega Sezar shifri bir daqiqada buziladi?","Siljishlar kam, ularni birma-bir sinashadi."],["Bir martalik bloknot ikki marta ishlatildi. U hali ham buzilmaydimi?","Yoʻq: kalit bir martalik boʻlishi kerak."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Ochiq kalit</h2>
+<p><b>RSA:</b> n = p·q, e — ochiq, d = e⁻¹ mod φ(n).</p>
+<p class="f">c = m<sup>e</sup> mod n; m = c<sup>d</sup> mod n</p>
+<div class="ex"><b>p = 3, q = 11:</b> n = 33, φ = 20, e = 3, d = 7. m = 4: c = 64 mod 33 = <b>31</b>.</div>
+<ul><li><b>Diffi — Xellman:</b> ochiq kanal orqali umumiy sir. <b>Elliptik egri chiziqlar:</b> kalitlar qisqaroq.</li><li><b>Kvant kompyuter</b> RSA ga xavf soladi: postkvant standartlar allaqachon qabul qilingan.</li></ul>
+<div class="test" data-ok="2"><p class="tq">RSA ning kuchi nimada?</p><div class="opts"><button type="button">Hujumchi algoritmning oʻzini bilmaydi</button><button type="button">Ochiq kalit sir saqlanadi</button><button type="button">Katta n ni koʻpaytuvchilarga ajratish qiyin</button></div><p class="why" aria-live="polite" hidden><b></b>Algoritm hammaga maʼlum, sir — faqat p, q va d.</p></div>
+<script type="application/json" class="more">[["p = 5, q = 7. n va φ nechaga teng?","35 va 24."],["Simmetrik shifr ochiq kalitdan nimasi bilan farq qiladi?","Simmetrikda ikkalasida bitta kalit. Ikkinchisida ikkita: ochiq va yopiq."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Xesh, imzo, amaliyot</h2>
+<ul><li><b>SHA-256 xeshi:</b> istalgan kirish → 256 bit, ortga qaytarib boʻlmaydi.</li><li><b>Imzo:</b> xesh yopiq kalit bilan shifrlangan, ochiq kalit bilan tekshiriladi.</li><li><b>Sertifikat</b> kalit va saytni bogʻlaydi, HTTPS shunga tayanadi.</li><li><b>Parollar:</b> sekin xesh va tuz.</li><li><b>Qoida:</b> oʻz shifringizni oʻylab topmang, tekshirilgan kutubxonani oling.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Elektron imzo qaysi kalit bilan tekshiriladi?</p><div class="opts"><button type="button">Muallifning ochiq kaliti bilan</button><button type="button">Muallifning yopiq kaliti bilan</button><button type="button">Oʻquvchining kaliti bilan</button></div><p class="why" aria-live="polite" hidden><b></b>Faqat yopiq kalit egasi imzolay oladi, tekshirishni esa istalgan odam.</p></div>
+<script type="application/json" class="more">[["Ikki fayl bir xil SHA-256 berdi. Nima ehtimol?","Fayllar bir xil."],["Parollarga tuz nima uchun kerak?","Bir xil parollar turli xesh beradi, tayyor jadvallar yordam bermaydi."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="crypto" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=crypto">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

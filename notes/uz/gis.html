@@ -1,0 +1,42 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geoaxborot tizimlari — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Geoaxborot tizimlari: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Geoaxborot tizimlari — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Geoaxborot tizimlari: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Geoaxborot tizimlari</h1>
+<p class="who">«Geologiya» yoʻnalishi, 3–4-kurslar</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../gis.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Bu nima</a><a href="#t2">Koordinatalar</a><a href="#t3">Tahlil</a><a href="#t4">Maʼlumotlar</a><a href="#t5">Yaxshi xarita</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Bu nima</h2>
+<p><b>GAT</b> xaritadagi joy va u haqidagi maʼlumotni bogʻlaydi.</p>
+<ul><li><b>Vektor:</b> nuqta (quduq), chiziq (yoriq), poligon (svita). <b>Rastr:</b> surat, relyef.</li><li><b>Qatlamlar</b> ustma-ust qoʻyiladi. Atributlar <b>jadvali</b>.</li><li><b>Dasturlar:</b> QGIS (bepul), ArcGIS.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Kon chegarasini qaysi tur bilan saqlash kerak?</p><div class="opts"><button type="button">Poligon bilan</button><button type="button">Nuqta bilan</button><button type="button">Foto rastri bilan</button></div><p class="why" aria-live="polite" hidden><b></b>Yuza kerak.</p></div>
+<script type="application/json" class="more">[["Quduq, yoʻl, koʻl. Qaysi vektor turlari?","Nuqta, chiziq, poligon."],["Rastr vektordan nimasi bilan farq qiladi?","Rastr surat kabi kataklardan, vektor nuqta va chiziqlardan iborat."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Koordinatalar</h2>
+<ul><li><b>Geografik:</b> kenglik va uzunlik, WGS 84 (EPSG:4326). <b>Proyeksiya:</b> metrlar, UTM.</li><li><b>UTM zonasi</b> = butun((uzunlik + 180)/6) + 1.</li></ul>
+<div class="ex">Jizzax ~67,8° sh. u.: 247,8/6 = 41,3 → zona <b>42</b>.</div>
+<ul><li><b>Masofa</b> — faqat metrik tizimda.</li><li><b>Qatlamlar «surilib ketgan»</b> — koordinatalar tizimi boshqa.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Nuqtalar 100 m chetga tushdi. Nimani tekshirish kerak?</p><div class="opts"><button type="button">Qatlam rangini</button><button type="button">Koordinatalar tizimini</button><button type="button">Fayl nomini</button></div><p class="why" aria-live="polite" hidden><b></b>Turli datumlar siljish beradi.</p></div>
+<script type="application/json" class="more">[["Uzunlik 60,5°. Qaysi UTM zonasi?","240,5 / 6 = 40,1, zona 41."],["Masofa gradusda oʻlchandi. Nimasi yomon?","Metrlar, yaʼni proyeksiya kerak."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Tahlil</h2>
+<ul><li><b>Bufer, kesishish, qirqish</b> va jadvallarni kod boʻyicha birlashtirish.</li><li><b>Soʻrov:</b> <span class="f">"Au" > 1 AND "depth" &lt; 100</span>.</li><li><b>Relyef (DEM):</b> nishablik, ekspozitsiya, suv yigʻilishi.</li><li><b>Interpolyatsiya:</b> IDW, kriging.</li></ul>
+<div class="ex"><b>Qayerdan izlash:</b> yoriq yonida (bufer 500 m) VA mis anomaliyasi VA kerakli svita.</div>
+<div class="test" data-ok="2"><p class="tq">Yoʻldan 1 km dan uzoq boʻlmagan uchastkalarni qanday topish mumkin?</p><div class="opts"><button type="button">Yoʻlni qayta boʻyab</button><button type="button">Qatlamni oʻchirib</button><button type="button">Bufer qurib</button></div><p class="why" aria-live="polite" hidden><b></b>Keyin uni kerakli qatlam bilan kesishtirish kerak.</p></div>
+<script type="application/json" class="more">[["Yoriq yaqinida oltini 2 dan koʻp namunalarni topish kerak. Qaysi amallar?","Oltin boʻyicha soʻrov va yoriq atrofida bufer."],["50 ta balandlik nuqtasi bor, yaxlit sirt kerak. Nima qilish kerak?","Interpolyatsiya."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Maʼlumotlar</h2>
+<ul><li><b>Bepul:</b> OpenStreetMap, Sentinel, Landsat, SRTM.</li><li><b>Dala:</b> telefon GPS i 3–10 m, QField ilovalari.</li><li>Eski xaritani <b>bogʻlash</b>: toʻr burchaklari boʻyicha nuqtalar, RMSE xatosini tekshirish.</li><li><b>Topologiya:</b> tirqish va ustma-ust tushish yoʻq.</li><li><b>Metamaʼlumotlar:</b> kim, qachon, aniqligi.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Qogʻoz xaritani GATda oʻz joyida ochish uchun nima kerak?</p><div class="opts"><button type="button">Uni maʼlum nuqtalar boʻyicha bogʻlash</button><button type="button">Tasvir aniqligini oshirish</button><button type="button">Uni oq-qora koʻrinishga oʻtkazish</button></div><p class="why" aria-live="polite" hidden><b></b>Dastur har bir piksel qayerdaligini biladi.</p></div>
+<script type="application/json" class="more">[["Xaritada ikki svita orasida tirqish bor. Nima buzilgan?","Topologiya."],["Yangi suratlar bepul kerak. Qayerdan?","Sentinel yoki Landsat."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Yaxshi xarita</h2>
+<ul><li><b>Bor:</b> sarlavha, legenda, masshtab, shimol, manba, koordinatalar tizimi.</li><li><b>Rang:</b> miqdor uchun ketma-ket, turlar uchun har xil. Geologik ranglar standart.</li><li><b>1:50 000 masshtab:</b> 1 sm = 500 m.</li><li><b>Yozuv kam boʻlsa</b> — tushunarliroq.</li><li><b>Loyiha</b> va maʼlumotlar — bitta papkada, yoʻllar nisbiy.</li></ul>
+<div class="test" data-ok="1"><p class="tq">1:25 000 xaritada masofa 4 sm. Joyda qancha?</p><div class="opts"><button type="button">250 m</button><button type="button">1 km</button><button type="button">10 km</button></div><p class="why" aria-live="polite" hidden><b></b>4 · 250 m.</p></div>
+<script type="application/json" class="more">[["1:50 000 xaritada kesma 3 sm. Bu qancha?","1,5 km."],["Xarita chiroyli, lekin legenda va masshtabsiz. Nimasi yomon?","Uni oʻqib va oʻlchab boʻlmaydi."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="gis" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=gis">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

@@ -1,0 +1,62 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investitsiyalarni iqtisodiy baholash amaliyoti — konspekt va test, 4-kurs · Hashar</title><meta name="description" content="Investitsiyalarni iqtisodiy baholash amaliyoti: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Investitsiyalarni iqtisodiy baholash amaliyoti — konspekt va test, 4-kurs · Hashar"><meta property="og:description" content="Investitsiyalarni iqtisodiy baholash amaliyoti: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Investitsiyalarni iqtisodiy baholash amaliyoti</h1>
+<p class="who">«Iqtisodiyot» yoʻnalishi, 4-kurs</p>
+<p class="meta">6 mavzu · taxminan 4 daqiqa · har bir mavzuda test<br><a href="../investpractice.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Loyihaning pul oqimi</a><a href="#t2">NPV qadamma-qadam</a><a href="#t3">IRR, PI va qoplanish</a><a href="#t4">Loyihalarni solishtirish</a><a href="#t5">Xavf va inflyatsiya</a><a href="#t6">Xulosa qanday yoziladi</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Loyihaning pul oqimi</h2>
+<p>Pul <b>oʻsishi</b> baholanadi: loyiha bilan minus loyihasiz.</p>
+<p class="f">Sof oqim = Soliqdan keyingi foyda + Amortizatsiya − Qoʻyilmalar − Aylanma kapital oʻsishi</p>
+<ul><li>Oʻtgan xarajatlar <b>hisobga olinmaydi</b>: ularni qaytarib boʻlmaydi.</li><li>Boy berilgan foyda <b>hisobga olinadi</b>: oʻz binoni ijaraga bersa boʻlardi.</li><li><b>Kredit foizlari</b> ayirilmaydi: ularning narxi diskontlash stavkasida bor.</li></ul>
+<div class="ex"><b>Misol.</b> Tushum 500, amortizatsiyasiz xarajat 300, amortizatsiya 50, soliq 20%. Foyda 150, soliqdan keyin 120, oqim <b>170</b>.</div>
+<div class="test" data-ok="2"><p class="tq">Tushum 400, xarajat 250, amortizatsiya 50, soliq 20%. Oqim qancha?</p><div class="opts"><button type="button">80</button><button type="button">150</button><button type="button">130</button></div><p class="why" aria-live="polite" hidden><b></b>(400 − 250 − 50) · 0,8 + 50 = 80 + 50.</p></div>
+<script type="application/json" class="more">[["Tushum 600, amortizatsiyasiz xarajat 350, amortizatsiya 100, soliq 20%. Oqim qancha?","(600 − 350 − 100) · 0,8 + 100 = 220."],["Bozorni oʻrganishga 5 mln sarflab boʻlingan. Uni loyiha hisobiga kiritish kerakmi?","Yoʻq: bu oʻtgan xarajat, qaror uni qaytarmaydi."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>NPV qadamma-qadam</h2>
+<p class="f">NPV = −I + CF<sub>1</sub>/(1 + r) + CF<sub>2</sub>/(1 + r)² + …</p>
+<div class="ex"><b>Masala.</b> Qoʻyilma 1000, oqimlar 400, 500, 400, stavka 10%.</div>
+<table><tr><th>Yil</th><th>Oqim</th><th>Koeffitsiyent</th><th>Bugun</th></tr>
+<tr><td>0</td><td>−1000</td><td>1</td><td>−1000</td></tr>
+<tr><td>1</td><td>400</td><td>0,909</td><td>363,6</td></tr>
+<tr><td>2</td><td>500</td><td>0,826</td><td>413,2</td></tr>
+<tr><td>3</td><td>400</td><td>0,751</td><td>300,5</td></tr>
+<tr><td>Jami</td><td></td><td></td><td><b>+77,3</b></td></tr></table>
+<p>NPV > 0: loyiha yiliga 10% dan koʻp topadi. Excel da: =NPV(stavka; 1-yildan boshlab oqimlar) + nolinchi yil oqimi.</p>
+<div class="test" data-ok="0"><p class="tq">Qoʻyilma 500, bir yildan keyin 330, ikki yildan keyin 363, stavka 10%. NPV qancha?</p><div class="opts"><button type="button">100</button><button type="button">193</button><button type="button">0</button></div><p class="why" aria-live="polite" hidden><b></b>330 / 1,1 = 300, 363 / 1,21 = 300, 600 − 500 = 100.</p></div>
+<script type="application/json" class="more">[["Qoʻyilma 800, bir yildan keyin 480, ikki yildan keyin 576, stavka 20%. NPV qancha?","480 / 1,2 + 576 / 1,44 − 800 = 400 + 400 − 800 = 0."],["NPV roppa-rosa 0. Loyiha yomonmi?","U aynan talab qilingan stavkani topadi: shunday boshqa qoʻyilmadan yomon ham, yaxshi ham emas."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>IRR, PI va qoplanish</h2>
+<ul><li><b>IRR</b> — NPV = 0 boʻladigan stavka. Taxminan: r₁ + NPV₁ / (NPV₁ − NPV₂) · (r₂ − r₁).</li><li><b>PI</b> = keltirilgan tushumlar yigʻindisi / qoʻyilma.</li><li><b>Qoplanish:</b> oddiy va diskontlangan (u uzoqroq).</li></ul>
+<div class="ex"><b>Misol.</b> 10% da NPV = 60, 20% da NPV = −40. IRR ≈ 10 + 60 / 100 · 10 = <b>16%</b>.</div>
+<p>IRR 16%, kapital esa 14% tursa, loyihani qabul qilamiz.</p>
+<div class="test" data-ok="1"><p class="tq">15% da NPV = 30, 20% da NPV = −20. IRR taxminan qancha?</p><div class="opts"><button type="button">17,5%</button><button type="button">18%</button><button type="button">35%</button></div><p class="why" aria-live="polite" hidden><b></b>15 + 30 / 50 · 5 = 18.</p></div>
+<script type="application/json" class="more">[["12% da NPV = 20, 16% da NPV = −60. Taxminiy IRR ni toping.","12 + 20 / 80 · 4 = 13%."],["Keltirilgan tushum 150, qoʻyilma 120. PI va NPV ni toping.","PI = 1,25, NPV = 30."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Loyihalarni solishtirish</h2>
+<p><b>NPV va IRR bir-biriga zid kelishi mumkin.</b> Bir-birini istisno qiladigan loyihalarda NPV ga ishoning: foiz emas, pul muhim.</p>
+<div class="ex"><b>Misol.</b> A: 10 tikish, NPV 5, IRR 60%. B: 1000 tikish, NPV 150, IRR 25%. Faqat bittasini tanlash mumkin va pul boʻlsa, <b>B</b> ni tanlaymiz.</div>
+<ul><li><b>Har xil muddat:</b> ekvivalent yillik oqim (NPV annuitet koeffitsiyentiga boʻlinadi).</li><li><b>Cheklangan budjet:</b> pul yetguncha PI boʻyicha tanlanadi.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Pul kam, boʻlinadigan loyihalar toʻplamini tanlash kerak. Ular qaysi koʻrsatkich boʻyicha tartiblanadi?</p><div class="opts"><button type="button">Loyiha muddati boʻyicha</button><button type="button">Qoʻyilma hajmi boʻyicha</button><button type="button">Foydalilik indeksi PI boʻyicha</button></div><p class="why" aria-live="polite" hidden><b></b>PI cheklangan pulning bir birligiga qaytimni koʻrsatadi.</p></div>
+<script type="application/json" class="more">[["A loyiha: NPV 40, IRR 45%. B loyiha: NPV 90, IRR 22%. Bittasini mumkin, pul bor. Qaysi biri?","B: bir-birini istisno qilganda NPV ga ishoniladi, foiz emas, pul muhim."],["3 yillik va 9 yillik loyihalar NPV sini nega toʻgʻridan-toʻgʻri solishtirib boʻlmaydi?","Qisqasini takrorlash mumkin. Ular ekvivalent yillik oqim boʻyicha solishtiriladi."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Xavf va inflyatsiya</h2>
+<ul><li><b>Sezgirlik:</b> bitta parametrni 10% ga oʻzgartirib, NPV ga qaraymiz. Eng xavflisini puxtaroq tekshiramiz.</li><li><b>Ssenariylar:</b> yomon, asosiy, yaxshi, ehtimollari bilan.</li><li><b>Loyihaning zararsizlik nuqtasi:</b> qaysi hajmda NPV = 0.</li><li><b>Xavf uchun ustama</b> stavkani oshiradi.</li></ul>
+<p class="f">1 + r<sub>nom</sub> = (1 + r<sub>real</sub>) · (1 + inflyatsiya)</p>
+<div class="ex"><b>Misol.</b> Real 8%, inflyatsiya 10%: 1,08 · 1,1 = 1,188, nominal <b>18,8%</b>.</div>
+<p>Qoida: nominal oqim nominal stavka bilan, real oqim real stavka bilan.</p>
+<div class="test" data-ok="0"><p class="tq">NPV: 0,5 ehtimol bilan 200, 0,3 bilan 80 va 0,2 bilan −100. Kutilayotgan NPV qancha?</p><div class="opts"><button type="button">104</button><button type="button">180</button><button type="button">60</button></div><p class="why" aria-live="polite" hidden><b></b>100 + 24 − 20 = 104.</p></div>
+<script type="application/json" class="more">[["Real stavka 5%, inflyatsiya 20%. Nominal stavka qancha?","1,05 · 1,2 = 1,26, yaʼni 26%."],["NPV: 0,6 ehtimol bilan 100 va 0,4 bilan −80. Kutilayotgan NPV qancha va u yetarlimi?","60 − 32 = 28. Lekin firma 80 yoʻqotishga chidaydimi, buni ham bilish kerak."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Xulosa qanday yoziladi</h2>
+<p><b>Tuzilishi:</b> loyiha mohiyati, farazlar, oqimlar, koʻrsatkichlar, xavflar, tavsiya.</p>
+<ul><li><b>Har bir faraz</b> manbasi bilan: narx qayerdan, nega sotuv shuncha oʻsadi.</li><li><b>Tekshirish:</b> oqimlar bir xil birlikda, qoʻyilma ishorasi, boshlanish yili, soliq.</li><li><b>Koʻp uchraydigan xatolar:</b> oqim oʻrniga foyda, unutilgan aylanma kapital, foizni ikki marta hisoblash.</li></ul>
+<div class="ex"><b>Xulosa.</b> «10% stavkada NPV 77 mln, loyihani qabul qilish kerak. Sotuv 15% ga tushsa, NPV manfiy boʻladi, shuning uchun qurilishdan oldin xaridor bilan shartnoma kerak».</div>
+<div class="test" data-ok="1"><p class="tq">«NPV musbat, loyiha yaxshi» xulosasiga nima yetishmaydi?</p><div class="opts"><button type="button">Ishlatilgan hamma formulalar roʻyxati</button><button type="button">Xavflar va xulosa oʻzgaradigan shartlar</button><button type="button">Oʻtgan yil foydasi bilan rublda solishtirish</button></div><p class="why" aria-live="polite" hidden><b></b>Qaror farazlarga bogʻliq, oʻquvchi ularning eng zaifini bilishi kerak.</p></div>
+<script type="application/json" class="more">[["Hisobda kredit foizi ayirildi va kredit narxi bor stavka olindi. Xato nimada?","Foiz ikki marta hisoblangan: uning narxi stavkada bor."],["Faraz: «sotuv yiliga 30% oʻsadi». Nima yetishmaydi?","Manba va nega shundayligi izohi, yana tekshiruv: 10% boʻlsa, nima boʻladi."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="investpractice" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=investpractice">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

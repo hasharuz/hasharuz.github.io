@@ -1,0 +1,48 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kompyuter geometriyasi — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Kompyuter geometriyasi: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Kompyuter geometriyasi — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Kompyuter geometriyasi: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Kompyuter geometriyasi</h1>
+<p class="who">«IT» yoʻnalishi, 3-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../compgeometry.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Vektorlar</a><a href="#t2">Nuqta, toʻgʻri chiziq, kesma</a><a href="#t3">Koʻpburchaklar</a><a href="#t4">Qavariq qobiq va boʻlinishlar</a><a href="#t5">Almashtirishlar va egri chiziqlar</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Vektorlar</h2>
+<p class="f">a · b = |a| |b| cos φ; a × b = x₁y₂ − x₂y₁</p>
+<ul><li><b>Skalyar 0</b> — perpendikulyar. <b>Vektor koʻpaytma:</b> ishorasi burilishni, moduli parallelogramm yuzini koʻrsatadi.</li></ul>
+<div class="ex"><b>a = (3, 0), b = (1, 2):</b> a × b = 6, uchburchak yuzi <b>3</b>, burilish chapga.</div>
+<ul><li>eps <b>farqi bilan solishtirish</b>, yaxshisi butun sonlar.</li></ul>
+<div class="test" data-ok="1"><p class="tq">a = (2, 1), b = (−1, 2). Ular orasidagi burchak qancha?</p><div class="opts"><button type="button">45°</button><button type="button">90°</button><button type="button">0°</button></div><p class="why" aria-live="polite" hidden><b></b>2·(−1) + 1·2 = 0.</p></div>
+<script type="application/json" class="more">[["a = (4, 0), b = (0, 5). Uchburchak yuzi qancha?","20 / 2 = 10."],["Skalyar koʻpaytma 0 ga teng. Vektorlar haqida nima deysiz?","Ikkalasi nol boʻlmasa, perpendikulyar."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Nuqta, toʻgʻri chiziq, kesma</h2>
+<ul><li>Nuqta AB ning <b>qaysi tomonida</b>: AB × AP ishorasi.</li><li><b>Kesmalar kesishadi</b>, agar har birining uchlari boshqasining turli tomonida yotsa.</li></ul>
+<p class="f">Toʻgʻri chiziqqacha masofa = |AB × AP| / |AB|</p>
+<div class="ex"><b>A(0,0), B(4,0), P(2,3):</b> |12| / 4 = <b>3</b>.</div>
+<div class="test" data-ok="2"><p class="tq">A(0,0), B(5,0), P(1,−2). P qaysi tomonda?</p><div class="opts"><button type="button">Chapda</button><button type="button">Toʻgʻri chiziqda</button><button type="button">Oʻngda (pastda)</button></div><p class="why" aria-live="polite" hidden><b></b>5·(−2) − 0·1 = −10, ishora manfiy.</p></div>
+<script type="application/json" class="more">[["A(0,0), B(3,0), P(1,2). P qaysi tomonda?","Chapda: 3 · 2 = 6, ishora plyus."],["A(0,0), B(5,0), P(2,4). AB gacha masofa qancha?","20 / 5 = 4."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Koʻpburchaklar</h2>
+<p><b>Bogʻich formulasi:</b> S = |Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)| / 2.</p>
+<div class="ex"><b>(0,0), (4,0), (4,3):</b> (0 + 12 + 0) / 2 = <b>6</b>.</div>
+<ul><li><b>Nuqta ichkaridami:</b> oʻngga nur, kesishish soni toq boʻlsa — ichkarida.</li><li><b>Triangulyatsiya:</b> n − 2 uchburchak.</li><li><b>Pik formulasi:</b> S = I + Ch/2 − 1 (I — ichki, Ch — chegara tugunlari).</li></ul>
+<div class="test" data-ok="0"><p class="tq">Nuqtadan chiqqan nur chegarani 4 marta kesdi. Nuqta qayerda?</p><div class="opts"><button type="button">Tashqarida</button><button type="button">Ichkarida</button><button type="button">Chegarada</button></div><p class="why" aria-live="polite" hidden><b></b>Juft son — tashqarida.</p></div>
+<script type="application/json" class="more">[["(0,0), (6,0), (6,2) yuzi qancha?","12 / 2 = 6."],["Ichkarida 5 tugun, chegarada 8. Pik boʻyicha yuza qancha?","5 + 4 − 1 = 8."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Qavariq qobiq va boʻlinishlar</h2>
+<ul><li><b>Qobiq</b> — mixlar atrofidagi rezina. <b>Grem, Endryu:</b> O(n log n).</li><li><b>Eng yaqin juftlik:</b> boʻlib tashla va hukmronlik qil, O(n log n).</li><li><b>Voronoy diagrammasi:</b> eng yaqin nuqta sohalari. <b>Delone</b> — uning egizagi, «ninasiz» uchburchaklar.</li><li><b>Qoʻllanishi:</b> xaritalar, aloqa minoralari, oʻyinlar.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Dorixona atrofidagi Voronoy katagi nimani koʻrsatadi?</p><div class="opts"><button type="button">Unga eng qisqa yoʻlni</button><button type="button">U eng yaqin boʻlgan joylarni</button><button type="button">Ikki dorixonadan teng uzoq joylarni</button></div><p class="why" aria-live="polite" hidden><b></b>Katak ichida boshqa istalgan dorixona uzoqroq.</p></div>
+<script type="application/json" class="more">[["Nuqta nuqtalar buluti ichida yotibdi. U qobiqda boʻladimi?","Yoʻq."],["Voronoy xaritasida uyga qaysi kasalxonani biriktirish kerak?","U qaysining katagida tursa, oʻshani."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Almashtirishlar va egri chiziqlar</h2>
+<ul><li><b>Siljitish, masshtab, burish</b> — matritsalar; bir jinsli koordinatalar (x, y, 1) ularni birlashtiradi. Tartib muhim.</li></ul>
+<p class="f">x′ = x cos φ − y sin φ; y′ = x sin φ + y cos φ</p>
+<div class="ex"><b>(1, 0) 90° ga</b> → <b>(0, 1)</b>.</div>
+<ul><li><b>Bezye egri chizigʻi:</b> (1 − t)²P₀ + 2t(1 − t)P₁ + t²P₂ — shriftlar va dizayn.</li><li><b>Toʻrlar:</b> STL, OBJ; yorugʻlik uchun normallar.</li></ul>
+<div class="test" data-ok="2"><p class="tq">(0, 2) soat mili yoʻnalishiga teskari 90° burilgach, qayerga tushadi?</p><div class="opts"><button type="button">(2, 0)</button><button type="button">(0, −2)</button><button type="button">(−2, 0)</button></div><p class="why" aria-live="polite" hidden><b></b>x′ = −y = −2, y′ = x = 0.</p></div>
+<script type="application/json" class="more">[["(1, 0) 180° burilgach, qayerga tushadi?","(−1, 0) ga."],["Avval siljitish, keyin burish. Oʻrnini almashtirsa boʻladimi?","Yoʻq, natija odatda boshqacha."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="compgeometry" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=compgeometry">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

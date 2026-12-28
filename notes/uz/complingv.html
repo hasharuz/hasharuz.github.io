@@ -1,0 +1,44 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kompyuter lingvistikasi — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Kompyuter lingvistikasi: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Kompyuter lingvistikasi — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Kompyuter lingvistikasi: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Kompyuter lingvistikasi</h1>
+<p class="who">«IT» yoʻnalishi, 3-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../complingv.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Vazifalar</a><a href="#t2">Matnni tayyorlash</a><a href="#t3">Soʻzlarni ifodalash</a><a href="#t4">Modellar</a><a href="#t5">Baholash va korpuslar</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Vazifalar</h2>
+<p><b>Kompyuter lingvistikasi (NLP)</b> dasturni til bilan ishlashga oʻrgatadi.</p>
+<ul><li><b>Vazifalar:</b> qidiruv, tarjima, ohang, savollarga javob, nutqni matnga aylantirish, matnni qisqartirish.</li><li><b>Qiyinchiliklar:</b> koʻp maʼnolilik («kalit»), imlo xatolari, kinoya, soʻz tartibi.</li><li><b>Oʻzbek tili</b> — agglyutinativ: <span class="f">kitoblarimizdan</span> = kitob-lar-imiz-dan. Soʻzning shakllari juda koʻp.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Nega oʻzbek tili oddiy soʻz qidiruvi uchun qiyin?</p><div class="opts"><button type="button">Unda yagona yozish qoidalari yoʻq</button><button type="button">Oʻzakka koʻp qoʻshimcha qoʻshiladi</button><button type="button">Unda qisqa soʻzlar juda koʻp</button></div><p class="why" aria-live="polite" hidden><b></b>Soʻzni tahlil qilmasa, dastur shakllar bitta oʻzakka tegishli ekanini tushunmaydi.</p></div>
+<script type="application/json" class="more">[["«Zoʻr-da, yana yomgʻir». Nega dastur ohangda adashadi?","Bu kinoya: soʻz yaxshi, maʼno yomon."],["Nega «kalit» soʻzi mashina uchun qiyin?","Uning bir necha maʼnosi bor, kontekst kerak."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Matnni tayyorlash</h2>
+<ul><li><b>Tokenizatsiya</b> — soʻz yoki qismlarga boʻlish. <b>Stemming</b> oxirini kesadi, <b>lemmatizatsiya</b> lugʻat shakliga keltiradi.</li><li><b>Stop-soʻzlar:</b> «va», «bilan» — har doim ham olib tashlanmaydi: «yaxshi emas».</li><li><b>Soʻz turkumlari va sintaksis:</b> kim kimni.</li><li><b>BPE</b> nodir soʻzni tanish boʻlaklarga boʻladi.</li></ul>
+<div class="test" data-ok="2"><p class="tq">«Yugurdi» → «yugurmoq» — bu nima?</p><div class="opts"><button type="button">Stemming</button><button type="button">Tarjima</button><button type="button">Lemmatizatsiya</button></div><p class="why" aria-live="polite" hidden><b></b>Kesilgan boʻlak emas, haqiqiy lugʻat shakli olindi.</p></div>
+<script type="application/json" class="more">[["«Shahrimizda» «shahr» boʻldi va «shahar» boʻldi. Qaysi biri stemming, qaysi biri lemmatizatsiya?","«Shahr» stemming, «shahar» lemmatizatsiya."],["«Emas»ni stop-soʻz deb olib tashlashdi. Nimasi yomon?","«Yaxshi emas» «yaxshi» boʻlib qoladi."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Soʻzlarni ifodalash</h2>
+<ul><li><b>Soʻzlar qopi</b> soʻzlarni tartibsiz sanaydi.</li></ul>
+<p class="f">TF-IDF = matndagi chastota · log(N / n<sub>t</sub>)</p>
+<div class="ex"><b>Misol.</b> Soʻz 100 tadan 3 marta, 1000 hujjatdan 10 tasida bor: 0,03 · lg 100 = <b>0,06</b>.</div>
+<ul><li><b>Word2Vec:</b> maʼnosi yaqin soʻzlar yonma-yon: qirol − erkak + ayol ≈ qirolicha.</li><li><b>Kontekstli (BERT):</b> «kalit»ning turli iboralarda vektori turlicha.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Soʻz barcha hujjatlarda bor. Uning IDF i qancha?</p><div class="opts"><button type="button">0</button><button type="button">1</button><button type="button">Cheksizlik</button></div><p class="why" aria-live="polite" hidden><b></b>log(N / N) = 0: bunday soʻz hujjatlarni farqlamaydi.</p></div>
+<script type="application/json" class="more">[["Soʻz 100 tadan 5 marta, 100 hujjatdan 1 tasida bor. lg bilan TF-IDF qancha?","0,05 · 2 = 0,1."],["BERT Word2Vec dan nimasi bilan farq qiladi?","BERT da soʻz vektori iboraga bogʻliq."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Modellar</h2>
+<ul><li><b>N-grammalar:</b> oldingi soʻzlar boʻyicha keyingisi. <b>RNN, LSTM</b> tartib bilan oʻqiydi.</li><li><b>Transformer (2017):</b> <b>diqqat</b> mexanizmi barcha soʻzlarga birdan qaraydi.</li><li><b>BERT</b> tushunadi, <b>GPT</b> davom ettiradi.</li><li>Oʻz matnlarida <b>qoʻshimcha oʻqitish</b> yoki soʻrovdagi yaxshi misol.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Transformer asosida qaysi mexanizm yotadi?</p><div class="opts"><button type="button">Saralash</button><button type="button">Diqqat</button><button type="button">Tovushni oʻrash</button></div><p class="why" aria-live="polite" hidden><b></b>Har bir soʻz qolganlari uning uchun qanchalik muhimligini baholaydi.</p></div>
+<script type="application/json" class="more">[["GPT BERT dan nimasi bilan farq qiladi?","GPT matnni davom ettiradi, BERT tushunadi."],["Nega transformer oʻqitishda LSTM dan tez?","Barcha soʻzlarga navbat bilan emas, birdan qaraydi."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Baholash va korpuslar</h2>
+<ul><li><b>Korpus</b> — belgilangan matnlar toʻplami: Rus tilining milliy korpusi.</li><li><b>Metrikalar:</b> aniqlik, toʻliqlik, F1; tarjima uchun BLEU, nutq uchun WER.</li><li><b>WER</b> = (almashtirish + qoʻshish + tushirish) / namunadagi soʻzlar.</li></ul>
+<div class="ex"><b>Misol.</b> 20 soʻzda 2 xato: <b>10%</b>.</div>
+<ul><li><b>Etika:</b> mualliflik huquqi, shaxsiy maʼlumotlar, xolis boʻlmaslik, kichik tillar.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Namunada 50 soʻz, tanish xatolari 5 ta. WER nechaga teng?</p><div class="opts"><button type="button">5%</button><button type="button">90%</button><button type="button">10%</button></div><p class="why" aria-live="polite" hidden><b></b>5 / 50.</p></div>
+<script type="application/json" class="more">[["Namunada 40 soʻz, 2 almashtirish, 1 tushirish, 1 qoʻshish. WER qancha?","4 / 40 = 10%."],["Tarjimani qaysi metrika bilan, nutqni qaysi bilan oʻlchash kerak?","BLEU va WER."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="complingv" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=complingv">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

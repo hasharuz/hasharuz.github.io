@@ -1,0 +1,59 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ekonometrika — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Ekonometrika: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Ekonometrika — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Ekonometrika: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Ekonometrika</h1>
+<p class="who">«Iqtisodiyot» yoʻnalishi, 3-kurs</p>
+<p class="meta">6 mavzu · taxminan 4 daqiqa · har bir mavzuda test<br><a href="../econometrics.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Ekonometrika nima qiladi</a><a href="#t2">Juft regressiya va EKKU</a><a href="#t3">Model sifati</a><a href="#t4">Koʻp omilli regressiya</a><a href="#t5">Model muammolari</a><a href="#t6">Vaqtli qatorlar va bashorat</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Ekonometrika nima qiladi</h2>
+<p><b>Ekonometrika</b> bogʻlanishni oʻlchash uchun nazariya, statistika va maʼlumotlarni birlashtiradi. Nazariya «narx oshsa — talab tushadi» deydi, ekonometrika «qanchaga» degan savolga javob beradi.</p>
+<ul><li><b>Maʼlumotlar:</b> fazoviy (hozir koʻp obyekt), vaqtli qatorlar (vaqt davomida bitta obyekt), panel (vaqt davomida koʻp obyekt).</li><li><b>Bosqichlar:</b> savol, model, maʼlumotlar, baholash, tekshirish, xulosa.</li><li><b>Bogʻliq</b> oʻzgaruvchi y, <b>tushuntiruvchi</b> oʻzgaruvchilar x, <b>xato</b> ε — hisobga olinmagan hamma narsa.</li></ul>
+<div class="test" data-ok="0"><p class="tq">50 oilaning 2018 dan 2024 gacha har yilgi daromadi — bu qanday maʼlumotlar?</p><div class="opts"><button type="button">Panel</button><button type="button">Fazoviy</button><button type="button">Vaqtli qator</button></div><p class="why" aria-live="polite" hidden><b></b>Oʻsha obyektlar bir necha davrda kuzatiladi.</p></div>
+<script type="application/json" class="more">[["Jizzaxda 10 yil davomida har oydagi non narxi va bugun 14 hududdagi narxlar. Bular qanday maʼlumotlar?","Birinchisi vaqtli qator, ikkinchisi fazoviy."],["Ballarni faqat tayyorlanish soatlari bilan tushuntirsak, ε xatosiga nima kiradi?","Hisobga olinmagan hammasi: uyqu, qobiliyat, omad, bilet qiyinligi."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Juft regressiya va EKKU</h2>
+<p class="f">y = a + b·x + ε</p>
+<p><b>Eng kichik kvadratlar usuli</b> toʻgʻri chiziqni ogʻishlar kvadratlari yigʻindisi eng kichik boʻladigan qilib tanlaydi.</p>
+<p class="f">b = cov(x, y) / var(x),   a = ȳ − b·x̄</p>
+<p><b>b ning maʼnosi:</b> x 1 ga oshganda y oʻrtacha qanchaga oʻzgaradi.</p>
+<div class="ex"><b>Misol.</b> (1; 2), (2; 4), (3; 6) nuqtalar. Oʻrtachalar 2 va 4. b = 2, a = 0: <b>y = 2x</b>.</div>
+<p><b>Qoldiq</b> — haqiqiy va bashorat qilingan qiymat farqi.</p>
+<div class="test" data-ok="1"><p class="tq">Xarajat = 500 + 0,7·Daromad. 0,7 nimani bildiradi?</p><div class="opts"><button type="button">Daromad nol boʻlganda xarajat 0,7 boʻladi</button><button type="button">Daromad 1 ga oshsa, xarajat oʻrtacha 0,7 ga oshadi</button><button type="button">Model xarajatdagi barcha farqlarning 70% ini tushuntiradi</button></div><p class="why" aria-live="polite" hidden><b></b>x oldidagi koeffitsiyent — x bir birlikka oʻzgarganda y ning oʻrtacha oʻzgarishi.</p></div>
+<script type="application/json" class="more">[["cov(x, y) = 12, var(x) = 4, oʻrtachalar x = 5, y = 20. b va a ni toping.","b = 12 / 4 = 3, a = 20 − 3 · 5 = 5."],["Model 70 ball bashorat qildi, talaba 76 oldi. Qoldiq nechaga teng?","76 − 70 = 6: haqiqiysi minus bashorat."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Model sifati</h2>
+<ul><li><b>R²</b> — y tarqoqligining model tushuntiradigan ulushi, 0 dan 1 gacha.</li><li><b>Tuzatilgan R²</b> ortiqcha oʻzgaruvchilar uchun jarimalaydi.</li><li><b>t-statistika</b> = koeffitsiyent / standart xato. Moduli 2 dan katta — katta tanlanmada odatda ahamiyatli.</li><li><b>F-mezon</b> modelni butunligicha tekshiradi.</li></ul>
+<div class="ex"><b>Misol.</b> b = 0,6, xato 0,2: t = 3, koeffitsiyent ahamiyatli.</div>
+<div class="box">Yuqori R² sababni isbotlamaydi va yaxshi bashoratni kafolatlamaydi.</div>
+<div class="test" data-ok="2"><p class="tq">Koeffitsiyent 0,5, standart xato 0,4. 5% darajada xulosa qanday?</p><div class="opts"><button type="button">Ahamiyatli: t = 1,25</button><button type="button">Ahamiyatli, chunki noldan katta</button><button type="button">Ahamiyatsiz: t = 1,25</button></div><p class="why" aria-live="polite" hidden><b></b>|t| taxminan 2 dan kichik, nol taʼsir rad etilmaydi.</p></div>
+<script type="application/json" class="more">[["b = 1,2, standart xato 0,3. Koeffitsiyent ahamiyatlimi?","t = 4, bu 2 dan katta: ha."],["t-statistika F-mezondan nimasi bilan farq qiladi?","t bitta koeffitsiyentni, F butun modelni tekshiradi."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Koʻp omilli regressiya</h2>
+<p class="f">y = a + b<sub>1</sub>x<sub>1</sub> + b<sub>2</sub>x<sub>2</sub> + ε</p>
+<p>Har bir koeffitsiyent oʻz oʻzgaruvchisining taʼsirini <b>boshqalari oʻzgarmaganda</b> koʻrsatadi.</p>
+<ul><li><b>Soxta oʻzgaruvchi</b> (0 yoki 1) sifatni kodlaydi: diplom bor yoki yoʻq. k ta guruh uchun k − 1 ta shunday oʻzgaruvchi kerak.</li><li><b>Logarifmlar:</b> ln y = a + b·ln x modelida b soni — foizdagi elastiklik.</li><li><b>Tushib qolgan oʻzgaruvchi</b> ham y, ham x bilan bogʻliq boʻlsa, baholarni buzadi.</li></ul>
+<div class="test" data-ok="0"><p class="tq">ln(talab) = 5 − 1,2·ln(narx) modelida narx 1% ga oshdi. Talab nima boʻladi?</p><div class="opts"><button type="button">Taxminan 1,2% ga tushadi</button><button type="button">1,2 birlikka tushadi</button><button type="button">5% ga oshadi</button></div><p class="why" aria-live="polite" hidden><b></b>Logarifmik modelda koeffitsiyent — bu elastiklik.</p></div>
+<script type="application/json" class="more">[["Yil faslining 4 ta qiymati bor. Nechta soxta oʻzgaruvchi kerak?","3: guruhlardan bitta kam. Toʻrtinchi fasl taqqoslash asosi boʻladi."],["Maosh modelida staj bor, lekin taʼlim yoʻq. Buning xavfi nimada?","Taʼlim ham maosh, ham staj bilan bogʻliq boʻlsa, stajning bahosi buziladi."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Model muammolari</h2>
+<table><tr><th>Muammo</th><th>Bu nima</th><th>Nima bilan tekshiriladi</th></tr>
+<tr><td>Multikollinearlik</td><td>tushuntiruvchi oʻzgaruvchilar oʻzaro zich bogʻlangan</td><td>VIF, korrelyatsiyalar</td></tr>
+<tr><td>Geteroskedastiklik</td><td>xatolar tarqoqligi bir xil emas</td><td>Uayt testi</td></tr>
+<tr><td>Avtokorrelyatsiya</td><td>xatolar vaqt boʻyicha bogʻlangan</td><td>Darbin — Uotson (meʼyor taxminan 2)</td></tr>
+<tr><td>Endogenlik</td><td>x xato bilan bogʻliq</td><td>instrumental oʻzgaruvchilar</td></tr></table>
+<p>Geteroskedastiklik koeffitsiyentlarni siljitmaydi, lekin standart xatolarni buzadi. Robast xatolar yordam beradi.</p>
+<div class="test" data-ok="1"><p class="tq">Oylik daromad va yillik daromad birga modelga kiritildi. Qanday muammo paydo boʻladi?</p><div class="opts"><button type="button">Avtokorrelyatsiya</button><button type="button">Multikollinearlik</button><button type="button">Geteroskedastiklik</button></div><p class="why" aria-live="polite" hidden><b></b>Bir oʻzgaruvchi boshqasi orqali toʻliq ifodalanadi, ularning taʼsirini ajratib boʻlmaydi.</p></div>
+<script type="application/json" class="more">[["Boy oilalar daromadi kambagʻallarnikidan koʻproq tarqoq. Bu qaysi muammo va zarari nimada?","Geteroskedastiklik: standart xatolarni buzadi, lekin koeffitsiyentlarni siljitmaydi. Robast xatolar yordam beradi."],["Darbin — Uotson statistikasi 0,4. Bu nimadan dalolat beradi?","Avtokorrelyatsiyadan: meʼyor taxminan 2."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Vaqtli qatorlar va bashorat</h2>
+<p>Qator = <b>trend</b> + <b>mavsumiylik</b> + <b>tasodif</b>.</p>
+<ul><li><b>Sirpanuvchi oʻrtacha</b> tebranishlarni silliqlaydi.</li><li><b>Statsionar</b> qatorda oʻrtacha va tarqoqlik oʻzgarmas. Nostatsionari ayirmalar olib statsionarga aylantiriladi.</li><li><b>Soxta regressiya:</b> ikki oʻsuvchi qator bogʻliqdek koʻrinadi, aslida bogʻlanish yoʻq.</li><li><b>Bashoratni tekshirish:</b> oxirgi maʼlumotlarning bir qismi yashirilib, taqqoslanadi. Xatolar: MAE, MAPE.</li></ul>
+<div class="ex"><b>Misol.</b> Fakt 100 va 200, bashorat 110 va 180. MAPE = (10% + 10%) / 2 = <b>10%</b>.</div>
+<div class="test" data-ok="2"><p class="tq">Muzqaymoq sotuvi har iyulda yanvardagidan yuqori. Bu nima?</p><div class="opts"><button type="button">Trend</button><button type="button">Tasodifiy xato</button><button type="button">Mavsumiylik</button></div><p class="why" aria-live="polite" hidden><b></b>Tebranish har yili bir vaqtda takrorlanadi.</p></div>
+<script type="application/json" class="more">[["Fakt 50 va 200, bashorat 60 va 190. MAPE ni toping.","(20% + 5%) / 2 = 12,5%."],["Laylaklar soni va narxlar 10 yildan beri oʻsyapti, R² yuqori. Bogʻlanishga ishonish kerakmi?","Yoʻq, bu soxta regressiya boʻlishi mumkin: ikkala qatorda shunchaki trend bor. Ayirmalarda tekshiring."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="econometrics" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=econometrics">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

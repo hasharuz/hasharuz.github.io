@@ -1,0 +1,47 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sxemotexnika — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Sxemotexnika: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Sxemotexnika — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Sxemotexnika: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Sxemotexnika</h1>
+<p class="who">«Avtomatlashtirish» yoʻnalishi, 3-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../circuits.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Mantiq</a><a href="#t2">Kombinatsion sxemalar</a><a href="#t3">Xotirali sxemalar</a><a href="#t4">Analog uzellar</a><a href="#t5">Plata va sozlash</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Mantiq</h2>
+<ul><li><b>VA</b> — hammasi 1, <b>YOKI</b> — kamida bittasi, <b>EMAS</b>, <b>istisnoli YOKI</b> — har xil.</li><li><b>De Morgan:</b> EMAS(A VA B) = EMAS A YOKI EMAS B.</li><li><b>VA-EMAS</b> hammasini qurish uchun yetarli.</li></ul>
+<div class="ex">A = 1, B = 0: A⊕B = <b>1</b>, A·B = 0.</div>
+<ul><li><b>Karno xaritasi</b> funksiyani soddalashtiradi.</li></ul>
+<div class="test" data-ok="1"><p class="tq">A = 1, B = 1. A⊕B nechaga teng?</p><div class="opts"><button type="button">1</button><button type="button">0</button><button type="button">2</button></div><p class="why" aria-live="polite" hidden><b></b>Kirishlar bir xil.</p></div>
+<script type="application/json" class="more">[["A = 1, B = 0. VA, YOKI, VA-EMAS nechaga teng?","0, 1, 1."],["EMAS(A YOKI B) ni oching.","EMAS A VA EMAS B."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Kombinatsion sxemalar</h2>
+<ul><li><b>Deshifrator</b> (n kirish, 2ⁿ chiqish), <b>multipleksor</b> (tanlov), <b>summator</b>, komparator.</li><li><b>Yarim summator:</b> S = A⊕B, C = A·B.</li><li><b>Chiqish</b> faqat hozirgi kirishlarga bogʻliq.</li></ul>
+<div class="ex">8 kirishli multipleksorga <b>3</b> ta adres liniyasi kerak.</div>
+<div class="test" data-ok="2"><p class="tq">4 kirishli deshifratorda nechta chiqish bor?</p><div class="opts"><button type="button">4</button><button type="button">8</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>2⁴.</p></div>
+<script type="application/json" class="more">[["16 kirishli multipleksor. Nechta adres liniyasi?","4."],["Yarim summator: 1 va 0. S va C qancha?","1 va 0."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Xotirali sxemalar</h2>
+<ul><li><b>Triggerlar:</b> RS, D (front boʻyicha eslab qoladi), JK, T (har safar oʻzgartiradi).</li><li><b>Registr</b> soʻzni saqlaydi, <b>hisoblagich</b> chastotani boʻladi.</li></ul>
+<div class="ex">4 ta T-trigger chastotani <b>16</b> ga boʻladi.</div>
+<ul><li><b>Tugma titrashi</b> — RC, trigger yoki 10–20 ms kechikishli dastur.</li><li><b>Oʻrnatish va ushlab turish vaqtini</b> buzib boʻlmaydi.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Tugma bir marta bosildi, hisoblagich esa 5 qoʻshdi. Nega?</p><div class="opts"><button type="button">Kontaktlar titrashi</button><button type="button">Yomon matematika</button><button type="button">Kuchlanish doim kam</button></div><p class="why" aria-live="polite" hidden><b></b>Kontaktlar millisoniyalarda bir necha marta tutashadi.</p></div>
+<script type="application/json" class="more">[["Ketma-ket 3 ta T-trigger. Chastota nechaga boʻlinadi?","8 ga."],["Trigger summatordan nimasi bilan farq qiladi?","Trigger holatni eslaydi, summator faqat kirishlarga bogʻliq."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Analog uzellar</h2>
+<ul><li><b>Boʻluvchi:</b> U = U₀ · R₂/(R₁ + R₂).</li></ul>
+<div class="ex">12 V, R₁ = 7 kOm, R₂ = 5 kOm: <b>5 V</b>.</div>
+<ul><li><b>RC filtri:</b> f = 1/(2πRC). <b>OK:</b> takrorlagich, summator, komparator.</li><li><b>AROʻ:</b> n bit, qadam = U<sub>t</sub>/2ⁿ.</li></ul>
+<div class="ex">10 bit, 5 V: 5/1024 ≈ <b>4,9 mV</b>.</div>
+<ul><li><b>Stabilizator:</b> chiziqlisi qiziydi, impulslisi samaraliroq.</li></ul>
+<div class="test" data-ok="1"><p class="tq">AROʻ 8 bit, tayanch kuchlanish 2,56 V. Qadam qancha?</p><div class="opts"><button type="button">32 mV</button><button type="button">10 mV</button><button type="button">1 mV</button></div><p class="why" aria-live="polite" hidden><b></b>2,56 / 256.</p></div>
+<script type="application/json" class="more">[["10 V, R₁ = 3 kOm, R₂ = 2 kOm. R₂ dagi kuchlanish qancha?","4 V."],["AROʻ 12 bit, tayanch kuchlanish 4,096 V. Qadam qancha?","1 mV."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Plata va sozlash</h2>
+<ul><li>Har bir mikrosxema yonida <b>0,1 mkF kondensator</b>. Yaxlit yer, keng taʼminot yoʻlakchalari.</li><li><b>Galvanik ajratish</b> — optron.</li><li><b>Induktivlik</b> (rele) — teskari diod.</li><li><b>Sozlash tartibi:</b> taʼminot → yer → taktlash → signallar.</li><li><b>Dasturlar:</b> KiCad, LTspice, Proteus.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Rele gʻaltagiga parallel diod nima uchun kerak?</p><div class="opts"><button type="button">Rele ishlashini tezlashtiradi</button><button type="button">Taʼminot kuchlanishini kamaytiradi</button><button type="button">Oʻchirishdagi kuchlanish sakrashini soʻndiradi</button></div><p class="why" aria-live="polite" hidden><b></b>Aks holda gʻaltak energiyasi tranzistorni teshadi.</p></div>
+<script type="application/json" class="more">[["Plata ishlamayapti. Birinchi nimani tekshirish kerak?","Taʼminotni, keyin yerni."],["Stanok va kontroller orasida optron nima uchun?","Xalaqit yoki yuqori kuchlanish oʻtmasligi uchun zanjirlarni ajratadi."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="circuits" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=circuits">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

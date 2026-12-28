@@ -1,0 +1,47 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gidrogeodinamika va sonli modellashtirish — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Gidrogeodinamika va sonli modellashtirish: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Gidrogeodinamika va sonli modellashtirish — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Gidrogeodinamika va sonli modellashtirish: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Gidrogeodinamika va sonli modellashtirish</h1>
+<p class="who">«Geologiya» yoʻnalishi, 3–4-kurslar</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../hydrodynamics.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Oqim asoslari</a><a href="#t2">Quduqqa oqib kelish</a><a href="#t3">Tajriba soʻrib olishi</a><a href="#t4">Sonli model</a><a href="#t5">Kalibrlash va bashorat</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Oqim asoslari</h2>
+<ul><li><b>Napor</b> h = z + p/ρg. Suv katta napordan kichigiga, hatto yuqoriga ham oqadi.</li><li><b>Barqaror</b> — vaqtga bogʻliq emas, <b>beqaror</b> — bogʻliq.</li><li><b>Darsi</b> sekin oqimda toʻgʻri (Re &lt; 1–10).</li></ul>
+<div class="ex">z = 100 m, bosim 20 m ustun: h = <b>120 m</b>.</div>
+<div class="test" data-ok="2"><p class="tq">Napor pastda 130, yuqorida 120 m. Suv qayerga oqadi?</p><div class="opts"><button type="button">Pastga</button><button type="button">Turadi</button><button type="button">Yuqoriga</button></div><p class="why" aria-live="polite" hidden><b></b>Balandlik emas, napor hal qiladi.</p></div>
+<script type="application/json" class="more">[["z = 50 m, bosim 35 m ustun. Napor qancha?","85 m."],["Barqaror oqim beqaroridan nimasi bilan farq qiladi?","Vaqt oʻtishi bilan oʻzgarmaydi."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Quduqqa oqib kelish</h2>
+<p class="f">Naporli (Dyupyui — Tim): Q = 2πT(s₁ − s₂) / ln(r₂/r₁)</p>
+<p class="f">Naporsiz: Q = πK(H² − h²) / ln(R/r)</p>
+<div class="ex">T = 100, s₁ − s₂ = 2 m, r₂/r₁ = 7,39 (ln = 2): Q = <b>628 m³/sut</b>.</div>
+<ul><li><b>Debit</b> quduq radiusiga kuchsiz bogʻliq: u logarifm ostida.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Quduq radiusi ikki barobar oshirildi. Debit nima boʻladi?</p><div class="opts"><button type="button">Ozgina oshadi</button><button type="button">Ikki barobar oshadi</button><button type="button">Toʻrt barobar oshadi</button></div><p class="why" aria-live="polite" hidden><b></b>Logarifm tufayli, odatda 5–15% ga.</p></div>
+<script type="application/json" class="more">[["T = 50, s₁ − s₂ = 1 m, ln = 2. Q qancha?","Taxminan 157 m³/sut."],["Formulada naporli qatlam naporsizidan nimasi bilan farq qiladi?","Naporsizida naporlar kvadratlarining ayirmasi olinadi."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Tajriba soʻrib olishi</h2>
+<ul><li><b>Teys:</b> s = Q/(4πT) · W(u), u = r²S/(4Tt).</li><li><b>Jeykob:</b> u kichik boʻlganda s ning lg t ga grafigi — toʻgʻri chiziq.</li></ul>
+<p class="f">T = 0,183 · Q / C (C — bir log-sikldagi nishablik)</p>
+<div class="ex">Q = 500 m³/sut, C = 0,5 m: T = <b>183 m²/sut</b>.</div>
+<ul><li>Sathning <b>tiklanishi</b> — ishonchli tekshirish.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Q = 1000, C = 1. T nechaga teng?</p><div class="opts"><button type="button">1000</button><button type="button">183</button><button type="button">18,3</button></div><p class="why" aria-live="polite" hidden><b></b>0,183 · 1000 / 1.</p></div>
+<script type="application/json" class="more">[["Q = 200, C = 0,366. T qancha?","100 m²/sut."],["Soʻrib olishdan keyin tiklanish nega kuzatiladi?","Bu ishonchli tekshirish: nasos endi xalaqit bermaydi."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Sonli model</h2>
+<ul><li>Kataklarga <b>boʻlish</b>, har birida balans: kirish − chiqish = zaxira oʻzgarishi.</li><li><b>Chekli ayirmalar:</b> bir jinsli toʻr uchun h = toʻrt qoʻshni oʻrtachasi.</li></ul>
+<div class="ex">Qoʻshnilar 10, 12, 11, 9: <b>10,5 m</b>.</div>
+<ul><li><b>Chegaralar:</b> berilgan napor (daryo), berilgan sarf (suv toʻsar — nol), aralash.</li><li><b>MODFLOW</b> — eng mashhur dastur.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Qoʻshni naporlar 20, 22, 24, 22. Markazda h nechaga teng?</p><div class="opts"><button type="button">24</button><button type="button">88</button><button type="button">22</button></div><p class="why" aria-live="polite" hidden><b></b>88 / 4.</p></div>
+<script type="application/json" class="more">[["Qoʻshnilar 5, 7, 6, 6. h nechaga teng?","6."],["Model chetida gil. Qanday sarf berish kerak?","Nol."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Kalibrlash va bashorat</h2>
+<ul><li>K ni oʻlchovlar boʻyicha <b>kalibrlash</b>, boshqa maʼlumotda <b>tekshirish</b>.</li><li><b>Balans nomuvofiqligi</b> — 1% dan kam.</li><li><b>Modda koʻchishi:</b> adveksiya, dispersiya, sorbsiya (sekinlashish R).</li><li><b>Turli K</b> bir xil sath berishi mumkin: sarflar ham kerak.</li><li><b>Bashorat</b> — bitta son emas, stsenariylar oraligʻi.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Model sozlangan oʻlchovlariga mos keldi. Yetarlimi?</p><div class="opts"><button type="button">Yoʻq, boshqa maʼlumotda tekshirish kerak</button><button type="button">Ha, moslikning oʻzi isbot</button><button type="button">Ha, xarita ishonarli koʻrinsa</button></div><p class="why" aria-live="polite" hidden><b></b>Deyarli har qanday modelni moslab qoʻysa boʻladi.</p></div>
+<script type="application/json" class="more">[["Sathlar mos keldi, daryo sarfi esa yoʻq. Model tayyormi?","Yoʻq, sarf boʻyicha ham sozlash kerak."],["Modda suvdan sekin harakatlanyapti. Nega?","Uni sorbsiya ushlab qoladi."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="hydrodynamics" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=hydrodynamics">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>
