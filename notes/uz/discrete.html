@@ -1,0 +1,90 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diskret matematika — konspekt va test, 1-kurs · Hashar</title><meta name="description" content="Diskret matematika: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Diskret matematika — konspekt va test, 1-kurs · Hashar"><meta property="og:description" content="Diskret matematika: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Diskret matematika</h1>
+<p class="who">axborot tizimlari, dasturiy injiniring</p>
+<p class="meta">5 mavzu · taxminan 4 daqiqa · har bir mavzuda test<br><a href="../discrete.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Toʻplamlar</a><a href="#t2">Mulohazalar mantiqi</a><a href="#t3">Kombinatorika</a><a href="#t4">Munosabatlar va funksiyalar</a><a href="#t5">Graflar</a><a href="#itog">Test natijasi</a><a href="#q">Oʻzingni tekshir</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Toʻplamlar</h2>
+<table><tr><th>Amal</th><th>Belgilanishi</th><th>Nima beradi</th></tr>
+<tr><td>Birlashma</td><td>A ∪ B</td><td>kamida bittasida bor elementlar</td></tr>
+<tr><td>Kesishma</td><td>A ∩ B</td><td>ikkalasida ham bor elementlar</td></tr>
+<tr><td>Ayirma</td><td>A \ B</td><td>A da bor, B da yoʻq</td></tr>
+<tr><td>Toʻldiruvchi</td><td>Ā</td><td>A da yoʻq hamma narsa (universumda)</td></tr>
+<tr><td>Simmetrik ayirma</td><td>A Δ B</td><td>ikkitadan aynan bittasida bor</td></tr>
+<tr><td>Dekart koʻpaytmasi</td><td>A × B</td><td>barcha (a, b) juftliklar</td></tr></table>
+<ul>
+<li><b>De Morgan qonunlari:</b> <span class="f">¬(A ∪ B) = Ā ∩ B̄</span>, <span class="f">¬(A ∩ B) = Ā ∪ B̄</span>.</li>
+<li><b>Qoʻshish va chiqarish formulasi:</b> <span class="f">|A ∪ B| = |A| + |B| − |A ∩ B|</span>.</li>
+<li>n elementli toʻplamning qism toʻplamlari soni: <b>2<sup>n</sup></b>.</li>
+</ul>
+<div class="ex"><b>Misol.</b> Guruhda 25 kishi: 15 tasi ingliz, 12 tasi — rus tilini, 5 tasi — ikkalasini biladi. Kamida bitta tilni 15 + 12 − 5 = <b>22</b> kishi biladi, birortasini ham bilmaydigani — <b>3</b>.</div>
+<div class="test" data-ok="2"><p class="tq">A = {1, 2, 3}, B = {2, 3, 4}. A \ B nimaga teng?</p><div class="opts"><button type="button">{2, 3}</button><button type="button">{4}</button><button type="button">{1}</button></div><p class="why" aria-live="polite" hidden><b></b>A da bor va B da yoʻq narsa qoladi.</p></div>
+<script type="application/json" class="more">[["30 talaba: 18 tasi choyni, 15 tasi qahvani, 8 tasi ikkalasini yaxshi koʻradi. Nechtasi birortasini ham yoqtirmaydi?","18 + 15 − 8 = 25, demak 5."],["5 elementli toʻplamning nechta qism toʻplami bor?","32."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Mulohazalar mantiqi</h2>
+<table><tr><th>A</th><th>B</th><th>¬A</th><th>A ∧ B</th><th>A ∨ B</th><th>A → B</th><th>A ↔ B</th><th>A ⊕ B</th></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table>
+<ul>
+<li>A → B implikatsiya faqat A = 1, B = 0 boʻlganda yolgʻon. <span class="f">¬A ∨ B</span> ga teng kuchli.</li>
+<li><b>Tavtologiya</b> — har doim rost, <b>ziddiyat</b> — har doim yolgʻon.</li>
+<li><b>DNF</b> — konyunksiyalar dizyunksiyasi (funksiya = 1 boʻlgan satrlar boʻyicha tuziladi); <b>KNF</b> — dizyunksiyalar konyunksiyasi (= 0 boʻlgan satrlar boʻyicha). MDNF va MKNF — mukammal shakllar, har bir qavsda barcha oʻzgaruvchilar bor.</li>
+<li>Kvantorlar: ∀ — «hamma uchun», ∃ — «mavjud». ¬∀x P(x) ≡ ∃x ¬P(x).</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">A → B implikatsiya qachon yolgʻon?</p><div class="opts"><button type="button">A rost, B yolgʻon</button><button type="button">A yolgʻon, B rost</button><button type="button">Ikkalasi ham yolgʻon</button></div><p class="why" aria-live="polite" hidden><b></b>Rostdan yolgʻon kelib chiqishi mumkin emas.</p></div>
+<script type="application/json" class="more">[["«Yomgʻir yogʻsa, soyabon olaman». Yomgʻir yoʻq, soyabon olindi. Vaʼda buzildimi?","Yoʻq: implikatsiya faqat yomgʻir yogʻib, soyabon olinmasa yolgʻon."],["«Hamma topshirdi» gapining inkori qanday?","«Kimdir topshirmadi»."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Kombinatorika</h2>
+<table><tr><th>Nimani sanaymiz</th><th>Formula</th></tr>
+<tr><td>n elementning oʻrin almashtirishlari</td><td>P<sub>n</sub> = n!</td></tr>
+<tr><td>Joylashtirishlar (tartib muhim)</td><td>A<sub>n</sub><sup>k</sup> = n! / (n − k)!</td></tr>
+<tr><td>Guruhlashlar (tartib muhim emas)</td><td>C<sub>n</sub><sup>k</sup> = n! / (k!(n − k)!)</td></tr>
+<tr><td>Takrorli joylashtirishlar</td><td>n<sup>k</sup></td></tr>
+<tr><td>Takrorli guruhlashlar</td><td>C<sub>n+k−1</sub><sup>k</sup></td></tr></table>
+<ul>
+<li><b>Yigʻindi qoidasi:</b> «yoki» — qoʻshamiz; <b>koʻpaytma qoidasi:</b> «va» — koʻpaytiramiz.</li>
+<li><b>Nyuton binomi:</b> <span class="f">(a + b)<sup>n</sup> = Σ C<sub>n</sub><sup>k</sup> a<sup>n−k</sup> b<sup>k</sup></span>; koeffitsiyentlar — Paskal uchburchagi.</li>
+</ul>
+<div class="ex"><b>Misollar.</b> 20 kishidan sardor va oʻrinbosar tanlash: A = 20·19 = <b>380</b>. 20 kishidan 3 navbatchi tanlash: C = 20·19·18/6 = <b>1140</b>. 4 raqamli parol: 10<sup>4</sup> = <b>10 000</b>.</div>
+<div class="test" data-ok="1"><p class="tq">5 kishidan 2 navbatchini necha usulda tanlash mumkin?</p><div class="opts"><button type="button">20</button><button type="button">10</button><button type="button">25</button></div><p class="why" aria-live="polite" hidden><b></b>Tartib muhim emas: 5·4 / 2.</p></div>
+<script type="application/json" class="more">[["6 kishidan sardor va oʻrinbosar tanlanadi. Nechta usul bor?","6 · 5 = 30: tartib muhim."],["6 kishidan ikki navbatchi-chi?","15: tartib muhim emas."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Munosabatlar va funksiyalar</h2>
+<ul>
+<li>A dagi binar munosabat — A × A ning qism toʻplami. Xossalari: <b>refleksivlik</b> (aRa), <b>simmetriklik</b> (aRb → bRa), <b>antisimmetriklik</b>, <b>tranzitivlik</b> (aRb va bRc → aRc).</li>
+<li><b>Ekvivalentlik munosabati</b> — refleksiv, simmetrik, tranzitiv (toʻplamni sinflarga boʻladi). <b>Qisman tartib</b> — refleksiv, antisimmetrik, tranzitiv (≤, «boʻladi»).</li>
+<li>Funksiya: <b>inyeksiya</b> (har xil → har xil), <b>syuryeksiya</b> (butun qiymatlar toʻplamini qoplaydi), <b>biyeksiya</b> (ikkalasi ham — teskarisi bor).</li>
+</ul>
+<div class="test" data-ok="2"><p class="tq">Ekvivalentlik munosabatiga qaysi xossa kerak emas?</p><div class="opts"><button type="button">Refleksivlik</button><button type="button">Tranzitivlik</button><button type="button">Antisimmetriklik</button></div><p class="why" aria-live="polite" hidden><b></b>Refleksivlik, simmetriklik va tranzitivlik kerak.</p></div>
+<script type="application/json" class="more">[["«Bir guruhda oʻqish». Bu qanday munosabat?","Ekvivalentlik: refleksiv, simmetrik, tranzitiv."],["Barcha sonlarda f(x) = x². Bu inyeksiyami?","Yoʻq: 2 va −2 ikkalasi 4 beradi."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Graflar</h2>
+<ul>
+<li>G = (V, E) graf: uchlar va qirralar. Uchning <b>darajasi</b> — qirralari soni. <b>Qoʻl siqishlar lemmasi:</b> darajalar yigʻindisi = 2|E| → darajasi toq uchlar soni juft.</li>
+<li><b>Yoʻl, sikl, bogʻlanganlik.</b> <b>Daraxt</b> — siklsiz bogʻlangan graf; n uchli daraxtda aynan n − 1 ta qirra bor.</li>
+<li><b>Eyler sikli</b> (har bir qirradan bir marta) mavjud ⇔ graf bogʻlangan va barcha darajalar juft.</li>
+<li><b>Gamilton sikli</b> — har bir uchdan bir marta (oddiy mezon yoʻq).</li>
+<li>Ifodalash: qoʻshnilik matritsasi, qoʻshnilik roʻyxati.</li>
+<li>Algoritmlar: kenglik (BFS) va chuqurlik (DFS) boʻyicha aylanib chiqish; <b>Deykstra</b> — manfiy boʻlmagan vaznlarda eng qisqa yoʻllar; <b>Kraskal / Prim</b> — minimal qamrovchi daraxt.</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">8 uchli daraxtda nechta qirra bor?</p><div class="opts"><button type="button">7</button><button type="button">8</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>Har doim n − 1.</p></div>
+<script type="application/json" class="more">[["Uchlar darajalari 3, 3, 2, 2. Nechta qirra bor?","10 / 2 = 5."],["Darajasi 3 boʻlgan uchlar boʻlsa, har bir qirradan bir martadan oʻtib qaytib kelish mumkinmi?","Yoʻq: Eyler sikli uchun barcha darajalar juft boʻlishi kerak."]]</script></section>
+<section id="itog" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<section id="q" class="quiz"><h2>Oʻzingni tekshir</h2><p class="hint">Avval ovoz chiqarib javob ber, keyin savolni bos.</p>
+<ol>
+<li><details><summary><span>{a, b, c, d} toʻplamining nechta qism toʻplami bor?</span></summary><p class="ans">16</p></details></li>
+<li><details><summary><span>5 kishini bir qatorga necha usulda oʻtqazish mumkin?</span></summary><p class="ans">120</p></details></li>
+<li><details><summary><span>C<sub>6</sub><sup>2</sup> = ?</span></summary><p class="ans">15</p></details></li>
+<li><details><summary><span>A → B qachon yolgʻon?</span></summary><p class="ans">A = 1, B = 0</p></details></li>
+<li><details><summary><span>10 uchli daraxtda nechta qirra bor?</span></summary><p class="ans">9</p></details></li>
+<li><details><summary><span>Grafda darajasi toq aynan 3 ta uch boʻlishi mumkinmi?</span></summary><p class="ans">yoʻq</p></details></li>
+</ol></section>
+<div class="acts"><button type="button" class="done" data-f="discrete" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=discrete">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

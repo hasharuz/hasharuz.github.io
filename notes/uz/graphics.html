@@ -1,0 +1,81 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chizma geometriya va muhandislik grafikasi — konspekt va test, 1-kurs · Hashar</title><meta name="description" content="Chizma geometriya va muhandislik grafikasi: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Chizma geometriya va muhandislik grafikasi — konspekt va test, 1-kurs · Hashar"><meta property="og:description" content="Chizma geometriya va muhandislik grafikasi: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Chizma geometriya va muhandislik grafikasi</h1>
+<p class="who">texnologik jarayonlarni avtomatlashtirish, geologiya</p>
+<p class="meta">6 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../graphics.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Formatlar va masshtablar (GOST 2.301, 2.302)</a><a href="#t2">Chiziqlar va shrift (GOST 2.303, 2.304)</a><a href="#t3">Proyeksiyalar usuli</a><a href="#t4">Koʻrinishlar, qirqimlar, kesimlar (GOST 2.305)</a><a href="#t5">Oʻlcham qoʻyish (GOST 2.307)</a><a href="#t6">Aksonometriya (GOST 2.317)</a><a href="#itog">Test natijasi</a><a href="#q">Oʻzingni tekshir</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Formatlar va masshtablar (GOST 2.301, 2.302)</h2>
+<table><tr><th>Format</th><th>Oʻlchami, mm</th></tr>
+<tr><td>A0</td><td>841 × 1189</td></tr><tr><td>A1</td><td>594 × 841</td></tr><tr><td>A2</td><td>420 × 594</td></tr><tr><td>A3</td><td>297 × 420</td></tr><tr><td>A4</td><td>210 × 297</td></tr></table>
+<ul>
+<li>Har bir keyingi format — oldingisining yarmi. Ramka: chapdan 20 mm (tikish uchun), qolgan tomonlardan 5 mm. Asosiy yozuv — oʻng pastki burchakda, 185 × 55 mm (1-shakl).</li>
+<li><b>Kichraytirish masshtablari:</b> 1:2; 1:2,5; 1:4; 1:5; 1:10; 1:15; 1:20… <b>Haqiqiy kattalik</b> 1:1. <b>Kattalashtirish:</b> 2:1; 2,5:1; 4:1; 5:1; 10:1…</li>
+<li>Chizmada masshtabdan qatʼi nazar har doim <b>haqiqiy</b> oʻlchamlar qoʻyiladi.</li>
+</ul>
+<div class="test" data-ok="1"><p class="tq">A4 varagʻining oʻlchami qanday?</p><div class="opts"><button type="button">297 × 420 mm</button><button type="button">210 × 297 mm</button><button type="button">148 × 210 mm</button></div><p class="why" aria-live="polite" hidden><b></b>297 × 420 — bu A3, ikki baravar katta.</p></div>
+<script type="application/json" class="more">[["300 mm li detal 1:5 masshtabda chizildi. Chiziq uzunligi qancha va qaysi son yoziladi?","Chiziq 60 mm, son esa 300: oʻlchamlar har doim haqiqiy."],["Bitta A2 da nechta A4 varagʻi bor?","Toʻrtta."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Chiziqlar va shrift (GOST 2.303, 2.304)</h2>
+<table><tr><th>Chiziq</th><th>Qalinligi</th><th>Vazifasi</th></tr>
+<tr><td>Asosiy yoʻgʻon tutash</td><td>s = 0,5–1,4 mm</td><td>koʻrinadigan kontur</td></tr>
+<tr><td>Ingichka tutash</td><td>s/3 – s/2</td><td>oʻlcham va chiqarish chiziqlari, shtrixlash</td></tr>
+<tr><td>Shtrix chiziq</td><td>s/3 – s/2</td><td>koʻrinmas kontur</td></tr>
+<tr><td>Ingichka shtrix-punktir</td><td>s/3 – s/2</td><td>oʻq va markaz chiziqlari</td></tr>
+<tr><td>Uzuq chiziq</td><td>s – 1,5s</td><td>kesim chizigʻi</td></tr>
+<tr><td>Toʻlqinsimon tutash</td><td>s/3 – s/2</td><td>uzilish chizigʻi, koʻrinish va qirqim chegarasi</td></tr></table>
+<p>Chizma shrifti: oʻlchamlari 2,5; 3,5; 5; 7; 10; 14 mm (bosh harf balandligi boʻyicha); A yoki B turi, 75° qiyalikda yoki qiyaliksiz.</p>
+<div class="test" data-ok="2"><p class="tq">Koʻrinmas kontur qaysi chiziq bilan koʻrsatiladi?</p><div class="opts"><button type="button">Yoʻgʻon tutash</button><button type="button">Shtrix-punktir</button><button type="button">Shtrix</button></div><p class="why" aria-live="polite" hidden><b></b>Shtrix-punktir — oʻqlar uchun.</p></div>
+<script type="application/json" class="more">[["Teshik oʻqi qaysi chiziq bilan, uning koʻrinadigan konturi qaysi chiziq bilan chiziladi?","Oʻq ingichka shtrix-punktir, kontur yoʻgʻon tutash chiziq bilan."],["Shtrix chiziq ingichka tutash chiziqdan nimasi bilan farq qiladi?","Shtrix chiziq koʻrinmas kontur uchun. Ingichkasi oʻlcham va shtrixlash uchun."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Proyeksiyalar usuli</h2>
+<ul>
+<li><b>Ortogonal (toʻgʻri burchakli) proyeksiyalash</b> uchta tekislikka: frontal (V, P₂), gorizontal (H, P₁), profil (W, P₃).</li>
+<li>Monj epyuri — tekisliklar bitta tekislikka yoyilgan. Proyeksiyalar bogʻlanishi: frontal va gorizontal proyeksiyalar bitta vertikal bogʻlanish chizigʻida, frontal va profil — bitta gorizontalda yotadi.</li>
+<li>Nuqta (x, y, z) koordinatalar bilan beriladi. Xususiy vaziyatdagi toʻgʻri chiziq va tekisliklar: sath (proyeksiya tekisligiga parallel — haqiqiy kattalikda proyeksiyalanadi) va proyeksiyalovchi (perpendikulyar — nuqta yoki chiziq boʻlib proyeksiyalanadi).</li>
+<li>Umumiy vaziyatdagi kesmaning haqiqiy kattaligi <b>toʻgʻri burchakli uchburchak usuli</b> bilan yoki proyeksiya tekisliklarini almashtirib topiladi.</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">Nuqtaning frontal va gorizontal proyeksiyalari qaysi bogʻlanish chizigʻida yotadi?</p><div class="opts"><button type="button">Bitta vertikalda</button><button type="button">Bitta gorizontalda</button><button type="button">Qiya chiziqda</button></div><p class="why" aria-live="polite" hidden><b></b>Gorizontalda frontal va profil proyeksiyalar yotadi.</p></div>
+<script type="application/json" class="more">[["Kesma proyeksiya tekisligiga parallel. Proyeksiya u haqda nima deydi?","Haqiqiy uzunligini koʻrsatadi."],["Toʻgʻri chiziq nuqta boʻlib proyeksiyalandi. U qanday joylashgan?","Shu tekislikka perpendikulyar."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Koʻrinishlar, qirqimlar, kesimlar (GOST 2.305)</h2>
+<ul>
+<li><b>Oltita asosiy koʻrinish:</b> oldidan (bosh), ustidan, chapdan, oʻngdan, ostidan, orqadan. Bosh koʻrinish shakl haqida eng toʻliq tasavvur berishi kerak.</li>
+<li><b>Qirqim</b> — tekislik bilan fikran kesilgan buyum tasviri: kesuvchi tekislikdagi va uning orqasidagi narsa koʻrsatiladi. Oddiy (gorizontal, frontal, profil), murakkab (pogʻonali, siniq), mahalliy boʻladi. Yarim koʻrinishni yarim qirqim bilan birlashtirish — simmetrik detallar uchun.</li>
+<li><b>Kesim</b> — faqat kesuvchi tekislikda yotgan narsa. Chiqarilgan (konturi yoʻgʻon chiziq) yoki ustiga qoʻyilgan (ingichka).</li>
+<li>Metallarni <b>shtrixlash</b> — 45° li ingichka chiziqlar, qadami 1–10 mm, bitta detalning barcha tasvirlarida bir xil.</li>
+</ul>
+<div class="test" data-ok="1"><p class="tq">Qirqim kesimdan nimasi bilan farq qiladi?</p><div class="opts"><button type="button">Faqat tekislikdagi shaklni koʻrsatadi</button><button type="button">Tekislik orqasidagi narsani ham koʻrsatadi</button><button type="button">Hech nimasi bilan</button></div><p class="why" aria-live="polite" hidden><b></b>Kesim — faqat kesuvchi tekislikka tushgan narsa.</p></div>
+<script type="application/json" class="more">[["Detal simmetrik. Bitta tasvirda ham tashqi, ham ichki shaklini qanday koʻrsatish mumkin?","Yarim koʻrinishni yarim qirqim bilan birlashtirish."],["Chiqarilgan kesim ustiga qoʻyilganidan nimasi bilan farq qiladi?","Chiqarilgani alohida, yoʻgʻon kontur bilan, ustiga qoʻyilgani koʻrinishning oʻzida ingichka chiziladi."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Oʻlcham qoʻyish (GOST 2.307)</h2>
+<ul>
+<li>Oʻlchamlar millimetrda, birligi yozilmaydi. Konturdan oʻlcham chizigʻigacha eng kam masofa — 10 mm, parallel oʻlcham chiziqlari orasida — 7 mm.</li>
+<li>Belgilar: ⌀ — diametr, R — radius, □ — kvadrat, ∠ — qiyalik/burchak, × 45° — faska.</li>
+<li>Har bir oʻlcham bir marta koʻrsatiladi; oʻlcham zanjiri yopilmaydi.</li>
+<li>Rezba: M20 — diametri 20 mm, yirik qadamli metrik rezba; M20×1,5 — mayda qadam 1,5 mm.</li>
+</ul>
+<div class="test" data-ok="2"><p class="tq">M20×1,5 nimani bildiradi?</p><div class="opts"><button type="button">Uzunligi 20 mm va diametri 1,5 mm boʻlgan metrik rezba</button><button type="button">Bir yarim oʻramli 20 dyuymli quvur rezbasi</button><button type="button">1,5 mm mayda qadamli 20 mm metrik rezba</button></div><p class="why" aria-live="polite" hidden><b></b>Yirik qadam belgida yozilmaydi.</p></div>
+<script type="application/json" class="more">[["Chizmada 20, 30, 50 zanjiri va umumiy 100 oʻlchami bor. Nima ortiqcha?","Oʻlchamlardan bittasi: zanjir yopilmaydi."],["M16 M16×1 dan nimasi bilan farq qiladi?","M16 yirik qadamli, M16×1 1 mm mayda qadamli."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Aksonometriya (GOST 2.317)</h2>
+<ul>
+<li><b>Toʻgʻri burchakli izometriya:</b> oʻqlar bir-biriga 120° burchak ostida; barcha oʻqlar boʻyicha keltirilgan qisqarish koeffitsiyentlari = 1. Aylanalar ellips boʻlib tasvirlanadi.</li>
+<li><b>Toʻgʻri burchakli dimetriya:</b> gorizontalga nisbatan x oʻqi 7°10′, y oʻqi 41°25′ burchak ostida; koeffitsiyentlar: x va z boʻyicha — 1, y boʻyicha — 0,5.</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">Izometriyada aylanalar qanday tasvirlanadi?</p><div class="opts"><button type="button">Ellipslar bilan</button><button type="button">Aylanalar bilan</button><button type="button">Kvadratlar bilan</button></div><p class="why" aria-live="polite" hidden><b></b>Yoqlar tekisliklari chizma tekisligiga qiya.</p></div>
+<script type="application/json" class="more">[["Dimetriyada qirrasi 40 mm li kub. Oʻqlar boʻyicha qirralar uzunligi qancha?","x va z boʻyicha 40, y boʻyicha 20."],["Izometriya dimetriyadan nimasi bilan farq qiladi?","Izometriyada barcha oʻqlar boʻyicha qisqarish bir xil, dimetriyada y boʻyicha ikki baravar kam."]]</script></section>
+<section id="itog" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<section id="q" class="quiz"><h2>Oʻzingni tekshir</h2><p class="hint">Avval ovoz chiqarib javob ber, keyin savolni bos.</p>
+<ol>
+<li><details><summary><span>A3 formati oʻlchamlari?</span></summary><p class="ans">297 × 420 mm</p></details></li>
+<li><details><summary><span>Koʻrinmas kontur qaysi chiziq bilan tasvirlanadi?</span></summary><p class="ans">shtrix chiziq</p></details></li>
+<li>Qirqim kesimdan nimasi bilan farq qiladi?</li>
+<li><details><summary><span>Radius va diametr qanday belgilanadi?</span></summary><p class="ans">R va ⌀</p></details></li>
+<li><details><summary><span>Uzunligi 200 mm li detal 1:2 masshtabda chizilgan. Chizmada qaysi oʻlcham qoʻyiladi?</span></summary><p class="ans">200</p></details></li>
+</ol></section>
+<div class="acts"><button type="button" class="done" data-f="graphics" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=graphics">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

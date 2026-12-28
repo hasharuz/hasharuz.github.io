@@ -1,0 +1,108 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++ da dasturlash asoslari — konspekt va test, 1-kurs · Hashar</title><meta name="description" content="C++ da dasturlash asoslari: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="C++ da dasturlash asoslari — konspekt va test, 1-kurs · Hashar"><meta property="og:description" content="C++ da dasturlash asoslari: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>C++ da dasturlash asoslari</h1>
+<p class="who">axborot tizimlari va texnologiyalari</p>
+<p class="meta">6 mavzu · taxminan 4 daqiqa · har bir mavzuda test<br><a href="../cpp.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Birinchi dastur va turlar</a><a href="#t2">Shartlar va sikllar</a><a href="#t3">Funksiyalar va parametr uzatish</a><a href="#t4">Massivlar, vector, satrlar</a><a href="#t5">Koʻrsatkichlar va xotira</a><a href="#t6">Strukturalar, sinflar, fayllar</a><a href="#itog">Test natijasi</a><a href="#q">Oʻzingni tekshir</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Birinchi dastur va turlar</h2>
+<pre>#include &lt;iostream>
+#include &lt;string>
+using namespace std;
+
+int main() {
+    string name;
+    int age;
+    cout &lt;&lt; "Ism va yosh: ";
+    cin >> name >> age;
+    cout &lt;&lt; name &lt;&lt; ", bir yildan keyin:" &lt;&lt; age + 1 &lt;&lt; endl;
+    return 0;
+}</pre><table><tr><th>Tur</th><th>Nimani saqlaydi</th></tr><tr><td>int</td><td>butun son, odatda 4 bayt (taxminan ±2,1 mlrd)</td></tr><tr><td>long long</td><td>butun son, 8 bayt</td></tr><tr><td>double</td><td>kasr son, 8 bayt</td></tr><tr><td>char</td><td>bitta belgi</td></tr><tr><td>bool</td><td>true / false</td></tr><tr><td>string</td><td>satr (#include &lt;string&gt;)</td></tr></table><div class="box"><b>Tuzoq:</b> <code>7 / 2</code> natijasi <b>3</b> (butun sonli boʻlish), <code>7.0 / 2</code> esa — 3.5. Qoldiq: <code>7 % 2</code> = 1.</div>
+<div class="test" data-ok="0"><p class="tq">Qaysi tur kasr sonni saqlaydi?</p><div class="opts"><button type="button">double</button><button type="button">int</button><button type="button">bool</button></div><p class="why" aria-live="polite" hidden><b></b>int kasr qismini tashlab yuboradi.</p></div>
+<script type="application/json" class="more">[["Butun sonlar uchun 17 / 5 va 17 % 5 nechaga teng?","3 va 2."],["Dunyo aholisi 8 milliard. int yoki long long?","long long: int ga taxminan 2,1 mlrd sigʻadi."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Shartlar va sikllar</h2>
+<pre>if (x > 0)       cout &lt;&lt; "musbat";
+else if (x == 0) cout &lt;&lt; "nol";
+else             cout &lt;&lt; "manfiy";
+
+switch (day) {
+    case 6: case 7: cout &lt;&lt; "dam olish kuni"; break;
+    default:        cout &lt;&lt; "ish kuni";
+}
+
+for (int i = 0; i &lt; 5; i++) cout &lt;&lt; i &lt;&lt; " ";   // 0 1 2 3 4
+while (n > 0) { s += n % 10; n /= 10; }         // raqamlar yigʻindisi
+do { cin >> x; } while (x &lt;= 0);                // kamida bir marta bajariladi</pre><ul><li><code>==</code> — solishtirish, <code>=</code> — qiymat berish. <code>if (x = 5)</code> — koʻp uchraydigan xato.</li><li>Mantiq: <code>&amp;&amp;</code> (va), <code>||</code> (yoki), <code>!</code> (emas).</li></ul>
+<div class="test" data-ok="1"><p class="tq">if (x = 5) shartida nima notoʻgʻri?</p><div class="opts"><button type="button">5 sonini qoʻshtirnoqda yozish kerak</button><button type="button">Bu solishtirish emas, qiymat berish</button><button type="button">Hammasi toʻgʻri, bu tenglikni tekshirish</button></div><p class="why" aria-live="polite" hidden><b></b>Solishtirish uchun == kerak.</p></div>
+<script type="application/json" class="more">[["Shart boshidanoq yolgʻon boʻlsa, do-while tanasi necha marta bajariladi?","Bir marta. Oddiy while bir marta ham bajarilmasdi."],["switch da break unutib qoldirildi. Nima boʻladi?","Bajarilish davom etib, keyingi case ga oʻtib ketadi."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Funksiyalar va parametr uzatish</h2>
+<pre>int sum(int a, int b) { return a + b; }        // qiymat boʻyicha: nusxa
+void swapInts(int &amp;a, int &amp;b) {                // havola boʻyicha: aslini oʻzgartiradi
+    int t = a; a = b; b = t;
+}
+double avg(const vector&lt;int> &amp;v);              // nusxasiz va oʻzgarishsiz
+
+long long fact(int n) { return n &lt;= 1 ? 1 : n * fact(n - 1); }</pre>
+<div class="test" data-ok="2"><p class="tq">Funksiya oʻziga berilgan oʻzgaruvchini qanday oʻzgartira oladi?</p><div class="opts"><button type="button">Uni qiymat boʻyicha qabul qilib</button><button type="button">void qaytarib</button><button type="button">Uni havola boʻyicha qabul qilib</button></div><p class="why" aria-live="polite" hidden><b></b>Qiymat boʻyicha funksiya nusxa oladi.</p></div>
+<script type="application/json" class="more">[["void f(int x) { x = 100; } funksiyasi bor. f(a) chaqirildi, a = 5. a nechaga teng?","5: funksiya nusxani oʻzgartirdi."],["Katta vector nega const vector& koʻrinishida uzatiladi?","Nusxasiz va oʻzgarishdan himoyalangan holda."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Massivlar, vector, satrlar</h2>
+<pre>int a[5] = {5, 2, 8, 1, 9};
+int mx = a[0];
+for (int i = 1; i &lt; 5; i++) if (a[i] > mx) mx = a[i];
+
+#include &lt;vector>
+#include &lt;algorithm>
+vector&lt;int> v = {5, 2, 8};
+v.push_back(1);
+sort(v.begin(), v.end());        // 1 2 5 8
+for (int x : v) cout &lt;&lt; x &lt;&lt; " ";
+cout &lt;&lt; v.size();                // 4
+
+int m[2][3] = {{1,2,3},{4,5,6}}; // m[1][2] == 6</pre><div class="box">Indekslar 0 dan boshlanadi. Massiv chegarasidan chiqishni C++ <b>tekshirmaydi</b>: dastur buzilishi yoki tasodifiy qiymat chiqarishi mumkin.</div>
+<div class="test" data-ok="0"><p class="tq">Massivning birinchi elementi indeksi nechchi?</p><div class="opts"><button type="button">0</button><button type="button">1</button><button type="button">−1</button></div><p class="why" aria-live="polite" hidden><b></b>5 elementli massivda oxirgi indeks 4.</p></div>
+<script type="application/json" class="more">[["Massivda 20 ta element bor. Oxirgi indeks nechchi?","19."],["vector oddiy massivdan nimasi bilan qulay?","U oʻzi kattalashadi va oʻz oʻlchamini biladi."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Koʻrsatkichlar va xotira</h2>
+<pre>int x = 10;
+int *p = &amp;x;      // p da x ning manzili
+*p = 20;          // endi x == 20
+
+int *arr = new int[n];   // dinamik massiv
+delete[] arr;            // albatta boʻshatish kerak</pre><ul><li><code>&amp;x</code> — manzil, <code>*p</code> — manzildagi qiymat, <code>nullptr</code> — «hech qayerga».</li><li>Xotira boʻshatilmasa — xotira sizib ketadi. Oddiy kodda <code>new</code> oʻrniga <code>vector</code> oling.</li></ul>
+<div class="test" data-ok="1"><p class="tq">new[] dan keyin delete[] unutilsa, nima boʻladi?</p><div class="opts"><button type="button">Kompilyatsiya xatosi</button><button type="button">Xotira sizib ketadi</button><button type="button">Massiv vektorga aylanadi</button></div><p class="why" aria-live="polite" hidden><b></b>Shuning uchun oddiy kodda vector ishlatiladi.</p></div>
+<script type="application/json" class="more">[["int x = 7; int *p = &x; *p = 9. x nechaga teng?","9: p x ni koʻrsatib turibdi."],["&x *p dan nimasi bilan farq qiladi?","&x — manzil, *p — shu manzildagi qiymat."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Strukturalar, sinflar, fayllar</h2>
+<pre>struct Student {
+    string name;
+    double grade;
+};
+Student s = {"Aziz", 4.5};
+cout &lt;&lt; s.name;
+
+class Account {
+    double balance = 0;                 // sukut boʻyicha private
+public:
+    void deposit(double x) { if (x > 0) balance += x; }
+    double get() const { return balance; }
+};
+
+#include &lt;fstream>
+ofstream out("a.txt"); out &lt;&lt; "hello";</pre><ul><li><code>struct</code> da maydonlar sukut boʻyicha ochiq, <code>class</code> da — yopiq.</li><li>OOP tamoyillari: inkapsulyatsiya, merosxoʻrlik, polimorfizm (va abstraksiya).</li></ul>
+<div class="test" data-ok="2"><p class="tq">class maydonlariga sukut boʻyicha kirish qanday?</p><div class="opts"><button type="button">public</button><button type="button">Hech qanday</button><button type="button">private</button></div><p class="why" aria-live="polite" hidden><b></b>struct da sukut boʻyicha public.</p></div>
+<script type="application/json" class="more">[["Sinfda balance nega yopiq, deposit esa ochiq?","Balans faqat tekshiruv orqali oʻzgarsin deb: bu inkapsulyatsiya."],["struct class dan nimasi bilan farq qiladi?","Sukut boʻyicha kirish bilan: struct da ochiq, class da yopiq."]]</script></section>
+<section id="itog" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<section id="q" class="quiz"><h2>Oʻzingni tekshir</h2><p class="hint">Avval ovoz chiqarib javob ber, keyin savolni bos.</p>
+<ol><li><details><summary><span>cout &lt;&lt; 17 / 5 &lt;&lt; " " &lt;&lt; 17 % 5; nima chiqaradi?</span></summary><p class="ans">3 2</p></details></li>
+<li><details><summary><span>Parametrlarda int &amp;a int a dan nimasi bilan farq qiladi?</span></summary><p class="ans">havola asl oʻzgaruvchini oʻzgartiradi, nusxa — yoʻq</p></details></li>
+<li><details><summary><span>int a[10]; oxirgi indeks nechchi?</span></summary><p class="ans">9</p></details></li>
+<li><details><summary><span>do…while while dan nimasi bilan farq qiladi?</span></summary><p class="ans">tanasi kamida bir marta bajariladi</p></details></li>
+<li><details><summary><span>new int[n] dan keyin nima qilish kerak?</span></summary><p class="ans">delete[]</p></details></li></ol></section>
+<div class="acts"><button type="button" class="done" data-f="cpp" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=cpp">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

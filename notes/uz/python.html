@@ -1,0 +1,132 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python da dasturlash — konspekt va test, 1-kurs · Hashar</title><meta name="description" content="Python da dasturlash: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Python da dasturlash — konspekt va test, 1-kurs · Hashar"><meta property="og:description" content="Python da dasturlash: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Python da dasturlash</h1>
+<p class="who">axborot tizimlari, dasturiy injiniring, avtomatlashtirish</p>
+<p class="meta">7 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../python.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Oʻzgaruvchilar, turlar, kiritish va chiqarish</a><a href="#t2">Shartlar</a><a href="#t3">Sikllar</a><a href="#t4">Satrlar va roʻyxatlar</a><a href="#t5">Lugʻatlar va toʻplamlar</a><a href="#t6">Funksiyalar</a><a href="#t7">Fayllar va xatolarni qayta ishlash</a><a href="#itog">Test natijasi</a><a href="#q">Oʻzingni tekshir</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Oʻzgaruvchilar, turlar, kiritish va chiqarish</h2>
+<pre>name = input("Isming nima? ")   # input har doim satr qaytaradi
+age = int(input("Yoshing nechada? "))  # butun songa aylantiramiz
+print("Salom,", name, "bir yildan keyin yoshing", age + 1)
+print(f"{name}: {age} yosh")         # f-satr</pre>
+<table><tr><th>Tur</th><th>Misol</th></tr>
+<tr><td>int</td><td>42</td></tr><tr><td>float</td><td>3.14</td></tr><tr><td>str</td><td>"matn"</td></tr><tr><td>bool</td><td>True / False</td></tr><tr><td>list</td><td>[1, 2, 3]</td></tr><tr><td>dict</td><td>{"a": 1}</td></tr></table>
+<p>Amallar: <code>+ - * /</code> (boʻlish har doim float beradi), <code>//</code> — butun sonli boʻlish, <code>%</code> — qoldiq, <code>**</code> — daraja. <code>7 // 2 = 3</code>, <code>7 % 2 = 1</code>, <code>2 ** 10 = 1024</code>.</p>
+<div class="test" data-ok="1"><p class="tq">input() nima qaytaradi?</p><div class="opts"><button type="button">Butun son</button><button type="button">Satr</button><button type="button">Roʻyxat</button></div><p class="why" aria-live="polite" hidden><b></b>Son uchun int(input()) kerak.</p></div>
+<script type="application/json" class="more">[["input() \"5\" qaytardi. \"5\" + \"5\" nima beradi?","\"55\": bular satrlar. 10 chiqishi uchun int() kerak."],["17 // 5, 17 % 5 va 2 ** 3 nechaga teng?","3, 2 va 8."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Shartlar</h2>
+<pre>x = int(input())
+if x > 0:
+    print("musbat")
+elif x == 0:
+    print("nol")
+else:
+    print("manfiy")</pre>
+<p>Solishtirish: <code>== != &lt; &gt; &lt;= &gt;=</code>. Mantiq: <code>and or not</code>. Chekinish (4 ta boʻsh joy) — sintaksisning bir qismi.</p>
+<div class="test" data-ok="2"><p class="tq">Python da kod bloki nima bilan ajratiladi?</p><div class="opts"><button type="button">Figurali qavslar bilan</button><button type="button">Nuqtali vergul bilan</button><button type="button">Chekinish bilan</button></div><p class="why" aria-live="polite" hidden><b></b>Odatda bu 4 ta boʻsh joy.</p></div>
+<script type="application/json" class="more">[["if bor-ku, elif nega kerak?","elif faqat oldingi shartlar yolgʻon boʻlganda tekshiriladi."],["if ichidagi kod chekinishsiz yozilgan. Nima boʻladi?","Xato: chekinish sintaksisning bir qismi."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Sikllar</h2>
+<pre>for i in range(5):        # 0, 1, 2, 3, 4
+    print(i)
+
+for i in range(2, 11, 2): # 2, 4, 6, 8, 10
+    print(i)
+
+n = 10
+while n > 0:
+    n -= 3
+print(n)                  # -2</pre>
+<p><code>break</code> — sikldan chiqish, <code>continue</code> — keyingi qadamga oʻtish.</p>
+<div class="ex"><b>Son raqamlari yigʻindisi:</b>
+<pre>n = 1234
+s = 0
+while n > 0:
+    s += n % 10
+    n //= 10
+print(s)  # 10</pre></div>
+<div class="test" data-ok="0"><p class="tq">for i in range(3) sikli nima chiqaradi?</p><div class="opts"><button type="button">0, 1, 2</button><button type="button">1, 2, 3</button><button type="button">0, 1, 2, 3</button></div><p class="why" aria-live="polite" hidden><b></b>Oraliqning oxiri kirmaydi.</p></div>
+<script type="application/json" class="more">[["range(3, 10, 3) qaysi sonlarni beradi?","3, 6, 9."],["break continue dan nimasi bilan farq qiladi?","break sikldan chiqadi, continue keyingi qadamga oʻtadi."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Satrlar va roʻyxatlar</h2>
+<pre>s = "Hashar"
+print(len(s), s[0], s[-1], s[1:4])   # 6 H r ash
+print(s.upper(), s.lower(), s.replace("a", "o"))
+words = "bir ikki uch".split()      # ['bir', 'ikki', 'uch']
+print("-".join(words))              # bir-ikki-uch
+
+a = [5, 2, 8]
+a.append(1)          # [5, 2, 8, 1]
+a.sort()             # [1, 2, 5, 8]
+print(sum(a), max(a), min(a), a[::-1])
+squares = [x * x for x in range(5)]  # [0, 1, 4, 9, 16]</pre>
+<p>Satrlar oʻzgarmaydi, roʻyxatlar oʻzgaradi. Kesma <code>[boshi:oxiri:qadam]</code>, oxiri kirmaydi.</p>
+<div class="test" data-ok="1"><p class="tq">s = "Hashar". s[-1] nimaga teng?</p><div class="opts"><button type="button">H</button><button type="button">r</button><button type="button">a</button></div><p class="why" aria-live="polite" hidden><b></b>Manfiy indeks oxiridan sanaydi.</p></div>
+<script type="application/json" class="more">[["s = \"Talaba\". s[0:3] nimaga teng?","\"Tal\"."],["Nega s[0] = \"A\" xato beradi-yu, a[0] = 1 bermaydi?","Satrlar oʻzgarmaydi, roʻyxatlar oʻzgaradi."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Lugʻatlar va toʻplamlar</h2>
+<pre>phones = {"Aziz": "901", "Nilufar": "902"}
+phones["Jasur"] = "903"
+for name, ph in phones.items():
+    print(name, ph)
+print(phones.get("Bobur", "yoʻq"))   # yoʻq
+
+text = "olma nok uzum olma"
+count = {}
+for w in text.split():
+    count[w] = count.get(w, 0) + 1
+print(count)  # {'olma': 2, 'nok': 1, 'uzum': 1}
+
+uniq = set([1, 2, 2, 3])   # {1, 2, 3}</pre>
+<div class="test" data-ok="2"><p class="tq">Kalit boʻlmasa, d.get("x", 0) nima qaytaradi?</p><div class="opts"><button type="button">Xato</button><button type="button">Har doim None</button><button type="button">0</button></div><p class="why" aria-live="polite" hidden><b></b>Ikkinchi argument — sukut boʻyicha qiymat.</p></div>
+<script type="application/json" class="more">[["Roʻyxatdagi takrorlarni qanday olib tashlash mumkin?","set(royxat), lekin tartib yoʻqolishi mumkin."],["d[\"x\"] d.get(\"x\") dan nimasi bilan farq qiladi?","Kalit boʻlmasa, birinchisi xato, ikkinchisi None beradi."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Funksiyalar</h2>
+<pre>def is_prime(n):
+    if n &lt; 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+print([p for p in range(20) if is_prime(p)])  # [2, 3, 5, 7, 11, 13, 17, 19]
+
+def fact(n):          # rekursiya
+    return 1 if n &lt;= 1 else n * fact(n - 1)
+print(fact(5))        # 120</pre>
+<div class="test" data-ok="0"><p class="tq">Rekursiv funksiya toʻxtashi uchun nima kerak?</p><div class="opts"><button type="button">Tayanch holat</button><button type="button">while sikli</button><button type="button">break soʻzi</button></div><p class="why" aria-live="polite" hidden><b></b>Faktorialda bu n &lt;= 1.</p></div>
+<script type="application/json" class="more">[["is_prime nega boʻluvchilarni n ning ildizigacha tekshiradi?","Agar ildizdan katta boʻluvchi boʻlsa, uning kichik jufti ham bor."],["Funksiya javobni chop etadi, lekin qaytarmaydi. Oʻzgaruvchi nima oladi?","None: return kerak."]]</script></section>
+<section id="t7"><h2><span class="n">7</span>Fayllar va xatolarni qayta ishlash</h2>
+<pre>with open("data.txt", "w", encoding="utf-8") as f:
+    f.write("satr 1\nsatr 2\n")
+with open("data.txt", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
+
+try:
+    x = int(input())
+    print(10 / x)
+except ValueError:
+    print("Bu son emas")
+except ZeroDivisionError:
+    print("Nolga boʻlib boʻlmaydi")</pre>
+<div class="box"><b>Algoritmlar murakkabligi (O-notatsiya):</b> roʻyxatda qidirish — O(n); lugʻat yoki toʻplamda — oʻrtacha O(1); <code>sort()</code> saralash — O(n log n); saralanganida ikkilik qidiruv — O(log n).</div>
+<div class="test" data-ok="1"><p class="tq">Son oʻrniga soʻz kiritildi. int(input()) dan keyin qaysi xatoni ushlash kerak?</p><div class="opts"><button type="button">ZeroDivisionError</button><button type="button">ValueError</button><button type="button">FileNotFoundError</button></div><p class="why" aria-live="polite" hidden><b></b>Satrni butun songa aylantirib boʻlmaydi.</p></div>
+<script type="application/json" class="more">[["Maʼlumoti bor fayl \"w\" rejimida ochildi. Maʼlumotlar nima boʻldi?","Oʻchib ketdi. Oxiriga qoʻshib yozish uchun \"a\" kerak."],["Fayl bilan ishlaganda with nega kerak?","U xato boʻlsa ham faylni oʻzi yopadi."]]</script></section>
+<section id="itog" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<section id="q" class="quiz"><h2>Oʻzingni tekshir</h2><p class="hint">Avval ovoz chiqarib javob ber, keyin savolni bos.</p>
+<ol>
+<li><details><summary><span><code>print(17 // 5, 17 % 5)</code> nima chiqaradi?</span></summary><p class="ans">3 2</p></details></li>
+<li><details><summary><span><code>print("python"[1:3])</code> nima chiqaradi?</span></summary><p class="ans">yt</p></details></li>
+<li>Roʻyxatning eng kattasini <code>max()</code> siz qaytaradigan funksiya yozing.</li>
+<li>Soʻzda har bir harf necha marta uchrashini sanang.</li>
+<li>1 dan 100 gacha boʻlgan, 3 ga karrali, lekin 5 ga karrali boʻlmagan sonlarni chiqaring.</li>
+</ol></section>
+<div class="acts"><button type="button" class="done" data-f="python" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=python">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>
