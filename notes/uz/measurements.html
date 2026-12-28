@@ -1,0 +1,51 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texnik oʻlchashlar va asboblar — konspekt va test, 4-kurs · Hashar</title><meta name="description" content="Texnik oʻlchashlar va asboblar: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Texnik oʻlchashlar va asboblar — konspekt va test, 4-kurs · Hashar"><meta property="og:description" content="Texnik oʻlchashlar va asboblar: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Texnik oʻlchashlar va asboblar</h1>
+<p class="who">«Avtomatlashtirish» yoʻnalishi, 4-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../measurements.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Datchik</a><a href="#t2">Harorat</a><a href="#t3">Bosim va sath</a><a href="#t4">Sarf va tarkib</a><a href="#t5">Holat va xizmat</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Datchik</h2>
+<p><b>Datchik</b> kattalikni signalga aylantiradi.</p>
+<ul><li><b>Xususiyatlari:</b> diapazon, sezgirlik, xatolik, tezkorlik, gisterezis.</li><li><b>Signallar:</b> 4–20 mA, 0–10 V, raqamli.</li></ul>
+<div class="ex">Diapazon 0–100 °C, tok 12 mA: (12 − 4)/16 · 100 = <b>50 °C</b>.</div>
+<ul><li><b>0 emas, 4 mA:</b> uzilish darrov koʻrinadi.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Datchik 0–10 bar, tok 8 mA. Bosim qancha?</p><div class="opts"><button type="button">5 bar</button><button type="button">2,5 bar</button><button type="button">8 bar</button></div><p class="why" aria-live="polite" hidden><b></b>(8 − 4) / 16 · 10.</p></div>
+<script type="application/json" class="more">[["Datchik 0–50 bar, tok 16 mA. Bosim qancha?","12 / 16 · 50 = 37,5 bar."],["Sezgirlik xatolikdan nimasi bilan farq qiladi?","Sezgirlik: signal qancha oʻzgarishi. Xatolik: u qancha adashishi."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Harorat</h2>
+<table><tr><th>Datchik</th><th>Diapazon</th><th>Xususiyati</th></tr>
+<tr><td>K termopara</td><td>1200 °C gacha</td><td>sovuq kavshar</td></tr>
+<tr><td>Pt100</td><td>−200…600 °C</td><td>aniq, 0 °C da 100 Om</td></tr>
+<tr><td>Termistor</td><td>−50…150 °C</td><td>sezgir, nochiziqli</td></tr>
+<tr><td>Pirometr</td><td>yuqori</td><td>tegmasdan, ε muhim</td></tr></table>
+<p><b>Pt100:</b> R ≈ 100(1 + 0,00385t). 138,5 Om — <b>100 °C</b>.</p>
+<ul><li><b>Uch simli</b> sxema simlar qarshiligini yoʻqotadi.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Pechdagi 1000 °C nima bilan oʻlchanadi?</p><div class="opts"><button type="button">Pt100</button><button type="button">Termistor bilan</button><button type="button">K termopara bilan</button></div><p class="why" aria-live="polite" hidden><b></b>Platina va termistor u yerda ishdan chiqadi yoki aniqligini yoʻqotadi.</p></div>
+<script type="application/json" class="more">[["Pt100 119,25 Om koʻrsatdi. Harorat qancha?","0,1925 / 0,00385 = 50 °C."],["Erigan metall, tegib boʻlmaydi. Nima bilan oʻlchanadi?","Pirometr bilan."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Bosim va sath</h2>
+<ul><li><b>Bosim:</b> absolyut, ortiqcha, farq. Burdon naychasi, tenzodatchik, sigʻimli.</li><li><b>Gidrostatika:</b> p = ρgh.</li></ul>
+<div class="ex">Suv, 20 kPa: h = 20 000/(1000 · 9,81) ≈ <b>2,04 m</b>.</div>
+<ul><li><b>Sath:</b> qalqovich, gidrostatika, ultratovush, radar (bugʻ va chang xalaqit bermaydi).</li></ul>
+<div class="test" data-ok="0"><p class="tq">Manometr 3 bar ortiqcha bosim koʻrsatyapti. Absolyuti qancha?</p><div class="opts"><button type="button">Taxminan 4 bar</button><button type="button">3 bar</button><button type="button">2 bar</button></div><p class="why" aria-live="polite" hidden><b></b>Ustiga atmosfera bosimi, taxminan 1 bar.</p></div>
+<script type="application/json" class="more">[["Suv ustuni 5 m. Tubidagi bosim qancha?","Taxminan 49 kPa."],["Bakda bugʻ va chang bor. Qaysi sath oʻlchagich kerak?","Radarli."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Sarf va tarkib</h2>
+<ul><li><b>Sarf:</b> diafragma (Q ~ √Δp), elektromagnit (tok oʻtkazuvchi suyuqlik), ultratovush, koriolis (massa).</li></ul>
+<div class="ex">Farq 4 baravar oshdi — sarf <b>ikki baravar</b>.</div>
+<ul><li><b>Toʻgʻri uchastka:</b> asbobgacha 10, undan keyin 5 diametr — moʻljal.</li><li><b>Tarkib:</b> pH, gaz analizatori, namlik, oʻtkazuvchanlik.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Distillangan suv sarfi nima bilan oʻlchanadi?</p><div class="opts"><button type="button">Elektromagnit sarf oʻlchagich bilan</button><button type="button">Ultratovushli yoki koriolis bilan</button><button type="button">Eritma pH iga qarab hisoblagich bilan</button></div><p class="why" aria-live="polite" hidden><b></b>Elektromagnitga oʻtkazuvchanlik kerak, toza suvda esa u deyarli yoʻq.</p></div>
+<script type="application/json" class="more">[["Diafragmadagi farq 9 baravar oshdi. Sarf nima boʻldi?","Uch baravar oshdi."],["Sarf oʻlchagich quvur tirsagidan keyin darrov qoʻyildi. Nimasi yomon?","Oqim notekis: toʻgʻri uchastka kerak."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Holat va xizmat</h2>
+<ul><li><b>Chekka oʻchirgich, induktiv (metall), sigʻimli (har qanday), optik, enkoder.</b></li><li><b>PNP va NPN</b> — har xil chiqish: PLK kirishini tekshiring.</li><li><b>Xalaqitlar:</b> ekranni bir tomondan yerga ulash, signal kabelini kuch kabelidan uzoqlashtirish.</li><li>Jadval boʻyicha <b>tekshiruv</b>, pasport, zaxira.</li><li><b>Asbob aldayaptimi?</b> Etalon bilan solishtiring, taʼminot va kontaktni tekshiring.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Plastik butilkani nima bilan aniqlash mumkin?</p><div class="opts"><button type="button">Induktiv datchik bilan</button><button type="button">Magnitli gerkon bilan</button><button type="button">Optik yoki sigʻimli datchik bilan</button></div><p class="why" aria-live="polite" hidden><b></b>Induktiv datchik faqat metallga javob beradi.</p></div>
+<script type="application/json" class="more">[["Metall qopqoqlarni sanash kerak. Qaysi datchik?","Induktiv."],["Kuch kabeli yonida signal shovqinli. Nima qilish kerak?","Kabelni uzoqlashtirish, ekranni bir tomondan yerga ulash."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="measurements" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=measurements">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

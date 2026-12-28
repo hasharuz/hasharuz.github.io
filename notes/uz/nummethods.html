@@ -1,0 +1,46 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonli usullar — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Sonli usullar: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Sonli usullar — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Sonli usullar: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Sonli usullar</h1>
+<p class="who">«IT» yoʻnalishi, 3-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../nummethods.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Xatoliklar</a><a href="#t2">Tenglama ildizlari</a><a href="#t3">Chiziqli tenglamalar sistemalari</a><a href="#t4">Funksiyalarni yaqinlashtirish</a><a href="#t5">Integrallar va tenglamalar</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Xatoliklar</h2>
+<ul><li><b>Manbalar:</b> model, maʼlumot, usul, yaxlitlash.</li><li><b>Mutlaq</b> Δ = |x − x*|, <b>nisbiy</b> δ = Δ / |x|.</li></ul>
+<div class="ex"><b>Misol.</b> Aniq 50, olindi 49: Δ = 1, δ = <b>2%</b>.</div>
+<ul><li><b>Yaqin sonlarni ayirish</b> toʻgʻri raqamlarni yoʻqotadi.</li><li><b>Turgʻunlik:</b> kirishdagi kichik xato kattalashib ketmaydi.</li><li>Kompyuterda <b>0,1 + 0,2 ≠ 0,3</b>: yoʻl qoʻyilgan farq bilan solishtiring.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Aniq 200, taqribiy 196. Nisbiy xato qancha?</p><div class="opts"><button type="button">2%</button><button type="button">4%</button><button type="button">0,2%</button></div><p class="why" aria-live="polite" hidden><b></b>4 / 200 = 0,02.</p></div>
+<script type="application/json" class="more">[["Aniq 80, olindi 78. Nisbiy xato qancha?","2 / 80 = 2,5%."],["Nega dasturda x == 0.3 deb yozilmaydi?","Yaxlitlash bor: yoʻl qoʻyilgan farq bilan solishtiriladi."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Tenglama ildizlari</h2>
+<ul><li><b>Teng ikkiga boʻlish:</b> [a, b] da ishora almashadi, kesmani teng boʻlamiz. Ishonchli, lekin sekin.</li><li><b>Nyuton:</b> boshlanish yaqin boʻlsa, tez.</li></ul>
+<p class="f">xₙ₊₁ = xₙ − f(xₙ) / f′(xₙ)</p>
+<div class="ex"><b>√2:</b> f = x² − 2, x₀ = 1,5: 1,5 − 0,25 / 3 = <b>1,4167</b>.</div>
+<ul><li><b>Oddiy iteratsiya</b> x = φ(x) |φ′| &lt; 1 boʻlganda yaqinlashadi.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Kesma uzunligi 1. 10 marta teng boʻlingandan keyin qancha boʻladi?</p><div class="opts"><button type="button">Taxminan 0,1</button><button type="button">Taxminan 0,001</button><button type="button">Taxminan 0,05</button></div><p class="why" aria-live="polite" hidden><b></b>1 / 2¹⁰ = 1 / 1024.</p></div>
+<script type="application/json" class="more">[["f(1) = −2, f(2) = 5, funksiya uzluksiz. Ildiz bormi?","Ha, 1 va 2 orasida: ishora almashadi."],["Nyuton teng ikkiga boʻlishdan nimasi bilan yaxshi va yomon?","Tezroq, lekin ildizga yaqin boshlanish kerak."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Chiziqli tenglamalar sistemalari</h2>
+<ul><li><b>Gauss</b> — taxminan 2n³/3 amal, bosh element tanlash bilan.</li><li><b>LU-yoyilma</b> oʻng tomonlar koʻp boʻlganda qulay.</li><li><b>Iteratsiyalar:</b> Yakobi, Zeydel. Diagonal ustunlikda yaqinlashadi.</li><li><b>Shartlanganlik</b> katta boʻlsa — yechimga ishonib boʻlmaydi.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Yakobi usuli qachon aniq yaqinlashadi?</p><div class="opts"><button type="button">Istalgan kvadrat matritsada</button><button type="button">Bosh diagonalda nollar boʻlganda</button><button type="button">Qatʼiy diagonal ustunlikda</button></div><p class="why" aria-live="polite" hidden><b></b>Diagonaldagi element satrdagi qolganlari modullari yigʻindisidan katta.</p></div>
+<script type="application/json" class="more">[["Bitta matritsa va yuzta oʻng tomon. Nima qulay?","LU-yoyilma."],["Satr 10, 3, 4. 10 diagonalda boʻlsa, unda diagonal ustunlik bormi?","Ha: 10 soni 3 + 4 dan katta."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Funksiyalarni yaqinlashtirish</h2>
+<ul><li><b>Interpolyatsiya</b> nuqtalardan oʻtadi: Lagranj, Nyuton. <b>Splayn</b> — silliq boʻlaklar.</li><li><b>Runge:</b> yuqori darajali koʻphad chetlarda «likillaydi».</li><li><b>Eng kichik kvadratlar:</b> nuqtalardan emas, yonidan, shovqinli maʼlumot uchun.</li></ul>
+<div class="ex">(1; 2) va (3; 8) orasida <b>chiziqli</b>, x = 2 da: <b>5</b>.</div>
+<div class="test" data-ok="0"><p class="tq">Maʼlumot shovqinli. Nima yaxshiroq?</p><div class="opts"><button type="button">Eng kichik kvadratlar usuli</button><button type="button">Barcha nuqtadan oʻtuvchi koʻphad</button><button type="button">Chetkilarini tutashtirish</button></div><p class="why" aria-live="polite" hidden><b></b>Xatolardan aniq oʻtish faqat shovqinni takrorlaydi.</p></div>
+<script type="application/json" class="more">[["(2; 10) va (4; 20) orasida chiziqli. x = 3 da qancha?","15."],["15 nuqtadan koʻphad oʻtkazildi, chetlarda u «likillaydi». Bu nima?","Runge hodisasi: splayn yaxshiroq."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Integrallar va tenglamalar</h2>
+<ul><li><b>Trapetsiyalar:</b> h · (f₀/2 + f₁ + … + fₙ/2), xato ~ h². <b>Simpson</b> ~ h⁴.</li></ul>
+<div class="ex"><b>∫₀² x² dx</b>, h = 1, trapetsiyalar: 0 + 1 + 2 = <b>3</b> (aniq 2,67).</div>
+<ul><li><b>Runge — Kutta 4</b> — differensial tenglamalarning ishchi oti.</li><li><b>Qattiq masalalar</b> — oshkormas usullar.</li><li><b>Tekshirish:</b> qadamni ikki barobar kichraytiring va solishtiring.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Simpson usulida qadam ikki barobar kichraytirildi. Xato necha marta kamayadi?</p><div class="opts"><button type="button">Taxminan 2 marta</button><button type="button">Taxminan 16 marta</button><button type="button">Taxminan 4 marta</button></div><p class="why" aria-live="polite" hidden><b></b>Xato h⁴ ga mutanosib, 2⁴ = 16.</p></div>
+<script type="application/json" class="more">[["Trapetsiyalar, qadam ikki barobar kichraytirildi. Xato necha marta kamayadi?","Taxminan 4 marta."],["Aniq yechim boʻlmasa, sonli javobni qanday tekshirish mumkin?","Qadamni ikki barobar kichraytirib, solishtirish."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="nummethods" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=nummethods">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

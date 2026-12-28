@@ -1,0 +1,48 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matematik fizika tenglamalari — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Matematik fizika tenglamalari: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Matematik fizika tenglamalari — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Matematik fizika tenglamalari: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Matematik fizika tenglamalari</h1>
+<p class="who">«IT» yoʻnalishi, 3-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../mathphys.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Uchta asosiy tenglama</a><a href="#t2">Shartlar</a><a href="#t3">Toʻlqin tenglamasi</a><a href="#t4">Furye usuli</a><a href="#t5">Laplas va sonli yechim</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Uchta asosiy tenglama</h2>
+<table><tr><th>Tenglama</th><th>Koʻrinishi</th><th>Nima haqida</th></tr>
+<tr><td>Toʻlqin</td><td>u<sub>tt</sub> = a²u<sub>xx</sub></td><td>tor, tovush</td></tr>
+<tr><td>Issiqlik oʻtkazuvchanlik</td><td>u<sub>t</sub> = a²u<sub>xx</sub></td><td>issiqlik, diffuziya</td></tr>
+<tr><td>Laplas</td><td>u<sub>xx</sub> + u<sub>yy</sub> = 0</td><td>barqarorlashgan maydon</td></tr></table>
+<p>B² − AC diskriminanti boʻyicha <b>turi</b>: noldan katta — giperbolik, nol — parabolik, kichik — elliptik.</p>
+<div class="test" data-ok="0"><p class="tq">Issiqlik oʻtkazuvchanlik tenglamasi qaysi turdan?</p><div class="opts"><button type="button">Parabolik</button><button type="button">Giperbolik</button><button type="button">Elliptik</button></div><p class="why" aria-live="polite" hidden><b></b>Ikkinchi hosila faqat x boʻyicha bor, diskriminant nolga teng.</p></div>
+<script type="application/json" class="more">[["Quvurdagi tovush va qoshiqning qizishi. Qaysi tenglamalar?","Toʻlqin va issiqlik oʻtkazuvchanlik."],["Laplas tenglamasi qaysi turdan?","Elliptik."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Shartlar</h2>
+<ul><li><b>Boshlangʻich</b> — t = 0 da nima edi. Toʻlqinga ikkitasi kerak: shakl va tezlik, issiqlikka — bittasi.</li><li><b>Chegaraviy:</b> Dirixle (qiymat), Neyman (oqim), Roben (aralash).</li><li><b>Adamar boʻyicha korrektlik:</b> yechim bor, u yagona va kichik xatodan kam oʻzgaradi.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Sterjen uchi issiqlikdan ajratilgan. Bu qanday shart?</p><div class="opts"><button type="button">Dirixle: harorat berilgan</button><button type="button">Neyman: oqim nolga teng</button><button type="button">Boshlangʻich: t = 0 dagi harorat</button></div><p class="why" aria-live="polite" hidden><b></b>Izolyatsiya oqimni, yaʼni x boʻyicha hosilani taqiqlaydi.</p></div>
+<script type="application/json" class="more">[["Sterjen uchi eriyotgan muzda ushlab turilibdi. Qanday shart?","Dirixle: harorat 0 °C."],["Nega toʻlqinga ikkita boshlangʻich shart kerak?","Ham shakl, ham tezlik kerak."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Toʻlqin tenglamasi</h2>
+<p>Boshlangʻich tezliksiz cheksiz tor uchun <b>Dalamber formulasi</b>:</p>
+<p class="f">u = [φ(x − at) + φ(x + at)] / 2</p>
+<ul><li><b>Maʼnosi:</b> boshlangʻich shakl ikki yarimga boʻlinib, turli tomonga yuguradi.</li><li>a <b>tezligi</b> chekli: uzoq nuqta turtkini darrov bilmaydi.</li><li><b>Mahkamlangan tor:</b> turgʻun toʻlqinlar, chastotalar asosiysiga karrali.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Toʻlqin tenglamasida a nimaga teng?</p><div class="opts"><button type="button">Haroratga</button><button type="button">Tor uzunligiga</button><button type="button">Toʻlqin tezligiga</button></div><p class="why" aria-live="polite" hidden><b></b>t vaqtda qoʻzgʻalish at masofani bosadi.</p></div>
+<script type="application/json" class="more">[["Toʻlqin tezligi 300 m/s. Turtki 900 m dagi nuqtaga qachon yetadi?","3 soniyadan keyin."],["Dalamber boʻyicha torning boshlangʻich shakli nima boʻladi?","Teng boʻlinib, ikki tomonga yuguradi."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Furye usuli</h2>
+<p><b>Oʻzgaruvchilarni ajratish:</b> u = X(x) · T(t).</p>
+<ul><li>Chetlari nol boʻlgan <b>[0, l] dagi issiqlik uchun:</b></li></ul>
+<p class="f">u = Σ bₙ · sin(πnx / l) · e<sup>−(πna/l)²t</sup></p>
+<ul><li><b>Yuqori garmonikalar</b> tezroq soʻnadi: haroratning oʻtkir burchaklari birinchi silliqlanadi.</li><li><b>bₙ</b> — boshlangʻich shakl Furye qatorining koeffitsiyentlari.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Issiqlikning qaysi garmonikasi tezroq soʻnadi: n = 1 mi yoki n = 3?</p><div class="opts"><button type="button">n = 3, koʻrsatkichda 9 marta tezroq</button><button type="button">n = 1, u boshida eng kuchlisi</button><button type="button">Bir xil, koʻrsatkich n ga bogʻliq emas</button></div><p class="why" aria-live="polite" hidden><b></b>Koʻrsatkichda n² turadi.</p></div>
+<script type="application/json" class="more">[["n = 2 n = 1 dan koʻrsatkichda necha marta tez soʻnadi?","4 marta: u yerda n² bor."],["Nega haroratning oʻtkir choʻqqilari birinchi yoʻqoladi?","Ularni yuqori garmonikalar yaratadi, ular tezroq soʻnadi."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Laplas va sonli yechim</h2>
+<ul><li><b>Garmonik funksiya:</b> nuqtadagi qiymat — aylana boʻyicha oʻrtacha. Maksimum chegarada.</li><li><b>Puasson tenglamasi</b> — manbalar bilan.</li><li><b>Laplas uchun ayirmali sxema:</b> toʻrt qoʻshnining oʻrtachasi.</li><li><b>Issiqlikning oshkor sxemasi turgʻun</b>, agar a²τ / h² ≤ 1/2.</li></ul>
+<div class="ex"><b>Misol.</b> Qoʻshnilar 10, 20, 30, 40: tugunda <b>25</b>.</div>
+<div class="test" data-ok="1"><p class="tq">Garmonik funksiya maksimumga qayerda erishadi?</p><div class="opts"><button type="button">Soha markazida</button><button type="button">Soha chegarasida</button><button type="button">Istalgan ichki nuqtada</button></div><p class="why" aria-live="polite" hidden><b></b>Ichkarida u doim atrofdagi oʻrtachaga teng.</p></div>
+<script type="application/json" class="more">[["Tugun qoʻshnilari 12, 16, 20, 24. Tugundagi qiymat qancha?","18."],["a²τ / h² = 0,8. Oshkor sxema turgʻunmi?","Yoʻq: 0,5 dan oshmasligi kerak."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="mathphys" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=mathphys">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

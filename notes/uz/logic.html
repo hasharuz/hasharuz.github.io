@@ -1,0 +1,52 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mantiq — konspekt va test, 3-kurs · Hashar</title><meta name="description" content="Mantiq: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Mantiq — konspekt va test, 3-kurs · Hashar"><meta property="og:description" content="Mantiq: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page jour">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Mantiq</h1>
+<p class="who">«Jurnalistika» yoʻnalishi, 3-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../logic.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Tushuncha</a><a href="#t2">Hukm</a><a href="#t3">Xulosa chiqarish</a><a href="#t4">Qonunlar</a><a href="#t5">Bahs va hiylalar</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Tushuncha</h2>
+<p><b>Mantiq</b> — toʻgʻri fikrlash haqidagi fan.</p>
+<ul><li><b>Tushuncha:</b> mazmun (belgilar) va hajm (predmetlar). Belgi qancha koʻp boʻlsa, hajm shuncha kichik.</li><li><b>Munosabatlar:</b> ayniyat, boʻysunish, kesishish, qarama-qarshilik.</li><li><b>Taʼrif:</b> jins + farq, aylanma va inkorsiz.</li></ul>
+<div class="test" data-ok="0"><p class="tq">«Talaba» va «sportchi» tushunchalari qanday munosabatda?</p><div class="opts"><button type="button">Kesishadi</button><button type="button">Aynan bir xil</button><button type="button">Boʻysungan</button></div><p class="why" aria-live="polite" hidden><b></b>Baʼzi talabalar — sportchi.</p></div>
+<script type="application/json" class="more">[["«Talaba» va «KFU talabasi». Qaysi birida belgi, qaysi birida hajm katta?","Ikkinchisida belgi koʻproq, birinchisida hajm kattaroq."],["«Baliq — bu qush emas». Bu taʼrifning nimasi yomon?","U inkor orqali berilgan."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Hukm</h2>
+<ul><li><b>A</b> hammasi shunday, <b>E</b> hech biri, <b>I</b> baʼzilari, <b>O</b> baʼzilari emas.</li><li><b>«Hammasi» inkori</b> — «hech biri» emas, «baʼzilari emas».</li></ul>
+<table><tr><th>A</th><th>B</th><th>A→B</th></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td></tr></table>
+<div class="test" data-ok="1"><p class="tq">«Hamma imtihondan oʻtdi» inkori qaysi?</p><div class="opts"><button type="button">Hech kim oʻtmadi</button><button type="button">Baʼzilari oʻtmadi</button><button type="button">Hamma imtihon topshirmagan edi</button></div><p class="why" aria-live="polite" hidden><b></b>Bitta istisno yetarli.</p></div>
+<script type="application/json" class="more">[["«Baʼzilar kechikdi» inkori qanday?","Hech kim kechikmadi."],["«Imtihondan oʻtsam, mehmon qilaman» qachon yolgʻon boʻladi?","Oʻtib, mehmon qilmaganda."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Xulosa chiqarish</h2>
+<ul><li><b>Deduksiya</b> — umumiydan, <b>induksiya</b> — xususiydan (ehtimoliy), <b>analogiya</b>.</li><li><b>Toʻgʻri:</b> A→B, A ⇒ B (modus ponens); A→B, B emas ⇒ A emas (tollens).</li><li><b>Xato:</b> A→B, B ⇒ A.</li></ul>
+<div class="ex">Yomgʻir yogʻsa, yer hoʻl. Yer hoʻl. Demak, yomgʻir yogʻganmi? <b>Yoʻq</b> — suv sepishgan.</div>
+<div class="test" data-ok="2"><p class="tq">Kasal boʻlsa, u kelmaydi. U kelmadi. Demak, kasalmi?</p><div class="opts"><button type="button">Ha</button><button type="button">Ha, doim</button><button type="button">Shart emas</button></div><p class="why" aria-live="polite" hidden><b></b>Natijani tasdiqlash — xato.</p></div>
+<script type="application/json" class="more">[["Tok boʻlsa, chiroq yonadi. Chiroq yonmayapti. Xulosa qanday (chiroq soz)?","Tok yoʻq: tollens."],["Uchta marshrutka kechikdi, demak, hammasi kechikadi. Bu qanday xulosa?","Induksiya, faqat ehtimoliy."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Qonunlar</h2>
+<ul><li><b>Ayniyat:</b> soʻz bitta maʼnoda. <b>Ziddiyatsizlik:</b> bir vaqtda A ham, A emas ham boʻlmaydi. <b>Uchinchisi istisno:</b> yoki A, yoki A emas. <b>Yetarli asos:</b> isbotla.</li><li><b>Sillogizm:</b> Hamma odam oʻladi. Suqrot — odam. Suqrot oʻladi.</li><li><b>Toʻgʻri shakl</b> va <b>chin asoslar</b> — ikkalasi ham kerak.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Hamma qushlar uchadi. Pingvin — qush. Pingvin uchadi. Xato nimada?</p><div class="opts"><button type="button">Asos yolgʻon</button><button type="button">Shakl notoʻgʻri</button><button type="button">Xato yoʻq</button></div><p class="why" aria-live="polite" hidden><b></b>Shakl toʻgʻri, lekin hamma qush ham uchmaydi.</p></div>
+<script type="application/json" class="more">[["Hamma baliq suzadi. Doʻstim suzadi. U baliqmi?","Yoʻq, shakl notoʻgʻri."],["«U bir vaqtning oʻzida uyda ham, uyda emas ham». Qaysi qonun buzilgan?","Ziddiyatsizlik qonuni."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Bahs va hiylalar</h2>
+<table><tr><th>Xato</th><th>Misol</th></tr>
+<tr><td>Shaxsga oʻtish</td><td>«Oʻzing ikkichisan»</td></tr>
+<tr><td>Somon qoʻgʻirchoq</td><td>buzib koʻrsatib, keyin rad etish</td></tr>
+<tr><td>Soxta tanlov</td><td>«yo biz bilan, yo dushman»</td></tr>
+<tr><td>Keyin boʻldi — demak, shu sababli</td><td>«qora mushuk — va ikki baho»</td></tr>
+<tr><td>Obroʻga suyanish</td><td>«aktyor aytdi»</td></tr>
+<tr><td>Sirpanchiq yoʻl</td><td>«bugun choy, ertaga…»</td></tr></table>
+<p><b>Yaxshi bahs:</b> tezis aniq, bitta va oʻzgarmaydi.</p>
+<div class="test" data-ok="1"><p class="tq">«Avtoturargohga qarshimisan? Demak, mashinalarni yomon koʻrasan!»</p><div class="opts"><button type="button">Toʻgʻri deduksiya</button><button type="button">Somon qoʻgʻirchoq</button><button type="button">Obroʻga suyanish</button></div><p class="why" aria-live="polite" hidden><b></b>Fikrni qulay karikatura bilan almashtirishdi.</p></div>
+<script type="application/json" class="more">[["«Unga quloq solma, u sinfda qolgan». Bu qaysi hiyla?","Shaxsga oʻtish."],["«Yo pul topshirasan, yo guruh senga bari bir». Bu nima?","Soxta tanlov."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="logic" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=logic">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

@@ -1,0 +1,64 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iqtisodiy jarayonlarni modellashtirish — konspekt va test, 4-kurs · Hashar</title><meta name="description" content="Iqtisodiy jarayonlarni modellashtirish: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Iqtisodiy jarayonlarni modellashtirish — konspekt va test, 4-kurs · Hashar"><meta property="og:description" content="Iqtisodiy jarayonlarni modellashtirish: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Iqtisodiy jarayonlarni modellashtirish</h1>
+<p class="who">«Iqtisodiyot», 4-kurs · «IT», 4-kurs</p>
+<p class="meta">6 mavzu · taxminan 4 daqiqa · har bir mavzuda test<br><a href="../modeling.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Model va uning turlari</a><a href="#t2">Chiziqli dasturlash</a><a href="#t3">Ikkilanganlik va transport masalasi</a><a href="#t4">Tarmoq modellari va navbatlar</a><a href="#t5">Zaxiralarni boshqarish</a><a href="#t6">Noaniqlikda qaror va imitatsiya</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Model va uning turlari</h2>
+<p><b>Model</b> — savol uchun asosiysini saqlagan, soddalashtirilgan voqelik nusxasi.</p>
+<ul><li><b>Turlari:</b> grafik, jadval, matematik, imitatsion.</li><li><b>Deterministik</b> (natija aniq) va <b>stoxastik</b> (tasodif bor).</li><li><b>Statik</b> (bitta payt) va <b>dinamik</b> (vaqt davomida).</li><li><b>Bosqichlar:</b> masalani qoʻyish, farazlar, qurish, yechish, tekshirish, qoʻllash.</li></ul>
+<p>Hamma model noaniq, lekin baʼzilari foydali: nimani soddalashtirganingizni unutmang.</p>
+<div class="test" data-ok="2"><p class="tq">Model zaxiraning haftalar boʻyicha oʻzgarishini koʻrsatadi. U qanday model?</p><div class="opts"><button type="button">Statik</button><button type="button">Faqat grafik</button><button type="button">Dinamik</button></div><p class="why" aria-live="polite" hidden><b></b>U tizim holatini vaqt davomida tasvirlaydi.</p></div>
+<script type="application/json" class="more">[["Metro xaritasi masofani buzib koʻrsatadi, lekin yoʻlovchiga qulay. Nega bu yaxshi model?","U savol uchun asosiysini saqlaydi: bekatlar va oʻtish joylari. Ortiqchasi olib tashlangan."],["Deterministik model stoxastikdan nimasi bilan farq qiladi?","Birinchisi oʻsha maʼlumotda bitta aniq natija beradi. Ikkinchisi tasodifni hisobga oladi."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Chiziqli dasturlash</h2>
+<p>Resurslar cheklanganda eng yaxshi rejani izlaymiz: eng koʻp foyda yoki eng kam xarajat.</p>
+<ul><li><b>Maqsad funksiyasi</b> — nimani yaxshilaymiz. <b>Cheklovlar</b> — resurslar. Ikkala qismi ham chiziqli.</li><li><b>Yechim</b> mumkin boʻlgan rejalar koʻpburchagining uchida yotadi. Katta masalalarni simpleks-usul yoki Excel dagi «Yechim izlash» yechadi.</li></ul>
+<div class="ex"><b>Misol.</b> Foyda 3x + 2y, cheklovlar x + y ≤ 4, x ≤ 3, x va y ≥ 0. Uchlar: (0; 4) = 8, (3; 1) = <b>11</b>, (3; 0) = 9. Eng yaxshi reja — 3 va 1.</div>
+<div class="test" data-ok="0"><p class="tq">Foyda 5x + 4y, uchlar (0; 6), (4; 3), (5; 0). Qaysi biri eng yaxshi?</p><div class="opts"><button type="button">(4; 3)</button><button type="button">(0; 6)</button><button type="button">(5; 0)</button></div><p class="why" aria-live="polite" hidden><b></b>24, 32 va 25: eng koʻpini (4; 3) beradi.</p></div>
+<script type="application/json" class="more">[["Foyda 2x + 5y, uchlar (0; 3), (4; 2), (6; 0). Qaysi reja eng yaxshi?","15, 18 va 12: eng yaxshisi (4; 2)."],["Novvoyxona koʻproq foyda xohlaydi, lekin un 100 kg. Bu yerda maqsad funksiyasi qaysi, cheklov qaysi?","Foyda maqsad funksiyasi, un cheklov."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Ikkilanganlik va transport masalasi</h2>
+<p><b>Soya narx</b> (ikkilangan baho) — resurs bir birlik qoʻshilsa, foyda qancha oshishi. Ortib qolgan resursda u nolga teng.</p>
+<p><b>Transport masalasi:</b> yukni yetkazib beruvchilardan isteʼmolchilarga eng kam xarajat bilan qanday tashish.</p>
+<ul><li><b>Yopiq:</b> zaxira = ehtiyoj. Aks holda soxta yetkazib beruvchi yoki isteʼmolchi kiritiladi.</li><li><b>Boshlangʻich reja:</b> shimoli-gʻarbiy burchak yoki eng kam narx. Potensiallar usuli bilan yaxshilanadi.</li></ul>
+<div class="ex"><b>Misol.</b> Stanok soatining soya narxi 40 ming. Qoʻshimcha soatni 30 ga ijaraga olish foydali, 50 ga — yoʻq.</div>
+<div class="test" data-ok="1"><p class="tq">Omborda ishlatilmagan metall qoldi. Uning soya narxi qancha?</p><div class="opts"><button type="button">Bozor narxiga teng</button><button type="button">Nol</button><button type="button">Cheksiz</button></div><p class="why" aria-live="polite" hidden><b></b>Yana bir tonna hech narsa qoʻshmaydi, metall shundoq ham yetarli.</p></div>
+<script type="application/json" class="more">[["Bir kg unning soya narxi 12 ming, bozorda un 9 turadi. Qoʻshimcha olish kerakmi?","Ha: un tanqis ekan, har bir kg 3 ming foyda qoʻshadi."],["Yetkazib beruvchilarda zaxira 500 t, ehtiyoj 450 t. Masala nima qilinadi?","U ochiq: 50 t li soxta isteʼmolchi qoʻshiladi."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Tarmoq modellari va navbatlar</h2>
+<p><b>Tarmoq modeli</b> ishlarni va ularning bogʻliqligini koʻrsatadi. Kritik yoʻl — eng uzuni.</p>
+<ul><li><b>PERT:</b> kutilayotgan vaqt = (optimistik + 4 · ehtimoliy + pessimistik) / 6.</li></ul>
+<p><b>Navbatlar nazariyasi:</b> λ — soatiga nechta mijoz keladi, μ — bitta xodim nechtasiga xizmat qiladi.</p>
+<p class="f">ρ = λ / μ</p>
+<div class="ex"><b>Misol.</b> Soatiga 8 ta keladi, kassa 10 taga xizmat qiladi: yuklama 0,8. Eng oddiy modelda tizimdagi oʻrtacha vaqt 1 / (10 − 8) = <b>0,5 soat</b>.</div>
+<p>ρ 1 ga yaqin boʻlsa, navbat juda tez oʻsadi, shuning uchun 100% yuklama — yomon maqsad.</p>
+<div class="test" data-ok="2"><p class="tq">Vaqt baholari: 2, 5 va 14 kun. PERT boʻyicha kutilayotgan vaqt qancha?</p><div class="opts"><button type="button">7 kun</button><button type="button">5 kun</button><button type="button">6 kun</button></div><p class="why" aria-live="polite" hidden><b></b>(2 + 4·5 + 14) / 6 = 36 / 6 = 6.</p></div>
+<script type="application/json" class="more">[["Soatiga 12 mijoz keladi, kassa 15 taga xizmat qiladi. Yuklama va tizimdagi oʻrtacha vaqtni toping.","ρ = 0,8, vaqt 1 / (15 − 12) = 1/3 soat, yaʼni 20 daqiqa."],["Kassani 99% yuklagan boshliq nega xato qildi?","Yuklama 1 ga yaqin boʻlsa, navbat juda tez oʻsadi, mijozlar ketib qoladi."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Zaxiralarni boshqarish</h2>
+<p>Zaxira koʻp boʻlsa — saqlash qimmat, kam boʻlsa — buyurtma tez-tez.</p>
+<p class="f">EOQ = √(2 · D · S / H)</p>
+<p>D — yillik talab, S — bitta buyurtma narxi, H — bir birlikni bir yil saqlash.</p>
+<div class="ex"><b>Misol.</b> D = 1000, S = 50, H = 10: √10 000 = <b>100 dona</b>, yiliga 10 buyurtma.</div>
+<ul><li><b>Buyurtma nuqtasi</b> = kunlik talab · yetkazish muddati + sugʻurta zaxirasi.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Kunlik talab 20, yetkazish 5 kun, sugʻurta zaxirasi 30. Qancha qolganda buyurtma beriladi?</p><div class="opts"><button type="button">130</button><button type="button">100</button><button type="button">50</button></div><p class="why" aria-live="polite" hidden><b></b>20 · 5 + 30 = 130.</p></div>
+<script type="application/json" class="more">[["D = 800, S = 100, H = 4. EOQ va yillik buyurtmalar sonini toping.","√(2 · 800 · 100 / 4) = √40 000 = 200 dona, yiliga 4 buyurtma."],["Yetkazib beruvchi 5 kun oʻrniga 8 kun tashiydigan boʻldi, talab kuniga 10. Buyurtma nuqtasi nima boʻladi?","30 donaga oshadi: buyurtmani ertaroq berish kerak."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Noaniqlikda qaror va imitatsiya</h2>
+<table><tr><th>Qoida</th><th>Qanday tanlaymiz</th></tr>
+<tr><td>Vald (maksimin)</td><td>eng yomon natijalarning eng yaxshisi</td></tr>
+<tr><td>Maksimaks</td><td>eng yaxshilarning eng yaxshisi</td></tr>
+<tr><td>Sevidj</td><td>eng kam afsus</td></tr>
+<tr><td>Laplas</td><td>eng yaxshi oʻrtacha</td></tr></table>
+<ul><li><b>Ehtimollar maʼlum boʻlsa</b>, kutilayotgan foyda hisoblanadi, qarorlar daraxti bilan qulay.</li><li><b>Monte-Karlo usuli:</b> kompyuter tasodiflarni minglab marta oʻynatib, natija taqsimotini koʻrsatadi.</li></ul>
+<div class="ex"><b>Misol.</b> A reja: 100 yoki −20. B reja: 40 yoki 30. Vald <b>B</b> ni tanlaydi (30 katta −20 dan), maksimaks — A ni.</div>
+<div class="test" data-ok="1"><p class="tq">Loyiha 0,4 ehtimol bilan 200, 0,6 ehtimol bilan −50 beradi. Kutilayotgan natija qancha?</p><div class="opts"><button type="button">150</button><button type="button">50</button><button type="button">80</button></div><p class="why" aria-live="polite" hidden><b></b>0,4 · 200 − 0,6 · 50 = 80 − 30.</p></div>
+<script type="application/json" class="more">[["A reja: 60 yoki 0. B reja: 35 yoki 20. Vald va Laplas nimani tanlaydi?","Vald: B, eng yomoni 20, bu 0 dan yaxshi. Laplas: A, oʻrtachasi 30, narigisi 27,5."],["Nega Monte-Karlo usuliga bitta emas, minglab oʻyin kerak?","Bittasi tasodifiy natijani, minglab oʻyin esa qaysi natijalar tez-tez, qaysilari kam uchrashini koʻrsatadi."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="modeling" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=modeling">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

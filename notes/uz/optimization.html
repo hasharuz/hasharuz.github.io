@@ -1,0 +1,45 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimallashtirish usullari — konspekt va test, 4-kurs · Hashar</title><meta name="description" content="Optimallashtirish usullari: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Optimallashtirish usullari — konspekt va test, 4-kurs · Hashar"><meta property="og:description" content="Optimallashtirish usullari: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Optimallashtirish usullari</h1>
+<p class="who">«IT» yoʻnalishi, 4-kurs</p>
+<p class="meta">5 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../optimization.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Masalaning qoʻyilishi</a><a href="#t2">Gradient usullari</a><a href="#t3">Cheklovlar</a><a href="#t4">Chiziqli dasturlash</a><a href="#t5">Diskret masalalar va evristikalar</a><a href="#q">Test natijasi</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Masalaning qoʻyilishi</h2>
+<ul><li><b>Maqsad</b> f(x) → min yoki max, <b>cheklovlar</b>, joiz toʻplam.</li><li><b>Lokal minimum</b> — qoʻshnilaridan yaxshi, <b>global</b> — hammasidan yaxshi.</li><li><b>Qavariq funksiya:</b> har qanday lokal minimum — global.</li><li><b>Shart:</b> ∇f = 0, Gesse matritsasi musbat aniqlangan.</li></ul>
+<div class="ex"><b>Misol.</b> f = x² − 6x + 10: f′ = 2x − 6 = 0, <b>x = 3</b>, f = 1.</div>
+<div class="test" data-ok="0"><p class="tq">f = x² + 4x ning minimumi qayerda?</p><div class="opts"><button type="button">x = −2</button><button type="button">x = 2</button><button type="button">x = 0</button></div><p class="why" aria-live="polite" hidden><b></b>2x + 4 = 0.</p></div>
+<script type="application/json" class="more">[["f = x² − 10x + 30 ning minimumi qayerda va u nechaga teng?","x = 5, f = 5."],["Funksiyada ikki chuqur bor, siz sayozidasiz. Bu qaysi minimum?","Lokal."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Gradient usullari</h2>
+<p class="f">xₖ₊₁ = xₖ − α · ∇f(xₖ)</p>
+<div class="ex"><b>f = x²</b>, x₀ = 4, α = 0,1: 4 − 0,1 · 8 = <b>3,2</b>.</div>
+<ul><li><b>Qadam</b> katta boʻlsa, sakraydi, kichik boʻlsa, sudraladi.</li><li><b>Nyuton</b> ikkinchi hosiladan foydalanadi: tezroq, lekin qimmatroq.</li><li><b>Stoxastik (SGD)</b> — maʼlumotning bir qismi boʻyicha, neyrotarmoqlarni oʻrgatish asosi.</li></ul>
+<div class="test" data-ok="1"><p class="tq">f = x², x = 5, α = 0,2. Keyingi x qancha?</p><div class="opts"><button type="button">4</button><button type="button">3</button><button type="button">1</button></div><p class="why" aria-live="polite" hidden><b></b>5 − 0,2 · 10.</p></div>
+<script type="application/json" class="more">[["f = x², x = 10, α = 0,1. Keyingi x qancha?","10 − 0,1 · 20 = 8."],["Javob sakrayapti va oʻsyapti. Qadamga nima boʻlgan?","Juda katta, kamaytirish kerak."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Cheklovlar</h2>
+<ul><li><b>Lagranj koʻpaytuvchilari:</b> ∇f = λ∇g.</li></ul>
+<div class="ex"><b>x + y = 10 da max xy:</b> y = λ, x = λ → x = y = <b>5</b>, xy = 25.</div>
+<ul><li><b>Karush — Kun — Takker shartlari</b> — tengsizliklar uchun.</li><li><b>Jarima:</b> cheklov buzilsa, maqsadga katta son qoʻshamiz.</li></ul>
+<div class="test" data-ok="2"><p class="tq">x + y = 8 da max xy qancha?</p><div class="opts"><button type="button">8</button><button type="button">64</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>x = y = 4.</p></div>
+<script type="application/json" class="more">[["x + y = 20 da max xy qancha?","100, x = y = 10 boʻlganda."],["Jarima qanday ishlaydi?","Cheklov buzilgani uchun maqsadga katta son qoʻshiladi."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Chiziqli dasturlash</h2>
+<ul><li><b>Maqsad va cheklovlar chiziqli</b>, optimum koʻpyoqning uchida.</li><li><b>Simpleks</b> uchlar boʻylab yuradi. <b>Ikkilangan masala</b> resurs narxini beradi.</li></ul>
+<div class="ex"><b>Max 3x + 2y</b>, x + y ≤ 4, x ≤ 2: uchlar (0;4) = 8, (2;2) = <b>10</b>, (2;0) = 6.</div>
+<ul><li><b>Transport masalasi, tayinlash</b> — xususiy hollar.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Chiziqli masala optimumi qayerdan izlanadi?</p><div class="opts"><button type="button">Joiz soha uchlaridan</button><button type="button">Joiz soha markazidan</button><button type="button">Istalgan ichki nuqtadan</button></div><p class="why" aria-live="polite" hidden><b></b>Chiziqli funksiya eng chetigacha bir tomonga oʻsadi.</p></div>
+<script type="application/json" class="more">[["Max 2x + 5y, uchlar (0;3), (4;1), (4;0). Javob qancha?","15, (0;3) nuqtada."],["Ikkilangan masala nimani koʻrsatadi?","Resurs narxini."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Diskret masalalar va evristikalar</h2>
+<ul><li><b>Butun sonli:</b> tarmoqlar va chegaralar. Javobni shunchaki yaxlitlab boʻlmaydi.</li><li><b>Ryukzak</b> — dinamik dasturlash.</li><li><b>Evristikalar:</b> genetik algoritm, kuydirish imitatsiyasi, chumolilar algoritmi — yaxshi, lekin kafolatsiz.</li><li><b>Kommivoyajer:</b> (n − 1)! / 2 marshrut: 10 shaharda 181 440.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Genetik algoritm nimani kafolatlaydi?</p><div class="opts"><button type="button">Chekli qadamda aniq optimumni</button><button type="button">Qatʼiy hech narsani, lekin koʻpincha yaxshi yechim beradi</button><button type="button">Har bir avlod oldingisidan yaxshi boʻlishini</button></div><p class="why" aria-live="polite" hidden><b></b>U aniq saralash imkonsiz boʻlganda olinadi.</p></div>
+<script type="application/json" class="more">[["Yechim: 2,7 stanok. 3 ta olsa boʻladimi?","Doim emas: yaxlitlash cheklovlarni buzishi mumkin."],["5 shaharda kommivoyajerning nechta marshruti bor?","4! / 2 = 12."]]</script></section>
+<section id="q" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="optimization" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=optimization">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>
