@@ -1,0 +1,86 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informatika va Excel — konspekt va test, 1-kurs · Hashar</title><meta name="description" content="Informatika va Excel: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Informatika va Excel — konspekt va test, 1-kurs · Hashar"><meta property="og:description" content="Informatika va Excel: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Informatika va Excel</h1>
+<p class="who">barcha yoʻnalishlar</p>
+<p class="meta">6 mavzu · taxminan 3 daqiqa · har bir mavzuda test<br><a href="../informatics.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Axborot va uni oʻlchash</a><a href="#t2">Sanoq sistemalari</a><a href="#t3">Kompyuter tuzilishi</a><a href="#t4">Algoritmlar</a><a href="#t5">Excel: eng keraklilari</a><a href="#t6">Tarmoqlar va xavfsizlik</a><a href="#itog">Test natijasi</a><a href="#q">Oʻzingni tekshir</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Axborot va uni oʻlchash</h2>
+<ul>
+<li><b>Bit</b> — eng kichik birlik (0 yoki 1). <b>Bayt</b> = 8 bit.</li>
+<li>1 Kbayt = 1024 bayt, 1 Mbayt = 1024 Kbayt, 1 Gbayt = 1024 Mbayt (ikkilik old qoʻshimchalarda: KiB, MiB, GiB; disk ishlab chiqaruvchilar 1000 tadan hisoblaydi).</li>
+<li><b>Xartli formulasi:</b> <span class="f">N = 2<sup>i</sup></span> — N ta belgili alifbo bitta belgi uchun i bit talab qiladi. Matn hajmi = belgilar soni × i.</li>
+<li>Rastrli tasvir hajmi = kenglik × balandlik × rang chuqurligi (piksel uchun bit).</li>
+</ul>
+<div class="ex"><b>Misol.</b> 64 ta belgili alifbo: 64 = 2<sup>6</sup> → bitta belgiga 6 bit. 1000 ta belgili matn: 6000 bit = <b>750 bayt</b>.</div>
+<div class="test" data-ok="1"><p class="tq">Alifboda 32 ta belgi bor. Bitta belgiga necha bit kerak?</p><div class="opts"><button type="button">32</button><button type="button">5</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>2⁵ = 32.</p></div>
+<script type="application/json" class="more">[["Rasm 100 × 200 piksel, har pikselga 8 bit. Bu necha bayt?","20 000 piksel, har biri 1 bayt: 20 000 bayt."],["Internet 80 Mbit/s. 80 Mbaytli fayl qancha vaqtda yuklanadi?","Taxminan 8 soniyada: bir baytda 8 bit bor. Mbit va Mbayt — boshqa-boshqa birliklar."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Sanoq sistemalari</h2>
+<ul>
+<li><b>Ikkilikdan oʻnlikka:</b> 1011₂ = 1·8 + 0·4 + 1·2 + 1·1 = <b>11</b>.</li>
+<li><b>Oʻnlikdan ikkilikka:</b> 2 ga boʻlib boramiz va qoldiqlarni pastdan yuqoriga yozamiz: 13 → 1101₂.</li>
+<li><b>Sakkizlik</b> — 3 bitdan guruhlar, <b>oʻn oltilik</b> — 4 bitdan (A = 10 … F = 15): 1111 0101₂ = F5₁₆ = 245.</li>
+<li>Ikkilikda qoʻshish: 1 + 1 = 10.</li>
+</ul>
+<div class="test" data-ok="2"><p class="tq">1101₂ oʻnlik sistemada nimaga teng?</p><div class="opts"><button type="button">11</button><button type="button">14</button><button type="button">13</button></div><p class="why" aria-live="polite" hidden><b></b>8 + 4 + 0 + 1.</p></div>
+<script type="application/json" class="more">[["19 ni ikkilik sistemaga oʻtkazing.","10011: 16 + 2 + 1."],["«10» yozuvi ikkilik, sakkizlik va oʻn oltilik sistemada. Bular qaysi sonlar?","2, 8 va 16: «10» har doim sistema asosiga teng."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Kompyuter tuzilishi</h2>
+<ul>
+<li><b>Fon Neyman tamoyillari:</b> ikkilik kodlash, dasturiy boshqaruv, xotiraning bir jinsliligi (dasturlar va maʼlumotlar birga), manzillilik.</li>
+<li><b>Protsessor</b> (AMQ + boshqaruv qurilmasi + registrlar), <b>tezkor xotira</b> (tez, quvvatga bogʻliq), <b>tashqi xotira</b> (SSD, HDD), kiritish-chiqarish qurilmalari.</li>
+<li><b>Dasturiy taʼminot:</b> tizimli (OT: Windows, Linux, Android), amaliy (ofis, brauzer), instrumental (dasturlash muhitlari).</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">Qaysi xotira oʻchirilganda maʼlumotni yoʻqotadi?</p><div class="opts"><button type="button">Tezkor xotira</button><button type="button">Qattiq jismli SSD</button><button type="button">Qattiq disk</button></div><p class="why" aria-live="polite" hidden><b></b>U tez, lekin quvvatga bogʻliq.</p></div>
+<script type="application/json" class="more">[["30 ta varaq ochiq turganda kompyuter sekinlashyapti. Koʻproq qaysi xotira yetishmayapti?","Tezkor xotira. Diskdagi joy fayllarni saqlaydi va ochiq varaqlarga deyarli bogʻliq emas."],["Windows, Excel, dastur yozish muhiti. Bular qanday dasturiy taʼminot?","Tartib bilan: tizimli, amaliy, instrumental."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Algoritmlar</h2>
+<ul>
+<li>Algoritm xossalari: diskretlik, tushunarlilik, aniqlik, natijaviylik, ommaviylik.</li>
+<li>Asosiy tuzilmalar: <b>ketma-ketlik</b>, <b>tarmoqlanish</b> (agar–u holda–aks holda), <b>sikl</b> (shart oldinda, shart oxirida, hisoblagichli).</li>
+<li>Yozish usullari: soʻz bilan, blok-sxema (oval — boshlanish/tugash, toʻrtburchak — amal, romb — shart, parallelogramm — kiritish/chiqarish), dastur.</li>
+</ul>
+<div class="test" data-ok="1"><p class="tq">Blok-sxemada shart qaysi shakl bilan koʻrsatiladi?</p><div class="opts"><button type="button">Oval bilan</button><button type="button">Romb bilan</button><button type="button">Toʻrtburchak bilan</button></div><p class="why" aria-live="polite" hidden><b></b>Oval — boshlanish va tugash, toʻrtburchak — amal.</p></div>
+<script type="application/json" class="more">[["«Parol toʻgʻri boʻlmaguncha soʻrayver». Bu qaysi tuzilma?","Sikl. Takrorlar soni oldindan nomaʼlum, shuning uchun bu hisoblagichli emas, shartli sikl."],["«Taʼbga koʻra tuz qoʻshing». Algoritmning qaysi xossasi buzilgan?","Aniqlik: qadamni har xil tushunish mumkin."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Excel: eng keraklilari</h2>
+<table><tr><th>Formula</th><th>Nima qiladi</th></tr>
+<tr><td>=СУММ(A1:A10)</td><td>diapazon yigʻindisi</td></tr>
+<tr><td>=СРЗНАЧ(A1:A10)</td><td>oʻrtacha</td></tr>
+<tr><td>=МАКС(…) / =МИН(…)</td><td>eng katta / eng kichik</td></tr>
+<tr><td>=СЧЁТ(…) / =СЧЁТЗ(…)</td><td>sonli / boʻsh boʻlmagan kataklar soni</td></tr>
+<tr><td>=ЕСЛИ(B2&gt;=60;"зачёт";"незачёт")</td><td>shart («зачёт» — oʻtdi, «незачёт» — oʻtmadi)</td></tr>
+<tr><td>=СЧЁТЕСЛИ(C:C;"Джизак")</td><td>nechta katak shu qiymatga teng</td></tr>
+<tr><td>=СУММЕСЛИ(A:A;"чай";B:B)</td><td>shart boʻyicha yigʻindi</td></tr>
+<tr><td>=ВПР(E2;A:C;3;0)</td><td>jadvaldan qiymat topish (0 — aniq moslik)</td></tr>
+<tr><td>=ОКРУГЛ(A1;2)</td><td>2 xonagacha yaxlitlash</td></tr></table>
+<ul>
+<li><b>Havolalar:</b> A1 — nisbiy (nusxalaganda oʻzgaradi), $A$1 — mutlaq, $A1 / A$1 — aralash. F4 tugmasi almashtiradi.</li>
+<li>Saralash va filtr — «Данные» (Maʼlumotlar) boʻlimida. <b>Yigʻma jadval</b> — «Вставка → Сводная таблица»: toifalar boʻyicha tezkor yakunlar.</li>
+<li>Inglizcha versiyada: SUM, AVERAGE, IF, COUNTIF, SUMIF, VLOOKUP; argumentlar vergul bilan ajratiladi.</li>
+</ul>
+<div class="test" data-ok="2"><p class="tq">Excelning qaysi funksiyasi faqat choy savdosini qoʻshadi?</p><div class="opts"><button type="button">СРЗНАЧ</button><button type="button">СЧЁТЗ</button><button type="button">СУММЕСЛИ</button></div><p class="why" aria-live="polite" hidden><b></b>U kataklarni shart boʻyicha qoʻshadi.</p></div>
+<script type="application/json" class="more">[["C1 da =A1*$B$1 yozilgan. Pastga tortilsa, C2 da nima boʻladi?","=A2*$B$1: nisbiy havola surildi, mutlaq havola oʻz joyida qoldi."],["СЧЁТЕСЛИ СУММЕСЛИ dan nimasi bilan farq qiladi?","СЧЁТЕСЛИ nechta katak mos kelganini sanaydi. СУММЕСЛИ mos kelganlar yonidagi sonlarni qoʻshadi."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Tarmoqlar va xavfsizlik</h2>
+<ul>
+<li>Lokal tarmoq (LAN) va global tarmoq (WAN, internet). <b>IP-manzil</b> — qurilma manzili, <b>DNS</b> sayt nomini IP ga oʻgiradi. <b>HTTP/HTTPS</b> — saytlar protokoli (S — shifrlash).</li>
+<li><b>Xavfsizlik:</b> har xil murakkab parollar, ikki bosqichli tasdiqlash, shubhali havolalarni ochmaslik (fishing), tizimni yangilab turish, SMS kodlarni hech kimga aytmaslik.</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">DNS nima qiladi?</p><div class="opts"><button type="button">Sayt nomini IP-manzilga oʻgiradi</button><button type="button">Saytlar orasidagi maʼlumotni shifrlaydi</button><button type="button">Sayt sahifalarining nusxasini saqlaydi</button></div><p class="why" aria-live="polite" hidden><b></b>Saytni shifrlashni HTTPS taʼminlaydi.</p></div>
+<script type="application/json" class="more">[["SMS keldi: «Kartangiz bloklandi, havolaga oʻting va kodni kiriting». Bu nima va nima qilish kerak?","Fishing. Havolani ochmang, kodni hech kimga bermang, kartadagi raqam orqali bankka qoʻngʻiroq qiling."],["HTTPS HTTP dan nimasi bilan farq qiladi? Bu sayt halol degani boʻladimi?","HTTPS aloqani shifrlaydi. Halollikni kafolatlamaydi: firibgarlarda ham HTTPS boʻladi."]]</script></section>
+<section id="itog" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<section id="q" class="quiz"><h2>Oʻzingni tekshir</h2><p class="hint">Avval ovoz chiqarib javob ber, keyin savolni bos.</p>
+<ol>
+<li><details><summary><span>25 ni ikkilik sistemaga oʻtkazing.</span></summary><p class="ans">11001</p></details></li>
+<li><details><summary><span>110110₂ ni oʻnlik sistemaga oʻtkazing.</span></summary><p class="ans">54</p></details></li>
+<li><details><summary><span>32 harfli alifboning bitta belgisiga necha bit kerak?</span></summary><p class="ans">5</p></details></li>
+<li><details><summary><span>2 Mbaytda necha Kbayt bor?</span></summary><p class="ans">2048</p></details></li>
+<li><details><summary><span>=A1*$B$1 formulasi 1 qator pastga nusxalansa, unda nima oʻzgaradi?</span></summary><p class="ans">=A2*$B$1</p></details></li>
+</ol></section>
+<div class="acts"><button type="button" class="done" data-f="informatics" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=informatics">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>

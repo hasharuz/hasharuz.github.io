@@ -1,0 +1,108 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oliy matematika — konspekt va test, 1-kurs · Hashar</title><meta name="description" content="Oliy matematika: takrorlash uchun qisqa konspekt, QFU Jizzax">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Oliy matematika — konspekt va test, 1-kurs · Hashar"><meta property="og:description" content="Oliy matematika: takrorlash uchun qisqa konspekt, QFU Jizzax"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlar</span></a>
+<h1>Oliy matematika</h1>
+<p class="who">limitlar, hosilalar, integrallar, matritsalar</p>
+<p class="meta">7 mavzu · taxminan 6 daqiqa · har bir mavzuda test<br><a href="../math.html" hreflang="ru" lang="ru">По-русски</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Mavzular"><div><a href="#t1">Limitlar</a><a href="#t2">Hosila</a><a href="#t3">Funksiyani tekshirish</a><a href="#t4">Iqtisodiyotda hosila</a><a href="#t5">Integrallar</a><a href="#t6">Matritsalar va determinantlar</a><a href="#t7">Chiziqli tenglamalar sistemasi</a><a href="#itog">Test natijasi</a><a href="#q">Oʻzingni tekshir</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Limitlar</h2>
+<p><b>Limit</b> lim<sub>x→a</sub> f(x) = A: x a ga yaqinlashganda f(x) qiymatlari A ga yaqinlashadi.</p>
+<ul>
+<li>Avval qiymatni shunchaki oʻrniga qoʻyib koʻring. Son chiqsa — javob shu.</li>
+<li>Agar <b>aniqmaslik</b> (0/0, ∞/∞, ∞ − ∞, 1<sup>∞</sup>) chiqsa — ifodani almashtirish kerak.</li>
+<li><b>0/0</b> koʻphadlarda: koʻpaytuvchilarga ajrating va qisqartiring. Ildizlarda — qoʻshma ifodaga koʻpaytiring.</li>
+<li><b>∞/∞</b> koʻphadlarda: x ning eng katta darajasiga boʻling. Natija: darajalar teng → bosh koeffitsiyentlar nisbati; suratda katta → ∞; maxrajda katta → 0.</li>
+</ul>
+<div class="box"><b>Ajoyib limitlar</b><br> Birinchi: <span class="f">lim<sub>x→0</sub> sin x / x = 1</span><br> Ikkinchi: <span class="f">lim<sub>x→∞</sub> (1 + 1/x)<sup>x</sup> = e ≈ 2,718</span>, yoki <span class="f">lim<sub>x→0</sub> (1 + x)<sup>1/x</sup> = e</span><br> x → 0 dagi ekvivalentliklar: sin x ~ x, tg x ~ x, ln(1+x) ~ x, e<sup>x</sup> − 1 ~ x</div>
+<div class="ex"><b>Misol.</b> lim<sub>x→2</sub> (x² − 4)/(x − 2) = lim (x − 2)(x + 2)/(x − 2) = lim (x + 2) = <b>4</b>.<br> lim<sub>x→∞</sub> (3x² + 1)/(2x² − x) = <b>3/2</b> (darajalar teng).</div>
+<p><b>Uzluksizlik:</b> lim<sub>x→a</sub> f(x) = f(a) boʻlsa, f funksiya a nuqtada uzluksiz.</p>
+<div class="test" data-ok="1"><p class="tq">x → 2 da (x² − 4)/(x − 2) limiti nimaga teng?</p><div class="opts"><button type="button">0</button><button type="button">4</button><button type="button">Mavjud emas</button></div><p class="why" aria-live="polite" hidden><b></b>(x − 2)(x + 2)/(x − 2) = x + 2 → 4.</p></div>
+<script type="application/json" class="more">[["x → ∞ da (5x² − 1)/(x² + 3x) limitini toping.","5: darajalar teng, bosh koeffitsiyentlar nisbatini olamiz."],["Oʻrniga qoʻyganda 6/0 yoki 0/0 chiqdi. Qaysi biri aniqmaslik?","0/0 ni almashtirish kerak. 6/0 esa cheksizlik, aniqmaslik emas."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Hosila</h2>
+<p><b>Taʼrif:</b> <span class="f">f′(x) = lim<sub>Δx→0</sub> Δy/Δx</span> — funksiyaning oʻzgarish tezligi; geometrik maʼnosi — urinmaning burchak koeffitsiyenti.</p>
+<table><tr><th>Funksiya</th><th>Hosila</th></tr>
+<tr><td>C (oʻzgarmas son)</td><td>0</td></tr>
+<tr><td>x<sup>n</sup></td><td>n·x<sup>n−1</sup></td></tr>
+<tr><td>√x</td><td>1/(2√x)</td></tr>
+<tr><td>e<sup>x</sup></td><td>e<sup>x</sup></td></tr>
+<tr><td>a<sup>x</sup></td><td>a<sup>x</sup>·ln a</td></tr>
+<tr><td>ln x</td><td>1/x</td></tr>
+<tr><td>sin x</td><td>cos x</td></tr>
+<tr><td>cos x</td><td>−sin x</td></tr>
+<tr><td>tg x</td><td>1/cos² x</td></tr></table>
+<div class="box"><b>Qoidalar</b><br> (u ± v)′ = u′ ± v′ &nbsp;·&nbsp; (C·u)′ = C·u′<br> (u·v)′ = u′v + uv′<br> (u/v)′ = (u′v − uv′)/v²<br> <b>Murakkab funksiya:</b> (f(g(x)))′ = f′(g(x))·g′(x)</div>
+<div class="ex"><b>Misol.</b> y = (3x² + 1)<sup>5</sup> → y′ = 5(3x² + 1)<sup>4</sup>·6x = 30x(3x² + 1)<sup>4</sup>.<br> y = x·ln x → y′ = ln x + 1.</div>
+<p><b>Lopital qoidasi:</b> 0/0 yoki ∞/∞ aniqmasligida <span class="f">lim f/g = lim f′/g′</span>.</p>
+<div class="test" data-ok="2"><p class="tq">x³ ning hosilasi nimaga teng?</p><div class="opts"><button type="button">x²</button><button type="button">3x</button><button type="button">3x²</button></div><p class="why" aria-live="polite" hidden><b></b>Darajani oldinga chiqaramiz va bittaga kamaytiramiz.</p></div>
+<script type="application/json" class="more">[["(2x + 1)³ ning hosilasini toping.","3(2x + 1)² · 2 = 6(2x + 1)²."],["x·e<sup>x<\/sup> ning hosilasi nimaga teng? Nega shunchaki e<sup>x<\/sup> emas?","e<sup>x<\/sup> + x·e<sup>x<\/sup>. Bu koʻpaytma, ikkala qoʻshiluvchi ham kerak: u′v + uv′."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Funksiyani tekshirish</h2>
+<ol>
+<li>Aniqlanish sohasi.</li>
+<li>f′(x) &gt; 0 — funksiya <b>oʻsadi</b>, f′(x) &lt; 0 — <b>kamayadi</b>.</li>
+<li><b>Kritik nuqtalar:</b> f′(x) = 0 yoki mavjud emas. f′ ishorasi + dan − ga oʻzgarsa — <b>maksimum</b>, − dan + ga oʻzgarsa — <b>minimum</b>.</li>
+<li>f″(x) &gt; 0 — grafik <b>pastga qavariq</b>, f″(x) &lt; 0 — <b>yuqoriga qavariq</b>. f″ ishorasi oʻzgargan joy — egilish nuqtasi.</li>
+<li>Asimptotalar, oʻqlar bilan kesishish, grafik.</li>
+</ol>
+<div class="ex"><b>Misol.</b> f(x) = x³ − 3x. f′ = 3x² − 3 = 0 → x = ±1. (−∞; −1) da f′ &gt; 0, (−1; 1) da f′ &lt; 0, (1; ∞) da f′ &gt; 0 → x = −1 da maksimum (f = 2), x = 1 da minimum (f = −2).</div>
+<div class="test" data-ok="0"><p class="tq">Hosila ishorasi plyusdan minusga oʻzgaradi. Bu nuqtada nima bor?</p><div class="opts"><button type="button">Maksimum</button><button type="button">Minimum</button><button type="button">Egilish</button></div><p class="why" aria-live="polite" hidden><b></b>Funksiya oʻsayotgan edi, keyin kamaya boshladi.</p></div>
+<script type="application/json" class="more">[["f(x) = x² − 6x. Minimum qayerda va u nimaga teng?","f′ = 2x − 6 = 0, x = 3, f = −9."],["Nuqtada f′ = 0, lekin ishora oʻzgarmaydi, noldagi x³ kabi. Bu ekstremummi?","Yoʻq. Maksimum yoki minimum boʻlishi uchun hosila ishorasi oʻzgarishi kerak."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Iqtisodiyotda hosila</h2>
+<ul>
+<li><b>Chekli xarajat:</b> MC = TC′(Q). <b>Chekli daromad:</b> MR = TR′(Q).</li>
+<li><b>Eng katta foyda:</b> π(Q) = TR − TC, shart π′(Q) = 0 → MR = MC.</li>
+<li><b>Elastiklik:</b> <span class="f">E<sub>x</sub>(y) = y′ · x / y</span>.</li>
+</ul>
+<div class="ex"><b>Misol.</b> TR = 100Q − Q², TC = 20Q + Q². MR = 100 − 2Q, MC = 20 + 2Q → 100 − 2Q = 20 + 2Q → <b>Q = 20</b>, foyda = 2000 − 400 − (400 + 400) = <b>800</b>.</div>
+<div class="test" data-ok="1"><p class="tq">TC = Q² + 10Q. Q = 5 boʻlganda chekli xarajat qancha?</p><div class="opts"><button type="button">75</button><button type="button">20</button><button type="button">15</button></div><p class="why" aria-live="polite" hidden><b></b>MC = 2Q + 10.</p></div>
+<script type="application/json" class="more">[["TR = 60Q − Q², TC = 10Q + 100. Qaysi Q da foyda eng katta?","60 − 2Q = 10, Q = 25."],["MC ATC dan nimasi bilan farq qiladi?","MC — yana bir birlikka ketadigan xarajat, TC ning hosilasi. ATC — oʻrtacha xarajat, TC / Q."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Integrallar</h2>
+<p><b>Boshlangʻich funksiya</b> F(x): F′(x) = f(x). <b>Aniqmas integral</b> ∫f(x)dx = F(x) + C.</p>
+<table><tr><th>Integral</th><th>Javob</th></tr>
+<tr><td>∫x<sup>n</sup>dx (n ≠ −1)</td><td>x<sup>n+1</sup>/(n+1) + C</td></tr>
+<tr><td>∫dx/x</td><td>ln|x| + C</td></tr>
+<tr><td>∫e<sup>x</sup>dx</td><td>e<sup>x</sup> + C</td></tr>
+<tr><td>∫sin x dx</td><td>−cos x + C</td></tr>
+<tr><td>∫cos x dx</td><td>sin x + C</td></tr></table>
+<p><b>Nyuton–Leybnis formulasi:</b> <span class="f">∫<sub>a</sub><sup>b</sup> f(x)dx = F(b) − F(a)</span> — grafik ostidagi yuza.</p>
+<p>Usullar: oʻzgaruvchini almashtirish, boʻlaklab integrallash <span class="f">∫u dv = uv − ∫v du</span>.</p>
+<div class="ex"><b>Misol.</b> ∫<sub>0</sub><sup>2</sup> 3x² dx = x³ |<sub>0</sub><sup>2</sup> = 8 − 0 = <b>8</b>.</div>
+<div class="test" data-ok="2"><p class="tq">2x dan 0 dan 3 gacha kesmada olingan integral nimaga teng?</p><div class="opts"><button type="button">6</button><button type="button">3</button><button type="button">9</button></div><p class="why" aria-live="polite" hidden><b></b>Boshlangʻich funksiya x²: 9 − 0.</p></div>
+<script type="application/json" class="more">[["(4x + 1) dan 0 dan 2 gacha kesmada olingan integral nimaga teng?","2x² + x, 0 dan 2 gacha: 8 + 2 = 10."],["Aniqmas integral aniq integraldan nimasi bilan farq qiladi?","Aniqmas integral — F(x) + C funksiyalar. Aniq integral — son: F(b) − F(a)."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Matritsalar va determinantlar</h2>
+<ul>
+<li><b>Qoʻshish</b> — elementma-element, matritsalar bir xil oʻlchamda.</li>
+<li><b>Koʻpaytirish</b> A·B: A ning satri B ning ustuniga. Faqat A ning ustunlari soni B ning satrlari soniga teng boʻlsa mumkin. Umumiy holda A·B ≠ B·A.</li>
+<li><b>2×2 determinant:</b> <span class="f">|a b; c d| = ad − bc</span>.</li>
+<li><b>3×3 determinant</b> — uchburchaklar (Sarrus) qoidasi yoki satr boʻyicha yoyish.</li>
+<li><b>Teskari matritsa</b> faqat det A ≠ 0 boʻlganda mavjud: <span class="f">A<sup>−1</sup> = (1/det A)·A*</span> (A* — biriktirilgan matritsa: algebraik toʻldiruvchilarning transponirlangan matritsasi). 2×2 uchun: a va d oʻrnini almashtiring, b va c ishorasini oʻzgartiring, det ga boʻling.</li>
+</ul>
+<div class="ex"><b>Misol.</b> A = (2 1; 1 −1): det A = 2·(−1) − 1·1 = <b>−3</b>.</div>
+<div class="test" data-ok="0"><p class="tq">|3 1; 2 4| determinanti nimaga teng?</p><div class="opts"><button type="button">10</button><button type="button">14</button><button type="button">5</button></div><p class="why" aria-live="polite" hidden><b></b>3·4 − 1·2.</p></div>
+<script type="application/json" class="more">[["A matritsa 2×3, B matritsa 3×4 oʻlchamda. A·B va B·A ni topish mumkinmi?","A·B mumkin, 2×4 chiqadi. B·A mumkin emas: B da 4 ta ustun, A da esa 2 ta satr."],["|2 4; 1 2| ning teskari matritsasi bormi?","Yoʻq: determinant 2·2 − 4·1 = 0."]]</script></section>
+<section id="t7"><h2><span class="n">7</span>Chiziqli tenglamalar sistemasi</h2>
+<p><b>Kramer usuli</b> (det ≠ 0 boʻlganda): x = Δ<sub>x</sub>/Δ, y = Δ<sub>y</sub>/Δ, bunda Δ<sub>x</sub> — x ustuni ozod hadlar ustuni bilan almashtirilgan determinant.</p>
+<div class="ex"><b>Misol.</b> 2x + y = 5, x − y = 1.<br> Δ = 2·(−1) − 1·1 = −3; Δ<sub>x</sub> = 5·(−1) − 1·1 = −6; Δ<sub>y</sub> = 2·1 − 5·1 = −3.<br> x = −6/−3 = <b>2</b>, y = −3/−3 = <b>1</b>. Tekshirish: 2·2 + 1 = 5 ✓, 2 − 1 = 1 ✓.</div>
+<p><b>Gauss usuli</b> — sistemani pogʻonali koʻrinishga keltiramiz (diagonal ostidagi koeffitsiyentlarni nolga aylantiramiz), keyin pastdan yuqoriga yechamiz. Yechim yoʻq yoki cheksiz koʻp boʻlsa ham, doim ishlaydi.</p>
+<div class="test" data-ok="1"><p class="tq">Kramer usulini qachon qoʻllash mumkin?</p><div class="opts"><button type="button">Har doim</button><button type="button">Sistema determinanti nolga teng boʻlmaganda</button><button type="button">Barcha koeffitsiyentlar musbat boʻlganda</button></div><p class="why" aria-live="polite" hidden><b></b>Determinantga boʻlish kerak boʻladi.</p></div>
+<script type="application/json" class="more">[["x + y = 7, x − y = 3. Kramer usulida yeching.","Δ = −2, Δ<sub>x<\/sub> = −10, Δ<sub>y<\/sub> = −4. x = 5, y = 2."],["Sistema determinanti 0 ga teng. Qaysi usul bilan yechish kerak?","Gauss usuli bilan: u yechim yoʻqligini yoki cheksiz koʻpligini koʻrsatadi. Kramer bu yerda ishlamaydi."]]</script></section>
+<section id="itog" class="quiz"><h2>Test natijasi</h2><p class="sum" aria-live="polite">Mavzulardan keyingi savollarga javob ber.</p><div class="acts"><button type="button" class="again" hidden>Qaytadan ishlash</button></div></section>
+<section id="q" class="quiz"><h2>Oʻzingni tekshir</h2><p class="hint">Avval ovoz chiqarib javob ber, keyin savolni bos.</p>
+<ol>
+<li><details><summary><span>lim<sub>x→3</sub> (x² − 9)/(x − 3)</span></summary><p class="ans">6</p></details></li>
+<li><details><summary><span>lim<sub>x→0</sub> sin 5x / x</span></summary><p class="ans">5</p></details></li>
+<li><details><summary><span>y = x²·e<sup>x</sup> ning hosilasini toping</span></summary><p class="ans">e<sup>x</sup>(x² + 2x)</p></details></li>
+<li><details><summary><span>f(x) = x² − 6x + 5 ning ekstremumlarini toping</span></summary><p class="ans">x = 3 da minimum, f = −4</p></details></li>
+<li><details><summary><span>∫<sub>1</sub><sup>3</sup> 2x dx</span></summary><p class="ans">8</p></details></li>
+<li><details><summary><span>Determinant |3 2; 4 1|</span></summary><p class="ans">−5</p></details></li>
+<li><details><summary><span>Yeching: x + y = 7, x − y = 1</span></summary><p class="ans">x = 4, y = 3</p></details></li>
+</ol></section>
+<div class="acts"><button type="button" class="done" data-f="math" aria-pressed="false">Oʻqilgan deb belgilash</button><button type="button" class="print">Chop etish</button></div>
+<footer><p>Konspekt va testni Hashar sunʼiy intellekt yordamida tuzgan va oʻzbekchaga tarjima qilgan, oʻqituvchilar tekshirmagan. Kursing dasturi boshqacha boʻlishi mumkin: konspektni maʼruzalar bilan solishtir.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=math">Xato haqida xabar berish</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Oʻz konspektingni qoʻshish</a> · <a href="../../privacy.html">Maxfiylik siyosati</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>Barcha konspektlarga</span></a></p></footer>
+</main></body></html>
