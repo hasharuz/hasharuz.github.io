@@ -47,6 +47,7 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
   const clean = e => e.textContent.replace(/\u00ad/g, '').trim();
   const only = id => ['setup', 'run', 'end'].forEach(x => { $('#' + x).hidden = x !== id; });
   const P = $('#p'), Y = $('#y'), F = $('#f'), go = $('form button'), msg = $('#msg');
+  const UZP = { lech: 'Davolash ishi', stom: 'Stomatologiya', farm: 'Farmatsiya', bioh: 'Biokimyo', eco: 'Iqtisodiyot', it: 'IT', avto: 'Avtomatlashtirish', geo: 'Geologiya', ling: 'Lingvistika', jour: 'Jurnalistika' };
   let walls, pool = [], set20 = [], laid = [], at = 0, miss = [], right = 0;
 
   // ---- choice: programmes, courses and subjects are read from the wall itself
@@ -65,7 +66,7 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
   Y.addEventListener('change', () => { set('hashar-year', Y.value); subjects(); });
   Promise.all([page('./'), window.HL.ready]).then(([d]) => {
     walls = Object.fromEntries([...d.querySelectorAll('.wall[data-p]')].filter(w => w.querySelector('.yr')).map(w => [w.id, w]));
-    P.replaceChildren(...Object.values(walls).map(w => new Option(clean(w.querySelector('.slab span')), w.id)));
+    P.replaceChildren(...Object.values(walls).map(w => new Option(uz && UZP[w.dataset.p] || clean(w.querySelector('.slab span')), w.id)));
     if (walls[get('hashar-prog')]) P.value = get('hashar-prog');
     years(get('hashar-year') || '1');
     go.disabled = false; msg.textContent = '';
