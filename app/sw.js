@@ -1,7 +1,7 @@
 // Hashar service worker: makes the app installable and opens it offline with the last cached version.
 // API calls (workers.dev) and Telegram scripts always go to the network.
-const CACHE = 'hashar-v4';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'hashar-v5';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', '../look/sky.js', '../look/build.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

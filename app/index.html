@@ -1,6 +1,6 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#a0421d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hashar"><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="../notes/sync.js"></script><title>Hashar — студенты помогают студентам</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#12142a"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hashar"><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="../notes/sync.js"></script><title>Hashar — студенты помогают студентам</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>[hidden]{display:none!important}
 /* Telegram-Wallet-style Mini App. Telegram theme params inside Telegram, light/dark fallbacks outside. */
 :root{
@@ -231,7 +231,41 @@ body.no-tabs .tabs{display:none}
 .reader header{display:flex;align-items:center;gap:4px;min-height:50px;padding:0 14px;border-bottom:1px solid var(--sep);background:var(--card)}
 .reader header b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.reader .bk{margin:0 0 0 -10px;flex:0 0 44px}
 .reader iframe{flex:1;width:100%;border:0;background:var(--bg)}
-</style></head><body>
+
+/* ---- new look: a building instead of a brick wall ---- */
+:root{--bg:#f3f2f8;--ink:#17182e;--hint:#565872;--accent:#3a46a6;--sep:#dddbe8;--amber:#ffb938}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142a;--card:#1e2140;--ink:#f3f2f8;--hint:#b3b5cf;--accent:#aab4ff;--accent-ink:#12142a;--sep:#33375c}}
+:root[data-theme="dark"]{--bg:#12142a;--card:#1e2140;--ink:#f3f2f8;--hint:#b3b5cf;--accent:#aab4ff;--accent-ink:#12142a;--sep:#33375c}
+body{font-size:16px}.hi,#setBody h1,.top h1{font-family:var(--f);letter-spacing:-.03em}
+.wallw{container-type:normal;margin:0 0 20px;border-radius:0;overflow:visible;box-shadow:none;background:none}
+.slab,.slab.sm{min-height:44px;padding:0 2px;margin:4px 0 8px;background:none;box-shadow:none;color:var(--ink);text-shadow:none;font-size:20px;letter-spacing:-.02em}.slab.sm{font-size:17px}.slab small,.slab span+span{font:700 14px var(--f);color:var(--hint);letter-spacing:0;white-space:nowrap}
+.bond{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:14px 12px;background:none}
+.bond li,.bond li:nth-child(3n){grid-column:auto;display:flex;min-width:0}
+.k,.bond li:nth-child(n) .k,.niche{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex:1;min-width:0;margin:0;padding:0;border:0;border-radius:14px;background:none;box-shadow:none;color:var(--ink)!important;text-align:left;font:700 15px/1.25 var(--f);overflow-wrap:break-word;hyphens:auto}
+.k span,.niche span{filter:none!important}
+.k .rm{display:block;width:100%;aspect-ratio:248/170;border-radius:14px;margin-bottom:8px;background:#2a2f55 center/cover no-repeat;position:relative;overflow:hidden;transition:filter .3s}
+.k .rm.no{background:linear-gradient(#343a68,#232849)}.k .rm.no::before{content:"";position:absolute;left:24%;right:24%;top:20%;bottom:0;border-radius:6px 6px 0 0;background:linear-gradient(90deg,transparent 48%,#232849 48% 52%,transparent 52%),linear-gradient(#59609a,#454c80)}
+.k .rm.off{filter:brightness(.62) saturate(.6)}.k.read .rm.no::before{background:linear-gradient(90deg,transparent 48%,#a86a10 48% 52%,transparent 52%),linear-gradient(#ffd98a,#ffb938)}
+.k small{display:block;margin-top:3px;font:600 13px var(--f);color:var(--hint)}.k .pg{display:block;height:5px;border-radius:3px;margin-top:6px;background:var(--sep);overflow:hidden}.k .pg i{display:block;height:100%;background:#e09a12}
+.k.read::after{right:8px;top:8px}.k:active,.niche:active{filter:none;transform:scale(.98)}
+.k:focus-visible,.niche:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.niche{min-height:84px;align-items:center;justify-content:center;text-align:center;padding:12px;border:1.5px dashed var(--hint)}
+.pl .rm{filter:brightness(1.35) saturate(1.1)}.plain{min-height:64px;justify-content:center!important;padding:14px 16px!important;background:var(--card)!important}
+.bldw{position:relative;margin:0 -16px 16px;height:330px;overflow:hidden;background:rgb(var(--d,18,20,42));color:#fff}
+.bldw canvas{position:absolute;left:0;bottom:-72px;width:100%;height:auto}
+.bldw::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(var(--d,18,20,42),.78),transparent 38%,transparent 56%,rgba(var(--d,18,20,42),.92))}
+.bldw>div{position:absolute;z-index:2;left:16px;right:16px;bottom:16px}.bldw h1,.bldw h2{margin:0;font:800 26px/1.1 var(--f);letter-spacing:-.03em;text-wrap:balance}.bldw p{margin:6px 0 0;font-size:15px;font-weight:600}
+#v-home .top{position:relative;z-index:3;color:#fff;margin-bottom:-56px;height:56px}#v-home .top .chip{background:rgba(18,20,42,.66);color:#fff}#v-home .brand svg{width:34px;height:34px}
+#v-home{padding-top:0}#v-home .top{padding-top:8px}#v-home .bldw{margin-top:0;height:400px}.view .bldw.city{height:300px}.bldw .img{position:absolute;inset:0;background:center 62%/cover}
+.cont{background:var(--amber);color:#1c1440;border-radius:14px;min-height:60px}
+.qd{--bg:var(--card);--card:inherit;border:0;border-radius:20px;padding:18px;background:var(--qc);color:var(--ink);box-shadow:none}
+:root{--qc:#fff}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--qc:#1e2140}}:root[data-theme="dark"]{--qc:#1e2140}
+.qd{--ink:inherit;--hint:inherit;--sep:#8a8ca0}.qd h2{color:inherit}.qd .qt{font:800 18px/1.35 var(--f)}.qd .opt{min-height:52px;border:1.5px solid var(--sep);border-radius:14px;background:none;color:inherit}
+.qd .opt.good{background:#dff3e6;border-color:#2e8b57;color:#12351f}.qd .opt.bad{background:#fbe1df;border-color:#c0463d;color:#501313;text-decoration:none}.qd .two .ghost{border-radius:14px;color:inherit}.qd .two .ghost:last-child{background:var(--amber);color:#1c1440}.qd .opt:focus-visible,.qd .ghost:focus-visible{outline-color:var(--accent)}
+.card,.grp,.search,.main,.seg{border-radius:14px}.pass{background:linear-gradient(140deg,#3a46a6,#12142a)}
+#setBody .laid{display:flex;gap:6px;list-style:none;margin:0 0 18px;padding:0;background:none;min-height:0;height:auto}#setBody .laid li{flex:1;height:6px;min-height:0;padding:0;border:0;border-radius:3px;background:var(--sep);box-shadow:none;font-size:0;animation:none}#setBody .laid li.k,#setBody .laid li.now{background:var(--amber)}
+@media (min-width:481px){.bldw{border-radius:0 0 20px 20px}}
+</style><script src="../look/sky.js"></script><script src="../look/build.js"></script></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="paint" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.7" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".38 .5" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 5" result="h"/><feComposite in="d" in2="h" operator="in"/></filter></svg>
 <div class="app">
@@ -252,7 +286,7 @@ body.no-tabs .tabs{display:none}
   </section>
 
   <section class="view" id="v-home">
-    <div class="top"><span class="brand"><svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg>Hashar</span>
+    <div class="top"><span class="brand"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><g stroke-width="5" stroke-linejoin="round" fill="#ee8458" stroke="#ee8458"><path d="M15.500 41l22-9v57h-22zM62.500 21.800l22-9V89h-22z"/></g><rect x="68.500" y="26" width="10" height="13" rx="1.500" fill="#ffb938"/><path d="M8 52c17-4 32-2 42 8 10-10 25-12 42-8v19c-17-4-32-2-42 8-10-10-25-12-42-8z" fill="#12a5a0"/><path d="M8 47c17-4 32-2 42 8 10-10 25-12 42-8v17c-17-4-32-2-42 8-10-10-25-12-42-8z" fill="#fff6e9"/><path d="M50 55v17" stroke="#1b2a6b" stroke-width="2.500"/></svg>Hashar</span>
       <button class="chip" type="button" id="langBtn" aria-label="Language">RU</button></div>
     <div id="study"></div>
   </section>
@@ -271,6 +305,7 @@ body.no-tabs .tabs{display:none}
     <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--hint)" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" type="search" data-tp="mats_s" aria-label="Search"></label>
     <select class="pr" id="mprog" aria-label="Programme"></select>
     <div class="seg" id="years" role="group" data-ta="m_course"></div>
+    <div id="bldHere"></div>
     <div class="wallw" id="wall"></div>
     <div class="gh"><span data-t="m_st_t"></span></div>
     <div class="grp" id="matList"></div>
@@ -314,9 +349,9 @@ var $=function(id){return document.getElementById(id)};
 // T[key] = [ru, uz, en]
 var T={
 w_gate:['Знания строим вместе','Bilimni birga quramiz','We build knowledge together'],w_gate_s:['65 конспектов для 1 курса','1-kurs uchun 65 ta konspekt','65 notes for year 1'],w_all:['Все направления','Barcha yoʻnalishlar','All programmes'],w_core:['Профильные предметы','Asosiy fanlar','Core subjects'],w_gen:['Общие предметы','Umumiy fanlar','General subjects'],w_add:['+ Твой конспект','+ Sening konspekting','+ Your note'],m_st_t:['Поделились студенты','Talabalar ulashgan','Shared by students'],
-m_prog:['Направление','Yoʻnalish','Programme'],m_named:['Показать моё имя на стене','Ismimni devorda koʻrsatish','Show my name on the wall'],m_sent:['Спасибо! После проверки конспект станет кирпичом на стене.','Rahmat! Tekshiruvdan soʻng konspekt devordagi gʻishtga aylanadi.','Thanks! Once checked, your note becomes a brick on the wall.'],m_wall1:['Поставить на стену','Devorga qoʻyish','Put on the wall'],m_wall0:['Снять со стены','Devordan olish','Take off the wall'],m_onwall:['На стене','Devorda','On the wall'],m_wait:['Ждёт проверки','Tekshiruvda','Awaiting review'],
+m_prog:['Направление','Yoʻnalish','Programme'],m_named:['Показать моё имя у конспекта','Ismimni konspekt yonida koʻrsatish','Show my name next to the note'],m_sent:['Спасибо! После проверки конспект увидят все.','Rahmat! Tekshiruvdan soʻng konspektni hamma koʻradi.','Thanks! Once checked, everyone will see your note.'],m_wall1:['Показать всем','Hammaga koʻrsatish','Show to everyone'],m_wall0:['Убрать из общих','Umumiydan olish','Hide from everyone'],m_onwall:['Проверен','Tekshirilgan','Checked'],m_wait:['Ждёт проверки','Tekshiruvda','Awaiting review'],
 rp_t:['Ошибка в конспекте','Konspektdagi xato','A mistake in the note'],rp_l:['Что исправить?','Nimani tuzatish kerak?','What should be fixed?'],rp_ph:['Например: в теме 3 неверная формула, правильно так…','Masalan: 3-mavzuda formula xato, toʻgʻrisi…','E.g. the formula in topic 3 is wrong, it should be…'],rp_go:['Отправить','Yuborish','Send'],rp_ok:['Спасибо! Проверим и исправим.','Rahmat! Tekshirib, tuzatamiz.','Thanks! We will check and fix it.'],rp_demo:['Войди через Telegram, чтобы отправить','Yuborish uchun Telegram orqali kiring','Log in with Telegram to send'],
-t_mats:['Материалы','Materiallar','Materials'],mats_p:['Конспекты, билеты и шпаргалки от однокурсников. Делись ссылками — это и есть хашар.','Kursdoshlardan konspekt, bilet va shpargalkalar. Havolalar bilan boʻlishing — bu hashar.','Notes, exam questions and cheat sheets from coursemates. Share links — that’s hashar.'],
+t_mats:['Материалы','Materiallar','Materials'],lit:['Свет горит в комнатах','Chiroq yongan xonalar','Rooms with the light on'],mats_p:['Конспекты, билеты и шпаргалки от однокурсников. Делись ссылками — это и есть хашар.','Kursdoshlardan konspekt, bilet va shpargalkalar. Havolalar bilan boʻlishing — bu hashar.','Notes, exam questions and cheat sheets from coursemates. Share links — that’s hashar.'],
 mats_s:['Предмет или тема','Fan yoki mavzu','Subject or topic'],mat_add:['+ Поделиться материалом','+ Material ulashish','+ Share a material'],m_all:['Все','Hammasi','All'],m_mine:['Мой курс','Mening kursim','My year'],
 nomats:['Пока пусто. Поделись первым — конспектом, билетами или полезной ссылкой.','Hozircha boʻsh. Birinchi boʻlib konspekt, biletlar yoki foydali havola ulashing.','Nothing yet. Be the first to share notes, exam questions or a useful link.'],
 m_title:['Название','Nomi','Title'],m_title_ph:['Например: Билеты по микроэкономике 2026','Masalan: Mikroiqtisodiyot biletlari 2026','e.g. Microeconomics exam questions 2026'],m_subj:['Предмет','Fan','Subject'],m_url:['Ссылка (Telegram, Google Drive…)','Havola (Telegram, Google Drive…)','Link (Telegram, Google Drive…)'],m_course:['Курс','Kurs','Year'],
@@ -370,7 +405,7 @@ lg_demo:['Посмотреть демо без входа','Kirmasdan demoni ko�
 ios:['На iPhone: нажми «Поделиться» внизу Safari, затем «На экран Домой».','iPhone’da: Safari pastidagi «Ulashish» → «Bosh ekranga».','On iPhone: tap Share in Safari, then “Add to Home Screen”.'],
 apk:['🤖 Скачать APK для Android','🤖 Android uchun APK yuklab olish','🤖 Download APK for Android'],
 del:['Удалить аккаунт','Akkauntni oʻchirish','Delete account'],del_q:['Удалить аккаунт?','Akkaunt oʻchirilsinmi?','Delete your account?'],
-del_1:['Удалятся профиль, прогресс в аккаунте, твои конспекты, их кирпичи на стене, отклики, открытые заказы и Паспорт. Вернуть их нельзя.','Profil, akkauntdagi natijalar, siz ulashgan konspektlar, ularning devordagi gʻishtlari, javoblar, ochiq buyurtmalar va Pasport oʻchadi. Ularni qaytarib boʻlmaydi.','Your profile, the progress in your account, the notes you shared, their bricks on the wall, applications, open orders and Passport will be deleted. This cannot be undone.'],
+del_1:['Удалятся профиль, прогресс в аккаунте, твои конспекты, отклики, открытые заказы и Паспорт. Вернуть их нельзя.','Profil, akkauntdagi natijalar, siz ulashgan konspektlar, javoblar, ochiq buyurtmalar va Pasport oʻchadi. Ularni qaytarib boʻlmaydi.','Your profile, the progress in your account, the notes you shared, applications, open orders and Passport will be deleted. This cannot be undone.'],
 del_2:['Завершённые заказы останутся у второй стороны без твоего имени. Заявка на вывод сохранится до выплаты.','Yakunlangan buyurtmalar ikkinchi tomonda ismingizsiz qoladi. Pul yechish soʻrovi toʻlovgacha saqlanadi.','Finished orders stay with the other side without your name. A withdrawal request is kept until it is paid.'],
 del_3:['Остаток на балансе пропадёт:','Balansdagi qoldiq yoʻqoladi:','You will lose the remaining balance:'],del_go:['Удалить навсегда','Butunlay oʻchirish','Delete forever'],del_no:['Отмена','Bekor qilish','Cancel'],
 del_ok:['Аккаунт удалён','Akkaunt oʻchirildi','Account deleted'],del_ok2:['Если снова откроешь Hashar, создастся новый пустой аккаунт.','Hashar’ni yana ochsangiz, yangi boʻsh akkaunt yaratiladi.','If you open Hashar again, a new empty account will be created.'],
@@ -419,16 +454,16 @@ mln:[' млн',' mln','M']
 };
 var NEW={
 t_work:['Работа','Ish','Work'],t_mats:['Конспекты','Konspektlar','Notes'],active:['Активные заказы','Faol buyurtmalar','Active orders'],st3:['бейджи','nishon','badges'],nomine:['Пока пусто. Найди заказ в разделе «Работа» и откликнись.','Hozircha boʻsh. «Ish» boʻlimida buyurtma topib, javob ber.','Nothing yet. Find an order in Work and apply.'],nomatch:['Пока нет заказов по твоим навыкам. Посмотри все заказы кнопкой «Найти».','Hozircha koʻnikmalaring boʻyicha buyurtma yoʻq. «Topish» tugmasi bilan hammasini koʻr.','No orders for your skills yet. Tap Find to see all orders.'],back:['Назад','Orqaga','Back'],
-mats_p:['Короткие конспекты с тестами по каждой теме. Нажми на кирпич.','Har bir mavzu boʻyicha testli qisqa konspektlar. Gʻishtni bos.','Short notes with a test on every topic. Tap a brick.'],
+mats_p:['Короткие конспекты с тестами по каждой теме. Открой комнату предмета.','Har bir mavzu boʻyicha testli qisqa konspektlar. Fan xonasini och.','Short notes with a test on every topic. Open a subject’s room.'],
 hi:['Привет','Salom','Hi'],hi0:['Что учим сегодня?','Bugun nimani oʻrganamiz?','What are we studying today?'],me_set:['Выбери направление','Yoʻnalishingni tanla','Pick your programme'],rep:['Повтор и напоминания','Takrorlash va eslatmalar','Review and reminders'],rep_s:['Пройденное вернётся через 1, 3, 7 и 21 день','Oʻtilganlar 1, 3, 7 va 21 kundan keyin qaytadi','What you studied returns after 1, 3, 7 and 21 days'],rep_due:['Повторить сегодня','Bugun takrorlash','Review today'],rep_due_s:['Чтобы не забыть к экзамену','Imtihongacha unutmaslik uchun','So you remember it for the exam'],ex_card:['Экзамен завтра?','Ertaga imtihonmi?','Exam tomorrow?'],ex_card_s:['Тест по курсу и что перечитать','Kurs boʻyicha test va nimani qayta oʻqish','A course test and what to reread'],edit:['Изменить','Oʻzgartirish','Change'],pickb:['Выбрать','Tanlash','Choose'],
 find:['Найти предмет или тему','Fan yoki mavzuni topish','Find a subject or topic'],cont:['Продолжить','Davom etish','Continue'],my_subj:['Твои предметы','Sening fanlaring','Your subjects'],gen_subj:['Общие предметы','Umumiy fanlar','General subjects'],more_n:['Ещё','Yana','More:'],
 of:['из','/','of'],q_t:['Вопрос дня','Kun savoli','Question of the day'],q_ok:['Верно.','Toʻgʻri.','Correct.'],q_no:['Не совсем.','Unchalik emas.','Not quite.'],q_more:['Ещё вопрос','Yana savol','Another one'],q_open:['Открыть конспект','Konspektni ochish','Open the note'],
 w_card:['Подработка для студентов','Talabalar uchun qoʻshimcha ish','Side jobs for students'],w_card_s:['Заказы, отклики и Паспорт работ','Buyurtmalar, javoblar va ishlar Pasporti','Orders, applications and your work Passport'],
-sh_card:['Поделиться своим конспектом','Oʻz konspektingni ulashish','Share your own note'],sh_card_s:['После проверки он станет кирпичом на стене','Tekshiruvdan soʻng u devordagi gʻishtga aylanadi','Once checked, it becomes a brick on the wall'],
+sh_card:['Поделиться своим конспектом','Oʻz konspektingni ulashish','Share your own note'],sh_card_s:['После проверки его увидят все','Tekshiruvdan soʻng uni hamma koʻradi','Once checked, everyone will see it'],
 s1_h:['Где ты учишься?','Qayerda oʻqiysan?','Where do you study?'],s1_p:['Hashar подходит студентам любого вуза.','Hashar istalgan oliygoh talabasiga mos.','Hashar works for students of any university.'],kfu:['КФУ Джизак','QFU Jizzax','KFU Jizzakh'],oth_u:['Другой вуз','Boshqa oliygoh','Another university'],nostud:['Я не студент, мне нужна услуга','Talaba emasman, xizmat kerak','I’m not a student, I need a service'],u_l:['Название вуза','Oliygoh nomi','University name'],
 s2_h:['Какое направление?','Qaysi yoʻnalish?','Which programme?'],s2_p:['Если твоего нет, выбери самое близкое.','Seniki boʻlmasa, eng yaqinini tanla.','If yours is missing, pick the closest one.'],oth_p:['Другое направление','Boshqa yoʻnalish','Another programme'],
 s3_h:['Какой курс?','Qaysi kurs?','Which year?'],s3_p:['Покажем предметы именно твоего курса.','Aynan sening kursing fanlarini koʻrsatamiz.','We’ll show the subjects of your year.'],nxt:['Дальше','Keyingi','Next'],skip:['Пропустить','Oʻtkazib yuborish','Skip'],step:['Шаг','Qadam','Step'],kurs:['курс','kurs','year'],
-wall_ok:['Стена готова. Нажми на любой кирпич.','Devor tayyor. Istalgan gʻishtni bos.','Your wall is ready. Tap any brick.'],nof:['Ничего не нашлось. Попробуй короче или одним словом.','Hech narsa topilmadi. Qisqaroq yoki bitta soʻz bilan izla.','Nothing found. Try a shorter word.'],
+wall_ok:['Здание готово. Открой любую комнату.','Bino tayyor. Istalgan xonani och.','Your building is ready. Open any room.'],nof:['Ничего не нашлось. Попробуй короче или одним словом.','Hech narsa topilmadi. Qisqaroq yoki bitta soʻz bilan izla.','Nothing found. Try a shorter word.'],
 g_h:['Войди, чтобы работать','Ishlash uchun kir','Log in to work'],g_p:['Для конспектов и тестов вход не нужен. Для заказов, откликов и Паспорта нужен аккаунт Telegram.','Konspekt va testlar uchun kirish shart emas. Buyurtmalar, javoblar va Pasport uchun Telegram akkaunti kerak.','Notes and tests need no login. Orders, applications and the Passport need a Telegram account.'],
 lg_demo:['Посмотреть пример с выдуманными заказами','Oʻylab topilgan buyurtmali namunani koʻrish','See an example with made-up orders'],demo:['Это пример: заказы и люди выдуманы, данные только на этом устройстве.','Bu namuna: buyurtma va odamlar oʻylab topilgan, maʼlumotlar faqat shu qurilmada.','This is an example: orders and people are made up, data stays on this device.'],
 lg_p:['Вход нужен для заказов, откликов, Паспорта и чтобы делиться конспектами.','Buyurtmalar, javoblar, Pasport va konspekt ulashish uchun kirish kerak.','Log in for orders, applications, your Passport and to share notes.'],
@@ -542,16 +577,16 @@ function learn(o){saveMe({uni:MY.uni,prog:o.prog||MY.prog,course:o.course||MY.co
 function page(f){return function(){location.href=NOTES+f+'.html'}} // not in the reader: these pages ask for notifications
 function dueN(){var r=mem('hashar-rep',{}),d=new Date().toLocaleDateString('sv');return Object.keys(r).filter(function(k){return r[k][1]<=d}).length}
 function renderStudy(){var h=$('study');h.textContent='';var mine=MY.prog&&progOf(MY.prog)?MY.prog:'all',l=MY.prog?subjects(mine,MY.course||1):[];
-  var nm=(GUEST?'':S.name||'').split(/\s+/)[0];h.appendChild(el('h1','hi',nm&&nm!=='—'?t('hi')+', '+nm+'!':t('hi0')));
+  var nm=(GUEST?'':S.name||'').split(/\s+/)[0],yy=Math.min(MY.course||1,4);h.appendChild(hero(mine,yy,el('h1',null,nm&&nm!=='—'?t('hi')+', '+nm+'!':t('hi0')),l.length?t('lit')+': '+lit(l)+' '+t('of')+' '+l.length:''));
   if(MY.prog){var m=btn('me',openSetup);m.appendChild(el('span',null,[progName(MY.prog),MY.course?MY.course+' '+t('kurs'):'',uniName(MY.uni)].filter(Boolean).join(' · ')));m.appendChild(el('u',null,t('edit')));h.appendChild(m)}
   var f=btn('search find',function(){go('mats');$('mq').focus()});f.appendChild(svg(I.find,18));f.appendChild(el('span',null,t('find')));h.appendChild(f);
   var last=mem('hashar-last',null);if(last&&/^[a-z0-9]+$/.test(last.f)&&WALL&&WALL.notes[last.f]){var c=btn('cont',function(){openNote(last.f,/^t\d+$/.test(last.id)?last.id:'')});c.appendChild(svg(I.play,26));var cd=el('div');cd.appendChild(el('b',null,t('cont')+': '+noteName(last.f,WALL.notes[last.f][0])));if(last.t)cd.appendChild(el('span',null,last.t));c.appendChild(cd);h.appendChild(c)}
-  if(!MY.prog&&WALL){var pw=el('div','wallw');pw.appendChild(slab(t('me_set')));pw.appendChild(bond(WALL.progs.concat([{id:'all',name:t('oth_p')}]).map(function(p){var li=el('li'),x=btn(p.id==='all'?'niche':'k '+p.id,function(){go('mats');if(p.id==='all')learn({prog:'all'});setProg(p.id)});x.appendChild(el('span',null,pn(p)));li.appendChild(x);return li})));h.appendChild(pw)}
-  if(l.length){var w=el('div','wallw'),sl=slab(t(mine==='all'?'gen_subj':'my_subj')),n=readN(l),few=l.length>10?l.slice(0,8):l;sl.lastChild.after(el('small',null,n+' '+t('of')+' '+l.length));w.appendChild(sl);
+  if(!MY.prog&&WALL){var pw=el('div','wallw');pw.appendChild(slab(t('me_set')));pw.appendChild(bond(WALL.progs.concat([{id:'all',name:t('oth_p')}]).map(function(p){var fn=function(){go('mats');if(p.id==='all')learn({prog:'all'});setProg(p.id)};if(p.id!=='all')return plot(p,fn);var li=el('li'),x=btn('niche',fn);x.appendChild(el('span',null,pn(p)));li.appendChild(x);return li})));h.appendChild(pw)}
+  if(l.length){var w=el('div','wallw'),sl=slab(t(mine==='all'?'gen_subj':'my_subj')),n=lit(l),few=l.length>10?l.slice().sort(function(a,b){return (Look.part(a[0])>=1)-(Look.part(b[0])>=1)}).slice(0,7):l;sl.lastChild.after(el('small',null,n+' '+t('of')+' '+l.length));w.appendChild(sl);
     var u=bond(few.map(function(x){return brick(x[0],x[1],x[2])}));if(few.length<l.length){var li=el('li'),mb=btn('niche',function(){PROG=mine;YEAR=Math.min(MY.course||1,4);go('mats');renderMats()});mb.appendChild(el('span',null,t('more_n')+' '+(l.length-few.length)));li.appendChild(mb);u.appendChild(li)}
     w.appendChild(u);h.appendChild(w)}
   var qb=el('div','card qd');qb.id='qd';qb.hidden=true;h.appendChild(qb);renderQ();
-  var dn=dueN(),g=el('div','grp');[['ok',dn?'rep_due':'rep',page('repeat')],['cal','ex_card',page('exam')],['share','sh_card',function(){openAddMat(mine)}]].forEach(function(x){var i=el('span','ri');i.style.background='#a0421d';i.appendChild(svg(I[x[0]]));g.appendChild(row({icon:i,t:t(x[1])+(x[1]==='rep_due'?': '+dn:''),s:t(x[1]+'_s'),click:x[2]}))});h.appendChild(g)}
+  var dn=dueN(),g=el('div','grp');[['ok',dn?'rep_due':'rep',page('repeat')],['cal','ex_card',page('exam')],['share','sh_card',function(){openAddMat(mine)}]].forEach(function(x){var i=el('span','ri');i.style.background='#3a46a6';i.appendChild(svg(I[x[0]]));g.appendChild(row({icon:i,t:t(x[1])+(x[1]==='rep_due'?': '+dn:''),s:t(x[1]+'_s'),click:x[2]}))});h.appendChild(g)}
 // question of the day: same for everyone in the same year, taken from the tests inside the notes
 var QD=null,QN=0,QK='';
 function loadQ(){var l=subjects(MY.prog||'all',MY.course||1);if(!l.length)return;var key=new Date().toLocaleDateString('sv')+(MY.prog||'')+(MY.course||'')+QN,at=key+(lang==='uz');if(at===QK)return;QK=at;
@@ -571,15 +606,15 @@ var VIEWS=['home','mats','work','orders','mine','profile'];
 function full(id){VIEWS.concat(['login','setup']).forEach(function(k){$('v-'+k).hidden=k!==id});document.body.classList.add('no-tabs');scrollTo(0,0)}
 function openSetup(){OB={s:0,uni:MY.uni||'',prog:MY.prog||'',course:MY.course||null,other:false};full('setup');drawSetup()}
 function finishSetup(){saveMe(OB);OB=null;PSET=false;QN=0;QD=null;if(ONLINE)api('profile',{uni:MY.uni,prog:MY.prog==='all'?null:MY.prog||null,course:MY.course}).catch(function(){});go('home');render();lay($('study').querySelector('.bond'));toast(t('wall_ok'));haptic('success')}
-function lay(u){if(!u||matchMedia('(prefers-reduced-motion:reduce)').matches)return;[].forEach.call(u.children,function(li,i){li.animate&&li.animate([{transform:'translateY(-46px)',opacity:0},{transform:'translateY(3px)',opacity:1,offset:.8},{transform:'none'}],{duration:320,delay:i*45,easing:'ease-in',fill:'backwards'})})}
+function lay(u){if(!u||matchMedia('(prefers-reduced-motion:reduce)').matches)return;[].forEach.call(u.children,function(li,i){li.animate&&li.animate([{transform:'translateY(-46px)',opacity:0},{transform:'translateY(3px)',opacity:1,offset:.8},{transform:'none'}],{duration:320,delay:Math.min(i,6)*30,easing:'ease-in',fill:'backwards'})})}
 function drawSetup(){var b=$('setBody'),s=OB.s;b.textContent='';marks();
   var tex=OB.prog&&OB.prog!=='all'?OB.prog:'gen',L=[uniName(OB.uni),progName(OB.prog),OB.course?OB.course+' '+t('kurs'):''],ol=el('ol','laid');ol.setAttribute('aria-label',t('step')+' '+(s+1)+' / 3');
   L.forEach(function(x,i){ol.appendChild(el('li',i<s?'k '+(i===1?tex:'gen'):i===s?'now':null,i<s?x:''))});b.appendChild(ol);if(s)lay({children:[ol.children[s-1]]});
   var h=el('h1',null,t('s'+(s+1)+'_h'));h.tabIndex=-1;b.appendChild(h);b.appendChild(el('p','hint',t(s===1&&OB.uni!==T.kfu[0]?'s2_o':'s'+(s+1)+'_p')));
   var next=function(k,v){return function(){OB[k]=v;OB.other=false;haptic();if(++OB.s>2)finishSetup();else drawSetup()}};
-  var bk=function(n,cls,fn){var li=el('li'),x=btn(cls==='niche'?'niche':'k '+cls,fn);x.appendChild(el('span',null,n));li.appendChild(x);return li},it=[];
+  var bk=function(n,cls,fn){var li=el('li'),x=btn(cls==='niche'?'niche':'k plain',fn);x.appendChild(el('span',null,n));li.appendChild(x);return li},it=[];
   if(s===0){it=[bk(t('kfu'),'gen',next('uni',T.kfu[0])),bk(t('oth_u'),'it',function(){OB.other=true;drawSetup();$('uniIn').focus()})]}
-  else if(s===1)it=(WALL?WALL.progs:[]).map(function(p){return bk(pn(p),p.id,next('prog',p.id))}).concat(bk(t('oth_p'),'niche',next('prog','all')));
+  else if(s===1)it=(WALL?WALL.progs:[]).map(function(p){return plot(p,next('prog',p.id))}).concat(bk(t('oth_p'),'niche',next('prog','all')));
   else for(var i=1;i<=({lech:6,all:6,stom:5,farm:5}[OB.prog]||4);i++)it.push(bk(i+' '+t('kurs'),tex,next('course',i)));
   var w=el('div','wallw');w.appendChild(bond(it));b.appendChild(w);
   if(s===0&&OB.other){var lb=el('label','lbl',t('u_l')),inp=el('input','inp');inp.id='uniIn';lb.htmlFor='uniIn';inp.maxLength=40;inp.setAttribute('list','unis');inp.value=OB.uni===T.kfu[0]?'':OB.uni;var dl=el('datalist');dl.id='unis';UNIS.forEach(function(u){var o=el('option');o.value=u;dl.appendChild(o)});
@@ -608,7 +643,7 @@ function guard(){if(!GUEST)return false;showLogin();return true}
 function homeGuest(h){var c=el('div','card');c.appendChild(el('h2','sec',t('g_h')));c.appendChild(el('p','from',t('g_p')));c.appendChild(mainBtn(t('login_s'),showLogin));c.appendChild(ghostBtn(t('lg_demo'),startDemo));h.appendChild(c);
   h.appendChild(gh(t('how_cl')));h.appendChild(howList())}
 function howList(){var g=el('div','grp');['how1','how2','how3','how4'].forEach(function(k,i){g.appendChild(row({icon:icon(null,true,String(i+1)),t:t(k)}))});
-  g.querySelectorAll('.ri').forEach(function(i){i.style.background='#a0421d'});g.querySelectorAll('.rt b').forEach(function(b){b.style.whiteSpace='normal';b.style.fontSize='14px';b.style.fontWeight='600'});return g}
+  g.querySelectorAll('.ri').forEach(function(i){i.style.background='#3a46a6'});g.querySelectorAll('.rt b').forEach(function(b){b.style.whiteSpace='normal';b.style.fontSize='14px';b.style.fontWeight='600'});return g}
 function startDemo(){try{sessionStorage.setItem('kw-demo','1')}catch(e){}location.reload()}
 function homeStudent(h){
   var e=el('div','earn');e.appendChild(el('small',null,t('earned')));var b=el('b',null,num(S.bal)+' ');b.appendChild(el('span',null,t('sum')));e.appendChild(b);
@@ -664,30 +699,35 @@ function noteUrl(f){return NOTES+(uzN(f)?'uz/':'')+f+'.html'}
 function noteName(f,d){var u=uzN(f);return u?u[0]:d}
 function noteTitle(f){var u=uzN(f);return u?u[1]:WALL&&WALL.notes[f]?WALL.notes[f][2]:''}
 function noteOf(m){var x=/\/notes\/([a-z]+)\.html$/.exec(m.url||'');return x&&x[1]}
-function brick(f,name,cls){name=noteName(f,name);var li=el('li'),b=el('button','k '+cls);b.type='button';b.appendChild(el('span',null,name));if(mem('hashar-read',[]).indexOf(f)>-1){b.classList.add('read');b.appendChild(el('span','vh',' ✓'))}b.addEventListener('click',function(){pull(li,b,function(){openNote(f)})});li.appendChild(b);return li}
+function brick(f,name,cls){name=noteName(f,name);var li=el('li'),b=el('button','k');b.type='button';var v=Look.part(f),i=el('i','rm'),n=Look.total(f);if(!Look.room(i,f))i.classList.add('no');if(v<1)i.classList.add('off');b.appendChild(i);b.appendChild(el('span',null,name));
+  if(v>=1){b.classList.add('read');b.appendChild(el('span','vh',' ✓'))}else if(v>0){b.appendChild(el('small',null,Math.round(v*n)+' '+t('of')+' '+n));var g=el('span','pg'),j=el('i');j.style.width=v*100+'%';g.appendChild(j);b.appendChild(g)}
+  b.addEventListener('click',function(){haptic();openNote(f)});li.appendChild(b);return li}
+// a programme: its building from the city
+function plot(p,fn){var li=el('li'),b=btn('k pl',fn),i=el('i','rm');Look.city(i,p.id);b.appendChild(i);b.appendChild(el('span',null,pn(p)));li.appendChild(b);return li}
+// the student's building: a floor for every year, a lit window for every finished subject
+function floors(pid){return [1,2,3,4].map(function(y){return subjects(pid,y).map(function(x){return x[0]})})}
+function lit(l){return l.filter(function(x){return Look.part(x[0]||x)>=1}).length}
+function hero(pid,y,h1,sub){var w=el('div','bldw'),d=el('div');if(progOf(pid)){var c=el('canvas','bld');c.setAttribute('aria-hidden','true');w.appendChild(c);setTimeout(function(){Look.hero(c,pid,floors(pid),y)},0)}else{w.classList.add('city');var i=el('div','img');i.style.cssText='left:0;right:0;bottom:0;background-image:url(../look/city.jpg)';w.appendChild(i)}
+  d.appendChild(h1);if(sub)d.appendChild(el('p',null,sub));w.appendChild(d);return w}
 // the brick is pushed in, its neighbours shiver, crumbs fall, it slides out, then goes back once the note is open
-function pull(li,b,then){if(li.classList.contains('out'))return;haptic();
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!b.animate){then();return}
-  var h=li.offsetHeight,w=li.offsetWidth,up='translateY('+(-h*.2)+'px) scale(1.17) rotate(-1.4deg)',a=li.getBoundingClientRect();li.classList.add('out');
-  var go=b.animate([{transform:'none',filter:'brightness(1)'},{transform:'scale(.94)',filter:'brightness(.7)',offset:.24,easing:'cubic-bezier(.2,.9,.3,1.2)'},{transform:up,filter:'brightness(1.08)'}],{duration:430,fill:'forwards'});
-  [].forEach.call(li.parentNode.children,function(n){if(n===li)return;var r=n.getBoundingClientRect(),dx=(r.left-a.left)/w,dy=(r.top-a.top)/h,far=Math.sqrt(dx*dx+dy*dy);if(far>1.7)return;n.animate([{transform:'none'},{transform:'translate('+dx/far*5+'px,'+dy/far*4+'px)'},{transform:'none'}],{duration:300,delay:90+far*40,easing:'ease-out'})});
-  for(var i=0;i<9;i++)(function(){var c=el('i','crumb');c.style.left=8+Math.random()*84+'%';c.style.top='88%';li.appendChild(c);c.animate([{transform:'none',opacity:1},{transform:'translate('+(Math.random()*40-20)+'px,'+h*(1+Math.random())+'px) rotate('+Math.random()*400+'deg)',opacity:0}],{duration:420+Math.random()*260,delay:60+Math.random()*90,easing:'cubic-bezier(.5,0,.9,.6)',fill:'both'});setTimeout(function(){c.remove()},900)})();
-  setTimeout(function(){then();setTimeout(function(){go.cancel();b.animate([{transform:up},{transform:'scale(.97)',offset:.75},{transform:'none'}],{duration:380,easing:'ease-in'});setTimeout(function(){li.classList.remove('out')},380)},450)},430)}
+function pull(li,b,then){haptic();then()}
 function slab(txt,n,sm){var d=el('div','slab'+(sm?' sm':''));d.appendChild(el('span',null,txt));if(n!=null)d.appendChild(el('span',null,String(n)));return d}
 function bond(items,p){var u=el('ul','bond');items.forEach(function(i){u.appendChild(i)});if(p){var li=el('li'),b=el('button','niche');b.type='button';b.appendChild(el('span',null,t('w_add')));b.addEventListener('click',function(){openAddMat(p)});li.appendChild(b);u.appendChild(li)}return u}
-function renderWall(){var w=$('wall'),ps=$('mprog');w.textContent='';if(!WALL)return;
+function renderWall(){var w=$('wall'),ps=$('mprog'),hr=$('bldHere');w.textContent='';hr.textContent='';if(!WALL)return;
   ps.textContent='';[{id:'all',name:t('w_all')}].concat(WALL.progs).forEach(function(p){var o=el('option',null,pn(p));o.value=p.id;ps.appendChild(o)});
   var p=WALL.progs.filter(function(x){return x.id===PROG})[0];ps.value=p?PROG:'all';
   var yr=$('years');yr.textContent='';yr.hidden=!!mq||!p;if(p){YEAR=Math.min(YEAR,4);yr.style.gridTemplateColumns='repeat(4,1fr)';[1,2,3,4].forEach(function(y){var b=el('button',null,y+' '+t('kurs'));b.type='button';b.setAttribute('aria-pressed',String(y===YEAR));b.addEventListener('click',function(){YEAR=y;PSET=true;if(PROG===MY.prog&&!MY.course)learn({course:y});renderWall();lay(w.querySelector('.bond'));haptic();yr.children[y-1].focus({preventScroll:true})});yr.appendChild(b)})}
+  if(p&&!mq){var fl=subjects(p.id,YEAR);hr.appendChild(hero(p.id,YEAR,el('h2',null,pn(p)),YEAR+' '+t('kurs')+' · '+t('lit')+': '+lit(fl)+' '+t('of')+' '+fl.length))}
+  if(!p&&!mq){w.appendChild(bond(WALL.progs.map(function(x){return plot(x,function(){setProg(x.id);scrollTo(0,0)})})))}
   if(mq||!p){var fs=Object.keys(WALL.notes).filter(function(f){return norm(WALL.notes[f][0]+' '+WALL.notes[f][2]+' '+(UZ[f]||[]).join(' ')).indexOf(norm(mq))>-1});
     w.appendChild(slab(t('w_all'),fs.length));if(!fs.length)w.appendChild(el('p','empty',t('nof')));w.appendChild(bond(fs.map(function(f){return brick(f,WALL.notes[f][0],WALL.notes[f][1])}),p?p.id:'gen'));return}
-  if(YEAR>1){var l=subjects(p.id,YEAR);w.appendChild(slab(YEAR+' '+t('kurs'),readN(l)+' '+t('of')+' '+l.length));w.appendChild(bond(l.map(function(x){return brick(x[0],x[1],x[2])}),p.id));return}
+  if(YEAR>1){var l=subjects(p.id,YEAR);w.appendChild(slab(YEAR+' '+t('kurs'),lit(l)+' '+t('of')+' '+l.length));w.appendChild(bond(l.map(function(x){return brick(x[0],x[1],x[2])}),p.id));return}
   w.appendChild(slab(t('w_core'),p.core.length));w.appendChild(bond(p.core.map(function(x){return brick(x[0],x[1],p.id)}),p.id));
   w.appendChild(slab(t('w_gen'),p.gen.length,true));w.appendChild(bond(p.gen.map(function(x){return brick(x[0],x[1],'gen')})))}
 function norm(s){return s.toLowerCase().replace(/[ʻʼ‘’`]/g,"'").replace(/\u00ad/g,'').replace(/ё/g,'е')}
 function renderMats(){renderWall();
   var l=MATS.filter(function(m){return !noteOf(m)&&(m.title+' '+m.subj).toLowerCase().indexOf(mq)>-1});
-  var c=$('matList');c.textContent='';var g=list(l.map(function(m){var ic=icon(null,false,'');ic.appendChild(svg('M6 3h12v18H6zM9 8h6M9 12h6'));ic.style.background='#a0421d';return row({icon:ic,t:m.title,badge:m.ok?[t('m_onwall'),'okb']:(m.mine||ME&&ME.curator)&&ONLINE?[t('m_wait'),'wb']:null,s:m.subj+(m.course?' · '+m.course+' '+t('m_course').toLowerCase():'')+' · '+(m.author||''),r:GUEST?null:'♥ '+m.votes,click:function(){GUEST?openLink(m.url):openMat(m)}})}),t('nomats'));while(g.firstChild)c.appendChild(g.firstChild);
+  var c=$('matList');c.textContent='';var g=list(l.map(function(m){var ic=icon(null,false,'');ic.appendChild(svg('M6 3h12v18H6zM9 8h6M9 12h6'));ic.style.background='#3a46a6';return row({icon:ic,t:m.title,badge:m.ok?[t('m_onwall'),'okb']:(m.mine||ME&&ME.curator)&&ONLINE?[t('m_wait'),'wb']:null,s:m.subj+(m.course?' · '+m.course+' '+t('m_course').toLowerCase():'')+' · '+(m.author||''),r:GUEST?null:'♥ '+m.votes,click:function(){GUEST?openLink(m.url):openMat(m)}})}),t('nomats'));while(g.firstChild)c.appendChild(g.firstChild);
 }
 function setProg(v){if(!MY.prog&&v!=='all')learn({prog:v});PROG=v;PSET=true;renderWall();lay($('wall').querySelector('.bond'));haptic()}
 function openReport(f){if(guard())return;var nm=noteTitle(f)||f;open(function(s){s.appendChild(el('h3',null,t('rp_t')));s.appendChild(el('p',null,nm));s.appendChild(el('span','lbl',t('rp_l')));var ta=el('textarea','msg');ta.maxLength=600;ta.placeholder=t('rp_ph');ta.setAttribute('aria-label',t('rp_l'));s.appendChild(ta);
@@ -726,7 +766,7 @@ function renderOrders(){var l=allOrders().filter(function(o){return (cat==='all'
 /* ---------- PROFILE / PASSPORT ---------- */
 function renderProfile(){var b=$('profBody');b.textContent='';
   var ts=mem('hashar-test',{}),right=0;for(var tf in ts)for(var tk in ts[tf])if(ts[tf][tk])right++;
-  studyCard();var wi=el('span','ri');wi.style.background='#a0421d';wi.appendChild(svg(I.bag));b.appendChild(list([row({icon:wi,t:t('w_card'),s:t('w_card_s'),click:function(){go('work')}})]));settingsCard();
+  studyCard();var wi=el('span','ri');wi.style.background='#3a46a6';wi.appendChild(svg(I.bag));b.appendChild(list([row({icon:wi,t:t('w_card'),s:t('w_card_s'),click:function(){go('work')}})]));settingsCard();
   b=$('passBody');b.textContent='';if(!GUEST&&S.role==='student'){passport();workCard()} // the Passport belongs to side jobs
   function passport(){
   var rated=S.rec.filter(function(r){return typeof r.r==='number'}),avg=rated.length?(rated.reduce(function(s,r){return s+r.r},0)/rated.length):0,p=el('div','pass'),h=el('div','ph');h.appendChild(el('span',null,'HASHAR · '+t('pass_no')));var kp='KP-'+(ONLINE&&ME?String(ME.id).slice(-6):'0001');h.appendChild(el('span',null,'№ '+kp));p.appendChild(h);
