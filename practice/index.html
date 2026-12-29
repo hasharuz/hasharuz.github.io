@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12142a">
-<title>Hashar</title>
+<link rel="icon" href="../app/icon-192.png"><title>Hashar</title>
 <style>
 :root{--bg:#f3f2fa;--card:#fff;--ink:#17182b;--mut:#5b5d78;--ind:#3a46a6;--amb:#ffb938;--line:#8b8da6;--ok:#dff3e4;--oki:#14532d;--no:#fde3e1;--noi:#7f1d1d}
 @media(prefers-color-scheme:dark){:root{--bg:#12142a;--card:#1f2142;--ink:#f1f1fb;--mut:#b3b5d0;--ind:#aab4ff;--line:#7d80a6;--ok:#153d27;--oki:#c9f2d6;--no:#4a1d22;--noi:#ffd5d2}}
@@ -28,27 +28,30 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ind)}input[type=text
 .code>*{display:block;min-width:100%;width:max-content;min-height:44px;border:0;background:none;color:#f1f1fb;font:15px/1.5 Consolas,monospace;white-space:pre;text-align:left;padding:10px 14px;border-radius:0}
 .code .n{background:#6b2229}.code .y{background:#1d5a37}a{color:var(--ind)}.a{display:inline-flex;align-items:center}
 </style></head><body><main id="m"></main>
-<script src="../look/sky.js"></script><script src="../look/build.js"></script><script src="data.js"></script><script src="data2.js"></script>
+<script src="../look/sky.js"></script><script src="../look/build.js"></script><script src="data.js"></script><script src="data2.js"></script><script src="../notes/sync.js"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],KEY='hashar-practice',Q=new URLSearchParams(location.search);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const uz=(Q.get('lang')||get('kw-pref',{}).lang)==='uz'?1:0;document.documentElement.lang=uz?'uz':'ru';
 const T=s=>{const a=String(s).split('|');return a[uz]||a[0]},esc=s=>T(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const S=Object.assign({done:{},at:{},cash:500,price:12},get(KEY,{}));
+const S={},load=()=>Object.assign(S,{done:{},at:{},cash:500,price:12},get(KEY,{}));load();
+const logged=()=>{try{return !!(localStorage.getItem('kw-login')||sessionStorage.getItem('hashar-tg'))}catch(e){return false}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 document.title=T('Практика · Hashar|Amaliyot · Hashar');
 const k=n=>(n<0?'−':'')+Math.abs(n)+T(' тыс.| ming');
 // a new week opens on Monday
 const monday=d=>{d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()};
 const nDone=i=>S.done[i]||0,open=i=>!S.at[i]||monday(Date.now())>monday(S.at[i]);
-let cur=null;
+let cur=null,at=null; // at = programme whose list is open, false = inside a week
+const sync=()=>window.HasharSync&&HasharSync.now();
+addEventListener('hashar-sync',()=>{load();if(at===null)home();else if(at)weeks(at)});
 function pic(e,i){if(P[i].img)e.style.background=`url(../look/${P[i].img}) center/cover`;else if(window.Look)Look.city(e,i)}
 function show(p,t,s,h,back){$('#m').innerHTML=`<div class="hero"><div class="bg"></div><button class="back" id="bk">${T('Назад|Orqaga')}</button><h1>${esc(t)}</h1><p>${s}</p></div><div class="in">${h}</div>`;pic($('.bg'),p);$('#bk').onclick=back;scrollTo(0,0);const f=$('h2')||$('h1');f.tabIndex=-1;f.focus({preventScroll:true})}
-function home(){show('eco','Практика|Amaliyot',T('Одно дело в неделю, около 10 минут|Haftada bitta ish, taxminan 10 daqiqa'),Object.keys(P).map(i=>`<button class="prog" data-p="${i}"><i></i><span><b>${esc(P[i].t)}</b>${esc(P[i].s)}. ${esc(P[i].d)}<br><span class="mut">${T('Пройдено|Oʻtildi')}: ${nDone(i)} / 4</span></span></button>`).join(''),()=>location.href='../app/');
+function home(){at=null;show('eco','Практика|Amaliyot',T('Одно дело в неделю, около 10 минут|Haftada bitta ish, taxminan 10 daqiqa'),Object.keys(P).map(i=>`<button class="prog" data-p="${i}"><i></i><span><b>${esc(P[i].t)}</b>${esc(P[i].s)}. ${esc(P[i].d)}<br><span class="mut">${T('Пройдено|Oʻtildi')}: ${nDone(i)} / 4</span></span></button>`).join(''),()=>location.href='../app/');
  all('[data-p]').forEach(b=>{pic(b.firstChild,b.dataset.p);b.onclick=()=>weeks(b.dataset.p)})}
-function weeks(i){const p=P[i],n=nDone(i),op=open(i);
- show(i,p.t,i==='eco'?T('В кассе|Kassada')+' '+k(S.cash):T('Пройдено|Oʻtildi')+`: ${n} / 4`,p.w.map((w,j)=>`<button class="wk" data-w="${j}" ${j>n||j===n&&!op?'disabled':''}><span>${esc(w.t)}</span><em>${j<n?T('готово|tayyor'):j===n?op?T('открыто|ochiq'):T('с понедельника|dushanbadan'):(j+1)+T('-я неделя|-hafta')}</em></button>`).join('')+`<p class="mut">${T(p.f)} ${T('Задания составил ИИ, преподаватель их не проверял.|Topshiriqlarni sunʼiy intellekt tuzgan, oʻqituvchi tekshirmagan.')}</p>`,home);
- all('[data-w]').forEach(b=>b.onclick=()=>{cur={p:i,w:+b.dataset.w,i:0,miss:0,earn:0,way:null};step()})}
+function weeks(i){at=i;const p=P[i],n=nDone(i),op=open(i);
+ show(i,p.t,i==='eco'?T('В кассе|Kassada')+' '+k(S.cash):T('Пройдено|Oʻtildi')+`: ${n} / 4`,p.w.map((w,j)=>`<button class="wk" data-w="${j}" ${j>n||j===n&&!op?'disabled':''}><span>${esc(w.t)}</span><em>${j<n?T('готово|tayyor'):j===n?op?T('открыто|ochiq'):T('с понедельника|dushanbadan'):(j+1)+T('-я неделя|-hafta')}</em></button>`).join('')+`<p class="mut">${T(p.f)} ${T('Задания составил ИИ, преподаватель их не проверял.|Topshiriqlarni sunʼiy intellekt tuzgan, oʻqituvchi tekshirmagan.')}</p>${logged()?'':`<p class="mut">${T('Чтобы пройденные недели были на любом телефоне,|Oʻtilgan haftalar har qanday telefonda boʻlishi uchun')} <a href="../app/">${T('войди в приложении|ilovaga kir')}</a>.</p>`}`,home);
+ all('[data-w]').forEach(b=>b.onclick=()=>{cur={p:i,w:+b.dataset.w,i:0,miss:0,earn:0,way:null};at=false;step()})}
 function step(){const w=P[cur.p].w[cur.w],s=w.s[cur.i];if(!s)return done();
  const fill=t=>esc(t).replace(/\{p\}/g,S.price).replace('{r}',s.k==='num'?s.r(S.price):'').replace('{q}',sell(S.price).q);
  let b=s.p?`<p>${fill(s.p)}</p>`:'';
@@ -70,9 +73,9 @@ function step(){const w=P[cur.p].w[cur.w],s=w.s[cur.i];if(!s)return done();
    $('#t').textContent=T('Попробовать другую цену|Boshqa narxni sinash');$('#t').className='opt';$('#nx').onclick=next}}
 }
 function done(){const p=P[cur.p],w=p.w[cur.w],[f,a]=w.n.split('#');
- if(nDone(cur.p)===cur.w){S.done[cur.p]=cur.w+1;S.at[cur.p]=Date.now();if(cur.p==='eco')S.cash+=cur.earn;save()}
+ if(nDone(cur.p)===cur.w){S.done[cur.p]=cur.w+1;S.at[cur.p]=Date.now();if(cur.p==='eco')S.cash+=cur.earn;save();sync()}
  const nx=p.w[cur.w+1];
  show(cur.p,'Неделя закрыта|Hafta yopildi',esc(w.t),`<div class="card"><h2>${cur.p==='eco'?`${T('Итог|Natija')} ${k(cur.earn)}, ${T('в кассе|kassada')} ${k(S.cash)}`:cur.miss?T('Дело сделано|Ish bajarildi'):T('Всё с первого раза|Hammasi birinchi urinishda')}</h2><p>${cur.miss?`${T('Ошибок по пути|Yoʻldagi xatolar')}: ${cur.miss}. ${T('Повтори тему, она пригодится дальше.|Mavzuni takrorla, u keyin kerak boʻladi.')}`:T('Тему ты знаешь.|Mavzuni bilasan.')}</p><p><a class="a" href="../notes/${uz?'uz/':''}${f}.html#${a}">${T('Открыть конспект по теме|Mavzu konspektini ochish')}</a></p><p>${nx?nDone(cur.p)===cur.w+1&&!open(cur.p)?`${T('В понедельник|Dushanbada')}: ${esc(nx.t)}.`:'':T('Все четыре недели пройдены.|Toʻrt hafta ham oʻtildi.')}</p><button class="go" id="ls">${T('К списку недель|Haftalar roʻyxatiga')}</button></div>`,()=>weeks(cur.p));
  $('#ls').onclick=()=>weeks(cur.p)}
-P[Q.get('p')]?weeks(Q.get('p')):home();
+P[Q.get('p')]?weeks(Q.get('p')):home();sync();
 </script></body></html>
