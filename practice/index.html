@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12142a">
+<title>Hashar</title>
+<style>
+:root{--bg:#f3f2fa;--card:#fff;--ink:#17182b;--mut:#5b5d78;--ind:#3a46a6;--amb:#ffb938;--line:#8b8da6;--ok:#dff3e4;--oki:#14532d;--no:#fde3e1;--noi:#7f1d1d}
+@media(prefers-color-scheme:dark){:root{--bg:#12142a;--card:#1f2142;--ink:#f1f1fb;--mut:#b3b5d0;--ind:#aab4ff;--line:#7d80a6;--ok:#153d27;--oki:#c9f2d6;--no:#4a1d22;--noi:#ffd5d2}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,"Segoe UI",sans-serif}
+main{max-width:560px;margin:auto;padding-bottom:48px}
+.hero{position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 16px;color:#fff;background:#12142a;overflow:hidden}
+.bg{position:absolute;inset:0}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#12142a99,#12142a33 35%,#12142af2)}
+.hero>:not(.bg){position:relative;z-index:1}h1{font-size:28px;line-height:1.15;margin:0;letter-spacing:-.02em}.hero p{margin:6px 0 0}
+.in{padding:16px}h2{font-size:21px;line-height:1.3;margin:0 0 8px}h1:focus,h2:focus{outline:none}p{margin:0 0 12px}.mut{color:var(--mut);font-size:15px}
+.card{background:var(--card);border-radius:16px;padding:18px}
+button,.a{font:inherit;color:inherit;min-height:48px;border-radius:12px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.go{width:100%;border:0;background:var(--amb);color:#17182b;font-weight:700;padding:12px 16px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:none;padding:11px 14px;margin-bottom:8px}.opt:disabled{color:inherit;cursor:default}.opt small{float:right;font-size:17px;font-weight:700;margin-left:10px}
+.opt.y{background:var(--ok);color:var(--oki)}.opt.n{background:var(--no);color:var(--noi)}
+.back{align-self:flex-start;margin-bottom:auto;background:#12142acc;border:0;color:#fff;padding:0 16px}
+.prog{display:block;width:100%;border:0;padding:0;text-align:left;background:var(--card);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;position:relative;height:150px}.prog>span{display:block;padding:14px 18px}.prog b{font-size:20px;display:block}
+.wk{display:flex;width:100%;gap:12px;align-items:center;text-align:left;border:0;background:var(--card);padding:14px 16px;margin-bottom:10px}
+.wk:disabled{color:var(--mut);cursor:default}.wk em{font-style:normal;margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6px 0;margin:14px 0}.sum b{text-align:right;font-variant-numeric:tabular-nums}.sum .t{border-top:1px solid var(--line);padding-top:6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ind)}input[type=text]{font:inherit;width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;padding:0 14px;margin-bottom:10px}
+.pr{font-size:28px;font-weight:700}.msg{border-radius:12px;padding:12px 14px;margin:12px 0}.msg.y{background:var(--ok);color:var(--oki)}.msg.n{background:var(--no);color:var(--noi)}
+.code{background:#12142a;color:#f1f1fb;border-radius:12px;padding:6px 0;margin-bottom:12px;overflow-x:auto}
+.code>*{display:block;min-width:100%;width:max-content;min-height:44px;border:0;background:none;color:#f1f1fb;font:15px/1.5 Consolas,monospace;white-space:pre;text-align:left;padding:10px 14px;border-radius:0}
+.code .n{background:#6b2229}.code .y{background:#1d5a37}a{color:var(--ind)}.a{display:inline-flex;align-items:center}
+</style></head><body><main id="m"></main>
+<script src="../look/sky.js"></script><script src="../look/build.js"></script><script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],KEY='hashar-practice',Q=new URLSearchParams(location.search);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const uz=(Q.get('lang')||get('kw-pref',{}).lang)==='uz'?1:0;document.documentElement.lang=uz?'uz':'ru';
+const T=s=>{const a=String(s).split('|');return a[uz]||a[0]},esc=s=>T(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const S=Object.assign({done:{},at:{},cash:500,price:12},get(KEY,{}));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+document.title=T('Практика · Hashar|Amaliyot · Hashar');
+const k=n=>(n<0?'−':'')+Math.abs(n)+T(' тыс.| ming');
+// a new week opens on Monday
+const monday=d=>{d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()};
+const nDone=i=>S.done[i]||0,open=i=>!S.at[i]||monday(Date.now())>monday(S.at[i]);
+let cur=null;
+function pic(e,i){if(P[i].img)e.style.background=`url(../look/${P[i].img}) center/cover`;else if(window.Look)Look.city(e,i)}
+function show(p,t,s,h,back){$('#m').innerHTML=`<div class="hero"><div class="bg"></div><button class="back" id="bk">${T('Назад|Orqaga')}</button><h1>${esc(t)}</h1><p>${s}</p></div><div class="in">${h}</div>`;pic($('.bg'),p);$('#bk').onclick=back;scrollTo(0,0);const f=$('h2')||$('h1');f.tabIndex=-1;f.focus({preventScroll:true})}
+function home(){show('eco','Практика|Amaliyot',T('Одно дело в неделю, около 10 минут|Haftada bitta ish, taxminan 10 daqiqa'),Object.keys(P).map(i=>`<button class="prog" data-p="${i}"><i></i><span><b>${esc(P[i].t)}</b>${esc(P[i].s)}. ${esc(P[i].d)}<br><span class="mut">${T('Пройдено|Oʻtildi')}: ${nDone(i)} / 4</span></span></button>`).join(''),()=>location.href='../app/');
+ all('[data-p]').forEach(b=>{pic(b.firstChild,b.dataset.p);b.onclick=()=>weeks(b.dataset.p)})}
+function weeks(i){const p=P[i],n=nDone(i),op=open(i);
+ show(i,p.t,i==='eco'?T('В кассе|Kassada')+' '+k(S.cash):T('Пройдено|Oʻtildi')+`: ${n} / 4`,p.w.map((w,j)=>`<button class="wk" data-w="${j}" ${j>n||j===n&&!op?'disabled':''}><span>${esc(w.t)}</span><em>${j<n?T('готово|tayyor'):j===n?op?T('открыто|ochiq'):T('с понедельника|dushanbadan'):(j+1)+T('-я неделя|-hafta')}</em></button>`).join('')+`<p class="mut">${T(p.f)} ${T('Задания составил ИИ, преподаватель их не проверял.|Topshiriqlarni sunʼiy intellekt tuzgan, oʻqituvchi tekshirmagan.')}</p>`,home);
+ all('[data-w]').forEach(b=>b.onclick=()=>{cur={p:i,w:+b.dataset.w,i:0,miss:0,earn:0,way:null};step()})}
+function step(){const w=P[cur.p].w[cur.w],s=w.s[cur.i];if(!s)return done();
+ const fill=t=>esc(t).replace(/\{p\}/g,S.price).replace('{r}',s.k==='num'?s.r(S.price):'').replace('{q}',sell(S.price).q);
+ let b=s.p?`<p>${fill(s.p)}</p>`:'';
+ if(s.c)b+=`<div class="code">${s.c.map((l,n)=>s.k==='line'?`<button data-l="${n}">${esc(l)}</button>`:`<div class="${n===s.cl?'n':''}">${esc(l)}</div>`).join('')}</div>`;
+ if(s.a)b+=s.a.map((a,n)=>`<button class="opt" data-a="${n}">${esc(a)}</button>`).join('');
+ if(s.k==='num')b+=`<form id="f"><input id="v" type="text" inputmode="decimal" autocomplete="off" required aria-label="${T('Твой ответ|Javobing')}"><button class="go">${T('Проверить|Tekshirish')}</button></form>`;
+ if(s.k==='price')b+=`<div class="pr" id="pv">${k(S.price)}</div><input type="range" id="r" min="7" max="19" value="${S.price}" aria-label="${T('Цена, тысяч сум|Narx, ming soʻm')}"><button class="go" id="t">${T('Прожить неделю|Haftani oʻtkazish')}</button>`;
+ show(cur.p,w.t,`${T('Шаг|Qadam')} ${cur.i+1} / ${w.s.length}`,`<div class="card"><h2>${esc(s.h)}</h2>${b}<div id="o" aria-live="polite"></div></div>`,()=>weeks(cur.p));
+ const next=()=>{cur.i++;step()},no=t=>{cur.miss++;$('#o').innerHTML=`<div class="msg n">${T(t)}</div>`},yes=()=>{$('#o').innerHTML=`<div class="msg y">${fill(s.w)}</div><button class="go" id="nx">${T('Дальше|Davom etish')}</button>`;$('#nx').onclick=next;$('#nx').scrollIntoView({block:'nearest'})};
+ const list=(q,key,t)=>all(q).forEach(e=>e.onclick=()=>{const ok=+e.dataset[key]===s.r;e.classList.add(ok?'y':'n');if(!ok){e.disabled=true;return no(t)}all(q).forEach(x=>x.disabled=true);yes()});
+ if(s.k==='pick')list('[data-a]','a','Не то. Попробуй ещё раз.|Unday emas. Yana urinib koʻr.');
+ if(s.k==='line')list('[data-l]','l','Эта строка в порядке. Пройди код сверху вниз, как компьютер.|Bu qator joyida. Kodni kompyuter kabi yuqoridan pastga oʻqi.');
+ if(s.k==='ord'){let n=0;all('[data-a]').forEach(e=>e.onclick=()=>{if(+e.dataset.a!==s.r[n])return no('Рано. Что нужно сделать до этого?|Hali erta. Bundan oldin nima qilish kerak?');n++;e.disabled=true;e.classList.add('y');e.insertAdjacentHTML('afterbegin',`<small>${n}</small>`);$('#o').textContent='';if(n===s.r.length)yes()})}
+ if(s.k==='way')all('[data-a]').forEach(e=>e.onclick=()=>{cur.way=s.o[+e.dataset.a];next()});
+ if(s.k==='num')$('#f').onsubmit=e=>{e.preventDefault();const x=parseFloat($('#v').value.replace(',','.'));if(!(Math.abs(x-s.r(S.price))<.01))return no(s.i);$('#f').hidden=true;yes()};
+ if(s.k==='price'){const o=s.o==='way'?cur.way:s.o;let tries=0;$('#r').oninput=()=>$('#pv').textContent=k(+$('#r').value);
+  $('#t').onclick=()=>{const pr=+$('#r').value,r=sell(pr,o),top=sell(best(o),o).profit;tries++;S.price=pr;save();cur.earn=r.profit;
+   $('#o').innerHTML=`<div class="sum"><span>${T('Продано|Sotildi')}</span><b>${r.q}</b><span>${T('Выручка|Tushum')}</span><b>${k(r.rev)}</b><span>${T('Продукты|Mahsulotlar')}</span><b>${k(-r.cost)}</b><span>${T(o.extra?'Аренда и посуда|Ijara va idish':'Аренда|Ijara')}</span><b>${k(-r.fix)}</b><span class="t">${T('Итог недели|Hafta natijasi')}</span><b class="t">${k(r.profit)}</b></div><p>${r.profit===top?T('Лучше при этих условиях не заработать.|Bu sharoitda bundan koʻp ishlab boʻlmaydi.'):tries<3?T('Можно лучше. Попробуй другую цену или оставь эту.|Yaxshiroq boʻlishi mumkin. Boshqa narxni sinab koʻr yoki shuni qoldir.'):T('Лучший итог здесь|Bu yerda eng yaxshi natija')+` ${k(top)}, ${T('цена|narx')} ${k(best(o))}`}</p><button class="go" id="nx">${T('Оставить цену|Shu narxni qoldirish')}: ${k(pr)}</button>`;
+   $('#t').textContent=T('Попробовать другую цену|Boshqa narxni sinash');$('#t').className='opt';$('#nx').onclick=next}}
+}
+function done(){const p=P[cur.p],w=p.w[cur.w],[f,a]=w.n.split('#');
+ if(nDone(cur.p)===cur.w){S.done[cur.p]=cur.w+1;S.at[cur.p]=Date.now();if(cur.p==='eco')S.cash+=cur.earn;save()}
+ const nx=p.w[cur.w+1];
+ show(cur.p,'Неделя закрыта|Hafta yopildi',esc(w.t),`<div class="card"><h2>${cur.p==='eco'?`${T('Итог|Natija')} ${k(cur.earn)}, ${T('в кассе|kassada')} ${k(S.cash)}`:cur.miss?T('Дело сделано|Ish bajarildi'):T('Всё с первого раза|Hammasi birinchi urinishda')}</h2><p>${cur.miss?`${T('Ошибок по пути|Yoʻldagi xatolar')}: ${cur.miss}. ${T('Повтори тему, она пригодится дальше.|Mavzuni takrorla, u keyin kerak boʻladi.')}`:T('Тему ты знаешь.|Mavzuni bilasan.')}</p><p><a class="a" href="../notes/${uz?'uz/':''}${f}.html#${a}">${T('Открыть конспект по теме|Mavzu konspektini ochish')}</a></p><p>${nx?nDone(cur.p)===cur.w+1&&!open(cur.p)?`${T('В понедельник|Dushanbada')}: ${esc(nx.t)}.`:'':T('Все четыре недели пройдены.|Toʻrt hafta ham oʻtildi.')}</p><button class="go" id="ls">${T('К списку недель|Haftalar roʻyxatiga')}</button></div>`,()=>weeks(cur.p));
+ $('#ls').onclick=()=>weeks(cur.p)}
+P[Q.get('p')]?weeks(Q.get('p')):home();
+</script></body></html>
