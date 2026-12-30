@@ -265,6 +265,7 @@ body{font-size:16px}.hi,#setBody h1,.top h1{font-family:var(--f);letter-spacing:
 .card,.grp,.search,.main,.seg{border-radius:14px}.pass{background:linear-gradient(140deg,#3a46a6,#12142a)}
 #setBody .laid{display:flex;gap:6px;list-style:none;margin:0 0 18px;padding:0;background:none;min-height:0;height:auto}#setBody .laid li{flex:1;height:6px;min-height:0;padding:0;border:0;border-radius:3px;background:var(--sep);box-shadow:none;font-size:0;animation:none}#setBody .laid li.k,#setBody .laid li.now{background:var(--amber)}
 @media (min-width:481px){.bldw{border-radius:0 0 20px 20px}}
+.k.dim .rm{filter:brightness(.72)}
 </style><script src="../look/sky.js"></script><script src="../look/build.js"></script></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="paint" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.7" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".38 .5" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 5" result="h"/><feComposite in="d" in2="h" operator="in"/></filter></svg>
@@ -701,7 +702,7 @@ function noteName(f,d){var u=uzN(f);return u?u[0]:d}
 function noteTitle(f){var u=uzN(f);return u?u[1]:WALL&&WALL.notes[f]?WALL.notes[f][2]:''}
 function noteOf(m){var x=/\/notes\/([a-z]+)\.html$/.exec(m.url||'');return x&&x[1]}
 function brick(f,name,cls){name=noteName(f,name);var li=el('li'),b=el('button','k');b.type='button';var v=Look.part(f),i=el('i','rm'),n=Look.total(f);if(!Look.room(i,f))i.classList.add('no');if(v<1)i.classList.add('off');b.appendChild(i);b.appendChild(el('span',null,name));
-  if(v>=1){b.classList.add('read');b.appendChild(el('span','vh',' ✓'))}else if(v>0){b.appendChild(el('small',null,Math.round(v*n)+' '+t('of')+' '+n));var g=el('span','pg'),j=el('i');j.style.width=v*100+'%';g.appendChild(j);b.appendChild(g)}
+  if(v>=1){b.classList.add('read');b.appendChild(el('span','vh',' ✓'));if(Look.glow&&Look.glow(f)<1){b.classList.add('dim');b.appendChild(el('small',null,{uz:'takrorlash vaqti',en:'time to repeat'}[S.lang]||'пора повторить'))}}else if(v>0){b.appendChild(el('small',null,Math.round(v*n)+' '+t('of')+' '+n));var g=el('span','pg'),j=el('i');j.style.width=v*100+'%';g.appendChild(j);b.appendChild(g)}
   b.addEventListener('click',function(){haptic();openNote(f)});li.appendChild(b);return li}
 // a programme: its building from the city
 function plot(p,fn){var li=el('li'),b=btn('k pl',fn),i=el('i','rm');Look.city(i,p.id);b.appendChild(i);b.appendChild(el('span',null,pn(p)));li.appendChild(b);return li}
