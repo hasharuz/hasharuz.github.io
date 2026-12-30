@@ -18,7 +18,9 @@ function raise(cv,L,active,now){var full=Sky.img(PG.img,WINS),frame=Sky.img('fra
 
 /* a room is lit when the note is marked as read or every topic is answered right */
 function part(f){if(mem('hashar-read',[]).indexOf(f)>-1)return 1;var a=mem('hashar-test',{})[f]||{},ok=Object.keys(a).filter(function(k){return a[k]===1}).length;return N[f]?Math.min(1,ok/N[f]):0}
-function hero(cv,prog,floors,active){var name=prog==='it'?'itfull':'full2',L=floors.map(function(l){return (l.length?l:['']).map(part)});
+/* a lit room fades while its questions wait to be repeated, but never goes out */
+function glow(f){var v=part(f),r,k,first='';if(v<1)return v;r=mem('hashar-rep',{});for(k in r)if(k.split(':')[0]===f&&(!first||r[k][1]<first))first=r[k][1];if(!first)return 1;var late=Math.round((new Date(new Date().toLocaleDateString('sv')+'T12:00')-new Date(first+'T12:00'))/864e5);return late>0?Math.max(.45,1-late*.06):1}
+function hero(cv,prog,floors,active){var name=prog==='it'?'itfull':'full2',L=floors.map(function(l){return (l.length?l:['']).map(glow)});
  while(L.length<4)L.push([0]);
  function draw(){if(!cv.isConnected||!Sky.ready()||!Sky.has('frame')||!Sky.has(name))return;use(name);raise(cv,L,active,-1);var g=cv.getContext('2d');g.globalCompositeOperation='destination-over';Sky.back(g,864,1536,.77);g.globalCompositeOperation='source-over'}
  cv._draw=draw;if(asked[name]===2)return draw();
@@ -27,5 +29,5 @@ function redraw(){[].forEach.call(document.querySelectorAll('canvas.bld'),functi
 Sky.on(redraw);
 function city(e,id){var d=D[ID.indexOf(id)];if(!d)return false;e.style.backgroundImage='url('+BASE+'city.jpg)';e.style.backgroundSize=76800/288+'% auto';e.style.backgroundPosition=100*d[1]/480+'% '+100*d[2]/1576+'%';return true}
 function room(e,f){var q=PLACE[f],i,w=248,h=203;if(!q)return false;i=q[1];e.style.backgroundImage='url('+BASE+q[0]+'.jpg)';e.style.backgroundSize=102400/w+'% auto';e.style.backgroundPosition=100*(i%4*256+4)/(1024-w)+'% '+100*((i>>2)*256+34)/(1024-h)+'%';return true}
-window.Look={hero:hero,city:city,room:room,part:part,total:function(f){return N[f]||0}};
+window.Look={hero:hero,city:city,room:room,part:part,glow:glow,total:function(f){return N[f]||0}};
 })();
