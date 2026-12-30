@@ -113,7 +113,7 @@ details p{margin:0 0 10px!important}
   };
   const page = async f => { await window.HL.ready; const r = await fetch(window.HL.note(f)); if (!r.ok) throw r.status; return new DOMParser().parseFromString(await r.text(), 'text/html'); };
   // notes with two more questions per topic: x/<note>.json, filled in by questions/extra.cjs
-  const PLUS = 'accounting antiterror banking bizanalysis bjd budgeting corpfin coursework datamining digitalecon ecointro econanalysis econhist econometrics english finance history industrial informatics instecon investpractice law macro management marketing math micro modeling presentation pricing probability prodlogistics prodorg projects religion reporting rki sociology statehood statistics taxes teamwork timemgmt transportecon uzbek worldecon'.split(' '), plus = {};
+  const PLUS = 'accounting anatomy antiterror banking bio bizanalysis bjd botany budgeting chem constitution corpfin coursework datamining dentistry digitalecon ecointro econanalysis econhist econometrics english finance healthecon histology history hygiene industrial informatics infosec innov instecon investpractice latin law macro management marketing math medphys micro modeling orgchem pharmhist philosophy presentation pricing probability prodlogistics prodorg projects religion reporting rki sociology statehood statistics taxes teamwork timemgmt transportecon uzbek uzhistory worldecon'.split(' '), plus = {};
   const load = async due => {
     const files = [...new Set(due.map(d => d.f))], docs = {};
     await Promise.all(files.filter(f => PLUS.includes(f) && !plus[f]).map(f => fetch('x/' + f + '.json').then(r => r.json()).then(j => { plus[f] = j; }).catch(() => {}))); // without them the older questions are asked
