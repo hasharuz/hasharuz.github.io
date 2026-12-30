@@ -3,7 +3,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Экзамен завтра · Hashar"><meta property="og:description" content="До 20 вопросов по предмету или всему курсу и список тем, которые стоит перечитать"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Shantell+Sans:wght@600&display=swap">
-<link rel="stylesheet" href="notes.css?v=11"><script src="notes.js?v=11"></script>
+<link rel="icon" href="../app/icon-192.png"><link rel="stylesheet" href="notes.css?v=11"><script src="notes.js?v=12"></script>
 <style>
 form label{display:block;margin:14px 0 6px;font-weight:700}
 form select{width:100%;height:48px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:inherit}
@@ -16,18 +16,29 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .redo a{font-weight:700}
 .redo p{margin:4px 0 0!important}
 #msg{min-height:1.55em}
+form [hidden]{display:none}
+#date{width:100%;height:48px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:inherit}
+#date:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+#byday label{display:block;margin:10px 0 6px;font-weight:700}
+#days{list-style:none;margin:10px 0 0;padding:0}
+#days>li{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+#days a{display:block;padding:6px 0}
+#tm{float:right;font-weight:800;font-variant-numeric:tabular-nums}
 </style></head><body class="note-page gen">
 <header class="top"><div class="in"><a class="brand" href="../app/"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span data-uz="Barcha konspektlar">Все конспекты</span></a>
 <h1 data-uz="Ertaga imtihon">Экзамен завтра</h1>
 <p class="who" data-uz="20 tagacha savol, keyin qayta oʻqishga arziydigan mavzular roʻyxati">до 20 вопросов, а потом список тем, которые стоит перечитать</p></div><div class="course" aria-hidden="true"></div></header>
 <main>
 <section id="setup"><form>
+<label for="m" data-uz="Qanday tekshiramiz">Как проверим себя</label><select id="m"><option value="calm" data-uz="Xotirjam: javob darrov">Спокойно: ответ сразу</option><option value="timed" data-uz="Sinov imtihoni: vaqtga, tahlil oxirida">Пробный экзамен: на время, разбор в конце</option><option value="mix" data-uz="Aralash test: oʻtilganlardan 10 savol">Смешанный тест: 10 вопросов из пройденного</option></select>
+<div id="what">
 <label for="p" data-uz="Yoʻnalish">Направление</label><select id="p"></select>
 <label for="y" data-uz="Kurs">Курс</label><select id="y"></select>
-<label for="f" data-uz="Fan">Предмет</label><select id="f"></select>
+<label for="f" data-uz="Fan">Предмет</label><select id="f"></select></div>
 <div class="acts"><button type="submit" disabled data-uz="Boshlash">Начать</button></div></form>
-<p id="msg" role="status" data-uz="Fanlarni yuklayapmiz…">Загружаем предметы…</p></section>
-<section id="run" class="board" hidden><div class="row"></div><p class="from"></p><h2 tabindex="-1"></h2><div class="opts"></div><p class="why" aria-live="polite" hidden></p>
+<p id="msg" role="status" data-uz="Fanlarni yuklayapmiz…">Загружаем предметы…</p>
+<div id="byday" hidden><h2 data-uz="Imtihongacha reja">План до экзамена</h2><label for="date" data-uz="Imtihon sanasi">Дата экзамена</label><input type="date" id="date"><p id="head" role="status"></p><ul id="days"></ul></div></section>
+<section id="run" class="board" hidden><div class="row"></div><span id="tm" role="timer" hidden></span><p class="from"></p><h2 tabindex="-1"></h2><div class="opts"></div><p class="why" aria-live="polite" hidden></p>
 <div class="acts"><button type="button" class="next" hidden data-uz="Keyingisi">Дальше</button></div></section>
 <section id="end" hidden><h2 tabindex="-1" data-uz="Natija">Результат</h2><p class="sum"></p><div class="plan"><p data-uz="Bu mavzularni qayta oʻqi. Havola konspektning kerakli joyini ochadi.">Перечитай эти темы. Ссылка открывает нужное место конспекта.</p><ul class="redo"></ul></div>
 <div class="acts"><button type="button" class="wrong" data-uz="Xatolarni takrorlash">Повторить ошибки</button><button type="button" class="fresh" data-uz="Yangi toʻplam">Новый набор</button><button type="button" class="other" data-uz="Boshqa fan">Другой предмет</button></div>
@@ -48,7 +59,8 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
   const only = id => ['setup', 'run', 'end'].forEach(x => { $('#' + x).hidden = x !== id; });
   const P = $('#p'), Y = $('#y'), F = $('#f'), go = $('form button'), msg = $('#msg');
   const UZP = { lech: 'Davolash ishi', stom: 'Stomatologiya', farm: 'Farmatsiya', bioh: 'Biokimyo', eco: 'Iqtisodiyot', it: 'IT', avto: 'Avtomatlashtirish', geo: 'Geologiya', ling: 'Lingvistika', jour: 'Jurnalistika' };
-  let walls, pool = [], set20 = [], laid = [], at = 0, miss = [], right = 0;
+  let walls, pool = [], set20 = [], laid = [], at = 0, miss = [], right = 0, timed = false, mixed = false, clock = 0, end = 0, late = false;
+  const M = $('#m'), date = $('#date');
 
   // ---- choice: programmes, courses and subjects are read from the wall itself
   const year = () => walls[P.value].querySelector(`.yr[data-y="${Y.value}"]`);
@@ -64,12 +76,53 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
   };
   P.addEventListener('change', () => { set('hashar-prog', P.value); years(Y.value); });
   Y.addEventListener('change', () => { set('hashar-year', Y.value); subjects(); });
+  const view = () => { $('#what').hidden = M.value === 'mix'; $('#byday').hidden = M.value === 'mix' || !walls; msg.textContent = M.value === 'mix' && passed().length < 5 ? L('Пока пройдено мало: ответь верно хотя бы на 5 вопросов в конспектах.', 'Hozircha kam oʻtilgan: konspektlarda kamida 5 ta savolga toʻgʻri javob ber.') : ''; };
+  M.addEventListener('change', view);
+  [P, Y, F].forEach(e => e.addEventListener('change', () => plan()));
+
+  // ---- plan: topics without a right answer are spread over the days left, the last days are kept for repeating
+  const today = () => new Date().toLocaleDateString('sv'), key = () => F.value || P.value + ':' + Y.value;
+  const passed = () => Object.entries(json('hashar-test', {})).flatMap(([f, a]) => /^[a-z0-9]+$/.test(f) ? Object.keys(a).filter(n => a[n] === 1).map(n => ({ f, n: +n })) : []);
+  let turn = 0;
+  const plan = async () => {
+    const me = ++turn, all = json('hashar-exam', {}), k = key(), p = all[k], head = $('#head'), list = $('#days');
+    date.min = today(); date.value = p?.d || ''; list.replaceChildren();
+    if (!p) { head.textContent = L('Поставь дату: темы сами разделятся по дням. Дата хранится на этом устройстве.', 'Sanani qoʻy: mavzular kunlarga oʻzi boʻlinadi. Sana shu qurilmada saqlanadi.'); return; }
+    const days = Math.round((new Date(p.d + 'T12:00') - new Date(today() + 'T12:00')) / 864e5), name = n => { const d = new Date(); d.setDate(d.getDate() + n); return window.HL.date(d); };
+    if (days < 0) { head.textContent = L('Этот экзамен уже прошёл. Поставь новую дату.', 'Bu imtihon oʻtib ketgan. Yangi sana qoʻy.'); return; }
+    head.textContent = L('Считаем темы…', 'Mavzularni sanayapmiz…');
+    const qs = (await load(F.value ? [F.selectedOptions[0]] : [...F.options].slice(1))).flat();
+    if (me !== turn) return;
+    if (!qs.length) { head.textContent = L('Темы не загрузились. Проверь интернет и обнови страницу.', 'Mavzular yuklanmadi. Internetni tekshirib, sahifani yangila.'); return; }
+    const t = json('hashar-test', {}), read = json('hashar-read', []), left = qs.filter(q => !read.includes(q.f) && t[q.f]?.[q.n] !== 1);
+    if (p.t?.[0] !== today() || p.t[1] < left.length) { p.t = [today(), left.length]; all[k] = p; set('hashar-exam', JSON.stringify(all)); }
+    const rest = days >= 5 ? 2 : days >= 2 ? 1 : 0, work = days - rest, per = work > 0 ? Math.ceil(p.t[1] / work) : 0, now = Math.max(0, per - (p.t[1] - left.length)), many = window.Rep.many;
+    head.textContent = (days ? L('До экзамена ' + many(days, 'день', 'дня', 'дней') + '. ', `Imtihongacha ${days} kun. `) : L('Экзамен сегодня. ', 'Imtihon bugun. '))
+      + (!left.length ? L('Все темы пройдены, остался повтор.', 'Barcha mavzular oʻtildi, takrorlash qoldi.') : !days ? L('Сегодня только повтор и пробный экзамен.', 'Bugun faqat takrorlash va sinov imtihoni.') : now ? L('На сегодня: ' + many(now, 'тема', 'темы', 'тем') + '.', `Bugunga: ${now} ta mavzu.`) : L('План на сегодня выполнен.', 'Bugungi reja bajarildi.'))
+      + (per > 8 ? L(' Это плотно: начни с самых слабых предметов.', ' Bu zich: eng zaif fanlardan boshla.') : '');
+    const row = (title, a, text) => {
+      const li = document.createElement('li'), b = document.createElement('b'); b.textContent = title; li.append(b);
+      a.slice(0, 6).forEach(q => { const x = document.createElement('a'); x.href = window.HL.note(q.f) + '#' + q.id; x.textContent = q.name + ': ' + q.topic; li.append(x); });
+      if (a.length > 6) text = L('и ещё ' + (a.length - 6), `va yana ${a.length - 6} ta`);
+      if (text) { const s = document.createElement('p'); s.style.margin = '4px 0 0'; s.textContent = text; li.append(s); }
+      list.append(li);
+    };
+    if (left.length && days) {
+      if (now) row(L('Сегодня', 'Bugun'), left.slice(0, now));
+      if (work > 1 && left.length > now) row(L('Завтра', 'Ertaga'), left.slice(now, now + per));
+      if (work > 2 && left.length > now + per) row(L('Дальше', 'Keyin'), [], L(`по ${many(per, 'теме', 'темы', 'тем')} в день, до ${name(work - 1)}`, `kuniga ${per} tadan mavzu, ${name(work - 1)}gacha`));
+      if (rest) row(L('Последние дни', 'Oxirgi kunlar'), [], L('только повтор и пробный экзамен', 'faqat takrorlash va sinov imtihoni'));
+    }
+  };
+  date.addEventListener('change', () => { const all = json('hashar-exam', {}); if (date.value) all[key()] = { d: date.value }; else delete all[key()]; set('hashar-exam', JSON.stringify(all)); plan(); });
   Promise.all([page('./'), window.HL.ready]).then(([d]) => {
     walls = Object.fromEntries([...d.querySelectorAll('.wall[data-p]')].filter(w => w.querySelector('.yr')).map(w => [w.id, w]));
     P.replaceChildren(...Object.values(walls).map(w => new Option(uz && UZP[w.dataset.p] || clean(w.querySelector('.slab span')), w.id)));
     if (walls[get('hashar-prog')]) P.value = get('hashar-prog');
     years(get('hashar-year') || '1');
-    go.disabled = false; msg.textContent = '';
+    go.disabled = false;
+    if (location.hash === '#mix') M.value = 'mix';
+    view(); plan();
   }).catch(() => { msg.textContent = L('Не удалось загрузить предметы. Проверь интернет и обнови страницу.', 'Fanlar yuklanmadi. Internetni tekshirib, sahifani yangila.'); });
 
   // ---- questions come from the notes, so there is one place to correct them
@@ -79,7 +132,7 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
       const s = t.closest('section'), h = s.querySelector('h2').cloneNode(true);
       h.querySelector('.n')?.remove();
       const why = t.querySelector('.why').cloneNode(true); why.querySelector('b')?.remove();
-      return { f: o.value, name: o.text, n, id: s.id, topic: clean(h), q: t.querySelector('.tq').innerHTML, a: [...t.querySelectorAll('.opts button')].map(b => b.innerHTML), ok: +t.dataset.ok, why: why.innerHTML };
+      return { f: o.value, name: o.text || clean(d.querySelector('h1')), n, id: s.id, topic: clean(h), q: t.querySelector('.tq').innerHTML, a: [...t.querySelectorAll('.opts button')].map(b => b.innerHTML), ok: +t.dataset.ok, why: why.innerHTML };
     });
   }))).flatMap(r => r.status === 'fulfilled' ? [r.value] : []);
 
@@ -90,7 +143,8 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
     for (let i = 0; out.length < MAX && rows.some(r => r[i]); i++) for (const r of rows) if (r[i] && out.length < MAX) out.push(r[i]);
     return mix(out);
   };
-  const start = qs => { set20 = qs; laid = qs.map(() => false); at = right = 0; miss = []; only('run'); ask(); };
+  const start = (qs, t = false) => { clearInterval(clock); timed = t; late = false; $('#tm').hidden = !t; if (t) { end = Date.now() + qs.length * 6e4; clock = setInterval(tick, 500); tick(); } set20 = qs; laid = qs.map(() => false); at = right = 0; miss = []; only('run'); ask(); };
+  const tick = () => { const s = Math.ceil((end - Date.now()) / 1e3); if (s <= 0) { late = true; miss.push(...set20.slice(at)); finish(); return; } $('#tm').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const ask = () => {
     const q = set20[at];
     Rep.row($('#run .row'), laid, at);
@@ -112,7 +166,8 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
     set('hashar-test', JSON.stringify(all));
     window.Rep?.seen(q.f, q.n, ok);
     ok ? right++ : miss.push(q);
-    laid[at] = ok; Rep.row($('#run .row'), laid, at);
+    laid[at] = timed || ok; Rep.row($('#run .row'), laid, at); // a timed exam keeps the result until the end
+    if (timed) { ++at < set20.length ? ask() : finish(); return; }
     document.querySelectorAll('#run .opts button').forEach(b => { b.disabled = true; b.classList.toggle('good', +b.dataset.i === q.ok); b.classList.toggle('bad', !ok && +b.dataset.i === i); });
     why.innerHTML = `<b>${ok ? L('Верно. ', 'Toʻgʻri. ') : L('Пока нет. ', 'Hali emas. ')}</b>${q.why}`;
     why.hidden = $('.next').hidden = false;
@@ -123,8 +178,9 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
   $('.next').addEventListener('click', () => { ++at < set20.length ? ask() : finish(); });
 
   const finish = async () => {
-    only('end');
-    $('.sum').textContent = L(`Верно ${right} из ${set20.length}. `, `${set20.length} tadan ${right} tasi toʻgʻri. `) + (!miss.length ? L('Ошибок нет.', 'Xato yoʻq.') : right * 3 >= set20.length * 2 ? L('Осталось повторить несколько тем.', 'Bir nechta mavzuni takrorlash qoldi.') : L('Начни с тем ниже, потом повтори ошибки.', 'Quyidagi mavzulardan boshla, keyin xatolarni takrorla.'));
+    clearInterval(clock); only('end');
+    if (mixed) set('hashar-mix', today());
+    $('.sum').textContent = (late ? L('Время вышло. ', 'Vaqt tugadi. ') : '') + L(`Верно ${right} из ${set20.length}. `, `${set20.length} tadan ${right} tasi toʻgʻri. `) + (!miss.length ? L('Ошибок нет.', 'Xato yoʻq.') : right * 3 >= set20.length * 2 ? L('Осталось повторить несколько тем.', 'Bir nechta mavzuni takrorlash qoldi.') : L('Начни с тем ниже, потом повтори ошибки.', 'Quyidagi mavzulardan boshla, keyin xatolarni takrorla.'));
     $('.plan').hidden = $('.wrong').hidden = !miss.length;
     $('.redo').replaceChildren(...miss.map(q => {
       const li = document.createElement('li'), a = document.createElement('a'), p = document.createElement('p'), r = document.createElement('p');
@@ -144,14 +200,18 @@ select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
   };
   $('form').addEventListener('submit', async e => {
     e.preventDefault();
+    mixed = M.value === 'mix';
+    const own = mixed ? mix(passed()).slice(0, 10) : [];
+    if (mixed && own.length < 5) return view();
     go.disabled = true; msg.textContent = L('Собираем вопросы…', 'Savollarni yigʻyapmiz…');
-    pool = await load(F.value ? [F.selectedOptions[0]] : [...F.options].slice(1));
+    pool = await load(mixed ? [...new Set(own.map(x => x.f))].map(f => ({ value: f })) : F.value ? [F.selectedOptions[0]] : [...F.options].slice(1));
+    if (mixed) pool = pool.map(qs => qs.filter(q => own.some(x => x.f === q.f && x.n === q.n)));
     go.disabled = false; msg.textContent = '';
     if (!pool.flat().length) { msg.textContent = L('Вопросы не загрузились. Проверь интернет и нажми «Начать» ещё раз.', 'Savollar yuklanmadi. Internetni tekshirib, «Boshlash» ni yana bos.'); return; }
-    start(choose());
+    start(choose(), M.value === 'timed');
   });
   $('.wrong').addEventListener('click', () => start(mix([...miss])));
-  $('.fresh').addEventListener('click', () => start(choose()));
-  $('.other').addEventListener('click', () => { only('setup'); scrollTo(0, 0); P.focus({ preventScroll: true }); });
+  $('.fresh').addEventListener('click', () => { if (mixed) { only('setup'); $('form').requestSubmit(); } else start(choose(), M.value === 'timed'); });
+  $('.other').addEventListener('click', () => { only('setup'); view(); plan(); scrollTo(0, 0); M.focus({ preventScroll: true }); });
 })();
 </script></body></html>

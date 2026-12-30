@@ -3,7 +3,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Повтор по дням · Hashar"><meta property="og:description" content="Вопросы по пройденным темам через 1, 3, 7 и 21 день"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Shantell+Sans:wght@600&display=swap">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../app/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../app/icon-192.png"><link rel="apple-touch-icon" href="../app/icon-192.png">
 <link rel="stylesheet" href="notes.css?v=11"><script src="notes.js?v=12"></script>
 <style>
 .from{color:var(--hint);font-size:14px;margin:0}
@@ -11,6 +11,11 @@
 #run h2{display:block;outline:none;margin:6px 0 14px}
 #run .why{margin:14px 0 0}
 #run .ans{margin:0}
+.sure .lite{background:var(--card);color:var(--fg);border-color:var(--edge)}
+.num{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.num label{flex:1 0 100%;font-weight:700}
+.num input{flex:1 1 160px;min-width:0;height:50px;padding:0 14px;border:2px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:inherit;font-size:18px}
+.num button{height:50px;padding:0 20px;border:0;border-radius:12px;background:var(--link);color:var(--card);font:inherit;font-weight:700;cursor:pointer}.num button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.num input:focus-visible{outline:3px solid var(--link);outline-offset:2px}.num input.good{border-color:#3f9d5c}.num input.bad{border-color:#d2543f}
 .set{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
 .set label{font-weight:700}
 .set select{height:46px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:inherit}
@@ -27,6 +32,7 @@ details p{margin:0 0 10px!important}
 <div class="acts"><button type="button" class="go" hidden data-uz="Boshlash">Начать</button></div></section>
 <section id="run" class="board" hidden><div class="row"></div><p class="from"></p><h2 tabindex="-1"></h2><div class="body"></div><p class="why" aria-live="polite" hidden></p>
 <div class="acts"><button type="button" class="next" hidden data-uz="Keyingisi">Дальше</button></div></section>
+<section id="mixed" hidden><h2 data-uz="Haftaning aralash testi">Смешанный тест недели</h2><p data-uz="Turli fanlardan 10 ta savol, faqat sen oʻtgan mavzulardan.">10 вопросов из разных предметов, только из того, что ты уже прошёл.</p><div class="acts"><a class="go" href="exam.html#mix" data-uz="Ochish">Открыть</a></div></section>
 <section id="bell"><h2 data-uz="Eslatmalar">Напоминания</h2>
 <p class="state" role="status"></p>
 <div class="set" id="set"><label for="hour" data-uz="Soat nechada">Во сколько</label><select id="hour"><option value="8">8:00</option><option value="13">13:00</option><option value="17">17:00</option><option value="19" selected>19:00</option><option value="21">21:00</option></select>
@@ -91,7 +97,11 @@ details p{margin:0 0 10px!important}
 
   // ---- today's questions
   let list = [], laid = [], at = 0, first = 0, right = 0;
+  // once a week, when there is something to mix
+  const weekly = () => { let t = {}; try { t = JSON.parse(mem.get('hashar-test')) || {}; } catch {} const d = new Date(); d.setDate(d.getDate() - 7);
+    return Object.values(t).reduce((s, a) => s + Object.values(a).filter(v => v === 1).length, 0) >= 10 && (mem.get('hashar-mix') || '') <= d.toLocaleDateString('sv'); };
   const home = done => {
+    $('#mixed').hidden = !weekly();
     const n = Rep.due().length, d = Rep.next();
     $('#home').hidden = $('#bell').hidden = false; $('#run').hidden = true;
     go.hidden = !n; go.disabled = false; go.textContent = done ? L('Ещё ', 'Yana ') + Math.min(n, SET) : L('Начать', 'Boshlash');
@@ -102,8 +112,11 @@ details p{margin:0 0 10px!important}
       : d ? L(`Следующий повтор: ${date}.`, `Keyingi takrorlash: ${date}.`) : L('Открой любой <a href="./">конспект</a> и ответь на вопросы после тем. Завтра они появятся здесь.', 'Istalgan <a href="../app/">konspektni</a> och va mavzulardan keyingi savollarga javob ber. Ertaga ular shu yerda paydo boʻladi.');
   };
   const page = async f => { await window.HL.ready; const r = await fetch(window.HL.note(f)); if (!r.ok) throw r.status; return new DOMParser().parseFromString(await r.text(), 'text/html'); };
+  // notes with two more questions per topic: x/<note>.json, filled in by questions/extra.cjs
+  const PLUS = 'accounting antiterror banking bizanalysis bjd budgeting corpfin coursework datamining digitalecon ecointro econanalysis econhist econometrics english finance history industrial informatics instecon investpractice law macro management marketing math micro modeling presentation pricing probability prodlogistics prodorg projects religion reporting rki sociology statehood statistics taxes teamwork timemgmt transportecon uzbek worldecon'.split(' '), plus = {};
   const load = async due => {
     const files = [...new Set(due.map(d => d.f))], docs = {};
+    await Promise.all(files.filter(f => PLUS.includes(f) && !plus[f]).map(f => fetch('x/' + f + '.json').then(r => r.json()).then(j => { plus[f] = j; }).catch(() => {}))); // without them the older questions are asked
     await Promise.all(files.map(f => page(f).then(d => { docs[f] = d; }, e => { if (e === 404) due.forEach(d => d.f === f && Rep.drop(f, d.n)); }))); // 404: the note is gone for good
     return due.flatMap(d => {
       const doc = docs[d.f]; if (!doc) return [];
@@ -111,8 +124,11 @@ details p{margin:0 0 10px!important}
       const s = t.closest('section'), h = s.querySelector('h2').cloneNode(true), w = t.querySelector('.why').cloneNode(true);
       h.querySelector('.n')?.remove(); w.querySelector('b')?.remove();
       let more = []; try { more = JSON.parse(s.querySelector('.more').textContent); } catch {}
-      const c = more[(d.step - 1) % more.length]; // first repeat: the same question; later ones: the same topic from another side
-      return [{ ...d, id: s.id, name: doc.querySelector('h1').textContent, topic: h.textContent, q: d.step && c ? c[0] : t.querySelector('.tq').innerHTML, open: d.step && c ? c[1] : null,
+      const x = (plus[d.f]?.[doc.documentElement.lang] || {})[s.id.slice(1)] || [], pool = more.flatMap((m, i) => x[i] ? [x[i], ['o', ...m]] : [['o', ...m]]);
+      const c = d.step && pool.length ? pool[(d.step - 1) % pool.length] : null; // first repeat: the same question; later ones: the same topic from another side
+      const base = { ...d, id: s.id, name: doc.querySelector('h1').textContent, topic: h.textContent };
+      if (c && c[0] !== 'o') return [{ ...base, kind: c[0], q: c[1], num: c[0] === 'n' ? c[2] : null, a: c[0] === 'n' ? [] : c[2], ok: 0, why: c[3] }];
+      return [{ ...base, q: c ? c[1] : t.querySelector('.tq').innerHTML, open: c ? c[2] : null,
         a: [...t.querySelectorAll('.opts button')].map(b => b.innerHTML), ok: +t.dataset.ok, why: w.innerHTML }];
     });
   };
@@ -123,7 +139,7 @@ details p{margin:0 0 10px!important}
     list = mix(await load(Rep.due().slice(0, SET)));
     if (!list.length) { home(); if (Rep.due().length) $('.tip').textContent = L('Вопросы не загрузились. Проверь интернет и нажми «Начать» ещё раз.', 'Savollar yuklanmadi. Internetni tekshirib, «Boshlash» ni yana bos.'); return; }
     at = right = 0; first = list.length; laid = list.map((q, i) => { q.k = i; return false; });
-    $('#home').hidden = $('#bell').hidden = true; $('#run').hidden = false;
+    $('#home').hidden = $('#bell').hidden = $('#mixed').hidden = true; $('#run').hidden = false;
     ask();
   });
   const ask = () => {
@@ -133,7 +149,9 @@ details p{margin:0 0 10px!important}
     a.href = `${window.HL.note(q.f)}#${q.id}`; a.textContent = `${q.name}: ${q.topic}`;
     from.replaceChildren(q.again ? L('Ещё раз · ', 'Yana bir bor · ') : L(`${at + 1} из ${first} · `, `${at + 1} / ${first} · `), a);
     $('#run h2').innerHTML = q.q; // our own markup from the notes
-    why.hidden = next.hidden = true;
+    why.hidden = next.hidden = true; $('.sure')?.remove();
+    if (q.kind) from.prepend({ e: L('Найди ошибку · ', 'Xatoni top · '), c: L('Случай из жизни · ', 'Hayotiy vaziyat · '), n: L('Задача · ', 'Masala · ') }[q.kind]);
+    if (q.num) { number(q); scrollTo(0, 0); $('#run h2').focus({ preventScroll: true }); return; }
     const show = btn(q.open ? L('Есть ответ? Проверить', 'Javobing bormi? Tekshirish') : L('Есть ответ? Показать варианты', 'Javobing bormi? Variantlarni koʻrsatish'), () => q.open ? self(q) : options(q), 'recall');
     body.replaceChildren(show);
     scrollTo(0, 0);
@@ -148,21 +166,43 @@ details p{margin:0 0 10px!important}
     }); b.dataset.i = i; return b; }));
     body.replaceChildren(o); o.firstChild.focus({ preventScroll: true });
   };
+  const number = q => {
+    const f = document.createElement('form'), l = document.createElement('label'), i = document.createElement('input'), b = btn(L('Проверить', 'Tekshirish'), () => {});
+    const num = s => /\d/.test(s) ? +s.replace(/[\s\u00a0%]/g, '').replace(',', '.').replace('−', '-') : NaN;
+    f.className = 'num'; b.type = 'submit'; i.type = 'text'; i.inputMode = 'text'; i.autocomplete = 'off'; i.id = 'num'; l.htmlFor = 'num'; l.textContent = L('Ответ числом', 'Javob son bilan');
+    f.append(l, i, b);
+    f.addEventListener('submit', e => {
+      e.preventDefault(); const v = num(i.value); if (!Number.isFinite(v)) { i.focus(); return; }
+      const all = q.num.split('~').map(num), ok = all.some(a => Math.abs(v - a) <= Math.abs(a) * .0051 + 1e-9);
+      i.disabled = true; b.remove(); i.classList.add(ok ? 'good' : 'bad');
+      why.innerHTML = `<b>${ok ? L('Верно. ', 'Toʻgʻri. ') : L(`Ответ ${q.num.split('~')[0]}. `, `Javob: ${q.num.split('~')[0]}. `)}</b>${q.why}`; why.hidden = false;
+      mark(q, ok);
+    });
+    body.replaceChildren(f);
+  };
   const self = q => {
     const p = document.createElement('p'), o = document.createElement('div');
     p.className = 'ans'; p.innerHTML = q.open; o.className = 'acts';
-    o.append(btn(L('Помню', 'Esladim'), () => { o.remove(); mark(q, true); step(); }), btn(L('Не помню', 'Eslay olmadim'), () => { o.remove(); mark(q, false); step(); }));
+    o.append(btn(L('Помню', 'Esladim'), () => { o.remove(); mark(q, true, false); step(); }), btn(L('Не помню', 'Eslay olmadim'), () => { o.remove(); mark(q, false); step(); }));
     body.replaceChildren(p, o); o.firstChild.focus({ preventScroll: true });
   };
   // the first answer decides when the question returns; a mistake also comes back in this round
-  const mark = (q, ok) => {
+  // right but guessed: the question comes back tomorrow and keeps its place
+  const guess = q => { let r = {}; try { r = JSON.parse(mem.get('hashar-rep')) || {}; } catch {} const d = new Date(); d.setDate(d.getDate() + 1);
+    r[q.f + ':' + q.n] = [q.step, d.toLocaleDateString('sv')]; mem.set('hashar-rep', JSON.stringify(r)); dispatchEvent(new Event('hashar-sync')); window.HasharSync?.soon(); };
+  const mark = (q, ok, choice = true) => {
     if (!q.again) { Rep.done(q.f, q.n, ok); if (ok) right++; }
     if (!ok) list.push({ ...q, again: true });
     laid[q.k] = ok; Rep.row($('#run .row'), laid, q.k);
     next.textContent = at + 1 < list.length ? L('Дальше', 'Keyingisi') : L('Готово', 'Tayyor');
+    if (ok && choice && !q.again) {
+      const o = document.createElement('div'); o.className = 'acts sure';
+      o.append(btn(L('Знал точно', 'Aniq bilardim'), step), btn(L('Угадал', 'Taxmin qildim'), () => { guess(q); step(); }, 'lite'));
+      why.after(o); o.firstChild.focus({ preventScroll: true }); o.scrollIntoView({ block: 'nearest' }); return;
+    }
     next.hidden = false; next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' });
   };
-  const step = () => { if (++at < list.length) return ask(); home(true); scrollTo(0, 0); };
+  const step = () => { if (++at < list.length) return ask(); $('.sure')?.remove(); home(true); scrollTo(0, 0); };
   next.addEventListener('click', step);
   home();
 })();
