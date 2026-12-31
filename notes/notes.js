@@ -8,7 +8,9 @@
   // language: a note speaks its own (lang of the page), repeat and exam follow the one chosen in the app. HL.page puts Uzbek into data-uz elements
   const BASE = new URL('.', document.currentScript.src).href;
   const uz = document.documentElement.lang === 'uz' || !!document.documentElement.dataset.both && (() => { try { return JSON.parse(localStorage.getItem('kw-pref')).lang === 'uz'; } catch { return false; } })();
-  const L = (ru, u) => uz ? u : ru;
+  const en = document.documentElement.lang === 'en'; // an English note; repeat, exam and the wall have no English yet
+  const EN = {"Отметить прочитанным":"Mark as read","Прочитано ✓":"Read ✓","Закрыть плеер":"Close the player","Место в записи":"Position in the recording","Озвучка конспекта":"Recording of the notes","Голос":"Voice","Жен.":"Female","Муж.":"Male","Предыдущая тема":"Previous topic","Следующая тема":"Next topic"," из ":" of ","Показать в тексте: ":"Show in the text: "," мин":" min","Пауза":"Pause","Слушать":"Listen in Russian","Слушать дальше":"Continue in Russian","Скорость ":"Speed ","Звук не загрузился. Нажми «Слушать» ещё раз.":"The sound did not load. Press Listen again.","Нет интернета. Подключись и нажми «Слушать».":"No internet. Connect and press Listen.","Есть ответ? Показать варианты":"Got an answer? Show the options","Верно. ":"Correct. ","Пока нет, спросим ещё раз. ":"Not yet, we will ask again. ","Дальше":"Next","Готово":"Done","Пока нет, вернёмся к этому в конце. ":"Not yet, we will come back to it at the end. ","Тема твоя!":"The topic is yours!","Хорошо. Перечитай темы с ошибками.":"Good. Reread the topics with mistakes.","Прочитай конспект ещё раз и повтори.":"Read the notes once more and try again."};
+  const L = (ru, u, e) => en ? e ?? EN[ru] ?? ru : uz ? u : ru;
   const HL = window.HL = {
     uz, L, names: {}, // names: note -> [short, full], only the notes that exist in Uzbek
     ready: uz && document.documentElement.dataset.both ? fetch(BASE + 'uz/list.json').then(r => r.json()).then(j => { HL.names = j; }).catch(() => {}) : Promise.resolve(),
@@ -346,7 +348,7 @@
 // ---- listen to the note: voices, topics, speed. index.json = { note: { female: [topic starts…, length], male: […], 'uz-female': […] } }, only what is recorded
   // own: an Uzbek page with Uzbek recordings; without them it plays the Russian ones and says so
   const player = (marks, own) => {
-    const key = own ? 'uz/' + file : file, R = (ru, mine, rus) => L(ru, own ? mine : rus);
+    const key = own ? 'uz/' + file : file, R = (ru, mine, rus, e) => L(ru, own ? mine : rus, e);
     const secs = $('main section').filter(s => /^t\d+$/.test(s.id)), names = secs.map(s => s.querySelector('h2').lastChild.textContent.replace(/\u00ad/g, ''));
     const icon = d => '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>';
     const PLAY = icon('M7 4.600v14.800a1 1 0 0 0 1.500.9l12-7.400a1 1 0 0 0 0-1.800l-12-7.400A1 1 0 0 0 7 4.600z'), PAUSE = icon('M6.500 4h3.500v16H6.500zM14 4h3.500v16H14z');
@@ -434,7 +436,7 @@
     document.body.append(el);
     document.body.classList.add('has-player');
     const by = document.createElement('p');
-    by.innerHTML = R('Озвучка синтезирована программой <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (лицензия MIT), высота голоса изменена.', 'Ovoz <a href="https://huggingface.co/ali10x/ovoz-tts-v1">Ovoz TTS</a> (Apache 2.0) va <a href="https://huggingface.co/ResembleAI/chatterbox">Chatterbox</a> (MIT) dasturlarida sintez qilingan. Talaffuzda xato uchrashi mumkin.', 'Ovoz hozircha faqat rus tilida. U <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> dasturida sintez qilingan (MIT litsenziyasi), ovoz balandligi oʻzgartirilgan.');
+    by.innerHTML = R('Озвучка синтезирована программой <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (лицензия MIT), высота голоса изменена.', 'Ovoz <a href="https://huggingface.co/ali10x/ovoz-tts-v1">Ovoz TTS</a> (Apache 2.0) va <a href="https://huggingface.co/ResembleAI/chatterbox">Chatterbox</a> (MIT) dasturlarida sintez qilingan. Talaffuzda xato uchrashi mumkin.', 'Ovoz hozircha faqat rus tilida. U <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> dasturida sintez qilingan (MIT litsenziyasi), ovoz balandligi oʻzgartirilgan.', 'So far the voice is only in Russian. It was made with <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (MIT licence), the pitch is changed.');
     document.querySelector('footer').firstElementChild.after(by);
     state();
   };
@@ -468,7 +470,7 @@
       fix.replaceChildren();
       if (!missed.length) return;
       const t = missed[0], c = t.cloneNode(true), why = c.querySelector('.why'), o = c.querySelector('.opts'), h = document.createElement('p');
-      h.className = 'fixh'; h.textContent = L('Вернёмся к ошибкам: ' + many(missed.length, 'вопрос', 'вопроса', 'вопросов'), `Xatolarga qaytamiz: ${missed.length} ta savol`);
+      h.className = 'fixh'; h.textContent = L('Вернёмся к ошибкам: ' + many(missed.length, 'вопрос', 'вопроса', 'вопросов'), `Xatolarga qaytamiz: ${missed.length} ta savol`, `Back to your mistakes: ${missed.length} question${missed.length > 1 ? 's' : ''}`);
       why.hidden = true; o.hidden = false;
       const list = $('button', o).map((b, i) => { b.disabled = false; b.className = ''; b.dataset.i = i; return b; });
       list.sort(() => Math.random() - .5).forEach(b => o.append(b));
@@ -486,11 +488,11 @@
       fix.append(h, c);
     };
     const soon = document.createElement('p');
-    soon.innerHTML = L('Завтра спросим эти темы ещё раз, чтобы они не забылись. <a href="repeat.html">Повтор и напоминания</a>', 'Unutilmasligi uchun ertaga bu mavzularni yana soʻraymiz. <a href="../repeat.html">Takrorlash va eslatmalar</a>');
+    soon.innerHTML = L('Завтра спросим эти темы ещё раз, чтобы они не забылись. <a href="repeat.html">Повтор и напоминания</a>', 'Unutilmasligi uchun ertaga bu mavzularni yana soʻraymiz. <a href="../repeat.html">Takrorlash va eslatmalar</a>', 'Tomorrow we will ask about these topics again, so that you do not forget them. <a href="../repeat.html">Repeat and reminders</a> (in Russian)');
     fix.after(soon);
     const total = () => {
       const r = Object.values(all()[file] || {}), ok = r.filter(Boolean).length;
-      sum.textContent = r.length < tests.length ? L(`Отвечено ${r.length} из ${tests.length}, верно ${ok}`, `${tests.length} tadan ${r.length} tasiga javob berilgan, toʻgʻri: ${ok}`) : L(`Верно ${ok} из ${tests.length}. `, `${tests.length} tadan ${ok} tasi toʻgʻri. `) + (ok === tests.length ? L('Тема твоя!', 'Mavzu seniki!') : ok * 3 >= tests.length * 2 ? L('Хорошо. Перечитай темы с ошибками.', 'Yaxshi. Xato qilgan mavzularni qayta oʻqi.') : L('Прочитай конспект ещё раз и повтори.', 'Konspektni yana bir oʻqib, takrorla.'));
+      sum.textContent = r.length < tests.length ? L(`Отвечено ${r.length} из ${tests.length}, верно ${ok}`, `${tests.length} tadan ${r.length} tasiga javob berilgan, toʻgʻri: ${ok}`, `Answered ${r.length} of ${tests.length}, correct ${ok}`) : L(`Верно ${ok} из ${tests.length}. `, `${tests.length} tadan ${ok} tasi toʻgʻri. `, `${ok} of ${tests.length} correct. `) + (ok === tests.length ? L('Тема твоя!', 'Mavzu seniki!') : ok * 3 >= tests.length * 2 ? L('Хорошо. Перечитай темы с ошибками.', 'Yaxshi. Xato qilgan mavzularni qayta oʻqi.') : L('Прочитай конспект ещё раз и повтори.', 'Konspektni yana bir oʻqib, takrorla.'));
       rows();
       again.hidden = !r.length;
       soon.hidden = r.length < tests.length;
