@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer science and Excel: notes and test, year 1 · Hashar</title><meta name="description" content="Computer science and Excel: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Computer science and Excel: notes and test, year 1 · Hashar"><meta property="og:description" content="Computer science and Excel: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Computer science and Excel</h1>
+<p class="who">all programmes</p>
+<p class="meta">6 topics · about 3 min · a test for every topic<br><a href="../informatics.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/informatics.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Information and how it is measured</a><a href="#t2">Number systems</a><a href="#t3">How a computer is built</a><a href="#t4">Algorithms</a><a href="#t5">Excel: the essentials</a><a href="#t6">Networks and security</a><a href="#itog">Test result</a><a href="#q">Check yourself</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Information and how it is measured</h2>
+<ul>
+<li><b>A bit</b> is the smallest unit (0 or 1). <b>A byte</b> = 8 bits.</li>
+<li>1 KB = 1024 bytes, 1 MB = 1024 KB, 1 GB = 1024 MB (with binary prefixes: KiB, MiB, GiB; disk makers count in units of 1000).</li>
+<li><b>Hartley’s formula:</b> <span class="f">N = 2<sup>i</sup></span>: an alphabet of N symbols needs i bits per symbol. Size of a text = number of symbols × i.</li>
+<li>Size of a raster image = width × height × colour depth (bits per pixel).</li>
+</ul>
+<div class="ex"><b>Example.</b> An alphabet of 64 symbols: 64 = 2<sup>6</sup> → 6 bits per symbol. A text of 1000 symbols: 6000 bits = <b>750 bytes</b>.</div>
+<div class="test" data-ok="1"><p class="tq">An alphabet has 32 symbols. How many bits per symbol?</p><div class="opts"><button type="button">32</button><button type="button">5</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>2⁵ = 32.</p></div>
+<script type="application/json" class="more">[["A picture is 100 × 200 pixels, 8 bits per pixel. How many bytes is it?","20,000 pixels, 1 byte each: 20,000 bytes."],["The internet speed is 80 Mbit/s. How long will an 80 MB file take to download?","About 8 seconds: there are 8 bits in a byte. Mbit and MB are different units."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Number systems</h2>
+<ul>
+<li><b>From binary to decimal:</b> 1011₂ = 1·8 + 0·4 + 1·2 + 1·1 = <b>11</b>.</li>
+<li><b>From decimal to binary:</b> divide by 2 and write down the remainders from bottom to top: 13 → 1101₂.</li>
+<li><b>Octal</b>: groups of 3 bits, <b>hexadecimal</b>: groups of 4 bits (A = 10 … F = 15): 1111 0101₂ = F5₁₆ = 245.</li>
+<li>Addition in binary: 1 + 1 = 10.</li>
+</ul>
+<div class="test" data-ok="2"><p class="tq">What is 1101₂ in decimal?</p><div class="opts"><button type="button">11</button><button type="button">14</button><button type="button">13</button></div><p class="why" aria-live="polite" hidden><b></b>8 + 4 + 0 + 1.</p></div>
+<script type="application/json" class="more">[["Convert 19 to binary.","10011: 16 + 2 + 1."],["The number is written “10” in binary, octal and hexadecimal. Which numbers are these?","2, 8 and 16: “10” always equals the base of the system."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>How a computer is built</h2>
+<ul>
+<li><b>Von Neumann’s principles:</b> binary coding, program control, uniform memory (programs and data together), addressing.</li>
+<li><b>The processor</b> (ALU + control unit + registers), <b>main memory, RAM</b> (fast, volatile), <b>external storage</b> (SSD, HDD), input and output devices.</li>
+<li><b>Software:</b> system software (operating systems: Windows, Linux, Android), application software (office programs, a browser), development tools (programming environments).</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">Which memory loses its data when the power is off?</p><div class="opts"><button type="button">RAM</button><button type="button">A solid-state SSD</button><button type="button">A hard disk</button></div><p class="why" aria-live="polite" hidden><b></b>It is fast but volatile.</p></div>
+<script type="application/json" class="more">[["A computer slows down when 30 tabs are open. Which memory is probably short?","RAM. Disk space stores files and has little to do with open tabs."],["Windows, Excel, an environment for writing programs. What kinds of software are these?","In order: system software, application software, a development tool."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Algorithms</h2>
+<ul>
+<li>Properties of an algorithm: discrete steps, clarity, definiteness, a result, generality.</li>
+<li>Basic structures: <b>sequence</b>, <b>branching</b> (if–then–else), <b>loop</b> (condition checked first, condition checked last, with a counter).</li>
+<li>Ways to write it down: in words, as a flowchart (oval: start/end, rectangle: action, diamond: condition, parallelogram: input/output), as a program.</li>
+</ul>
+<div class="test" data-ok="1"><p class="tq">Which shape shows a condition in a flowchart?</p><div class="opts"><button type="button">An oval</button><button type="button">A diamond</button><button type="button">A rectangle</button></div><p class="why" aria-live="polite" hidden><b></b>An oval is the start and the end, a rectangle is an action.</p></div>
+<script type="application/json" class="more">[["“Ask for the password until it is correct.” Which structure is this?","A loop. The number of repetitions is not known in advance, so it is a loop with a condition, not with a counter."],["“Add salt to taste.” Which property of an algorithm is broken?","Definiteness: the step can be understood in different ways."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Excel: the essentials</h2>
+<table><tr><th>Formula</th><th>What it does</th></tr>
+<tr><td>=SUM(A1:A10)</td><td>the sum of a range</td></tr>
+<tr><td>=AVERAGE(A1:A10)</td><td>the average</td></tr>
+<tr><td>=MAX(…) / =MIN(…)</td><td>the maximum / the minimum</td></tr>
+<tr><td>=COUNT(…) / =COUNTA(…)</td><td>the number of cells with numbers / of non-empty cells</td></tr>
+<tr><td>=IF(B2&gt;=60, "pass", "fail")</td><td>a condition</td></tr>
+<tr><td>=COUNTIF(C:C, "Jizzakh")</td><td>how many cells equal the value</td></tr>
+<tr><td>=SUMIF(A:A, "tea", B:B)</td><td>a sum by condition</td></tr>
+<tr><td>=VLOOKUP(E2, A:C, 3, 0)</td><td>find a value in a table (0 means an exact match)</td></tr>
+<tr><td>=ROUND(A1, 2)</td><td>round to 2 decimal places</td></tr></table>
+<ul>
+<li><b>References:</b> A1 is relative (it changes when copied), $A$1 is absolute, $A1 / A$1 are mixed. The F4 key switches between them.</li>
+<li>Sorting and filtering are on the “Data” tab. <b>A pivot table</b> is under “Insert → PivotTable”: quick totals by category.</li>
+<li>In the Russian version of Excel the functions have Russian names, and arguments are separated by a semicolon, not a comma. With some regional settings the English version uses a semicolon too.</li>
+</ul>
+<div class="test" data-ok="2"><p class="tq">Which Excel function will add up only the sales of tea?</p><div class="opts"><button type="button">AVERAGE</button><button type="button">COUNTA</button><button type="button">SUMIF</button></div><p class="why" aria-live="polite" hidden><b></b>It adds up cells by a condition.</p></div>
+<script type="application/json" class="more">[["C1 contains =A1*$B$1. What will C2 contain if you drag it down?","=A2*$B$1: the relative reference moved, the absolute one stayed."],["How does COUNTIF differ from SUMIF?","COUNTIF counts how many cells match. SUMIF adds up the numbers next to the matching cells."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Networks and security</h2>
+<ul>
+<li>A local network (LAN) and a wide area network (WAN, the internet). <b>An IP address</b> is the address of a device, <b>DNS</b> turns a site name into an IP address. <b>HTTP/HTTPS</b> is the protocol of websites (S means encryption).</li>
+<li><b>Security:</b> different strong passwords, two-factor authentication, do not follow suspicious links (phishing), update the system, never tell anyone the codes from text messages.</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">What does DNS do?</p><div class="opts"><button type="button">Turns a site name into an IP address</button><button type="button">Encrypts data between sites</button><button type="button">Stores copies of a site’s pages</button></div><p class="why" aria-live="polite" hidden><b></b>HTTPS provides the encryption of a site.</p></div>
+<script type="application/json" class="more">[["You get a text message: “Your card is blocked, follow the link and enter the code.” What is it, and what should you do?","Phishing. Do not open the link, give the code to nobody, call the bank on the number printed on the card."],["How does HTTPS differ from HTTP? Does it mean that the site is honest?","HTTPS encrypts the connection. It does not guarantee honesty: scammers can have HTTPS too."]]</script></section>
+<section id="itog" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<section id="q" class="quiz"><h2>Check yourself</h2><p class="hint">Answer out loud first, then tap the question.</p>
+<ol>
+<li><details><summary><span>Convert 25 to binary.</span></summary><p class="ans">11001</p></details></li>
+<li><details><summary><span>Convert 110110₂ to decimal.</span></summary><p class="ans">54</p></details></li>
+<li><details><summary><span>How many bits are needed per symbol of a 32-letter alphabet?</span></summary><p class="ans">5</p></details></li>
+<li><details><summary><span>How many KB are there in 2 MB?</span></summary><p class="ans">2048</p></details></li>
+<li><details><summary><span>What will change in the formula =A1*$B$1 when it is copied down by 1 row?</span></summary><p class="ans">=A2*$B$1</p></details></li>
+</ol></section>
+<div class="acts"><button type="button" class="done" data-f="informatics" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=informatics">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>
