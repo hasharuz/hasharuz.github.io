@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production Planning in an Enterprise: notes and test, year 3 · Hashar</title><meta name="description" content="Production Planning in an Enterprise: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Production Planning in an Enterprise: notes and test, year 3 · Hashar"><meta property="og:description" content="Production Planning in an Enterprise: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Production Planning in an Enterprise</h1>
+<p class="who">economics, year 3</p>
+<p class="meta">6 topics · about 4 min · a test for every topic<br><a href="../prodplanning.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/prodplanning.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">The system of plans</a><a href="#t2">Production capacity</a><a href="#t3">The production programme</a><a href="#t4">Material requirements</a><a href="#t5">Scheduling</a><a href="#t6">Lean production</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>The system of plans</h2>
+<p><b>Planning</b> links demand, capacity, materials and people in advance.</p>
+<table><tr><th>Plan</th><th>Period</th><th>What it decides</th></tr>
+<tr><td>Strategic</td><td>3–10 years</td><td>plants, markets</td></tr>
+<tr><td>Tactical</td><td>1 year</td><td>volumes, people</td></tr>
+<tr><td>Operational</td><td>day — month</td><td>what, when and on which machine</td></tr></table>
+<ul><li><b>Methods:</b> balance (need = resources), norm-based, programme-based.</li><li><b>Rolling planning:</b> every month a new month is added and the others are refined.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Deciding which batch to start tomorrow on machine No. 3: what kind of plan is this?</p><div class="opts"><button type="button">Operational</button><button type="button">Tactical</button><button type="button">Strategic</button></div><p class="why" aria-live="polite" hidden><b></b>The period is a day, and it concerns a particular machine.</p></div>
+<script type="application/json" class="more">[["To build a new workshop in 5 years and to hire 20 people this year. What kinds of plans are these?","The workshop is strategic, the hiring is tactical."],["What is the benefit of rolling planning?","The plan always looks a full period ahead and is refined with fresh data."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Production capacity</h2>
+<p><b>Capacity</b> is the maximum output for a period when equipment is fully used.</p>
+<p class="f">Capacity = Number of machines · Effective working time · Output per hour</p>
+<ul><li><b>Load</b> = output / capacity.</li><li><b>The bottleneck</b> determines the capacity of the whole line.</li></ul>
+<div class="ex"><b>Example.</b> 5 machines · 1800 hours · 4 items = 36,000. Output is 27,000: the load is <b>75%</b>.</div>
+<div class="test" data-ok="1"><p class="tq">The sections of a line can make 200, 150 and 180 items a day. What is the capacity of the line?</p><div class="opts"><button type="button">530</button><button type="button">150</button><button type="button">177</button></div><p class="why" aria-live="polite" hidden><b></b>Every item passes through all the sections, so the weakest one sets the limit.</p></div>
+<script type="application/json" class="more">[["8 machines, 1,500 hours, 5 items an hour. Output is 48,000. What is the load?","Capacity is 60,000, the load is 80%."],["The sections make 90, 120 and 70 items a day. Where should money be invested?","In the third section: it is the bottleneck and holds the whole line at 70."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>The production programme</h2>
+<p><b>The production programme</b> says how much of what to make and by what date. It is built from demand.</p>
+<p class="f">Output = Sales + Closing stock − Opening stock</p>
+<ul><li><b>Strategies:</b> constant output with stocks, or output that follows demand.</li><li><b>When capacity is short</b>, first make the product with the highest contribution margin <b>per hour of the bottleneck</b>.</li></ul>
+<div class="ex"><b>Example.</b> A gives 60 in 2 hours, B gives 50 in 1 hour. Per hour: 30 and 50. <b>B</b> is better, although the profit per unit is lower.</div>
+<div class="test" data-ok="2"><p class="tq">Planned sales are 1000, the opening stock is 150, a closing stock of 100 is needed. How much should be produced?</p><div class="opts"><button type="button">1050</button><button type="button">1250</button><button type="button">950</button></div><p class="why" aria-live="polite" hidden><b></b>1000 + 100 − 150 = 950.</p></div>
+<script type="application/json" class="more">[["Sales are 800, the opening stock is 200, a closing stock of 120 is needed. How much should be made?","800 + 120 − 200 = 720."],["A gives a margin of 90 for 3 hours of the bottleneck, B gives 40 for 1 hour. What should be made first?","B: 40 an hour against 30 for A."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Material requirements</h2>
+<p><b>MRP</b> calculates how many parts are needed and by what day, starting from the finished products.</p>
+<ul><li><b>The bill of materials</b> is what a product consists of. <b>The lead time</b> determines the order date.</li></ul>
+<p class="f">Net requirement = Gross requirement − Stock on hand − Already ordered + Safety stock</p>
+<div class="ex"><b>Example.</b> 100 tables · 4 legs = 400. There are 120 in stock and 80 on the way. Order <b>200</b>.</div>
+<ul><li><b>ERP</b> unites materials, finance, staff and sales in one system.</li></ul>
+<div class="test" data-ok="0"><p class="tq">50 bicycles with 2 wheels each are needed. There are 30 wheels in stock. How many should be ordered?</p><div class="opts"><button type="button">70</button><button type="button">100</button><button type="button">20</button></div><p class="why" aria-live="polite" hidden><b></b>50 · 2 − 30 = 70.</p></div>
+<script type="application/json" class="more">[["60 chairs with 4 legs each are needed. There are 50 legs in stock, 70 are ordered, the safety stock is 20. How many should be ordered?","240 − 50 − 70 + 20 = 140."],["How does MRP differ from ERP?","MRP calculates materials. ERP unites materials, finance, staff and sales."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Scheduling</h2>
+<ul><li><b>A Gantt chart</b> shows the load of the machines.</li><li><b>Queue rules:</b> first come, the shortest operation, the earliest due date.</li><li><b>Johnson’s method</b> for two machines: find the shortest time. If it is on the first machine, put the job at the beginning, if on the second, at the end.</li></ul>
+<div class="ex"><b>Example.</b> Jobs (machine 1; machine 2): A (3; 6), B (5; 2), C (1; 4). The order: <b>C, A, B</b>.</div>
+<p>The shortest operation rule reduces the average waiting time, but long orders may wait for ever.</p>
+<div class="test" data-ok="1"><p class="tq">Jobs (1st; 2nd machine): A (4; 5), B (2; 6), C (7; 3). Which is first by Johnson’s method?</p><div class="opts"><button type="button">A</button><button type="button">B</button><button type="button">C</button></div><p class="why" aria-live="polite" hidden><b></b>The shortest time is 2 for B on the first machine, so it goes to the beginning. C will go to the end.</p></div>
+<script type="application/json" class="more">[["Jobs (machine 1; machine 2): A (6; 4), B (3; 7), C (5; 1). What is the order by Johnson’s method?","The shortest is 1 for C on the second machine: to the end. Then 3 for B on the first: to the beginning. The order is B, A, C."],["Why is it bad always to take the shortest operation?","Long orders may wait endlessly and miss the deadline."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Lean production</h2>
+<p><b>Lean</b> removes everything the customer does not pay for.</p>
+<ul><li><b>Seven wastes:</b> overproduction, waiting, transport, extra processing, stocks, motion, defects.</li><li><b>“Just in time”:</b> a part arrives at the moment it is used. There are few stocks, but a supply failure stops the line.</li><li><b>Kanban</b> is a signal card “a batch is needed”, <b>5S</b> is order in the workplace, <b>kaizen</b> is constant small improvements.</li></ul>
+<div class="test" data-ok="2"><p class="tq">A workshop made more parts than the next section asks for. What kind of waste is this?</p><div class="opts"><button type="button">Waiting</button><button type="button">Unnecessary motion</button><button type="button">Overproduction</button></div><p class="why" aria-live="polite" hidden><b></b>It is considered the worst waste: it brings stocks and transport with it.</p></div>
+<script type="application/json" class="more">[["Every half hour a worker walks to another corner for a tool. What kind of waste is this and what will help?","Unnecessary motion. 5S will help: the tool is at hand."],["Why is “just in time” risky?","There are almost no stocks, and one supply failure will stop the line."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="prodplanning" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=prodplanning">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>
