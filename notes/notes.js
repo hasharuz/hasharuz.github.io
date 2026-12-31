@@ -343,20 +343,22 @@
   }
 
   const AUDIO = API + 'audio/';
-// ---- listen to the note: voices, topics, speed. index.json = { note: { female: [topic starts…, length], male: […] } }, only what is recorded
-  const player = marks => {
+// ---- listen to the note: voices, topics, speed. index.json = { note: { female: [topic starts…, length], male: […], 'uz-female': […] } }, only what is recorded
+  // own: an Uzbek page with Uzbek recordings; without them it plays the Russian ones and says so
+  const player = (marks, own) => {
+    const key = own ? 'uz/' + file : file, R = (ru, mine, rus) => L(ru, own ? mine : rus);
     const secs = $('main section').filter(s => /^t\d+$/.test(s.id)), names = secs.map(s => s.querySelector('h2').lastChild.textContent.replace(/\u00ad/g, ''));
     const icon = d => '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>';
     const PLAY = icon('M7 4.600v14.800a1 1 0 0 0 1.500.9l12-7.400a1 1 0 0 0 0-1.800l-12-7.400A1 1 0 0 0 7 4.600z'), PAUSE = icon('M6.500 4h3.500v16H6.500zM14 4h3.500v16H14z');
     const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
     const saved = json('hashar-audio', {}), rates = [1, 1.25, 1.5, 2, .75];
     const kept = { natasha: 'female', dmitri: 'male' }[saved.v] || saved.v; // the voices before 2026-12-27
-    let voice = marks[kept] ? kept : Object.keys(marks)[0], rate = rates.includes(saved.r) ? saved.r : 1, at = -1, want = saved.p?.[file] || 0, wrote = 0, fresh = true; // fresh: the file is not at its place yet, trust "want"
+    let voice = marks[kept] ? kept : Object.keys(marks)[0], rate = rates.includes(saved.r) ? saved.r : 1, at = -1, want = saved.p?.[key] || 0, wrote = 0, fresh = true; // fresh: the file is not at its place yet, trust "want"
     const len = () => marks[voice].at(-1), starts = () => marks[voice].slice(0, -1);
     const topic = t => Math.max(0, starts().findLastIndex(s => s <= t + .05));
     const el = document.createElement('div');
     el.className = 'player';
-    el.setAttribute('role', 'region'); el.setAttribute('aria-label', L('Озвучка конспекта', 'Konspekt ovozi, rus tilida'));
+    el.setAttribute('role', 'region'); el.setAttribute('aria-label', R('Озвучка конспекта', 'Konspekt ovozi', 'Konspekt ovozi, rus tilida'));
     el.innerHTML = '<div class="now"><button type="button" class="ttl"></button><span class="tm"></span><button type="button" class="off" aria-label="' + L('Закрыть плеер', 'Pleyerni yopish') + '">' + icon('M6.400 5L12 10.600 17.600 5 19 6.400 13.400 12 19 17.600 17.600 19 12 13.400 6.400 19 5 17.600 10.600 12 5 6.400z') + '</button></div>'
       + '<input type="range" class="seek" min="0" step="1" aria-label="' + L('Место в записи', 'Yozuvdagi joy') + '">'
       + '<div class="ctl"><div class="voice" role="group" aria-label="' + L('Голос', 'Ovoz') + '"><button type="button" data-v="female">' + L('Жен.', 'Ayol') + '</button><button type="button" data-v="male">' + L('Муж.', 'Erkak') + '</button></div>'
@@ -365,7 +367,7 @@
     const p = s => el.querySelector(s), au = new Audio(), seek = p('.seek'), go = p('.go');
     au.preload = 'none';
     const pos = () => fresh ? want : au.currentTime;
-    const keep = () => { const a = json('hashar-audio', {}), q = a.p || {}, t = Math.floor(pos()); delete q[file]; if (t > 3 && t < len() - 5) q[file] = t; mem.set('hashar-audio', JSON.stringify({ v: voice, r: rate, p: Object.fromEntries(Object.entries(q).slice(-40)) })); };
+    const keep = () => { const a = json('hashar-audio', {}), q = a.p || {}, t = Math.floor(pos()); delete q[key]; if (t > 3 && t < len() - 5) q[key] = t; mem.set('hashar-audio', JSON.stringify({ v: voice, r: rate, p: Object.fromEntries(Object.entries(q).slice(-40)) })); };
     const paint = () => {
       const t = pos(), i = topic(t), open = el.classList.contains('open'), on = !au.paused;
       if (seek !== document.activeElement || !seek.dataset.drag) seek.value = t;
@@ -382,7 +384,7 @@
     };
     const state = () => {
       const on = !au.paused && !au.error, open = el.classList.contains('open');
-      go.innerHTML = (on ? PAUSE : PLAY) + (open ? '' : '<span>' + (want ? L('Слушать дальше', 'Ruscha davomini tinglash') : L('Слушать', 'Ruscha tinglash')) + ', ' + Math.max(1, Math.round((len() - want) / 60 / rate)) + L(' мин', ' daq') + '</span>');
+      go.innerHTML = (on ? PAUSE : PLAY) + (open ? '' : '<span>' + (want ? R('Слушать дальше', 'Davomini tinglash', 'Ruscha davomini tinglash') : R('Слушать', 'Tinglash', 'Ruscha tinglash')) + ', ' + Math.max(1, Math.round((len() - want) / 60 / rate)) + L(' мин', ' daq') + '</span>');
       open ? go.setAttribute('aria-label', on ? L('Пауза', 'Pauza') : L('Слушать', 'Tinglash')) : go.removeAttribute('aria-label');
       $('.voice button', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === voice));
       p('.spd').textContent = String(rate).replace('.', ',') + '×';
@@ -391,7 +393,7 @@
       if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
       paint();
     };
-    const load = () => { fresh = true; au.src = AUDIO + voice + '/' + file + '.mp3'; au.defaultPlaybackRate = au.playbackRate = rate; };
+    const load = () => { fresh = true; au.src = AUDIO + (own ? 'uz-' : '') + voice + '/' + file + '.mp3'; au.defaultPlaybackRate = au.playbackRate = rate; };
     const play = () => {
       p('.err').textContent = '';
       if (!au.src || au.error) load();
@@ -432,11 +434,14 @@
     document.body.append(el);
     document.body.classList.add('has-player');
     const by = document.createElement('p');
-    by.innerHTML = L('Озвучка синтезирована программой <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (лицензия MIT), высота голоса изменена.', 'Ovoz hozircha faqat rus tilida. U <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> dasturida sintez qilingan (MIT litsenziyasi), ovoz balandligi oʻzgartirilgan.');
+    by.innerHTML = R('Озвучка синтезирована программой <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (лицензия MIT), высота голоса изменена.', 'Ovoz <a href="https://huggingface.co/ali10x/ovoz-tts-v1">Ovoz TTS</a> (Apache 2.0) va <a href="https://huggingface.co/ResembleAI/chatterbox">Chatterbox</a> (MIT) dasturlarida sintez qilingan. Talaffuzda xato uchrashi mumkin.', 'Ovoz hozircha faqat rus tilida. U <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> dasturida sintez qilingan (MIT litsenziyasi), ovoz balandligi oʻzgartirilgan.');
     document.querySelector('footer').firstElementChild.after(by);
     state();
   };
-  if (file) fetch(AUDIO + 'index.json').then(r => r.json()).then(m => m[file] && player(m[file])).catch(() => {}); // no sound yet: the note works without it
+  if (file) fetch(AUDIO + 'index.json').then(r => r.json()).then(m => {
+    const all = m[file], mine = uz && all && Object.fromEntries(Object.entries(all).filter(([v]) => v.startsWith('uz-')).map(([v, a]) => [v.slice(3), a]));
+    if (all) mine && Object.keys(mine).length ? player(mine, true) : player(all);
+  }).catch(() => {}); // no sound yet: the note works without it
 
   // ---- a question after every topic; the best teacher is the explanation, so it opens after any answer
   const tests = $('.test'), sum = document.querySelector('.sum'), again = document.querySelector('.again');
