@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelling Economic Processes: notes and test, year 4 · Hashar</title><meta name="description" content="Modelling Economic Processes: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Modelling Economic Processes: notes and test, year 4 · Hashar"><meta property="og:description" content="Modelling Economic Processes: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Modelling Economic Processes</h1>
+<p class="who">economics, year 4 · IT, year 4</p>
+<p class="meta">6 topics · about 4 min · a test for every topic<br><a href="../modeling.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/modeling.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">A model and its types</a><a href="#t2">Linear programming</a><a href="#t3">Duality and the transport problem</a><a href="#t4">Network models and queues</a><a href="#t5">Inventory management</a><a href="#t6">Decisions under uncertainty and simulation</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>A model and its types</h2>
+<p><b>A model</b> is a simplified copy of reality that keeps what matters for the question.</p>
+<ul><li><b>Types:</b> graphical, tabular, mathematical, simulation.</li><li><b>Deterministic</b> (the result is exact) and <b>stochastic</b> (there is chance).</li><li><b>Static</b> (one moment) and <b>dynamic</b> (over time).</li><li><b>Stages:</b> statement, assumptions, building, solution, checking, use.</li></ul>
+<p>All models are inexact, but some are useful: it is important to remember what you simplified.</p>
+<div class="test" data-ok="2"><p class="tq">A model shows how stocks change by week. What kind is it?</p><div class="opts"><button type="button">Static</button><button type="button">Only graphical</button><button type="button">Dynamic</button></div><p class="why" aria-live="polite" hidden><b></b>It describes the state of a system over time.</p></div>
+<script type="application/json" class="more">[["A metro map distorts distances but is convenient for passengers. Why is it a good model?","It keeps what matters for the question: stations and changes. The rest is left out."],["How does a deterministic model differ from a stochastic one?","The first gives one exact result for the same data. The second takes chance into account."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Linear programming</h2>
+<p>We look for the best plan with limited resources: maximum profit or minimum costs.</p>
+<ul><li><b>The objective function</b> is what we improve. <b>Constraints</b> are the resources. Both parts are linear.</li><li><b>The solution</b> lies at a vertex of the polygon of feasible plans. Large problems are solved by the simplex method or by Solver in Excel.</li></ul>
+<div class="ex"><b>Example.</b> Profit is 3x + 2y, the constraints are x + y ≤ 4, x ≤ 3, x and y ≥ 0. The vertices: (0; 4) = 8, (3; 1) = <b>11</b>, (3; 0) = 9. The best plan is 3 and 1.</div>
+<div class="test" data-ok="0"><p class="tq">Profit is 5x + 4y, the vertices are (0; 6), (4; 3), (5; 0). Which is the best?</p><div class="opts"><button type="button">(4; 3)</button><button type="button">(0; 6)</button><button type="button">(5; 0)</button></div><p class="why" aria-live="polite" hidden><b></b>24, 32 and 25: (4; 3) gives the most.</p></div>
+<script type="application/json" class="more">[["Profit is 2x + 5y, the vertices are (0; 3), (4; 2), (6; 0). Which plan is the best?","15, 18 and 12: the best is (4; 2)."],["A bakery wants more profit but has 100 kg of flour. Which is the objective function and which is the constraint?","Profit is the objective function, flour is the constraint."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Duality and the transport problem</h2>
+<p><b>The shadow price</b> (dual value) is how much profit will grow if one unit of a resource is added. For a resource with a surplus it is zero.</p>
+<p><b>The transport problem:</b> how to deliver goods from suppliers to consumers at the lowest cost.</p>
+<ul><li><b>Balanced:</b> supplies = needs. If not, a dummy supplier or consumer is added.</li><li><b>The initial plan:</b> the north-west corner or the least cost. It is improved by the method of potentials.</li></ul>
+<div class="ex"><b>Example.</b> The shadow price of a machine hour is 40 thousand. Renting an extra hour for 30 pays, for 50 it does not.</div>
+<div class="test" data-ok="1"><p class="tq">Unused metal was left in the warehouse. What is its shadow price?</p><div class="opts"><button type="button">Equal to the market price</button><button type="button">Zero</button><button type="button">Infinity</button></div><p class="why" aria-live="polite" hidden><b></b>One more tonne will add nothing, there is enough metal already.</p></div>
+<script type="application/json" class="more">[["The shadow price of a kg of flour is 12 thousand, on the market flour costs 9. Should more be bought?","Yes: each kg will add 3 thousand of profit as long as flour is scarce."],["Suppliers have 500 t, the needs are 450 t. What is done with the problem?","It is unbalanced: a dummy consumer for 50 t is added."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Network models and queues</h2>
+<p><b>A network model</b> shows tasks and how they depend on each other. The critical path is the longest one.</p>
+<ul><li><b>PERT:</b> expected time = (optimistic + 4 · most likely + pessimistic) / 6.</li></ul>
+<p><b>Queueing theory:</b> λ is how many customers arrive per hour, μ is how many one worker serves.</p>
+<p class="f">ρ = λ / μ</p>
+<div class="ex"><b>Example.</b> 8 arrive per hour, the till serves 10: the load is 0.8. In the simplest model the average time in the system is 1 / (10 − 8) = <b>0.5 hours</b>.</div>
+<p>When ρ is close to 1, the queue grows very quickly, so a load of 100% is a bad goal.</p>
+<div class="test" data-ok="2"><p class="tq">Time estimates: 2, 5 and 14 days. What is the expected time by PERT?</p><div class="opts"><button type="button">7 days</button><button type="button">5 days</button><button type="button">6 days</button></div><p class="why" aria-live="polite" hidden><b></b>(2 + 4·5 + 14) / 6 = 36 / 6 = 6.</p></div>
+<script type="application/json" class="more">[["12 customers arrive per hour, the till serves 15. Find the load and the average time in the system.","ρ = 0.8, the time is 1 / (15 − 12) = 1/3 of an hour, that is, 20 minutes."],["Why was a manager who achieved a till load of 99% mistaken?","With a load of about 1 the queue grows very quickly, and customers will leave."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Inventory management</h2>
+<p>Large stocks mean expensive storage, small ones mean frequent orders.</p>
+<p class="f">EOQ = √(2 · D · S / H)</p>
+<p>D is annual demand, S is the cost of one order, H is the storage of one unit for a year.</p>
+<div class="ex"><b>Example.</b> D = 1000, S = 50, H = 10: √10,000 = <b>100 items</b>, 10 orders a year.</div>
+<ul><li><b>The reorder point</b> = daily demand · lead time + safety stock.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Daily demand is 20, delivery takes 5 days, the safety stock is 30. At what stock level should you order?</p><div class="opts"><button type="button">130</button><button type="button">100</button><button type="button">50</button></div><p class="why" aria-live="polite" hidden><b></b>20 · 5 + 30 = 130.</p></div>
+<script type="application/json" class="more">[["D = 800, S = 100, H = 4. Find the EOQ and the number of orders a year.","√(2 · 800 · 100 / 4) = √40,000 = 200 items, 4 orders a year."],["A supplier began to deliver in 8 days instead of 5, demand is 10 a day. What happens to the reorder point?","It will rise by 30 items: you have to order earlier."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>Decisions under uncertainty and simulation</h2>
+<table><tr><th>Rule</th><th>How we choose</th></tr>
+<tr><td>Wald (maximin)</td><td>the best of the worst results</td></tr>
+<tr><td>Maximax</td><td>the best of the best</td></tr>
+<tr><td>Savage</td><td>the smallest regret</td></tr>
+<tr><td>Laplace</td><td>the best average</td></tr></table>
+<ul><li><b>With known probabilities</b> the expected profit is calculated, a decision tree is convenient.</li><li><b>The Monte Carlo method:</b> a computer plays out chance events thousands of times and shows the distribution of the result.</li></ul>
+<div class="ex"><b>Example.</b> Plan A: 100 or −20. Plan B: 40 or 30. Wald will choose <b>B</b> (30 is more than −20), maximax A.</div>
+<div class="test" data-ok="1"><p class="tq">A project gives 200 with probability 0.4 and −50 with probability 0.6. What is the expected result?</p><div class="opts"><button type="button">150</button><button type="button">50</button><button type="button">80</button></div><p class="why" aria-live="polite" hidden><b></b>0.4 · 200 − 0.6 · 50 = 80 − 30.</p></div>
+<script type="application/json" class="more">[["Plan A: 60 or 0. Plan B: 35 or 20. What will Wald and Laplace choose?","Wald: B, the worst 20 is better than 0. Laplace: A, an average of 30 against 27.5."],["Why does the Monte Carlo method need thousands of runs and not one?","One will show a chance outcome, thousands will show which outcomes are frequent and which are rare."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="modeling" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=modeling">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

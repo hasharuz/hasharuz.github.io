@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practical Course in the Economic Appraisal of Investment: notes and test, year 4 · Hashar</title><meta name="description" content="Practical Course in the Economic Appraisal of Investment: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Practical Course in the Economic Appraisal of Investment: notes and test, year 4 · Hashar"><meta property="og:description" content="Practical Course in the Economic Appraisal of Investment: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page eco">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Practical Course in the Economic Appraisal of Investment</h1>
+<p class="who">economics, year 4</p>
+<p class="meta">6 topics · about 4 min · a test for every topic<br><a href="../investpractice.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/investpractice.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">The cash flow of a project</a><a href="#t2">NPV step by step</a><a href="#t3">IRR, PI and payback</a><a href="#t4">Comparing projects</a><a href="#t5">Risk and inflation</a><a href="#t6">How to write a conclusion</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>The cash flow of a project</h2>
+<p>We appraise <b>the increase</b> in money: with the project minus without the project.</p>
+<p class="f">Net cash flow = Profit after tax + Depreciation − Investment − Increase in working capital</p>
+<ul><li><b>Do not count</b> past costs: they cannot be recovered.</li><li><b>Count</b> the opportunity cost: your own building could have been let.</li><li><b>Loan interest</b> is not subtracted: its cost is already in the discount rate.</li></ul>
+<div class="ex"><b>Example.</b> Revenue is 500, expenses without depreciation 300, depreciation 50, tax 20%. Profit is 150, after tax 120, the cash flow is <b>170</b>.</div>
+<div class="test" data-ok="2"><p class="tq">Revenue is 400, expenses 250, depreciation 50, tax 20%. What is the cash flow?</p><div class="opts"><button type="button">80</button><button type="button">150</button><button type="button">130</button></div><p class="why" aria-live="polite" hidden><b></b>(400 − 250 − 50) · 0.8 + 50 = 80 + 50.</p></div>
+<script type="application/json" class="more">[["Revenue is 600, expenses without depreciation 350, depreciation 100, tax 20%. What is the cash flow?","(600 − 350 − 100) · 0.8 + 100 = 220."],["5 million has already been spent on market research. Should it be included in the project calculation?","No: these are past costs, the decision will not bring them back."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>NPV step by step</h2>
+<p class="f">NPV = −I + CF<sub>1</sub>/(1 + r) + CF<sub>2</sub>/(1 + r)² + …</p>
+<div class="ex"><b>The problem.</b> Investment is 1000, cash flows are 400, 500, 400, the rate is 10%.</div>
+<table><tr><th>Year</th><th>Cash flow</th><th>Factor</th><th>Today</th></tr>
+<tr><td>0</td><td>−1000</td><td>1</td><td>−1000</td></tr>
+<tr><td>1</td><td>400</td><td>0.909</td><td>363.6</td></tr>
+<tr><td>2</td><td>500</td><td>0.826</td><td>413.2</td></tr>
+<tr><td>3</td><td>400</td><td>0.751</td><td>300.5</td></tr>
+<tr><td>Total</td><td></td><td></td><td><b>+77.3</b></td></tr></table>
+<p>NPV > 0: the project earns more than 10% a year. In Excel: =NPV(rate; cash flows from year 1) + the cash flow of year zero.</p>
+<div class="test" data-ok="0"><p class="tq">Investment is 500, in one year 330, in two years 363, the rate is 10%. What is the NPV?</p><div class="opts"><button type="button">100</button><button type="button">193</button><button type="button">0</button></div><p class="why" aria-live="polite" hidden><b></b>330 / 1.1 = 300, 363 / 1.21 = 300, 600 − 500 = 100.</p></div>
+<script type="application/json" class="more">[["Investment is 800, in one year 480, in two years 576, the rate is 20%. What is the NPV?","480 / 1.2 + 576 / 1.44 − 800 = 400 + 400 − 800 = 0."],["The NPV is exactly 0. Is the project bad?","It earns exactly the required rate: no worse and no better than another investment of this kind."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>IRR, PI and payback</h2>
+<ul><li><b>IRR</b> is the rate at which NPV = 0. Approximately: r₁ + NPV₁ / (NPV₁ − NPV₂) · (r₂ − r₁).</li><li><b>PI</b> = the sum of discounted receipts / investment.</li><li><b>Payback:</b> simple and discounted (it is longer).</li></ul>
+<div class="ex"><b>Example.</b> At 10% NPV = 60, at 20% NPV = −40. IRR ≈ 10 + 60 / 100 · 10 = <b>16%</b>.</div>
+<p>If the IRR is 16% and capital costs 14%, we accept the project.</p>
+<div class="test" data-ok="1"><p class="tq">At 15% NPV = 30, at 20% NPV = −20. What is the IRR approximately?</p><div class="opts"><button type="button">17.5%</button><button type="button">18%</button><button type="button">35%</button></div><p class="why" aria-live="polite" hidden><b></b>15 + 30 / 50 · 5 = 18.</p></div>
+<script type="application/json" class="more">[["At 12% NPV = 20, at 16% NPV = −60. Find the approximate IRR.","12 + 20 / 80 · 4 = 13%."],["Discounted receipts are 150, investment is 120. Find the PI and the NPV.","PI = 1.25, NPV = 30."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Comparing projects</h2>
+<p><b>NPV and IRR may disagree.</b> For mutually exclusive projects trust NPV: money matters, not the percentage.</p>
+<div class="ex"><b>Example.</b> A: invest 10, NPV 5, IRR 60%. B: invest 1000, NPV 150, IRR 25%. If only one can be chosen and there is money, we choose <b>B</b>.</div>
+<ul><li><b>Different lifetimes:</b> the equivalent annual cash flow (NPV is divided by the annuity factor).</li><li><b>A limited budget:</b> projects are chosen by PI while there is enough money.</li></ul>
+<div class="test" data-ok="2"><p class="tq">There is little money, and a set of divisible projects has to be chosen. By which measure should they be ranked?</p><div class="opts"><button type="button">By the length of the project</button><button type="button">By the size of the investment</button><button type="button">By the profitability index PI</button></div><p class="why" aria-live="polite" hidden><b></b>PI shows the return per unit of limited money.</p></div>
+<script type="application/json" class="more">[["Project A: NPV 40, IRR 45%. Project B: NPV 90, IRR 22%. Only one is possible, there is money. Which one?","B: for mutually exclusive projects trust NPV, money matters, not the percentage."],["Why can the NPVs of projects for 3 years and for 9 years not be compared directly?","The short one can be repeated. They are compared by the equivalent annual cash flow."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Risk and inflation</h2>
+<ul><li><b>Sensitivity:</b> we change one parameter by 10% and look at the NPV. The most dangerous one is checked more carefully.</li><li><b>Scenarios:</b> bad, basic, good with probabilities.</li><li><b>The break-even point of a project:</b> the volume at which NPV = 0.</li><li><b>A risk premium</b> increases the rate.</li></ul>
+<p class="f">1 + r<sub>nom</sub> = (1 + r<sub>real</sub>) · (1 + inflation)</p>
+<div class="ex"><b>Example.</b> The real rate is 8%, inflation is 10%: 1.08 · 1.1 = 1.188, the nominal rate is <b>18.8%</b>.</div>
+<p>The rule: nominal cash flows go with the nominal rate, real ones with the real rate.</p>
+<div class="test" data-ok="0"><p class="tq">NPV: 200 with probability 0.5, 80 with 0.3 and −100 with 0.2. What is the expected NPV?</p><div class="opts"><button type="button">104</button><button type="button">180</button><button type="button">60</button></div><p class="why" aria-live="polite" hidden><b></b>100 + 24 − 20 = 104.</p></div>
+<script type="application/json" class="more">[["The real rate is 5%, inflation is 20%. What is the nominal rate?","1.05 · 1.2 = 1.26, that is, 26%."],["NPV: 100 with probability 0.6 and −80 with 0.4. What is the expected NPV and is it enough?","60 − 32 = 28. But you also need to understand whether the firm can bear a loss of 80."]]</script></section>
+<section id="t6"><h2><span class="n">6</span>How to write a conclusion</h2>
+<p><b>Structure:</b> the essence of the project, assumptions, cash flows, measures, risks, recommendation.</p>
+<ul><li><b>Every assumption</b> needs a source: where the price comes from, why sales grow like this.</li><li><b>A check:</b> cash flows in the same units, the sign of the investment, the starting year, tax.</li><li><b>Common mistakes:</b> profit instead of cash flow, working capital forgotten, interest counted twice.</li></ul>
+<div class="ex"><b>Conclusion.</b> “The NPV is 77 million at a rate of 10%, accept the project. If sales fall by 15%, the NPV will become negative, so a contract with a buyer is needed before construction starts”.</div>
+<div class="test" data-ok="1"><p class="tq">What does the conclusion “The NPV is positive, the project is good” lack?</p><div class="opts"><button type="button">A list of all the formulas used</button><button type="button">The risks and the conditions under which the conclusion changes</button><button type="button">A comparison with last year’s profit in roubles</button></div><p class="why" aria-live="polite" hidden><b></b>The decision depends on assumptions, and the reader must know the weakest of them.</p></div>
+<script type="application/json" class="more">[["The calculation subtracted loan interest and used a rate that includes the cost of the loan. What is the mistake?","Interest is counted twice: its cost is already in the rate."],["The assumption is “sales grow by 30% a year”. What is missing?","A source and an explanation why, and also a check: what will happen at 10%."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="investpractice" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=investpractice">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>
