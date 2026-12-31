@@ -488,7 +488,7 @@ var S=fresh();
 try{var sv=JSON.parse(localStorage.getItem('kw-v2')||'null');if(sv)for(var k in sv)S[k]=sv[k];}catch(e){}
 // online: server is the source of truth, keep only UI prefs locally
 function save(){try{if(typeof ONLINE!=='undefined'&&(ONLINE||GUEST))localStorage.setItem('kw-pref',JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif}));else localStorage.setItem('kw-v2',JSON.stringify(S))}catch(e){}}
-var cat='all',q='',sortBy='new',view='home',mq='',WALL=null,UZ={},PSET=false;
+var cat='all',q='',sortBy='new',view='home',mq='',WALL=null,UZ={},ENN={},PSET=false;
 // study profile lives on the device, so notes work without logging in; it is sent only when a logged-in user saves it
 function mem(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function put(k,v){try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}}
@@ -596,7 +596,7 @@ function renderStudy(){var h=$('study');h.textContent='';var mine=MY.prog&&progO
   var dn=dueN(),g=el('div','grp');[['ok',dn?'rep_due':'rep',page('repeat')],['cal','ex_card',page('exam')],['share','sh_card',function(){openAddMat(mine)}]].forEach(function(x){var i=el('span','ri');i.style.background='#3a46a6';i.appendChild(svg(I[x[0]]));g.appendChild(row({icon:i,t:t(x[1])+(x[1]==='rep_due'?': '+dn:''),s:t(x[1]+'_s'),click:x[2]}))});h.appendChild(g)}
 // question of the day: same for everyone in the same year, taken from the tests inside the notes
 var QD=null,QN=0,QK='';
-function loadQ(){var l=subjects(MY.prog||'all',MY.course||1);if(!l.length)return;var key=new Date().toLocaleDateString('sv')+(MY.prog||'')+(MY.course||'')+QN,at=key+(lang==='uz');if(at===QK)return;QK=at;
+function loadQ(){var l=subjects(MY.prog||'all',MY.course||1);if(!l.length)return;var key=new Date().toLocaleDateString('sv')+(MY.prog||'')+(MY.course||'')+QN,at=key+lang;if(at===QK)return;QK=at;
   var s=7;for(var i=0;i<key.length;i++)s=(s*31+key.charCodeAt(i))>>>0;var x=l[s%l.length];
   fetch(noteUrl(x[0])).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(txt){if(at!==QK)return;var ts=new DOMParser().parseFromString(txt,'text/html').querySelectorAll('.test[data-ok]');if(!ts.length)return;
     var e=ts[(s>>>9)%ts.length],wy=e.querySelector('.why'),wb=wy&&wy.querySelector('b');if(wb&&!wb.textContent)wb.remove();
@@ -745,11 +745,12 @@ function renderMine(){var b=$('mineBody');b.textContent='';
 
 /* ---------- MATERIALS ---------- */
 var NOTES='../notes/';
-// Uzbek notes: UZ = {note:[short name, full name]}, the rest open in Russian
+// Uzbek and English notes: UZ, ENN = {note:[short name, full name]}, the rest open in Russian
 var PUZ={lech:'Davolash ishi',stom:'Stomatologiya',farm:'Farmatsiya',bioh:'Biokimyo',eco:'Iqtisodiyot',it:'IT',avto:'Avtomatlash\u00adtirish',geo:'Geologiya',ling:'Lingvistika',jour:'Jurnalistika'};
-function pn(p){return lang==='uz'&&PUZ[p.id]||p.name}
-function uzN(f){return lang==='uz'&&UZ[f]||null}
-function noteUrl(f){return NOTES+(uzN(f)?'uz/':'')+f+'.html'}
+var PEN={lech:'Medicine',stom:'Dentistry',farm:'Pharmacy',bioh:'Biochemistry',eco:'Economics',it:'IT',avto:'Automation',geo:'Geology',ling:'Linguistics',jour:'Journalism'};
+function pn(p){return (lang==='uz'?PUZ:lang==='en'?PEN:{})[p.id]||p.name}
+function uzN(f){return (lang==='uz'?UZ:lang==='en'?ENN:{})[f]||null} // the note in the chosen language, if there is one
+function noteUrl(f){return NOTES+(uzN(f)?lang+'/':'')+f+'.html'}
 function noteName(f,d){var u=uzN(f);return u?u[0]:d}
 function noteTitle(f){var u=uzN(f);return u?u[1]:WALL&&WALL.notes[f]?WALL.notes[f][2]:''}
 function noteOf(m){var x=/\/notes\/([a-z]+)\.html$/.exec(m.url||'');return x&&x[1]}
@@ -773,7 +774,7 @@ function renderWall(){var w=$('wall'),ps=$('mprog'),hr=$('bldHere');w.textConten
   var yr=$('years');yr.textContent='';yr.hidden=!!mq||!p;if(p){YEAR=Math.min(YEAR,4);yr.style.gridTemplateColumns='repeat(4,1fr)';[1,2,3,4].forEach(function(y){var b=el('button',null,y+' '+t('kurs'));b.type='button';b.setAttribute('aria-pressed',String(y===YEAR));b.addEventListener('click',function(){YEAR=y;PSET=true;if(PROG===MY.prog&&!MY.course)learn({course:y});renderWall();lay(w.querySelector('.bond'));haptic();yr.children[y-1].focus({preventScroll:true})});yr.appendChild(b)})}
   if(p&&!mq){var fl=subjects(p.id,YEAR);hr.appendChild(hero(p.id,YEAR,el('h2',null,pn(p)),YEAR+' '+t('kurs')+' · '+t('lit')+': '+lit(fl)+' '+t('of')+' '+fl.length))}
   if(!p&&!mq){w.appendChild(bond(WALL.progs.map(function(x){return plot(x,function(){setProg(x.id);scrollTo(0,0)})})))}
-  if(mq||!p){var fs=Object.keys(WALL.notes).filter(function(f){return norm(WALL.notes[f][0]+' '+WALL.notes[f][2]+' '+(UZ[f]||[]).join(' ')).indexOf(norm(mq))>-1});
+  if(mq||!p){var fs=Object.keys(WALL.notes).filter(function(f){return norm(WALL.notes[f][0]+' '+WALL.notes[f][2]+' '+(UZ[f]||[]).concat(ENN[f]||[]).join(' ')).indexOf(norm(mq))>-1});
     w.appendChild(slab(t('w_all'),fs.length));if(!fs.length)w.appendChild(el('p','empty',t('nof')));w.appendChild(bond(fs.map(function(f){return brick(f,WALL.notes[f][0],WALL.notes[f][1])}),p?p.id:'gen'));return}
   if(YEAR>1){var l=subjects(p.id,YEAR);w.appendChild(slab(YEAR+' '+t('kurs'),lit(l)+' '+t('of')+' '+l.length));w.appendChild(bond(l.map(function(x){return brick(x[0],x[1],x[2])}),p.id));return}
   w.appendChild(slab(t('w_core'),p.core.length));w.appendChild(bond(p.core.map(function(x){return brick(x[0],x[1],p.id)}),p.id));
@@ -785,7 +786,7 @@ function renderMats(){renderWall();
 }
 function setProg(v){if(!MY.prog&&v!=='all')learn({prog:v});PROG=v;PSET=true;renderWall();lay($('wall').querySelector('.bond'));haptic()}
 function openReport(f){if(guard())return;var nm=noteTitle(f)||f;open(function(s){s.appendChild(el('h3',null,t('rp_t')));s.appendChild(el('p',null,nm));s.appendChild(el('span','lbl',t('rp_l')));var ta=el('textarea','msg');ta.maxLength=600;ta.placeholder=t('rp_ph');ta.setAttribute('aria-label',t('rp_l'));s.appendChild(ta);
-  s.appendChild(mainBtn(t('rp_go'),function(){var x=ta.value.trim();if(x.length<5){ta.focus();toast(t('rp_l'));return}if(!ONLINE){toast(t('rp_demo'));return}api('report',{note:f,txt:(uzN(f)?'[uz] ':'')+x}).then(function(){close();toast(t('rp_ok'));haptic('success')},function(){})}))})}
+  s.appendChild(mainBtn(t('rp_go'),function(){var x=ta.value.trim();if(x.length<5){ta.focus();toast(t('rp_l'));return}if(!ONLINE){toast(t('rp_demo'));return}api('report',{note:f,txt:(uzN(f)?'['+lang+'] ':'')+x}).then(function(){close();toast(t('rp_ok'));haptic('success')},function(){})}))})}
 function openMat(m){open(function(s){s.appendChild(el('h3',null,m.title));var mt=el('div','meta');[m.subj,m.course?m.course+' '+t('m_course').toLowerCase():null,t('m_by')+': '+(m.author||'—')].filter(Boolean).forEach(function(x){mt.appendChild(el('span',null,x))});s.appendChild(mt);
   s.appendChild(mainBtn(t('m_open'),function(){var n=noteOf(m);if(n){close();openNote(n)}else openLink(m.url)}));
   s.appendChild(ghostBtn((m.voted?'♥ ':'♡ ')+t('m_help')+' · '+m.votes,function(){act('vote',{mat_id:m.id},function(){m.voted=m.voted?0:1;m.votes+=m.voted?1:-1},function(){close();haptic('success')})}));
@@ -996,7 +997,7 @@ $('demoBtn').addEventListener('click',startDemo);
 var START=null,SP='',SN='';try{var qp=new URLSearchParams(location.search);START=qp.get('start');SP=(qp.get('prog')||'').replace(/[^a-z]/g,'');SN=(qp.get('note')||'').replace(/[^a-z]/g,'');var ql=qp.get('lang');if(ql&&LI[ql]!=null&&ql!==lang)setLang(ql)}catch(e){}
 function applyStart(){var s=START;START=null;if(DEMO){go('work');return}if(GCODE||s==='group'){go('group');if(ONLINE)gLoad();return}if(ONLINE)gLoad();if(!s||s==='home')return;if(GUEST&&/^(student|mine|passport)$/.test(s)){showLogin();return}if(s==='note'){if(WALL&&WALL.notes[SN])openNote(SN);else go('mats');return}if(s==='setup'){openSetup();return}if(s==='work'){go('work');return}if(s==='new'){if(S.role!=='client')setRole('client');openNew()}else if(s==='student'){if(S.role!=='student')setRole('student');go('orders')}else if(s==='mine')go('mine');else if(s==='mats'){go('mats');if(SP==='all'&&!MY.prog)learn({prog:'all'});if(SP==='all'||progOf(SP))setProg(SP)}else if(s==='addmat'){go('mats');openAddMat(SP||PROG)}else if(s==='report'&&SN){go('mats');openReport(SN)}else if(s==='passport'){if(S.role!=='student')setRole('student');go('work');toPass()}}
 // the wall's list of subjects is shared with the notes site
-var READY=Promise.all(['wall.json?v=10','uz/list.json'].map(function(u,i){var p=fetch(NOTES+u).then(function(r){return r.json()});return i?p.catch(function(){return {}}):p})).then(function(j){WALL=j[0];UZ=j[1];render()}).catch(function(){});
+var READY=Promise.all(['wall.json?v=10','uz/list.json','en/list.json'].map(function(u,i){var p=fetch(NOTES+u).then(function(r){return r.json()});return i?p.catch(function(){return {}}):p})).then(function(j){WALL=j[0];UZ=j[1];ENN=j[2];render()}).catch(function(){});
 if(!ONLINE)READY.then(applyStart);
 if(GUEST)fetch(API+'/wall').then(function(r){return r.json()}).then(function(l){MATS=l.filter(function(m){return /^https:\/\//i.test(m.url)}).map(function(m){return {subj:m.subj,title:m.title,url:m.url,author:m.author,prog:m.prog,ok:1}});if(MATS.length)render()}).catch(function(){});
 if(ONLINE){Promise.all([api('state').then(function(){syncNow();if(!ME.prog&&progOf(MY.prog))api('profile',{prog:MY.prog,course:MY.course}).catch(function(){})},function(){}),READY]).then(applyStart);
