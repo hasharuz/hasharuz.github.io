@@ -6,7 +6,7 @@ var manual={};try{manual=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 if(qs.has('sky')||qs.has('weather'))manual={h:qs.has('sky')?+qs.get('sky'):null,m:qs.has('month')?+qs.get('month')-1:null,w:qs.get('weather')};
 var done=0,IMG={},cache={},subs=[],st,clouds=new Image;
 // horizon of every photo as a share of its height; room: the window only
-var HZ={enter:.61,wide:.84,house:.56,full2:.77,itfull:.76,frame:.77},WIN=[.1,.265,.32,.235];
+var HZ={enter:.61,wide:.84,house:.56,full2:.77,itfull:.76,frame:.77,"h-geo":0.77,"h-jour":0.77,"h-ling":0.77,"h-avto":0.77,"h-farm":0.77,"h-stom":0.77,"h-bioh":0.77,"h-lech":0.77},WIN=[.1,.265,.32,.235];
 function mix(a,b,t){return a.map(function(v,i){return v+(b[i]-v)*t})}
 function hex(s){return [1,3,5].map(function(i){return parseInt(s.substr(i,2),16)})}
 function css(c,a){return 'rgba('+c.map(Math.round).join(',')+','+(a==null?1:a)+')'}
