@@ -199,7 +199,7 @@ details[open] summary::after{transform:rotate(225deg)}
 .mid{display:flex;align-items:center}
 .player .go{display:flex;align-items:center;gap:8px;padding:0 14px 0 10px;white-space:nowrap}
 .voice{display:flex;border-radius:6px;background:rgb(0 0 0/.24)}
-.player .voice button{min-width:50px;padding:0 8px;font-size:14px;font-weight:600}
+.player .voice button{min-width:50px;padding:0 5px;font-size:14px;font-weight:600}
 .player .voice button[aria-pressed="true"]{background:#fff;color:#17202b;font-weight:800}
 .player.open{width:min(520px,calc(100vw - 24px));padding:4px 6px}
 .has-player:has(.player.open){padding-bottom:calc(158px + env(safe-area-inset-bottom))}
@@ -242,3 +242,4 @@ details[open] summary::after{transform:rotate(225deg)}
 .row .at{box-shadow:inset 0 0 0 2px #b87400}.row .laid{background:#e0813f}
 .player{border-radius:16px;background:#1e2140}.player.open .go{color:#1e2140}
 @media print{.top{background:none}.test,.board{border:1px solid #999}}
+@media (max-width:340px){.player .voice button{padding:0 1px;font-size:13px}}
