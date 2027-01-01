@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Differential Equations: notes and test, year 2 · Hashar</title><meta name="description" content="Differential Equations: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Differential Equations: notes and test, year 2 · Hashar"><meta property="og:description" content="Differential Equations: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Differential Equations</h1>
+<p class="who">IT, year 2 · Automation, year 2</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../diffeq.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/diffeq.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">What they are</a><a href="#t2">Separable equations</a><a href="#t3">First-order linear equations</a><a href="#t4">Second order with constant coefficients</a><a href="#t5">Systems and applications</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>What they are</h2>
+<p><b>A differential equation</b> links a function with its derivatives: growth, cooling, oscillations.</p>
+<ul><li><b>The order</b> is the highest derivative. <b>The general solution</b> contains constants C, <b>a particular one</b> comes from the initial conditions.</li><li><b>The Cauchy problem:</b> an equation and y(x₀) = y₀.</li></ul>
+<div class="ex"><b>Check.</b> y = e<sup>2x</sup> solves y′ = 2y: the derivative is 2e<sup>2x</sup> = 2y.</div>
+<div class="test" data-ok="0"><p class="tq">What is the order of the equation y″ + 3y′ − y = x?</p><div class="opts"><button type="button">Second</button><button type="button">First</button><button type="button">Third</button></div><p class="why" aria-live="polite" hidden><b></b>The highest derivative is the second.</p></div>
+<script type="application/json" class="more">[["Check: does y = x² solve y′ = 2x?","Yes: the derivative is 2x."],["How does a general solution differ from a particular one?","The general one has C, in a particular one C is found from a condition."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Separable equations</h2>
+<p class="f">y′ = f(x) · g(y) → dy / g(y) = f(x) dx</p>
+<div class="ex"><b>Example.</b> y′ = 2xy: dy/y = 2x dx, ln|y| = x² + C, y = <b>C · e<sup>x²</sup></b>.</div>
+<ul><li><b>Growth and decay:</b> y′ = ky → y = y₀e<sup>kt</sup>.</li><li><b>Do not lose</b> the solution g(y) = 0.</li></ul>
+<div class="test" data-ok="1"><p class="tq">The solution of y′ = 3y, y(0) = 2?</p><div class="opts"><button type="button">y = 3e²ˣ</button><button type="button">y = 2e³ˣ</button><button type="button">y = 2 + 3x</button></div><p class="why" aria-live="polite" hidden><b></b>The general one is Ce³ˣ, and at x = 0 we get C = 2.</p></div>
+<script type="application/json" class="more">[["Solve y′ = 5y, y(0) = 4.","y = 4e<sup>5x<\/sup>."],["y′ = y². We divide by y². Which solution can be lost?","y = 0."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>First-order linear equations</h2>
+<p class="f">y′ + p(x)y = q(x); the factor μ = e<sup>∫p dx</sup></p>
+<div class="ex"><b>Example.</b> y′ + y = 1: μ = eˣ, (y·eˣ)′ = eˣ, y = <b>1 + Ce<sup>−x</sup></b>.</div>
+<ul><li><b>Variation</b> of the constant gives the same.</li><li><b>Bernoulli</b> y′ + py = qyⁿ is reduced by the substitution z = y<sup>1−n</sup>.</li><li><b>Exact equations:</b> ∂M/∂y = ∂N/∂x.</li></ul>
+<div class="test" data-ok="2"><p class="tq">What does y = 1 + Ce⁻ˣ tend to as x → ∞?</p><div class="opts"><button type="button">To 0</button><button type="button">To infinity</button><button type="button">To 1</button></div><p class="why" aria-live="polite" hidden><b></b>An exponential with a minus dies out.</p></div>
+<script type="application/json" class="more">[["What is the factor μ for y′ + 2y = 6?","e<sup>2x<\/sup>."],["What does the solution of y′ + 2y = 6 tend to?","To 3."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Second order with constant coefficients</h2>
+<p><b>y″ + ay′ + by = 0</b> → k² + ak + b = 0.</p>
+<table><tr><th>Roots</th><th>Solution</th></tr>
+<tr><td>different k₁, k₂</td><td>C₁e<sup>k₁x</sup> + C₂e<sup>k₂x</sup></td></tr>
+<tr><td>equal k</td><td>(C₁ + C₂x)e<sup>kx</sup></td></tr>
+<tr><td>α ± βi</td><td>e<sup>αx</sup>(C₁cos βx + C₂sin βx)</td></tr></table>
+<div class="ex"><b>Example.</b> y″ − 5y′ + 6y = 0: k = 2, 3.</div>
+<ul><li><b>Non-homogeneous:</b> the general solution of the homogeneous equation + a particular one, chosen by the form of the right-hand side.</li></ul>
+<div class="test" data-ok="0"><p class="tq">y″ + 4y = 0. What is the solution?</p><div class="opts"><button type="button">C₁cos 2x + C₂sin 2x</button><button type="button">C₁e²ˣ + C₂e⁻²ˣ</button><button type="button">C₁ + C₂x</button></div><p class="why" aria-live="polite" hidden><b></b>k² = −4, k = ±2i, so there are oscillations.</p></div>
+<script type="application/json" class="more">[["y″ − 3y′ + 2y = 0. What are the roots and the solution?","1 and 2: C₁e<sup>x<\/sup> + C₂e<sup>2x<\/sup>."],["The roots are equal: k = 3. What is the form of the solution?","(C₁ + C₂x)e<sup>3x<\/sup>."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Systems and applications</h2>
+<ul><li><b>A system</b> x′ = Ax: solved through eigenvalues.</li><li><b>Stability:</b> if all real parts are negative, the solution dies out.</li><li><b>Predator and prey, SIR (an epidemic), a spring mẍ + cẋ + kx = 0.</b></li><li><b>Numerically, Euler:</b> yₙ₊₁ = yₙ + h·f(xₙ, yₙ).</li></ul>
+<div class="ex"><b>Example.</b> y′ = y, y(0) = 1, h = 0.1: y₁ = <b>1.1</b>.</div>
+<div class="test" data-ok="1"><p class="tq">The eigenvalues are −1 and −3. What is the equilibrium like?</p><div class="opts"><button type="button">Unstable</button><button type="button">Stable</button><button type="button">It does not exist</button></div><p class="why" aria-live="polite" hidden><b></b>Both exponentials decay with time.</p></div>
+<script type="application/json" class="more">[["y′ = 2y, y(0) = 1, h = 0.1. What is y₁ by Euler’s method?","1 + 0.1 · 2 = 1.2."],["The eigenvalues are −2 and 1. Is it stable?","No: one is positive, the solution grows."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="diffeq" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=diffeq">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

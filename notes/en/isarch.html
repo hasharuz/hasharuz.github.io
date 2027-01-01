@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architecture of Information Systems: notes and test, year 2 · Hashar</title><meta name="description" content="Architecture of Information Systems: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Architecture of Information Systems: notes and test, year 2 · Hashar"><meta property="og:description" content="Architecture of Information Systems: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Architecture of Information Systems</h1>
+<p class="who">IT programme, year 2</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../isarch.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/isarch.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">What architecture is</a><a href="#t2">Styles</a><a href="#t3">Client and server</a><a href="#t4">Reliability and growth</a><a href="#t5">Security and assessment</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>What architecture is</h2>
+<p><b>Architecture</b> is the main parts of a system, the links between them and the reasons for the decisions.</p>
+<ul><li><b>Functional requirements</b> say what it does, <b>non-functional</b> ones say how: speed, reliability, security.</li><li><b>Levels of description, the C4 model:</b> context → containers → components → code.</li><li><b>An ADR</b> is a record of a decision: problem, options, choice, consequences.</li></ul>
+<div class="test" data-ok="1"><p class="tq">“The page opens in less than 2 seconds”: which requirement is this?</p><div class="opts"><button type="button">Functional</button><button type="button">Non-functional</button><button type="button">Not a requirement</button></div><p class="why" aria-live="polite" hidden><b></b>It says not what to do but how well.</p></div>
+<script type="application/json" class="more">[["“A student can download the notes” and “1,000 people at once”. Which requirements are these?","Functional and non-functional."],["Why record a decision in an ADR?","To know later why it was made this way."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Styles</h2>
+<table><tr><th>Style</th><th>Plus</th><th>Minus</th></tr>
+<tr><td>Monolith</td><td>easy to start</td><td>hard to grow with a large team</td></tr>
+<tr><td>Layers</td><td>order</td><td>unnecessary layers in between</td></tr>
+<tr><td>Microservices</td><td>independent releases</td><td>a complex network and debugging</td></tr>
+<tr><td>Events</td><td>loose coupling</td><td>hard to trace the path</td></tr>
+<tr><td>Serverless</td><td>you pay per call</td><td>dependence on the provider</td></tr></table>
+<p>For a small team it is almost always better to start with a tidy monolith.</p>
+<div class="test" data-ok="2"><p class="tq">Two students are making their first project. What is more sensible?</p><div class="opts"><button type="button">20 microservices for the future</button><button type="button">One file with no division into parts</button><button type="button">A monolith with clear modules</button></div><p class="why" aria-live="polite" hidden><b></b>The complexity of microservices is justified by a heavy load and many teams.</p></div>
+<script type="application/json" class="more">[["Why are microservices bad for two people?","A complex network and debugging, and no benefit yet."],["Name a plus and a minus of the serverless approach.","You pay per call but depend on the provider."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Client and server</h2>
+<ul><li><b>Three-tier:</b> interface → logic → data.</li><li><b>Thick and thin clients:</b> it depends on where the logic runs.</li><li><b>API:</b> REST, GraphQL, gRPC. <b>A message queue</b> smooths out peaks.</li><li><b>MVC:</b> model, view, controller.</li></ul>
+<div class="test" data-ok="0"><p class="tq">What is a message queue for?</p><div class="opts"><button type="button">So that a peak load does not bring down the handler</button><button type="button">So that users wait longer</button><button type="button">For storing photos</button></div><p class="why" aria-live="polite" hidden><b></b>Tasks pile up and are processed at a manageable speed.</p></div>
+<script type="application/json" class="more">[["Name the three tiers of an online shop.","Interface, logic, data."],["All calculation is on the server, the user has only a screen. Which client is this?","Thin."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Reliability and growth</h2>
+<p class="f">Availability = Working time / Total time</p>
+<div class="ex"><b>99.9%</b> is about 8.8 hours of downtime a year. Two blocks in series at 99% each give <b>98%</b>.</div>
+<ul><li><b>Vertically</b> means a stronger server, <b>horizontally</b> means more servers and a load balancer.</li><li><b>Redundancy</b>, a cache, a circuit breaker that cuts off a failing service.</li><li><b>CAP:</b> when the network splits, you choose consistency or availability.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Two services in series are available 90% each. What is the overall availability?</p><div class="opts"><button type="button">90%</button><button type="button">81%</button><button type="button">95%</button></div><p class="why" aria-live="polite" hidden><b></b>Both must work: 0.9 · 0.9.</p></div>
+<script type="application/json" class="more">[["Two services in series at 80% each. What is the availability?","64%."],["You bought a more powerful server, or added a second one. What is each called?","Vertical and horizontal scaling."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Security and assessment</h2>
+<ul><li><b>Defence in depth:</b> several layers, least privilege, a log.</li><li><b>Observability:</b> logs, metrics, tracing.</li><li><b>Technical debt</b> is quick solutions you will have to pay for.</li><li><b>Assessment (ATAM):</b> “what if” scenarios and trade-offs.</li><li><b>The architect’s best question:</b> “What will break first?”</li></ul>
+<div class="test" data-ok="2"><p class="tq">What is technical debt?</p><div class="opts"><button type="button">A hosting fee moved to next year</button><button type="button">A penalty for missing a contract deadline</button><button type="button">The price of future fixes for a quick solution now</button></div><p class="why" aria-live="polite" hidden><b></b>It is taken on deliberately, and paying it back is planned.</p></div>
+<script type="application/json" class="more">[["The site has slowed down. What will show where the delay is?","Tracing together with metrics and logs."],["You made something in a hurry before a demo. What should you record?","The technical debt and the date for paying it back."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="isarch" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=isarch">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

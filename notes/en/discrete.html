@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discrete Mathematics: notes and test, year 1 · Hashar</title><meta name="description" content="Discrete Mathematics: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Discrete Mathematics: notes and test, year 1 · Hashar"><meta property="og:description" content="Discrete Mathematics: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Discrete Mathematics</h1>
+<p class="who">Information systems and software engineering programmes</p>
+<p class="meta">5 topics · about 4 min · a test for every topic<br><a href="../discrete.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/discrete.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Sets</a><a href="#t2">Propositional logic</a><a href="#t3">Combinatorics</a><a href="#t4">Relations and functions</a><a href="#t5">Graphs</a><a href="#itog">Test result</a><a href="#q">Check yourself</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Sets</h2>
+<table><tr><th>Operation</th><th>Notation</th><th>What it gives</th></tr>
+<tr><td>Union</td><td>A ∪ B</td><td>elements that are in at least one of them</td></tr>
+<tr><td>Intersection</td><td>A ∩ B</td><td>elements that are in both</td></tr>
+<tr><td>Difference</td><td>A \ B</td><td>in A but not in B</td></tr>
+<tr><td>Complement</td><td>Ā</td><td>everything not in A (within the universal set)</td></tr>
+<tr><td>Symmetric difference</td><td>A Δ B</td><td>in exactly one of the two</td></tr>
+<tr><td>Cartesian product</td><td>A × B</td><td>all pairs (a, b)</td></tr></table>
+<ul>
+<li><b>De Morgan’s laws:</b> <span class="f">¬(A ∪ B) = Ā ∩ B̄</span>, <span class="f">¬(A ∩ B) = Ā ∪ B̄</span>.</li>
+<li><b>Inclusion–exclusion formula:</b> <span class="f">|A ∪ B| = |A| + |B| − |A ∩ B|</span>.</li>
+<li>The number of subsets of a set of n elements: <b>2<sup>n</sup></b>.</li>
+</ul>
+<div class="ex"><b>Example.</b> A group has 25 people: 15 know English, 12 know Russian, 5 know both. At least one language is known by 15 + 12 − 5 = <b>22</b>, none by <b>3</b>.</div>
+<div class="test" data-ok="2"><p class="tq">A = {1, 2, 3}, B = {2, 3, 4}. What is A \ B?</p><div class="opts"><button type="button">{2, 3}</button><button type="button">{4}</button><button type="button">{1}</button></div><p class="why" aria-live="polite" hidden><b></b>What remains is in A and not in B.</p></div>
+<script type="application/json" class="more">[["30 students: 18 like tea, 15 like coffee, 8 like both. How many like neither?","18 + 15 − 8 = 25, so 5."],["How many subsets does a set of 5 elements have?","32."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Propositional logic</h2>
+<table><tr><th>A</th><th>B</th><th>¬A</th><th>A ∧ B</th><th>A ∨ B</th><th>A → B</th><th>A ↔ B</th><th>A ⊕ B</th></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table>
+<ul>
+<li>The implication A → B is false only when A = 1, B = 0. It is equivalent to <span class="f">¬A ∨ B</span>.</li>
+<li><b>A tautology</b> is always true, <b>a contradiction</b> is always false.</li>
+<li><b>DNF</b> is a disjunction of conjunctions (built from the rows where the function = 1); <b>CNF</b> is a conjunction of disjunctions (from the rows where it = 0). Full DNF and full CNF are the canonical forms, with all variables in every bracket.</li>
+<li>Quantifiers: ∀ means “for all”, ∃ means “there exists”. ¬∀x P(x) ≡ ∃x ¬P(x).</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">When is the implication A → B false?</p><div class="opts"><button type="button">A is true, B is false</button><button type="button">A is false, B is true</button><button type="button">Both are false</button></div><p class="why" aria-live="polite" hidden><b></b>Something false cannot follow from something true.</p></div>
+<script type="application/json" class="more">[["“If it rains, I will take an umbrella.” It is not raining, but you took one. Is the promise broken?","No: the implication is false only when it rains and there is no umbrella."],["What is the negation of “Everyone passed”?","“Someone did not pass.”"]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Combinatorics</h2>
+<table><tr><th>What we count</th><th>Formula</th></tr>
+<tr><td>Permutations of n elements</td><td>P<sub>n</sub> = n!</td></tr>
+<tr><td>Arrangements (order matters)</td><td>A<sub>n</sub><sup>k</sup> = n! / (n − k)!</td></tr>
+<tr><td>Combinations (order does not matter)</td><td>C<sub>n</sub><sup>k</sup> = n! / (k!(n − k)!)</td></tr>
+<tr><td>Arrangements with repetition</td><td>n<sup>k</sup></td></tr>
+<tr><td>Combinations with repetition</td><td>C<sub>n+k−1</sub><sup>k</sup></td></tr></table>
+<ul>
+<li><b>Sum rule:</b> “or” means add; <b>product rule:</b> “and” means multiply.</li>
+<li><b>Binomial theorem:</b> <span class="f">(a + b)<sup>n</sup> = Σ C<sub>n</sub><sup>k</sup> a<sup>n−k</sup> b<sup>k</sup></span>; the coefficients form Pascal’s triangle.</li>
+</ul>
+<div class="ex"><b>Examples.</b> Choosing a group leader and a deputy from 20: A = 20·19 = <b>380</b>. Choosing 3 people on duty from 20: C = 20·19·18/6 = <b>1140</b>. A password of 4 digits: 10<sup>4</sup> = <b>10,000</b>.</div>
+<div class="test" data-ok="1"><p class="tq">In how many ways can you choose 2 people on duty from 5?</p><div class="opts"><button type="button">20</button><button type="button">10</button><button type="button">25</button></div><p class="why" aria-live="polite" hidden><b></b>Order does not matter: 5·4 / 2.</p></div>
+<script type="application/json" class="more">[["A leader and a deputy are chosen from 6 people. How many ways are there?","6 · 5 = 30: order matters."],["And two people on duty from 6?","15: order does not matter."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Relations and functions</h2>
+<ul>
+<li>A binary relation on A is a subset of A × A. Properties: <b>reflexivity</b> (aRa), <b>symmetry</b> (aRb → bRa), <b>antisymmetry</b>, <b>transitivity</b> (aRb and bRc → aRc).</li>
+<li><b>An equivalence relation</b> is reflexive, symmetric and transitive (it splits a set into classes). <b>A partial order</b> is reflexive, antisymmetric and transitive (≤, “divides”).</li>
+<li>A function can be <b>an injection</b> (different → different), <b>a surjection</b> (it covers the whole codomain), <b>a bijection</b> (both, so it has an inverse).</li>
+</ul>
+<div class="test" data-ok="2"><p class="tq">Which property does an equivalence relation not need?</p><div class="opts"><button type="button">Reflexivity</button><button type="button">Transitivity</button><button type="button">Antisymmetry</button></div><p class="why" aria-live="polite" hidden><b></b>It needs reflexivity, symmetry and transitivity.</p></div>
+<script type="application/json" class="more">[["“To study in the same group.” What kind of relation is this?","An equivalence: reflexive, symmetric, transitive."],["f(x) = x² on all numbers. Is it an injection?","No: 2 and −2 both give 4."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Graphs</h2>
+<ul>
+<li>A graph G = (V, E): vertices and edges. <b>The degree</b> of a vertex is its number of edges. <b>Handshaking lemma:</b> the sum of degrees = 2|E| → the number of vertices of odd degree is even.</li>
+<li><b>Path, cycle, connectedness.</b> <b>A tree</b> is a connected graph without cycles; a tree with n vertices has exactly n − 1 edges.</li>
+<li><b>An Eulerian cycle</b> (each edge once) exists ⇔ the graph is connected and all degrees are even.</li>
+<li><b>A Hamiltonian cycle</b> passes through each vertex once (there is no simple criterion).</li>
+<li>Representation: adjacency matrix, adjacency list.</li>
+<li>Algorithms: breadth-first search (BFS) and depth-first search (DFS); <b>Dijkstra</b>: shortest paths with non-negative weights; <b>Kruskal / Prim</b>: a minimum spanning tree.</li>
+</ul>
+<div class="test" data-ok="0"><p class="tq">How many edges does a tree with 8 vertices have?</p><div class="opts"><button type="button">7</button><button type="button">8</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>Always n − 1.</p></div>
+<script type="application/json" class="more">[["The degrees of the vertices are 3, 3, 2, 2. How many edges are there?","10 / 2 = 5."],["Can you walk along every edge once and return if there are vertices of degree 3?","No: an Eulerian cycle needs all degrees to be even."]]</script></section>
+<section id="itog" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<section id="q" class="quiz"><h2>Check yourself</h2><p class="hint">Answer out loud first, then tap the question.</p>
+<ol>
+<li><details><summary><span>How many subsets does the set {a, b, c, d} have?</span></summary><p class="ans">16</p></details></li>
+<li><details><summary><span>In how many ways can 5 people be seated in a row?</span></summary><p class="ans">120</p></details></li>
+<li><details><summary><span>C<sub>6</sub><sup>2</sup> = ?</span></summary><p class="ans">15</p></details></li>
+<li><details><summary><span>When is A → B false?</span></summary><p class="ans">A = 1, B = 0</p></details></li>
+<li><details><summary><span>How many edges does a tree with 10 vertices have?</span></summary><p class="ans">9</p></details></li>
+<li><details><summary><span>Can a graph have exactly 3 vertices of odd degree?</span></summary><p class="ans">no</p></details></li>
+</ol></section>
+<div class="acts"><button type="button" class="done" data-f="discrete" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=discrete">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

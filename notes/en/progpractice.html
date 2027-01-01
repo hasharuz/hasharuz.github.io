@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practical Problem Solving on a Computer: notes and test, year 2 · Hashar</title><meta name="description" content="Practical Problem Solving on a Computer: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Practical Problem Solving on a Computer: notes and test, year 2 · Hashar"><meta property="og:description" content="Practical Problem Solving on a Computer: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Practical Problem Solving on a Computer</h1>
+<p class="who">IT programme, year 2</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../progpractice.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/progpractice.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">How to solve a problem</a><a href="#t2">Arrays and strings</a><a href="#t3">Sorting and searching</a><a href="#t4">Recursion and dynamic programming</a><a href="#t5">Graphs and complexity</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>How to solve a problem</h2>
+<ul><li><b>Steps:</b> understand the statement → make up examples → algorithm → code → tests → improve.</li><li><b>Edge cases:</b> empty, one element, negative, very large.</li><li><b>First a simple solution</b>, then a fast one.</li><li><b>Stuck?</b> Solve a smaller problem, explain it out loud.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Which tests check the edge cases of finding a maximum?</p><div class="opts"><button type="button">Many ordinary sets such as 1, 2, 3</button><button type="button">One element, all negative, all equal</button><button type="button">Only arrays in ascending order</button></div><p class="why" aria-live="polite" hidden><b></b>If you start with max = 0, the answer for negative numbers will be wrong.</p></div>
+<script type="application/json" class="more">[["What are the edge cases of the function “average of an array”?","An empty array, one element, negative numbers, very large numbers."],["The fast solution does not work. Where do you start again?","With a simple correct one, then speed it up."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Arrays and strings</h2>
+<ul><li><b>Two pointers:</b> in a sorted array, find a pair with the sum S in O(n).</li><li><b>Prefix sums:</b> the sum of the segment l..r = P[r] − P[l−1].</li><li><b>A sliding window</b> finds the best segment of length k.</li></ul>
+<div class="ex"><b>Example.</b> 3, 1, 4, 2: P = 3, 4, 8, 10. The sum 2..4 = 10 − 3 = <b>7</b>.</div>
+<div class="test" data-ok="2"><p class="tq">P = 0, 2, 5, 9, 14 (with a zero at the start). What is the sum of elements 2 to 4?</p><div class="opts"><button type="button">14</button><button type="button">9</button><button type="button">12</button></div><p class="why" aria-live="polite" hidden><b></b>P[4] − P[1] = 14 − 2.</p></div>
+<script type="application/json" class="more">[["P = 0, 3, 4, 8, 15. What is the sum of elements 3 to 4?","15 − 4 = 11."],["The array is sorted, and you need a pair with the sum 10. Which technique?","Two pointers from the ends, O(n)."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Sorting and searching</h2>
+<ul><li><b>Binary search:</b> O(log n), needs order. 1,000,000 elements take about 20 steps.</li><li><b>Quicksort</b> is O(n log n) on average, <b>merge sort</b> always, but it needs memory.</li><li><b>A dictionary</b> counts repeats in O(n).</li><li><b>Sorting by a key:</b> <span class="f">sorted(a, key=lambda s: s.mark)</span>.</li></ul>
+<div class="test" data-ok="0"><p class="tq">How many steps of binary search are enough for 1000 elements?</p><div class="opts"><button type="button">10</button><button type="button">500</button><button type="button">1000</button></div><p class="why" aria-live="polite" hidden><b></b>2¹⁰ = 1024.</p></div>
+<script type="application/json" class="more">[["How many steps of binary search are enough for 60 elements?","6: 2⁶ = 64."],["You need to find the most frequent word. What do you use?","A dictionary: O(n)."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Recursion and dynamic programming</h2>
+<ul><li><b>Recursion:</b> a base and a step. Without a base the stack overflows.</li><li><b>Dynamic programming:</b> remember the answers to smaller problems.</li></ul>
+<div class="ex"><b>A staircase</b> climbed by 1 or 2 steps: f(n) = f(n−1) + f(n−2): 1, 2, 3, 5, <b>8</b> for n = 5.</div>
+<ul><li><b>A greedy choice</b> is not always right: coins 1, 3, 4 and the sum 6: greedy gives 4+1+1, 3+3 is better.</li></ul>
+<div class="test" data-ok="1"><p class="tq">In how many ways can you climb 4 stairs by 1 or 2 at a time?</p><div class="opts"><button type="button">4</button><button type="button">5</button><button type="button">8</button></div><p class="why" aria-live="polite" hidden><b></b>1, 2, 3, 5.</p></div>
+<script type="application/json" class="more">[["In how many ways can you climb 6 stairs by 1 or 2 at a time?","5 + 8 = 13."],["Coins 1, 5, 6, the sum 10. What does a greedy choice give and what is better?","Greedy gives 6+1+1+1+1, 5+5 is better."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Graphs and complexity</h2>
+<ul><li><b>Storage:</b> a list of neighbours. <b>BFS</b> finds the shortest path without weights, <b>Dijkstra</b> with non-negative weights, <b>DFS</b> checks connectedness and cycles.</li></ul>
+<table><tr><th>Size n</th><th>Suitable</th></tr>
+<tr><td>up to 20</td><td>2ⁿ</td></tr>
+<tr><td>up to 5000</td><td>n²</td></tr>
+<tr><td>up to 10⁶</td><td>n log n</td></tr></table>
+<ul><li><b>About 10⁸ simple operations</b> a second is a rough estimate.</li></ul>
+<div class="test" data-ok="2"><p class="tq">n = 100,000. Will an O(n²) solution finish in a second?</p><div class="opts"><button type="button">Yes</button><button type="button">Yes, if written in Python</button><button type="button">No, that is 10¹⁰ operations</button></div><p class="why" aria-live="polite" hidden><b></b>You need O(n log n) or better.</p></div>
+<script type="application/json" class="more">[["n = 1,000. Will O(n²) do?","Yes: a million operations."],["You need to know whether a graph has a cycle. Which traversal?","DFS."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="progpractice" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=progpractice">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>
