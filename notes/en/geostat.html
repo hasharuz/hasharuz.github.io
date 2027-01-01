@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mathematics and Statistics in Geology: notes and test, year 2 · Hashar</title><meta name="description" content="Mathematics and Statistics in Geology: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Mathematics and Statistics in Geology: notes and test, year 2 · Hashar"><meta property="og:description" content="Mathematics and Statistics in Geology: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Mathematics and Statistics in Geology</h1>
+<p class="who">Geology programme, years 2–4</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../geostat.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/geostat.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Probability</a><a href="#t2">Describing data</a><a href="#t3">Testing and correlation</a><a href="#t4">Space</a><a href="#t5">Many variables and models</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Probability</h2>
+<ul><li><b>P(A or B)</b> = P(A) + P(B) − P(AB). <b>Independent:</b> P(AB) = P(A)·P(B).</li></ul>
+<div class="ex">Trap 0.6, reservoir 0.5, oil arrived 0.4: success is <b>0.12</b>.</div>
+<ul><li><b>Bayes:</b> new information changes the estimate.</li><li><b>Binomial:</b> at least one success = 1 − (1 − p)ⁿ.</li></ul>
+<div class="test" data-ok="0"><p class="tq">The success of a well is 0.2. What is the probability of at least one success out of three?</p><div class="opts"><button type="button">0.488</button><button type="button">0.6</button><button type="button">0.008</button></div><p class="why" aria-live="polite" hidden><b></b>1 − 0.8³.</p></div>
+<script type="application/json" class="more">[["Trap 0.5, reservoir 0.8, seal 0.5. What is the chance?","0.2."],["The success is 0.5. What is the chance of at least one success out of two?","0.75."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Describing data</h2>
+<ul><li><b>Mean, median, s, V = s/x̄.</b></li></ul>
+<div class="ex">2, 4, 4, 6, 14: the mean is <b>6</b>, the median <b>4</b>.</div>
+<ul><li><b>Metal grades</b> are often lognormal: work with logarithms.</li><li><b>Outlier high grades</b> are capped: one sample must not “make” a deposit.</li><li><b>V</b> > 100% means very uneven mineralisation.</li></ul>
+<div class="test" data-ok="1"><p class="tq">The mean is 5 g/t, s = 4. What is V?</p><div class="opts"><button type="button">20%</button><button type="button">80%</button><button type="button">125%</button></div><p class="why" aria-live="polite" hidden><b></b>4 / 5.</p></div>
+<script type="application/json" class="more">[["1, 2, 3, 4, 40. Is the mean or the median fairer?","The median 3: the mean 10 was shifted by one sample."],["The mean is 2, s = 3. What is V and what does it mean?","150%, the mineralisation is very uneven."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Testing and correlation</h2>
+<ul><li><b>The confidence interval:</b> x̄ ± t·s/√n. Four times more samples means twice the accuracy.</li><li><b>Student, Fisher, χ², rank</b> tests.</li><li><b>Correlation</b> r and regression: porosity and permeability (in logarithms).</li><li><b>Closed data</b> (a sum of 100%) give a false negative correlation.</li></ul>
+<div class="test" data-ok="2"><p class="tq">How do you make the mean twice as accurate?</p><div class="opts"><button type="button">Take 2 times more samples</button><button type="button">Take samples twice as large</button><button type="button">Take 4 times more samples</button></div><p class="why" aria-live="polite" hidden><b></b>The error is divided by the root of n.</p></div>
+<script type="application/json" class="more">[["Three times the accuracy is needed. How many times more samples?","9 times."],["Quartz, feldspar and mica add up to 100%. How can correlation mislead?","More of one means less of another: the link may be false."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Space</h2>
+<ul><li><b>A variogram:</b> how the difference grows with distance.</li></ul>
+<p class="f">γ(h) = Σ(zᵢ − zᵢ₊ₕ)² / 2N</p>
+<div class="ex">1, 3, 2, 4 with a step of 1: (4 + 1 + 4)/6 = <b>1.5</b>.</div>
+<ul><li><b>Nugget, sill, range.</b> <b>Kriging</b> is the best weighted estimate with its error.</li><li><b>Inverse distance</b> is simpler but gives no error.</li></ul>
+<div class="test" data-ok="0"><p class="tq">What does the range of a variogram show?</p><div class="opts"><button type="button">At what distance samples are still related</button><button type="button">At what depth the ore lies</button><button type="button">With what error the grade was measured</button></div><p class="why" aria-live="polite" hidden><b></b>Farther away samples say nothing about each other.</p></div>
+<script type="application/json" class="more">[["The values are 2, 4, 3 with a step of 1. What is γ(1)?","(4 + 1) / 4 = 1.25."],["Why is kriging better than inverse distance?","It gives both an estimate and its error."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Many variables and models</h2>
+<ul><li><b>Clusters</b> are groups of samples, <b>principal components</b> several hidden factors, <b>a discriminant</b> assigns to a class.</li><li><b>A trend</b> is the general tendency, a residual is a local anomaly.</li><li><b>Monte Carlo</b> gives reserves with the probabilities P90, P50, P10.</li><li><b>Programs:</b> Python, R, Excel. First a map and a graph, then formulas.</li></ul>
+<div class="test" data-ok="1"><p class="tq">P90 of the reserves = 10 million t. What does this mean?</p><div class="opts"><button type="button">The reserves are 90% of 10 million t</button><button type="button">With a probability of 90% the reserves are at least 10 million t</button><button type="button">With a probability of 90% the reserves are less than 10 million t</button></div><p class="why" aria-live="polite" hidden><b></b>It is a cautious estimate.</p></div>
+<script type="application/json" class="more">[["P10 and P90 of the reserves. Which number is greater?","P10: such a volume is only 10% likely."],["How does a trend differ from a residual?","A trend is the general tendency, a residual is a local anomaly."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="geostat" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=geostat">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

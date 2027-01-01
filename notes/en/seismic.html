@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seismic Exploration: notes and test, year 2 · Hashar</title><meta name="description" content="Seismic Exploration: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Seismic Exploration: notes and test, year 2 · Hashar"><meta property="og:description" content="Seismic Exploration: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Seismic Exploration</h1>
+<p class="who">Geology programme, years 2–3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../seismic.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/seismic.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Waves</a><a href="#t2">Reflection</a><a href="#t3">The survey</a><a href="#t4">Processing</a><a href="#t5">Interpretation</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Waves</h2>
+<ul><li><b>The source:</b> an explosion, a vibrator, a sledgehammer. <b>The receivers</b> are geophones, at sea hydrophones.</li><li><b>Reflected, refracted, surface waves</b> (noise).</li><li><b>Snell’s law:</b> sin i / sin r = v₁ / v₂.</li></ul>
+<p class="f">Depth h = v · t / 2</p>
+<div class="ex">v = 3000 m/s, t = 2 s: <b>3000 m</b>.</div>
+<div class="test" data-ok="0"><p class="tq">The velocity is 2500 m/s, the two-way time 1.6 s. What is the depth?</p><div class="opts"><button type="button">2000 m</button><button type="button">4000 m</button><button type="button">1000 m</button></div><p class="why" aria-live="polite" hidden><b></b>2500 · 1.6 / 2.</p></div>
+<script type="application/json" class="more">[["v = 2,000 m/s, t = 3 s. What is the depth?","3,000 m."],["Why do we divide by two?","The wave goes down and back."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Reflection</h2>
+<p class="f">Acoustic impedance Z = ρ · v; R = (Z₂ − Z₁) / (Z₂ + Z₁)</p>
+<div class="ex">Z₁ = 5, Z₂ = 7: R = <b>0.17</b>.</div>
+<ul><li><b>No difference in Z</b> means no reflection, even if the rocks are different.</li><li><b>Gas</b> sharply lowers the velocity: a “bright spot”.</li><li><b>A trace</b> = reflection coefficients * wavelet (convolution).</li></ul>
+<div class="test" data-ok="1"><p class="tq">Z₁ = 6, Z₂ = 6. What is R?</p><div class="opts"><button type="button">1</button><button type="button">0</button><button type="button">0.5</button></div><p class="why" aria-live="polite" hidden><b></b>The boundary is invisible to the wave.</p></div>
+<script type="application/json" class="more">[["Z₁ = 4, Z₂ = 6. What is R?","0.2."],["Sandstone has filled with gas. What will we see in the section?","A bright spot: the velocity fell."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>The survey</h2>
+<ul><li><b>CMP:</b> one point is covered many times. The fold raises the signal/noise ratio √n times.</li></ul>
+<div class="ex">A fold of 36: <b>6</b> times.</div>
+<ul><li><b>2D</b> is lines, <b>3D</b> a cube, <b>4D</b> a repeat in time (the movement of oil).</li><li><b>The refraction method</b> uses refracted waves, for the upper layers.</li><li><b>VSP</b> has receivers in a well.</li></ul>
+<div class="test" data-ok="2"><p class="tq">The fold is 100. How many times better is the signal/noise ratio?</p><div class="opts"><button type="button">100 times</button><button type="button">50 times</button><button type="button">10 times</button></div><p class="why" aria-live="polite" hidden><b></b>√100.</p></div>
+<script type="application/json" class="more">[["The fold is 64. How many times better is the signal?","8 times."],["How does 3D differ from 4D?","4D is 3D repeated in time."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Processing</h2>
+<ul><li><b>The flow:</b> geometry → filter → deconvolution → velocities → normal moveout correction → stacking → migration.</li></ul>
+<p class="f">t² = t₀² + x² / v²</p>
+<div class="ex">t₀ = 1 s, x = 1500, v = 2000: t = <b>1.25 s</b>.</div>
+<ul><li><b>Migration</b> puts inclined boundaries in their place and collapses diffractions.</li><li><b>Multiples</b> are suppressed.</li></ul>
+<div class="test" data-ok="0"><p class="tq">What is migration for?</p><div class="opts"><button type="button">To return reflections to their true place</button><button type="button">To amplify weak reflections</button><button type="button">To convert wave time into frequency</button></div><p class="why" aria-live="polite" hidden><b></b>Without it inclined layers are distorted.</p></div>
+<script type="application/json" class="more">[["t₀ = 3 s, x = 4,000 m, v = 1,000 m/s. What is t?","√(9 + 16) = 5 s."],["What is done with multiples?","They are suppressed: they show false boundaries."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Interpretation</h2>
+<ul><li><b>A tie</b> to a well: a synthetic trace. <b>Tracking</b> a horizon. <b>Faults</b> by a break.</li><li><b>A time map → depth</b> through velocities.</li><li><b>Resolution</b> ≈ λ/4 = v/(4f).</li></ul>
+<div class="ex">v = 3000, f = 30 Hz: λ = 100, the limit is <b>25 m</b>.</div>
+<ul><li><b>Attributes:</b> amplitude, coherence. <b>Inversion</b> goes to impedance.</li></ul>
+<div class="test" data-ok="1"><p class="tq">v = 4000 m/s, f = 40 Hz. What is the thinnest bed that can be distinguished?</p><div class="opts"><button type="button">100 m</button><button type="button">25 m</button><button type="button">10 m</button></div><p class="why" aria-live="polite" hidden><b></b>100 / 4.</p></div>
+<script type="application/json" class="more">[["v = 2,000 m/s, f = 50 Hz. How thin a bed will we see?","40 / 4 = 10 m."],["A horizon in the section suddenly broke off and continued lower. What is this?","A fault."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="seismic" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=seismic">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>
