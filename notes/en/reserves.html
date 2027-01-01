@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estimating Oil and Gas Reserves and Resources: notes and test, year 4 · Hashar</title><meta name="description" content="Estimating Oil and Gas Reserves and Resources: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Estimating Oil and Gas Reserves and Resources: notes and test, year 4 · Hashar"><meta property="og:description" content="Estimating Oil and Gas Reserves and Resources: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Estimating Oil and Gas Reserves and Resources</h1>
+<p class="who">Geology programme, year 4</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../reserves.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/reserves.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Categories</a><a href="#t2">The volumetric method</a><a href="#t3">Gas</a><a href="#t4">Other methods</a><a href="#t5">Uncertainty</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Categories</h2>
+<ul><li><b>Russia:</b> A, B₁, B₂, C₁, C₂ are reserves; D is resources.</li><li><b>SPE-PRMS:</b> 1P (proved), 2P (+ probable), 3P (+ possible).</li><li><b>In place</b> is everything in the reservoir, <b>recoverable</b> is what we will get out.</li></ul>
+<div class="ex">100 million t · RF 0.35 = <b>35 million t</b>.</div>
+<div class="test" data-ok="2"><p class="tq">Which estimate is the most cautious?</p><div class="opts"><button type="button">2P</button><button type="button">3P</button><button type="button">1P</button></div><p class="why" aria-live="polite" hidden><b></b>Proved ones have a probability of about 90%.</p></div>
+<script type="application/json" class="more">[["There are 60 million t in the reservoir, the RF is 0.4. How much will be recovered?","24 million t."],["How does 1P differ from 3P?","1P is only proved, 3P includes probable and possible."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>The volumetric method</h2>
+<p class="f">Q = F · h · φ · S<sub>o</sub> · ρ / B<sub>o</sub></p>
+<div class="ex">F = 10 km² = 10⁷ m², h = 10, φ = 0.2, S = 0.7, ρ = 0.85, B = 1.2: 10⁷·10·0.2·0.7 = 1.4·10⁷ m³ → <b>9.9 million t</b>.</div>
+<ul><li><b>B<sub>o</sub>:</b> oil shrinks when gas comes out of it.</li><li><b>h</b> is the net oil-saturated thickness.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Why do we divide by B_o?</p><div class="opts"><button type="button">There is less oil at the surface because gas comes out</button><button type="button">There is more oil at the surface because of heating</button><button type="button">Part of the oil always stays in the well</button></div><p class="why" aria-live="polite" hidden><b></b>The volume in the reservoir is greater than in the tank.</p></div>
+<script type="application/json" class="more">[["F = 10⁶ m², h = 5, φ = 0.2, S = 0.8. What is the volume of oil in the reservoir?","800 thousand m³."],["The total thickness is 20 m, the oil-saturated one 8. Which should be used?","8."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Gas</h2>
+<p class="f">V = F · h · φ · S<sub>g</sub> · (p·T<sub>sc</sub>) / (p<sub>sc</sub>·T·z)</p>
+<ul><li><b>p/z against cumulative production:</b> the straight line down to zero gives the reserves.</li></ul>
+<div class="ex">p/z: 30 → 24 after 10 billion m³: 10 billion for 6 units, so <b>50 billion</b> in total.</div>
+<ul><li><b>Water influx</b> will bend the line and give too high a value.</li></ul>
+<div class="test" data-ok="1"><p class="tq">p/z fell from 20 to 15 after 5 billion m³. What are the reserves?</p><div class="opts"><button type="button">5 billion</button><button type="button">20 billion</button><button type="button">15 billion</button></div><p class="why" aria-live="polite" hidden><b></b>5 for 5 units, 20 units in total.</p></div>
+<script type="application/json" class="more">[["p/z fell from 40 to 30 after 20 billion m³. What are the reserves?","80 billion m³."],["The p/z line has turned up from the straight line. What should you suspect?","Water influx, we will overestimate the reserves."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Other methods</h2>
+<ul><li><b>Analogy</b> (few data) → <b>volumetric</b> → <b>material balance</b> → <b>decline curves</b> → model.</li><li><b>Arps:</b> exponential, hyperbolic, harmonic.</li></ul>
+<p class="f">N<sub>p</sub> = (q₀ − q) / D</p>
+<div class="ex">100 → 20 t/day, D = 0.001 per day: <b>80,000 t</b>.</div>
+<ul><li><b>Two methods</b> must be close.</li></ul>
+<div class="test" data-ok="2"><p class="tq">q₀ = 50, q = 10 t/day, D = 0.0005 per day. How much more will be produced?</p><div class="opts"><button type="button">40 t</button><button type="button">20,000 t</button><button type="button">80,000 t</button></div><p class="why" aria-live="polite" hidden><b></b>40 / 0.0005.</p></div>
+<script type="application/json" class="more">[["q₀ = 80, q = 20, D = 0.001 per day. How much will be produced?","60,000 t."],["You have not a single well of your own. Which method is left?","Analogy."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Uncertainty</h2>
+<ul><li><b>Monte Carlo:</b> each parameter is a distribution. P90 / P50 / P10.</li><li><b>Errors add up:</b> check the contact and the area first of all.</li><li><b>Economics</b> is part of reserves: if it is unprofitable, they are resources.</li><li><b>An update</b> every year.</li><li><b>A summary table:</b> value, source, range.</li></ul>
+<div class="test" data-ok="0"><p class="tq">The area is wrong by 30%, the rest is right. What is the error in the reserves?</p><div class="opts"><button type="button">30%</button><button type="button">3%</button><button type="button">0</button></div><p class="why" aria-live="polite" hidden><b></b>The formula is a product, so the error passes over in full.</p></div>
+<script type="application/json" class="more">[["The porosity was taken as 0.22 instead of 0.20. What is the error in the reserves?","10%."],["The price fell, production is unprofitable. Are these still reserves?","No, they are now resources."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="reserves" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=reserves">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

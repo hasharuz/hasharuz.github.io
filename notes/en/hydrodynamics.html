@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groundwater Dynamics and Numerical Modelling: notes and test, year 3 · Hashar</title><meta name="description" content="Groundwater Dynamics and Numerical Modelling: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Groundwater Dynamics and Numerical Modelling: notes and test, year 3 · Hashar"><meta property="og:description" content="Groundwater Dynamics and Numerical Modelling: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Groundwater Dynamics and Numerical Modelling</h1>
+<p class="who">Geology programme, years 3–4</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../hydrodynamics.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/hydrodynamics.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">The basics of flow</a><a href="#t2">Flow to a well</a><a href="#t3">The pumping test</a><a href="#t4">The numerical model</a><a href="#t5">Calibration and forecast</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>The basics of flow</h2>
+<ul><li><b>The head</b> h = z + p/ρg. Water moves from a higher head to a lower one, even upwards.</li><li><b>Steady</b> flow does not depend on time, <b>unsteady</b> flow does.</li><li><b>Darcy</b> holds for slow flow (Re &lt; 1–10).</li></ul>
+<div class="ex">z = 100 m, the pressure is 20 m of water column: h = <b>120 m</b>.</div>
+<div class="test" data-ok="2"><p class="tq">The head is 130 below and 120 m above. Where does the water flow?</p><div class="opts"><button type="button">Down</button><button type="button">It stands still</button><button type="button">Up</button></div><p class="why" aria-live="polite" hidden><b></b>The head decides, not the height.</p></div>
+<script type="application/json" class="more">[["z = 50 m, the pressure is 35 m of water column. What is the head?","85 m."],["How does steady flow differ from unsteady flow?","It does not change with time."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Flow to a well</h2>
+<p class="f">Confined (Dupuit — Thiem): Q = 2πT(s₁ − s₂) / ln(r₂/r₁)</p>
+<p class="f">Unconfined: Q = πK(H² − h²) / ln(R/r)</p>
+<div class="ex">T = 100, s₁ − s₂ = 2 m, r₂/r₁ = 7.39 (ln = 2): Q = <b>628 m³/day</b>.</div>
+<ul><li><b>The flow rate</b> depends only weakly on the radius of the well: it is under the logarithm.</li></ul>
+<div class="test" data-ok="0"><p class="tq">The radius of the well was doubled. What about the flow rate?</p><div class="opts"><button type="button">It will grow slightly</button><button type="button">It will double</button><button type="button">Four times</button></div><p class="why" aria-live="polite" hidden><b></b>Because of the logarithm, usually by 5–15%.</p></div>
+<script type="application/json" class="more">[["T = 50, s₁ − s₂ = 1 m, ln = 2. What is Q?","About 157 m³/day."],["How does the formula for a confined aquifer differ from the unconfined one?","The unconfined one takes the difference of the squares of the heads."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>The pumping test</h2>
+<ul><li><b>Theis:</b> s = Q/(4πT) · W(u), u = r²S/(4Tt).</li><li><b>Jacob:</b> when u is small, the graph of s against lg t is a straight line.</li></ul>
+<p class="f">T = 0.183 · Q / C (C is the slope per log cycle)</p>
+<div class="ex">Q = 500 m³/day, C = 0.5 m: T = <b>183 m²/day</b>.</div>
+<ul><li><b>The recovery</b> of the level is a reliable check.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Q = 1000, C = 1. What is T?</p><div class="opts"><button type="button">1000</button><button type="button">183</button><button type="button">18.3</button></div><p class="why" aria-live="polite" hidden><b></b>0.183 · 1000 / 1.</p></div>
+<script type="application/json" class="more">[["Q = 200, C = 0.366. What is T?","100 m²/day."],["Why look at the recovery after pumping?","It is a reliable check: the pump no longer interferes."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>The numerical model</h2>
+<ul><li><b>Divide</b> into cells, with a balance in each: inflow − outflow = change in storage.</li><li><b>Finite differences:</b> for a uniform grid h = the average of the four neighbours.</li></ul>
+<div class="ex">The neighbours are 10, 12, 11, 9: <b>10.5 m</b>.</div>
+<ul><li><b>Boundaries:</b> a given head (a river), a given flow (an aquitard is zero), mixed.</li><li><b>MODFLOW</b> is the best-known program.</li></ul>
+<div class="test" data-ok="2"><p class="tq">The neighbouring heads are 20, 22, 24, 22. What is h in the centre?</p><div class="opts"><button type="button">24</button><button type="button">88</button><button type="button">22</button></div><p class="why" aria-live="polite" hidden><b></b>88 / 4.</p></div>
+<script type="application/json" class="more">[["The neighbours are 5, 7, 6, 6. What is h?","6."],["There is clay along the edge of the model. Which flow should be set?","Zero."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Calibration and forecast</h2>
+<ul><li><b>Calibrate</b> K by measurements, <b>check</b> on other data.</li><li><b>The balance error</b> is less than 1%.</li><li><b>Transport of a substance:</b> advection, dispersion, sorption (retardation R).</li><li><b>Different K</b> may give the same levels: flows are needed too.</li><li><b>A forecast</b> is a range of scenarios, not one number.</li></ul>
+<div class="test" data-ok="0"><p class="tq">The model matched the measurements it was fitted to. Is that enough?</p><div class="opts"><button type="button">No, a check on other data is needed</button><button type="button">Yes, a match is the proof</button><button type="button">Yes, if the map looks plausible</button></div><p class="why" aria-live="polite" hidden><b></b>Almost any model can be fitted.</p></div>
+<script type="application/json" class="more">[["The levels matched, but the flow of the river did not. Is the model ready?","No, it must be fitted to the flows too."],["A substance moves more slowly than water. Why?","Sorption holds it back."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="hydrodynamics" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=hydrodynamics">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

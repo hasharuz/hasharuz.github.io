@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote Sensing Methods: notes and test, year 4 · Hashar</title><meta name="description" content="Remote Sensing Methods: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Remote Sensing Methods: notes and test, year 4 · Hashar"><meta property="og:description" content="Remote Sensing Methods: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page geo">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Remote Sensing Methods</h1>
+<p class="who">Geology programme, year 4</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../remote.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/remote.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">The basis</a><a href="#t2">Resolution</a><a href="#t3">Geological interpretation</a><a href="#t4">Indices and processing</a><a href="#t5">Uses</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>The basis</h2>
+<p><b>Remote sensing</b> is study without touching: a satellite, an aircraft, a drone.</p>
+<ul><li><b>The spectrum:</b> visible, near infrared, short-wave infrared, thermal, radar.</li><li><b>Passive</b> sensors catch sunlight, <b>active</b> ones (radar, lidar) send out their own signal.</li><li><b>Radar</b> sees at night and through clouds.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Which image can be obtained on a cloudy night?</p><div class="opts"><button type="button">An ordinary photo</button><button type="button">Reflected infrared</button><button type="button">Radar</button></div><p class="why" aria-live="polite" hidden><b></b>Radar sends out its own wave.</p></div>
+<script type="application/json" class="more">[["How is lidar similar to radar?","Both send out a signal themselves."],["You need to see heated ground near a volcano. Which band?","Thermal."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Resolution</h2>
+<ul><li><b>Spatial:</b> Landsat 30 m, Sentinel-2 10 m, a drone centimetres.</li><li><b>Spectral</b> is the number of bands, <b>temporal</b> how often, <b>radiometric</b> the number of levels.</li></ul>
+<div class="ex">8 bits = <b>256</b> levels, 12 bits = 4096.</div>
+<ul><li><b>A compromise:</b> in detail, or widely and often.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Is a road 5 m wide clearly visible on a 30 m Landsat image?</p><div class="opts"><button type="button">No</button><button type="button">Yes</button><button type="button">Only in winter</button></div><p class="why" aria-live="polite" hidden><b></b>It is smaller than a pixel, although it may slightly change its colour.</p></div>
+<script type="application/json" class="more">[["10 bits. How many levels?","1 024."],["A satellite takes images once a day, but coarsely. Which resolution is good?","Temporal."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Geological interpretation</h2>
+<ul><li><b>Direct signs:</b> tone, shape, pattern. <b>Indirect:</b> relief, rivers, plants.</li><li><b>Lineaments</b> are often faults. River networks: dendritic means uniform rock, trellis means folds.</li><li><b>Band ratios:</b> SWIR1/SWIR2 for clays, red/blue for iron.</li></ul>
+<div class="test" data-ok="1"><p class="tq">The channels form right angles. What does this tell us?</p><div class="opts"><button type="button">About flat clay</button><button type="button">About fractures and faults</button><button type="button">About a desert</button></div><p class="why" aria-live="polite" hidden><b></b>Water follows weakened zones.</p></div>
+<script type="application/json" class="more">[["The river network is dendritic. What does this tell us?","About uniform rocks."],["A straight lineament across a ridge. What can it be?","A fault."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Indices and processing</h2>
+<p class="f">NDVI = (NIR − Red) / (NIR + Red)</p>
+<div class="ex">NIR 0.5, Red 0.1: <b>0.67</b>, dense greenery.</div>
+<ul><li><b>Corrections:</b> atmosphere, relief, georeferencing.</li><li><b>Classification:</b> supervised and unsupervised. The check: an error matrix, the field.</li><li><b>Google Earth Engine, QGIS</b> are available to a student.</li></ul>
+<div class="test" data-ok="2"><p class="tq">NIR 0.3, Red 0.3. What is the NDVI and what is there?</p><div class="opts"><button type="button">1, a dense healthy forest</button><button type="button">0.6, a field in the middle of summer</button><button type="button">0, bare soil or rock</button></div><p class="why" aria-live="polite" hidden><b></b>There is no difference between the bands, so there is no living greenery.</p></div>
+<script type="application/json" class="more">[["NIR 0.6, Red 0.2. What is the NDVI?","0.5: vegetation."],["How does supervised classification differ from unsupervised?","It is first shown examples of the classes."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Uses</h2>
+<ul><li><b>InSAR:</b> displacements of millimetres: subsidence above production, volcanoes, landslides.</li><li><b>Lidar</b> removes the trees and shows the relief.</li><li><b>A drone:</b> 70–80% overlap, photogrammetry, a 3D model of an outcrop.</li><li><b>Flight rules and permits</b> should be found out in advance.</li><li><b>An image does not replace</b> the hammer: the conclusion is checked in the field.</li></ul>
+<div class="test" data-ok="0"><p class="tq">How can you notice a city sinking by 5 mm a year?</p><div class="opts"><button type="button">By radar interferometry</button><button type="button">With one high-resolution image</button><button type="button">By imaging in the thermal band</button></div><p class="why" aria-live="polite" hidden><b></b>The phase of the wave is compared on different dates.</p></div>
+<script type="application/json" class="more">[["What will lidar show under a forest?","The relief without the trees."],["The image showed iron. What next?","Check it in the field."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="remote" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=remote">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>
