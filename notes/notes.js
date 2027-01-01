@@ -9,7 +9,7 @@
   const BASE = new URL('.', document.currentScript.src).href;
   const uz = document.documentElement.lang === 'uz' || !!document.documentElement.dataset.both && (() => { try { return JSON.parse(localStorage.getItem('kw-pref')).lang === 'uz'; } catch { return false; } })();
   const en = document.documentElement.lang === 'en'; // an English note; repeat, exam and the wall have no English yet
-  const EN = {"Отметить прочитанным":"Mark as read","Прочитано ✓":"Read ✓","Закрыть плеер":"Close the player","Место в записи":"Position in the recording","Озвучка конспекта":"Recording of the notes","Голос":"Voice","Жен.":"Female","Муж.":"Male","Предыдущая тема":"Previous topic","Следующая тема":"Next topic"," из ":" of ","Показать в тексте: ":"Show in the text: "," мин":" min","Пауза":"Pause","Слушать":"In Russian","Слушать дальше":"Go on in Russian","Скорость ":"Speed ","Звук не загрузился. Нажми «Слушать» ещё раз.":"The sound did not load. Press Listen again.","Нет интернета. Подключись и нажми «Слушать».":"No internet. Connect and press Listen.","Есть ответ? Показать варианты":"Got an answer? Show the options","Верно. ":"Correct. ","Пока нет, спросим ещё раз. ":"Not yet, we will ask again. ","Дальше":"Next","Готово":"Done","Пока нет, вернёмся к этому в конце. ":"Not yet, we will come back to it at the end. ","Тема твоя!":"The topic is yours!","Хорошо. Перечитай темы с ошибками.":"Good. Reread the topics with mistakes.","Прочитай конспект ещё раз и повтори.":"Read the notes once more and try again."};
+  const EN = {"Отметить прочитанным":"Mark as read","Прочитано ✓":"Read ✓","Закрыть плеер":"Close the player","Место в записи":"Position in the recording","Озвучка конспекта":"Recording of the notes","Голос":"Voice","Жен.":"Female","Муж.":"Male","Предыдущая тема":"Previous topic","Следующая тема":"Next topic"," из ":" of ","Показать в тексте: ":"Show in the text: "," мин":" min","Пауза":"Pause","Слушать":"Listen","Слушать дальше":"Go on listening","Скорость ":"Speed ","Звук не загрузился. Нажми «Слушать» ещё раз.":"The sound did not load. Press Listen again.","Нет интернета. Подключись и нажми «Слушать».":"No internet. Connect and press Listen.","Есть ответ? Показать варианты":"Got an answer? Show the options","Верно. ":"Correct. ","Пока нет, спросим ещё раз. ":"Not yet, we will ask again. ","Дальше":"Next","Готово":"Done","Пока нет, вернёмся к этому в конце. ":"Not yet, we will come back to it at the end. ","Тема твоя!":"The topic is yours!","Хорошо. Перечитай темы с ошибками.":"Good. Reread the topics with mistakes.","Прочитай конспект ещё раз и повтори.":"Read the notes once more and try again."};
   const L = (ru, u, e) => en ? e ?? EN[ru] ?? ru : uz ? u : ru;
   const HL = window.HL = {
     uz, L, names: {}, // names: note -> [short, full], only the notes that exist in Uzbek
@@ -345,10 +345,10 @@
   }
 
   const AUDIO = API + 'audio/';
-// ---- listen to the note: voices, topics, speed. index.json = { note: { female: [topic starts…, length], male: […], 'uz-female': […] } }, only what is recorded
-  // own: an Uzbek page with Uzbek recordings; without them it plays the Russian ones and says so
+// ---- listen to the note: voices, topics, speed. index.json = { note: { female: [topic starts…, length], male: […], 'uz-female': […], 'en-female': […] } }, only what is recorded
+  // own: 'uz-' or 'en-', a page with recordings in its own language; '' plays the Russian ones and says so on a translated page
   const player = (marks, own) => {
-    const key = own ? 'uz/' + file : file, R = (ru, mine, rus, e) => L(ru, own ? mine : rus, e);
+    const key = own ? own.slice(0, 2) + '/' + file : file, R = (ru, mine, rus, e, eOwn) => L(ru, own ? mine : rus, own ? eOwn : e);
     const secs = $('main section').filter(s => /^t\d+$/.test(s.id)), names = secs.map(s => s.querySelector('h2').lastChild.textContent.replace(/\u00ad/g, ''));
     const icon = d => '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>';
     const PLAY = icon('M7 4.600v14.800a1 1 0 0 0 1.500.9l12-7.400a1 1 0 0 0 0-1.800l-12-7.400A1 1 0 0 0 7 4.600z'), PAUSE = icon('M6.500 4h3.500v16H6.500zM14 4h3.500v16H14z');
@@ -386,7 +386,7 @@
     };
     const state = () => {
       const on = !au.paused && !au.error, open = el.classList.contains('open');
-      go.innerHTML = (on ? PAUSE : PLAY) + (open ? '' : '<span>' + (want ? R('Слушать дальше', 'Davomini tinglash', 'Ruscha davomini tinglash') : R('Слушать', 'Tinglash', 'Ruscha tinglash')) + ', ' + Math.max(1, Math.round((len() - want) / 60 / rate)) + L(' мин', ' daq') + '</span>');
+      go.innerHTML = (on ? PAUSE : PLAY) + (open ? '' : '<span>' + (want ? R('Слушать дальше', 'Davomini tinglash', 'Ruscha davomini tinglash', 'Go on in Russian') : R('Слушать', 'Tinglash', 'Ruscha tinglash', 'In Russian')) + ', ' + Math.max(1, Math.round((len() - want) / 60 / rate)) + L(' мин', ' daq') + '</span>');
       open ? go.setAttribute('aria-label', on ? L('Пауза', 'Pauza') : L('Слушать', 'Tinglash')) : go.removeAttribute('aria-label');
       $('.voice button', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === voice));
       p('.spd').textContent = String(rate).replace('.', ',') + '×';
@@ -395,7 +395,7 @@
       if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused';
       paint();
     };
-    const load = () => { fresh = true; au.src = AUDIO + (own ? 'uz-' : '') + voice + '/' + file + '.mp3'; au.defaultPlaybackRate = au.playbackRate = rate; };
+    const load = () => { fresh = true; au.src = AUDIO + own + voice + '/' + file + '.mp3'; au.defaultPlaybackRate = au.playbackRate = rate; };
     const play = () => {
       p('.err').textContent = '';
       if (!au.src || au.error) load();
@@ -436,13 +436,13 @@
     document.body.append(el);
     document.body.classList.add('has-player');
     const by = document.createElement('p');
-    by.innerHTML = R('Озвучка синтезирована программой <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (лицензия MIT), высота голоса изменена.', 'Ovoz <a href="https://huggingface.co/ali10x/ovoz-tts-v1">Ovoz TTS</a> (Apache 2.0) va <a href="https://huggingface.co/ResembleAI/chatterbox">Chatterbox</a> (MIT) dasturlarida sintez qilingan. Talaffuzda xato uchrashi mumkin.', 'Ovoz hozircha faqat rus tilida. U <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> dasturida sintez qilingan (MIT litsenziyasi), ovoz balandligi oʻzgartirilgan.', 'So far the voice is only in Russian. It was made with <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (MIT licence), the pitch is changed.');
+    by.innerHTML = R('Озвучка синтезирована программой <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (лицензия MIT), высота голоса изменена.', 'Ovoz <a href="https://huggingface.co/ali10x/ovoz-tts-v1">Ovoz TTS</a> (Apache 2.0) va <a href="https://huggingface.co/ResembleAI/chatterbox">Chatterbox</a> (MIT) dasturlarida sintez qilingan. Talaffuzda xato uchrashi mumkin.', 'Ovoz hozircha faqat rus tilida. U <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> dasturida sintez qilingan (MIT litsenziyasi), ovoz balandligi oʻzgartirilgan.', 'So far the voice is only in Russian. It was made with <a href="https://huggingface.co/ai-sage/GigaEdge-Models">GigaEdge TTS</a> (MIT licence), the pitch is changed.', 'The voice was made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0) and <a href="https://huggingface.co/ResembleAI/chatterbox">Chatterbox</a> (MIT). Some words may be mispronounced.');
     document.querySelector('footer').firstElementChild.after(by);
     state();
   };
   if (file) fetch(AUDIO + 'index.json').then(r => r.json()).then(m => {
-    const all = m[file], mine = uz && all && Object.fromEntries(Object.entries(all).filter(([v]) => v.startsWith('uz-')).map(([v, a]) => [v.slice(3), a]));
-    if (all) mine && Object.keys(mine).length ? player(mine, true) : player(all);
+    const all = m[file], own = en ? 'en-' : uz ? 'uz-' : '', of = p => Object.fromEntries(Object.entries(all).filter(([v]) => p ? v.startsWith(p) : !v.includes('-')).map(([v, a]) => [v.slice(p.length), a]));
+    if (all) Object.keys(of(own)).length ? player(of(own), own) : player(of(''), '');
   }).catch(() => {}); // no sound yet: the note works without it
 
   // ---- a question after every topic; the best teacher is the explanation, so it opens after any answer
