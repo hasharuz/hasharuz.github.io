@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimisation Methods: notes and test, year 4 · Hashar</title><meta name="description" content="Optimisation Methods: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Optimisation Methods: notes and test, year 4 · Hashar"><meta property="og:description" content="Optimisation Methods: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Optimisation Methods</h1>
+<p class="who">IT programme, year 4</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../optimization.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/optimization.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">The problem</a><a href="#t2">Gradient methods</a><a href="#t3">Constraints</a><a href="#t4">Linear programming</a><a href="#t5">Discrete problems and heuristics</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>The problem</h2>
+<ul><li><b>The objective</b> f(x) → min or max, <b>constraints</b>, the feasible set.</li><li><b>A local minimum</b> is better than its neighbours, <b>a global one</b> is better than all.</li><li><b>A convex function:</b> any local minimum is global.</li><li><b>The condition:</b> ∇f = 0, the Hessian matrix is positive definite.</li></ul>
+<div class="ex"><b>Example.</b> f = x² − 6x + 10: f′ = 2x − 6 = 0, <b>x = 3</b>, f = 1.</div>
+<div class="test" data-ok="0"><p class="tq">Where is the minimum of f = x² + 4x?</p><div class="opts"><button type="button">x = −2</button><button type="button">x = 2</button><button type="button">x = 0</button></div><p class="why" aria-live="polite" hidden><b></b>2x + 4 = 0.</p></div>
+<script type="application/json" class="more">[["Where is the minimum of f = x² − 10x + 30 and what is it?","x = 5, f = 5."],["A function has two pits, and you are in the shallow one. Which minimum is this?","Local."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Gradient methods</h2>
+<p class="f">xₖ₊₁ = xₖ − α · ∇f(xₖ)</p>
+<div class="ex"><b>f = x²</b>, x₀ = 4, α = 0.1: 4 − 0.1 · 8 = <b>3.2</b>.</div>
+<ul><li><b>If the step</b> is large, it jumps, if it is small, it crawls.</li><li><b>Newton</b> uses the second derivative: faster but more expensive.</li><li><b>Stochastic (SGD)</b> uses part of the data and is the basis of training neural networks.</li></ul>
+<div class="test" data-ok="1"><p class="tq">f = x², x = 5, α = 0.2. What is the next x?</p><div class="opts"><button type="button">4</button><button type="button">3</button><button type="button">1</button></div><p class="why" aria-live="polite" hidden><b></b>5 − 0.2 · 10.</p></div>
+<script type="application/json" class="more">[["f = x², x = 10, α = 0.1. What is the next x?","10 − 0.1 · 20 = 8."],["The answer jumps and grows. What about the step?","It is too large, make it smaller."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Constraints</h2>
+<ul><li><b>Lagrange multipliers:</b> ∇f = λ∇g.</li></ul>
+<div class="ex"><b>Max xy with x + y = 10:</b> y = λ, x = λ → x = y = <b>5</b>, xy = 25.</div>
+<ul><li><b>The Karush–Kuhn–Tucker conditions</b> are for inequalities.</li><li><b>A penalty:</b> if a constraint is broken, a large number is added to the objective.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Max xy with x + y = 8?</p><div class="opts"><button type="button">8</button><button type="button">64</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>x = y = 4.</p></div>
+<script type="application/json" class="more">[["Max xy with x + y = 20?","100, when x = y = 10."],["How does a penalty work?","For breaking a constraint a large number is added to the objective."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Linear programming</h2>
+<ul><li><b>The objective and constraints are linear</b>, the optimum is at a vertex of the polyhedron.</li><li><b>The simplex method</b> goes along the vertices. <b>The dual problem</b> gives the price of a resource.</li></ul>
+<div class="ex"><b>Max 3x + 2y</b>, x + y ≤ 4, x ≤ 2: the vertices (0;4) = 8, (2;2) = <b>10</b>, (2;0) = 6.</div>
+<ul><li><b>The transportation and assignment problems</b> are special cases.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Where should you look for the optimum of a linear problem?</p><div class="opts"><button type="button">At the vertices of the feasible region</button><button type="button">At the centre of the feasible region</button><button type="button">At any interior point</button></div><p class="why" aria-live="polite" hidden><b></b>A linear function grows in one direction right up to the edge.</p></div>
+<script type="application/json" class="more">[["Max 2x + 5y, the vertices are (0;3), (4;1), (4;0). What is the answer?","15 at the point (0;3)."],["What does the dual problem show?","The price of a resource."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Discrete problems and heuristics</h2>
+<ul><li><b>Integer problems:</b> branch and bound. You cannot simply round the answer.</li><li><b>The knapsack</b> is solved by dynamic programming.</li><li><b>Heuristics:</b> a genetic algorithm, simulated annealing, ant colony: good but without a guarantee.</li><li><b>The travelling salesman:</b> (n − 1)! / 2 routes: 181,440 for 10 cities.</li></ul>
+<div class="test" data-ok="1"><p class="tq">What does a genetic algorithm guarantee?</p><div class="opts"><button type="button">The exact optimum in a finite number of steps</button><button type="button">Nothing strict, but it often gives a good solution</button><button type="button">That each generation is better than the previous one</button></div><p class="why" aria-live="polite" hidden><b></b>It is used when an exact search is impossible.</p></div>
+<script type="application/json" class="more">[["The solution is 2.7 machines. Can you take 3?","Not always: rounding may break the constraints."],["How many travelling salesman routes are there for 5 cities?","4! / 2 = 12."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="optimization" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=optimization">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

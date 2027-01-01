@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neural Networks: notes and test, year 3 · Hashar</title><meta name="description" content="Neural Networks: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Neural Networks: notes and test, year 3 · Hashar"><meta property="og:description" content="Neural Networks: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Neural Networks</h1>
+<p class="who">IT programme, year 3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../neural.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/neural.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">The neuron and the network</a><a href="#t2">Training</a><a href="#t3">Convolutional networks</a><a href="#t4">Sequences and generation</a><a href="#t5">Problems and practice</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>The neuron and the network</h2>
+<p class="f">y = f(w₁x₁ + w₂x₂ + … + b)</p>
+<div class="ex"><b>Example.</b> x = (1, 2), w = (0.5; −1), b = 2: 0.5 − 2 + 2 = 0.5, ReLU → <b>0.5</b>.</div>
+<ul><li><b>Activations:</b> ReLU max(0, x), sigmoid, tanh, softmax for class probabilities.</li><li><b>Without non-linearity</b> many layers equal one.</li></ul>
+<div class="test" data-ok="1"><p class="tq">What is ReLU(−3)?</p><div class="opts"><button type="button">−3</button><button type="button">0</button><button type="button">3</button></div><p class="why" aria-live="polite" hidden><b></b>A negative number turns into zero.</p></div>
+<script type="application/json" class="more">[["x = (2, 1), w = (1; 0.5), b = −1. What is the ReLU output?","2 + 0.5 − 1 = 1.5."],["Why is non-linearity needed?","Without it many layers equal one."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Training</h2>
+<ul><li><b>Forward pass → error → backpropagation → gradient step.</b> The chain rule for derivatives.</li><li><b>An epoch</b> is all the data once, <b>a batch</b> is a portion.</li></ul>
+<div class="ex"><b>1000 examples</b>, a batch of 50: <b>20</b> steps in an epoch.</div>
+<ul><li><b>Optimisers:</b> SGD, Adam. <b>The learning rate</b> is the most important parameter.</li><li><b>Loss:</b> MSE for numbers, cross-entropy for classes.</li></ul>
+<div class="test" data-ok="2"><p class="tq">6000 examples, a batch of 60. How many steps are in an epoch?</p><div class="opts"><button type="button">60</button><button type="button">6000</button><button type="button">100</button></div><p class="why" aria-live="polite" hidden><b></b>6000 / 60.</p></div>
+<script type="application/json" class="more">[["2,000 examples, a batch of 40, 3 epochs. How many steps?","50 · 3 = 150."],["You predict a price, or you predict a class. Which losses?","MSE and cross-entropy."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Convolutional networks</h2>
+<ul><li><b>Convolution:</b> a small filter slides over a picture and looks for a feature. <b>Pooling</b> makes it smaller.</li></ul>
+<p class="f">Output size = (W − F + 2P) / S + 1</p>
+<div class="ex"><b>32 × 32</b>, filter 5, P = 0, S = 1: <b>28</b>.</div>
+<ul><li><b>ResNet:</b> skip connections make hundreds of layers possible.</li><li><b>Transfer learning:</b> take a ready network and train it further on your own photos.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Input 28, filter 3, P = 1, S = 1. What is the output?</p><div class="opts"><button type="button">28</button><button type="button">26</button><button type="button">30</button></div><p class="why" aria-live="polite" hidden><b></b>(28 − 3 + 2) / 1 + 1.</p></div>
+<script type="application/json" class="more">[["Input 64, filter 3, P = 0, S = 1. What is the output?","62."],["You have 300 photos of plants. Should you train a network from scratch?","Transfer learning is better: take a ready one and train it further."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Sequences and generation</h2>
+<ul><li><b>RNN, LSTM</b> remember the past, <b>the transformer</b> uses attention and computes in parallel.</li><li><b>An autoencoder</b> compresses and restores. <b>GAN:</b> an artist against a critic. <b>Diffusion:</b> from noise step by step to a picture.</li><li><b>Diffusion models</b> create most modern AI pictures.</li></ul>
+<div class="test" data-ok="1"><p class="tq">What does the discriminator in a GAN do?</p><div class="opts"><button type="button">Creates new pictures from noise</button><button type="button">Tells the real from the generated</button><button type="button">Compresses images to a small size</button></div><p class="why" aria-live="polite" hidden><b></b>The generator learns to deceive it.</p></div>
+<script type="application/json" class="more">[["How does a GAN differ from diffusion?","A GAN is a contest of two networks. Diffusion goes from noise step by step."],["What does an autoencoder do?","It compresses and restores."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Problems and practice</h2>
+<ul><li><b>Vanishing gradient:</b> ReLU, normalisation, skip connections.</li><li><b>Overfitting:</b> dropout, augmentation (rotation, cropping), early stopping.</li><li><b>PyTorch:</b> <span class="f">loss.backward(); opt.step(); opt.zero_grad()</span>.</li><li><b>A check:</b> a network must be able to memorise 10 examples. If it cannot, there is a mistake in the code.</li><li><b>With little data and a table</b> boosting is often better than a neural network.</li></ul>
+<div class="test" data-ok="2"><p class="tq">What is dropout?</p><div class="opts"><button type="button">Removing unnecessary data from the sample</button><button type="button">Stopping training ahead of time</button><button type="button">Randomly switching off neurons during training</button></div><p class="why" aria-live="polite" hidden><b></b>The network cannot rely on one neuron and generalises better.</p></div>
+<script type="application/json" class="more">[["The error falls on training data and grows on validation. What do you do?","This is overfitting: dropout, augmentation, early stopping."],["A network cannot memorise 10 examples. What does this tell you?","Most likely there is a mistake in the code."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="neural" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=neural">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

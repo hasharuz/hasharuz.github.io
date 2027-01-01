@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computational Geometry: notes and test, year 3 · Hashar</title><meta name="description" content="Computational Geometry: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Computational Geometry: notes and test, year 3 · Hashar"><meta property="og:description" content="Computational Geometry: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Computational Geometry</h1>
+<p class="who">IT programme, year 3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../compgeometry.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/compgeometry.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Vectors</a><a href="#t2">Point, line, segment</a><a href="#t3">Polygons</a><a href="#t4">Convex hull and partitions</a><a href="#t5">Transformations and curves</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Vectors</h2>
+<p class="f">a · b = |a| |b| cos φ; a × b = x₁y₂ − x₂y₁</p>
+<ul><li><b>A dot product of 0</b> means perpendicular. <b>Cross product:</b> the sign shows the turn, the absolute value is the area of the parallelogram.</li></ul>
+<div class="ex"><b>a = (3, 0), b = (1, 2):</b> a × b = 6, the area of the triangle is <b>3</b>, a turn to the left.</div>
+<ul><li><b>Compare with a tolerance</b> eps, or better use integers.</li></ul>
+<div class="test" data-ok="1"><p class="tq">a = (2, 1), b = (−1, 2). What is the angle between them?</p><div class="opts"><button type="button">45°</button><button type="button">90°</button><button type="button">0°</button></div><p class="why" aria-live="polite" hidden><b></b>2·(−1) + 1·2 = 0.</p></div>
+<script type="application/json" class="more">[["a = (4, 0), b = (0, 5). What is the area of the triangle?","20 / 2 = 10."],["The dot product is 0. What about the vectors?","They are perpendicular if neither is zero."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Point, line, segment</h2>
+<ul><li><b>Which side</b> of AB a point is on: the sign of AB × AP.</li><li><b>Segments intersect</b> if the ends of each lie on different sides of the other.</li></ul>
+<p class="f">Distance to a line = |AB × AP| / |AB|</p>
+<div class="ex"><b>A(0.0), B(4.0), P(2.3):</b> |12| / 4 = <b>3</b>.</div>
+<div class="test" data-ok="2"><p class="tq">A(0.0), B(5.0), P(1,−2). Which side is P on?</p><div class="opts"><button type="button">On the left</button><button type="button">On the line</button><button type="button">On the right (below)</button></div><p class="why" aria-live="polite" hidden><b></b>5·(−2) − 0·1 = −10, the sign is negative.</p></div>
+<script type="application/json" class="more">[["A(0.0), B(3.0), P(1.2). Which side is P on?","On the left: 3 · 2 = 6, the sign is plus."],["A(0.0), B(5.0), P(2.4). What is the distance to AB?","20 / 5 = 4."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Polygons</h2>
+<p><b>The shoelace formula:</b> S = |Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)| / 2.</p>
+<div class="ex"><b>(0.0), (4.0), (4.3):</b> (0 + 12 + 0) / 2 = <b>6</b>.</div>
+<ul><li><b>A point inside:</b> draw a ray to the right, an odd number of crossings means inside.</li><li><b>Triangulation:</b> n − 2 triangles.</li><li><b>Pick’s formula:</b> S = I + B/2 − 1, where I is the points inside and B those on the boundary.</li></ul>
+<div class="test" data-ok="0"><p class="tq">A ray from a point crossed the boundary 4 times. Where is the point?</p><div class="opts"><button type="button">Outside</button><button type="button">Inside</button><button type="button">On the boundary</button></div><p class="why" aria-live="polite" hidden><b></b>An even number means outside.</p></div>
+<script type="application/json" class="more">[["The area of (0.0), (6.0), (6.2)?","12 / 2 = 6."],["There are 5 grid points inside and 8 on the boundary. What is the area by Pick?","5 + 4 − 1 = 8."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Convex hull and partitions</h2>
+<ul><li><b>A hull</b> is a rubber band around nails. <b>Graham, Andrew:</b> O(n log n).</li><li><b>The closest pair:</b> divide and conquer, O(n log n).</li><li><b>The Voronoi diagram:</b> regions of the nearest point. <b>Delaunay</b> is its dual, triangles without “needles”.</li><li><b>Uses:</b> maps, phone masts, games.</li></ul>
+<div class="test" data-ok="1"><p class="tq">What does the Voronoi cell around a pharmacy show?</p><div class="opts"><button type="button">The shortest route to it</button><button type="button">The places for which it is the nearest</button><button type="button">The places equally far from two pharmacies</button></div><p class="why" aria-live="polite" hidden><b></b>Inside the cell any other pharmacy is further away.</p></div>
+<script type="application/json" class="more">[["A point lies inside a cloud of points. Will it be on the hull?","No."],["Which hospital do you assign to a house on a Voronoi map?","The one in whose cell it stands."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Transformations and curves</h2>
+<ul><li><b>Translation, scaling, rotation</b> are matrices; homogeneous coordinates (x, y, 1) combine them. The order matters.</li></ul>
+<p class="f">x′ = x cos φ − y sin φ; y′ = x sin φ + y cos φ</p>
+<div class="ex"><b>(1, 0) by 90°</b> → <b>(0, 1)</b>.</div>
+<ul><li><b>A Bézier curve:</b> (1 − t)²P₀ + 2t(1 − t)P₁ + t²P₂, used in fonts and design.</li><li><b>Meshes:</b> STL, OBJ; normals for light.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Where does (0, 2) go after a rotation by 90° anticlockwise?</p><div class="opts"><button type="button">(2, 0)</button><button type="button">(0, −2)</button><button type="button">(−2, 0)</button></div><p class="why" aria-live="polite" hidden><b></b>x′ = −y = −2, y′ = x = 0.</p></div>
+<script type="application/json" class="more">[["Where does (1, 0) go after a rotation by 180°?","To (−1, 0)."],["First translation, then rotation. Can they be swapped?","No, the result is usually different."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="compgeometry" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=compgeometry">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

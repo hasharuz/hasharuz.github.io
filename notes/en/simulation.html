@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Modelling of Objects and Processes: notes and test, year 3 · Hashar</title><meta name="description" content="Computer Modelling of Objects and Processes: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Computer Modelling of Objects and Processes: notes and test, year 3 · Hashar"><meta property="og:description" content="Computer Modelling of Objects and Processes: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Computer Modelling of Objects and Processes</h1>
+<p class="who">IT programme, year 3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../simulation.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/simulation.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">The model</a><a href="#t2">Continuous models</a><a href="#t3">Random models</a><a href="#t4">Queues and events</a><a href="#t5">Agents and the report</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>The model</h2>
+<p><b>A model</b> is a simplified copy that answers a question.</p>
+<ul><li><b>Kinds:</b> continuous and discrete, deterministic and random, static and dynamic.</li><li><b>Stages:</b> aim → simplifications → equations or rules → program → check → experiments.</li><li><b>Verification</b> asks whether we solve it correctly, <b>validation</b> whether we took the right model.</li></ul>
+<div class="test" data-ok="0"><p class="tq">A model was compared with real measurements. What is this?</p><div class="opts"><button type="button">Validation</button><button type="button">Verification</button><button type="button">Rounding</button></div><p class="why" aria-live="polite" hidden><b></b>Verification checks the code, validation the link with real life.</p></div>
+<script type="application/json" class="more">[["The program solves the equation correctly, but it does not match real life. What failed?","Validation."],["A metro map. Is it a model?","Yes: it is simplified but answers the question of how to get there."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Continuous models</h2>
+<ul><li><b>Falling with resistance:</b> mv′ = mg − kv. The terminal velocity is mg / k.</li><li><b>Cooling (Newton):</b> T′ = −k(T − T₀).</li><li><b>Time step:</b> Euler, Runge–Kutta. Make the step smaller and compare.</li></ul>
+<div class="ex"><b>Tea 80°, room 20°, k = 0.1:</b> for the first minute Euler gives 80 − 6 = <b>74°</b>.</div>
+<div class="test" data-ok="1"><p class="tq">T = 60, T₀ = 20, k = 0.05, a step of 1 min. What is T next?</p><div class="opts"><button type="button">40</button><button type="button">58</button><button type="button">57</button></div><p class="why" aria-live="polite" hidden><b></b>60 − 0.05 · 40.</p></div>
+<script type="application/json" class="more">[["T = 90, T₀ = 20, k = 0.1, a step of 1. What is T next?","90 − 7 = 83."],["m = 60, g = 10, k = 12. What is the terminal velocity?","600 / 12 = 50 m/s."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Random models</h2>
+<ul><li><b>Monte Carlo:</b> many random experiments. The error falls as 1 / √N.</li></ul>
+<div class="ex"><b>π:</b> the share of points in a quarter circle · 4: 785 of 1000 → <b>3.14</b>.</div>
+<ul><li><b>The generator</b> is pseudorandom, <b>a seed</b> gives a repeat.</li><li><b>If you need it 10 times more accurate</b>, you need 100 times more experiments.</li></ul>
+<div class="test" data-ok="2"><p class="tq">How many times more experiments are needed to halve the error?</p><div class="opts"><button type="button">2 times</button><button type="button">8 times</button><button type="button">4 times</button></div><p class="why" aria-live="polite" hidden><b></b>The error depends on the square root of N.</p></div>
+<script type="application/json" class="more">[["390 of 500 points fell into a quarter circle. What is π?","4 · 0.78 = 3.12."],["The error must be 3 times smaller. How many experiments?","9 times more."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Queues and events</h2>
+<ul><li><b>Discrete-event:</b> arrival, start, departure. A bank, a canteen.</li><li><b>M/M/1:</b> the load ρ = λ / μ, in the system L = ρ / (1 − ρ).</li></ul>
+<div class="ex"><b>λ = 8, μ = 10 an hour:</b> ρ = 0.8, L = <b>4</b> people.</div>
+<ul><li><b>When ρ ≥ 1</b> the queue grows without limit.</li><li><b>Little’s law:</b> L = λ · W.</li></ul>
+<div class="test" data-ok="0"><p class="tq">λ = 9, μ = 10. How many are in the system on average?</p><div class="opts"><button type="button">9</button><button type="button">0.9</button><button type="button">1</button></div><p class="why" aria-live="polite" hidden><b></b>0.9 / 0.1.</p></div>
+<script type="application/json" class="more">[["λ = 6, μ = 8. What are the load and L?","0.75 and 3 people."],["12 arrive an hour, 10 are served. What about the queue?","It grows without limit."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Agents and the report</h2>
+<ul><li><b>Agent-based:</b> simple rules for each → a complex whole: traffic jams, an epidemic, Conway’s “Life”.</li><li><b>Tools:</b> AnyLogic, NetLogo, SimPy, MATLAB.</li><li><b>The plan of an experiment:</b> change one parameter at a time, sensitivity analysis.</li><li><b>The report:</b> assumptions, limits, uncertainty.</li><li><b>“All models are wrong, but some are useful”</b>, G. Box.</li></ul>
+<div class="test" data-ok="1"><p class="tq">What does sensitivity analysis show?</p><div class="opts"><button type="button">Whether the code of the model is written correctly</button><button type="button">Which parameters affect the result more</button><button type="button">How much time the calculation will take</button></div><p class="why" aria-live="polite" hidden><b></b>Important parameters are measured more precisely.</p></div>
+<script type="application/json" class="more">[["A traffic jam appeared without an accident. Which model will show this?","Agent-based: simple rules of drivers."],["Three parameters were changed at once. Why is this bad?","It is not clear which one had the effect."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="simulation" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=simulation">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

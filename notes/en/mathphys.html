@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equations of Mathematical Physics: notes and test, year 3 · Hashar</title><meta name="description" content="Equations of Mathematical Physics: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Equations of Mathematical Physics: notes and test, year 3 · Hashar"><meta property="og:description" content="Equations of Mathematical Physics: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Equations of Mathematical Physics</h1>
+<p class="who">IT programme, year 3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../mathphys.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/mathphys.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Three main equations</a><a href="#t2">Conditions</a><a href="#t3">The wave equation</a><a href="#t4">The Fourier method</a><a href="#t5">Laplace and numerical solution</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Three main equations</h2>
+<table><tr><th>Equation</th><th>Form</th><th>What it is about</th></tr>
+<tr><td>Wave</td><td>u<sub>tt</sub> = a²u<sub>xx</sub></td><td>a string, sound</td></tr>
+<tr><td>Heat</td><td>u<sub>t</sub> = a²u<sub>xx</sub></td><td>heat, diffusion</td></tr>
+<tr><td>Laplace</td><td>u<sub>xx</sub> + u<sub>yy</sub> = 0</td><td>a steady field</td></tr></table>
+<p><b>The type</b> by the discriminant B² − AC: greater than zero is hyperbolic, zero is parabolic, less is elliptic.</p>
+<div class="test" data-ok="0"><p class="tq">What type is the heat equation?</p><div class="opts"><button type="button">Parabolic</button><button type="button">Hyperbolic</button><button type="button">Elliptic</button></div><p class="why" aria-live="polite" hidden><b></b>There is a second derivative only in x, and the discriminant is zero.</p></div>
+<script type="application/json" class="more">[["Sound in a pipe and the heating of a spoon. Which equations?","The wave equation and the heat equation."],["What type is Laplace’s equation?","Elliptic."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Conditions</h2>
+<ul><li><b>Initial</b> conditions say what was there at t = 0. A wave needs two: shape and velocity, heat needs one.</li><li><b>Boundary:</b> Dirichlet (value), Neumann (flux), Robin (a mixture).</li><li><b>A well-posed problem (Hadamard):</b> a solution exists, it is unique, and it changes little from a small error.</li></ul>
+<div class="test" data-ok="1"><p class="tq">The end of a rod is insulated. Which condition is this?</p><div class="opts"><button type="button">Dirichlet: the temperature is given</button><button type="button">Neumann: the flux is zero</button><button type="button">Initial: the temperature at t = 0</button></div><p class="why" aria-live="polite" hidden><b></b>Insulation stops the flux, that is, the derivative in x.</p></div>
+<script type="application/json" class="more">[["The end of a rod is kept in melting ice. Which condition?","Dirichlet: the temperature is 0 °C."],["Why does a wave need two initial conditions?","Both shape and velocity are needed."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>The wave equation</h2>
+<p><b>D’Alembert’s formula</b> for an infinite string without initial velocity:</p>
+<p class="f">u = [φ(x − at) + φ(x + at)] / 2</p>
+<ul><li><b>Meaning:</b> the initial shape splits into two halves that run in opposite directions.</li><li><b>The speed</b> a is finite: a distant point does not learn of a push at once.</li><li><b>A fixed string:</b> standing waves, the frequencies are multiples of the fundamental one.</li></ul>
+<div class="test" data-ok="2"><p class="tq">What is a in the wave equation?</p><div class="opts"><button type="button">The temperature</button><button type="button">The length of the string</button><button type="button">The speed of the wave</button></div><p class="why" aria-live="polite" hidden><b></b>In time t a disturbance travels at.</p></div>
+<script type="application/json" class="more">[["The wave speed is 300 m/s. When will a push reach a point 900 m away?","In 3 seconds."],["What happens to the initial shape of a string according to d’Alembert?","It splits in half and runs both ways."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>The Fourier method</h2>
+<p><b>Separation of variables:</b> u = X(x) · T(t).</p>
+<ul><li><b>For heat on [0, l] with zero at the ends:</b></li></ul>
+<p class="f">u = Σ bₙ · sin(πnx / l) · e<sup>−(πna/l)²t</sup></p>
+<ul><li><b>High harmonics</b> die out faster: sharp corners of temperature are smoothed first.</li><li><b>bₙ</b> are the Fourier series coefficients of the initial shape.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Which heat harmonic decays faster: n = 1 or n = 3?</p><div class="opts"><button type="button">n = 3, 9 times faster in the exponent</button><button type="button">n = 1, it is the strongest at the start</button><button type="button">The same, the exponent does not depend on n</button></div><p class="why" aria-live="polite" hidden><b></b>The exponent contains n².</p></div>
+<script type="application/json" class="more">[["How many times faster does n = 2 die out in the exponent than n = 1?","4 times: it contains n²."],["Why do sharp temperature peaks disappear first?","They are made by high harmonics, which die out faster."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Laplace and numerical solution</h2>
+<ul><li><b>A harmonic function:</b> the value at a point is the average over a circle. The maximum is on the boundary.</li><li><b>Poisson’s equation</b> has sources.</li><li><b>The difference scheme for Laplace:</b> the average of four neighbours.</li><li><b>The explicit heat scheme is stable</b> when a²τ / h² ≤ 1/2.</li></ul>
+<div class="ex"><b>Example.</b> The neighbours are 10, 20, 30, 40: at the node it is <b>25</b>.</div>
+<div class="test" data-ok="1"><p class="tq">Where does a harmonic function reach its maximum?</p><div class="opts"><button type="button">At the centre of the region</button><button type="button">On the boundary of the region</button><button type="button">At any interior point</button></div><p class="why" aria-live="polite" hidden><b></b>Inside, it always equals the average around it.</p></div>
+<script type="application/json" class="more">[["The neighbours of a node are 12, 16, 20, 24. What is the value at the node?","18."],["a²τ / h² = 0.8. Is the explicit scheme stable?","No: it must be no more than 0.5."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="mathphys" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=mathphys">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

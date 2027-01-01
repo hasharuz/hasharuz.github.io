@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infocommunication Systems and Computer Networks: notes and test, year 4 · Hashar</title><meta name="description" content="Infocommunication Systems and Computer Networks: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Infocommunication Systems and Computer Networks: notes and test, year 4 · Hashar"><meta property="og:description" content="Infocommunication Systems and Computer Networks: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page it">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Infocommunication Systems and Computer Networks</h1>
+<p class="who">IT programme, year 4</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../compnets.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/compnets.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Models</a><a href="#t2">Addresses</a><a href="#t3">Transport and services</a><a href="#t4">Devices and routes</a><a href="#t5">Diagnostics and protection</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Models</h2>
+<table><tr><th>TCP/IP layer</th><th>Examples</th></tr>
+<tr><td>Application</td><td>HTTP, DNS, SMTP</td></tr>
+<tr><td>Transport</td><td>TCP, UDP</td></tr>
+<tr><td>Network</td><td>IP, ICMP</td></tr>
+<tr><td>Link</td><td>Ethernet, Wi-Fi</td></tr></table>
+<p><b>OSI</b> has 7 layers for explanation. <b>Encapsulation:</b> each layer adds its own header.</p>
+<div class="test" data-ok="2"><p class="tq">On which layer does IP work?</p><div class="opts"><button type="button">Application</button><button type="button">Link</button><button type="button">Network</button></div><p class="why" aria-live="polite" hidden><b></b>It delivers packets between networks by address.</p></div>
+<script type="application/json" class="more">[["Put these in the order of packing: IP, HTTP, Ethernet, TCP.","HTTP, TCP, IP, Ethernet."],["How does OSI differ from TCP/IP?","OSI: 7 layers for explanation. TCP/IP: 4 layers on which the internet works."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Addresses</h2>
+<ul><li><b>IPv4</b> has 32 bits, <b>IPv6</b> 128, <b>MAC</b> 48, the address of the card.</li><li><b>The mask /24</b> gives 256 addresses, 254 of them for devices.</li></ul>
+<p class="f">Devices = 2<sup>32 − n</sup> − 2</p>
+<div class="ex"><b>Example.</b> /26: 2⁶ − 2 = <b>62</b>.</div>
+<ul><li><b>Private:</b> 10.x, 172.16–31.x, 192.168.x. <b>NAT</b> hides them behind one public address.</li></ul>
+<div class="test" data-ok="0"><p class="tq">How many devices fit into a /27 network?</p><div class="opts"><button type="button">30</button><button type="button">32</button><button type="button">27</button></div><p class="why" aria-live="polite" hidden><b></b>2⁵ = 32, minus the network address and the broadcast one.</p></div>
+<script type="application/json" class="more">[["How many devices fit into a /25 network?","2⁷ − 2 = 126."],["At home it is 192.168.0.5, but a website sees another address. Why?","NAT hides home addresses behind one public address."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Transport and services</h2>
+<ul><li><b>TCP:</b> the handshake SYN — SYN-ACK — ACK, order, lost data sent again. <b>UDP:</b> fast, without a guarantee, for calls and games.</li><li><b>Ports:</b> 80 HTTP, 443 HTTPS, 22 SSH, 53 DNS.</li><li><b>DHCP</b> gives out addresses, <b>DNS</b> turns a name into an address.</li><li><b>QUIC / HTTP/3</b> works on top of UDP.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Why does a video call often use UDP?</p><div class="opts"><button type="button">UDP guarantees the delivery of every frame</button><button type="button">It is better to lose a frame than to wait for a repeat</button><button type="button">TCP cannot carry video</button></div><p class="why" aria-live="polite" hidden><b></b>Nobody needs a late frame of a conversation.</p></div>
+<script type="application/json" class="more">[["A website opens by IP but not by name. What is broken?","DNS."],["Downloading a file and an online game. Where is TCP and where is UDP?","The file uses TCP, the game UDP."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Devices and routes</h2>
+<ul><li><b>A switch</b> forwards by MAC inside a network, <b>a router</b> by IP between networks.</li><li><b>Routing:</b> OSPF inside an organisation, BGP between providers.</li><li><b>A VLAN</b> divides one network into separate ones: students and accounting.</li><li><b>Wi-Fi:</b> 2.4 GHz reaches further, 5 and 6 GHz are faster. WPA3.</li></ul>
+<div class="test" data-ok="2"><p class="tq">What will separate students and accounting on one switch?</p><div class="opts"><button type="button">A long cable</button><button type="button">DNS</button><button type="button">VLAN</button></div><p class="why" aria-live="polite" hidden><b></b>Each VLAN is a separate network although the equipment is shared.</p></div>
+<script type="application/json" class="more">[["Wi-Fi through two walls. 2.4 or 5 GHz?","2.4: it reaches further although it is slower."],["OSPF and BGP: where is each used?","OSPF inside an organisation, BGP between providers."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Diagnostics and protection</h2>
+<ul><li><span class="f">ping</span> shows whether there is an answer, <span class="f">tracert</span> the path, <span class="f">nslookup</span> DNS, <span class="f">ipconfig</span> your own address.</li><li><b>In order:</b> cable → address → gateway → DNS → website.</li><li><b>Transfer time</b> = size / speed. <b>A byte = 8 bits.</b></li></ul>
+<div class="ex"><b>Example.</b> 100 MB at 80 Mbit/s: 800 / 80 = <b>10 s</b>.</div>
+<ul><li><b>Protection:</b> a firewall, a VPN, updates, segments.</li></ul>
+<div class="test" data-ok="0"><p class="tq">50 MB at 100 Mbit/s: how many seconds?</p><div class="opts"><button type="button">4</button><button type="button">0.5</button><button type="button">5000</button></div><p class="why" aria-live="polite" hidden><b></b>50 · 8 = 400 Mbit, 400 / 100 = 4.</p></div>
+<script type="application/json" class="more">[["200 MB at 40 Mbit/s. How many seconds?","1 600 / 40 = 40."],["There is no internet. Where do you start checking?","With the cable, then the address, gateway, DNS, website."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="compnets" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=compnets">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>
