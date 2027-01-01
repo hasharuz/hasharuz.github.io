@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applied Mechanics: notes and test, year 2 · Hashar</title><meta name="description" content="Applied Mechanics: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Applied Mechanics: notes and test, year 2 · Hashar"><meta property="og:description" content="Applied Mechanics: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Applied Mechanics</h1>
+<p class="who">Automation programme, years 2–3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../mechanics.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/mechanics.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Statics</a><a href="#t2">Strength</a><a href="#t3">Bending and torsion</a><a href="#t4">Mechanisms and transmissions</a><a href="#t5">Parts and calculation</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Statics</h2>
+<ul><li><b>Equilibrium:</b> the sum of forces is 0 and the sum of moments is 0.</li></ul>
+<p class="f">M = F · l</p>
+<div class="ex">A 4 m beam on two supports, a load of 100 N at 1 m from the left one: the right gives 100 · 1 / 4 = <b>25 N</b>, the left 75 N.</div>
+<ul><li><b>Supports:</b> a hinge gives two reactions, a fixed end two reactions and a moment.</li><li><b>Friction:</b> F ≤ μN.</li></ul>
+<div class="test" data-ok="1"><p class="tq">A force of 20 N, an arm of 0.5 m. What is the moment?</p><div class="opts"><button type="button">40 N·m</button><button type="button">10 N·m</button><button type="button">20.5 N·m</button></div><p class="why" aria-live="polite" hidden><b></b>20 · 0.5.</p></div>
+<script type="application/json" class="more">[["A 30 kg child sits 2 m from the pivot of a seesaw. Where should a 60 kg father sit?","At 1 m: the moments are equal."],["How does a hinge differ from a fixed end?","A fixed end also holds a moment."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Strength</h2>
+<p class="f">σ = F / A; ε = Δl / l; σ = E · ε</p>
+<div class="ex">10,000 N on 100 mm²: σ = <b>100 MPa</b>.</div>
+<ul><li><b>The diagram:</b> elasticity → yield → hardening → fracture.</li><li><b>The safety factor</b> n = limiting σ / working σ, usually 1.5–3.</li></ul>
+<div class="test" data-ok="2"><p class="tq">The yield strength is 240 MPa, the stress is 120 MPa. What is the safety factor?</p><div class="opts"><button type="button">0.5</button><button type="button">120</button><button type="button">2</button></div><p class="why" aria-live="polite" hidden><b></b>240 / 120.</p></div>
+<script type="application/json" class="more">[["A force of 6,000 N, a cross-section of 50 mm². What is the stress?","120 MPa."],["The yield strength is 300, a factor of 2 is needed. What is the allowable stress?","150 MPa."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Bending and torsion</h2>
+<ul><li><b>Bending:</b> σ = M / W. For a rectangle W = bh²/6: height matters more than width. That is why there are I-beams.</li><li><b>Torsion:</b> τ = T / Wₚ, for a round shaft Wₚ ≈ 0.2d³.</li><li><b>Buckling</b> (Euler): a long thin rod loses its shape before its strength.</li><li><b>Fatigue:</b> a changing load breaks a part at a small stress.</li></ul>
+<div class="test" data-ok="0"><p class="tq">The height of a beam was doubled. How many times did W grow?</p><div class="opts"><button type="button">4 times</button><button type="button">2 times</button><button type="button">8 times</button></div><p class="why" aria-live="polite" hidden><b></b>h is squared in the formula.</p></div>
+<script type="application/json" class="more">[["A board was laid flat and then put on its edge. When is it stronger in bending?","On its edge: the height is squared in the formula."],["A paper clip broke after ten bends. What is this called?","Fatigue."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Mechanisms and transmissions</h2>
+<p class="f">i = n₁ / n₂ = z₂ / z₁; T₂ = T₁ · i · η</p>
+<div class="ex">z₁ = 20, z₂ = 60, n₁ = 1500: i = 3, n₂ = <b>500 rpm</b>, the torque is almost 3 times greater.</div>
+<ul><li><b>A gear drive</b> is accurate, <b>a belt drive</b> is quiet and slips, <b>a worm drive</b> has a large i and is self-locking.</li><li><b>Degrees of freedom (Chebyshev):</b> W = 3n − 2p₅ − p₄.</li></ul>
+<div class="test" data-ok="1"><p class="tq">z₁ = 15, z₂ = 45, n₁ = 900. What is n₂?</p><div class="opts"><button type="button">2700</button><button type="button">300</button><button type="button">450</button></div><p class="why" aria-live="polite" hidden><b></b>i = 3.</p></div>
+<script type="application/json" class="more">[["z₁ = 25, z₂ = 100, n₁ = 1,200. What is n₂?","i = 4, 300 rpm."],["A load must not turn the transmission backwards. Which one is suitable?","A self-locking worm drive."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Parts and calculation</h2>
+<ul><li><b>Joints:</b> a bolt (detachable), welding, a rivet, a key.</li><li><b>Bearings:</b> rolling and sliding. The life falls as the cube of the load.</li><li><b>Shaft, coupling, spring.</b></li><li><b>The order:</b> a diagram of forces → a moment diagram → the dangerous section → the size → a check.</li><li><b>CAE:</b> the finite element method, but first an estimate by hand.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Why is an estimate by hand needed before the program?</p><div class="opts"><button type="button">To spend time</button><button type="button">The program will not start without it</button><button type="button">To notice a gross mistake in the model</button></div><p class="why" aria-live="polite" hidden><b></b>A program will neatly calculate even a wrongly set problem.</p></div>
+<script type="application/json" class="more">[["The load on a bearing was doubled. What about its life?","It fell about 8 times."],["A cover is often removed. A bolt or welding?","A bolt: the joint is detachable."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="mechanics" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=mechanics">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hydraulic and Pneumatic Automation: notes and test, year 2 · Hashar</title><meta name="description" content="Hydraulic and Pneumatic Automation: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Hydraulic and Pneumatic Automation: notes and test, year 2 · Hashar"><meta property="og:description" content="Hydraulic and Pneumatic Automation: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Hydraulic and Pneumatic Automation</h1>
+<p class="who">Automation programme, year 2</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../hydropneumo.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/hydropneumo.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Laws</a><a href="#t2">Hydraulics and pneumatics</a><a href="#t3">Components</a><a href="#t4">Control circuits</a><a href="#t5">Maintenance and safety</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Laws</h2>
+<ul><li><b>Pascal:</b> pressure is passed on equally.</li></ul>
+<p class="f">F = p · A</p>
+<div class="ex">6 bar = 600,000 Pa, a piston of ∅50 mm (A = 0.00196 m²): F ≈ <b>1180 N</b>.</div>
+<ul><li><b>Continuity:</b> Q = v · A. <b>Bernoulli:</b> faster means less pressure.</li><li><b>A hydraulic press:</b> F₂/F₁ = A₂/A₁.</li></ul>
+<div class="test" data-ok="1"><p class="tq">The area of the large piston is 20 times greater. 50 N was applied. What is the force?</p><div class="opts"><button type="button">2.5 N</button><button type="button">1000 N</button><button type="button">50 N</button></div><p class="why" aria-live="polite" hidden><b></b>The pressure is the same, the force grows with the area.</p></div>
+<script type="application/json" class="more">[["The pressure is 500,000 Pa, the area 0.002 m². What is the force?","1,000 N."],["A pipe became narrower. What about the speed and the pressure?","The speed rose, the pressure fell."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Hydraulics and pneumatics</h2>
+<table><tr><th></th><th>Hydraulic</th><th>Pneumatic</th></tr>
+<tr><td>Medium</td><td>oil</td><td>air</td></tr>
+<tr><td>Pressure</td><td>up to hundreds of bar</td><td>4–10 bar</td></tr>
+<tr><td>Force</td><td>large</td><td>medium</td></tr>
+<tr><td>Stopping accuracy</td><td>high</td><td>low: air is compressed</td></tr>
+<tr><td>Leak</td><td>dirt, fire</td><td>safe but expensive</td></tr></table>
+<div class="test" data-ok="2"><p class="tq">Biscuits must be moved quickly and cleanly. What do you choose?</p><div class="opts"><button type="button">Hydraulics</button><button type="button">A steam engine</button><button type="button">Pneumatics</button></div><p class="why" aria-live="polite" hidden><b></b>Oil next to food is not allowed, and only a small force is needed.</p></div>
+<script type="application/json" class="more">[["A press for metal. Hydraulics or pneumatics?","Hydraulics: the force is greater."],["Why is it hard to stop a pneumatic cylinder exactly?","Air is compressed."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Components</h2>
+<ul><li><b>Pump / compressor → preparation → directional valve → throttle → cylinder.</b></li><li><b>A 5/2 directional valve:</b> 5 ports, 2 positions.</li><li><b>Valves:</b> safety, check, pressure-reducing.</li><li><b>Air preparation:</b> filter, regulator, lubricator.</li><li><b>A hydraulic accumulator</b> stores energy.</li></ul>
+<div class="test" data-ok="0"><p class="tq">What does a 3/2 directional valve mean?</p><div class="opts"><button type="button">3 ports, 2 positions</button><button type="button">3 positions, 2 ports</button><button type="button">3 bar, 2 cylinders</button></div><p class="why" aria-live="polite" hidden><b></b>The first number is the ports, the second the positions.</p></div>
+<script type="application/json" class="more">[["What does a 4/3 directional valve mean?","4 ports, 3 positions."],["The pressure became too high. Which valve will save the system?","The safety valve."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Control circuits</h2>
+<ul><li><b>The speed</b> of a cylinder is usually throttled at the exhaust: the stroke is smoother.</li><li><b>Logic:</b> an “AND” valve (two buttons), “OR”.</li><li><b>The sequence A+ B+ B− A−:</b> end-position sensors.</li><li><b>Electropneumatics:</b> a solenoid and a PLC.</li><li><b>A servo valve</b> gives an exact position.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Two hands must press buttons for a press to work. Which logic?</p><div class="opts"><button type="button">OR</button><button type="button">AND</button><button type="button">NOT</button></div><p class="why" aria-live="polite" hidden><b></b>This way the operator’s hands are certainly outside the danger zone.</p></div>
+<script type="application/json" class="more">[["A door opens with either of two buttons. Which logic?","OR."],["What are end-of-stroke sensors for in the sequence A+ B+?","The next step starts only when the previous one has finished."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Maintenance and safety</h2>
+<ul><li><b>Before repair</b> release the pressure, in the accumulator too, and lock the power supply.</li><li><b>A jet of oil</b> under pressure goes through skin: look for a leak with cardboard, not with your hand.</li><li><b>Cavitation:</b> noise and damage to the pump when there is a vacuum at the inlet.</li><li><b>An air leak</b> is a frequent and expensive loss.</li><li><b>Clean oil</b> makes valves last longer.</li></ul>
+<div class="test" data-ok="2"><p class="tq">How do you look for a fine leak in a hydraulic system?</p><div class="opts"><button type="button">With your palm</button><button type="button">With your tongue</button><button type="button">With a sheet of cardboard</button></div><p class="why" aria-live="polite" hidden><b></b>A high-pressure jet injects oil under the skin, and this is a serious injury.</p></div>
+<script type="application/json" class="more">[["The power was switched off, and a hose is removed at once. What was forgotten?","To release the pressure, in the accumulator too."],["A pump is noisy and is being damaged, and there is a vacuum at the inlet. What is this?","Cavitation."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="hydropneumo" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=hydropneumo">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

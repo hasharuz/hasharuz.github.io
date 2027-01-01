@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostics and Reliability of Automated Systems: notes and test, year 4 · Hashar</title><meta name="description" content="Diagnostics and Reliability of Automated Systems: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Diagnostics and Reliability of Automated Systems: notes and test, year 4 · Hashar"><meta property="og:description" content="Diagnostics and Reliability of Automated Systems: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Diagnostics and Reliability of Automated Systems</h1>
+<p class="who">Automation programme, year 4</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../reliability.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/reliability.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Concepts</a><a href="#t2">Measures</a><a href="#t3">Structures</a><a href="#t4">Diagnostics</a><a href="#t5">Maintenance</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Concepts</h2>
+<p><b>Reliability</b> is the ability to work for a given time in given conditions.</p>
+<ul><li><b>It consists of:</b> failure-free operation, durability, maintainability, storability.</li><li><b>A failure</b> is a loss of the ability to work. It can be sudden or gradual.</li><li><b>The “bathtub”:</b> early failures → normal operation → wear-out.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Why do new devices fail more often than after a month?</p><div class="opts"><button type="button">Parts wear out from work</button><button type="button">Their service life has come to an end</button><button type="button">Manufacturing defects show up</button></div><p class="why" aria-live="polite" hidden><b></b>This is the early failure period, so devices are run in before shipping.</p></div>
+<script type="application/json" class="more">[["A device worked for 10 years and now breaks more and more often. Which part of the “bathtub” is this?","Wear-out."],["How does failure-free operation differ from maintainability?","The first means it rarely breaks. The second means it is easy to repair."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Measures</h2>
+<ul><li><b>λ</b> is the failure rate, <b>MTBF</b> the mean time between failures, <b>MTTR</b> the mean time to repair.</li></ul>
+<p class="f">P(t) = e<sup>−λt</sup>; MTBF = 1/λ</p>
+<p class="f">Availability = MTBF / (MTBF + MTTR)</p>
+<div class="ex">MTBF 990 h, repair 10 h: <b>99%</b>.</div>
+<div class="ex">λ = 0.001, t = 100: P = e<sup>−0.1</sup> ≈ <b>0.905</b>.</div>
+<div class="test" data-ok="0"><p class="tq">MTBF 480 h, repair 20 h. What is the availability?</p><div class="opts"><button type="button">96%</button><button type="button">4%</button><button type="button">99%</button></div><p class="why" aria-live="polite" hidden><b></b>480 / 500.</p></div>
+<script type="application/json" class="more">[["MTBF 950 h, repair 50 h. What is the availability?","95%."],["MTBF = 2,000 h. What is λ?","0.0005 per hour."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Structures</h2>
+<ul><li><b>In series:</b> P = P₁ · P₂. The weakest link decides.</li><li><b>In parallel:</b> P = 1 − (1 − P₁)(1 − P₂).</li></ul>
+<div class="ex">Two of 0.9 each: in series <b>0.81</b>, in parallel <b>0.99</b>.</div>
+<ul><li><b>Redundancy:</b> hot, cold. A common cause (water, power) destroys both.</li></ul>
+<div class="test" data-ok="1"><p class="tq">Two parallel units of 0.8 each. What is the reliability?</p><div class="opts"><button type="button">0.64</button><button type="button">0.96</button><button type="button">1.6</button></div><p class="why" aria-live="polite" hidden><b></b>1 − 0.2 · 0.2.</p></div>
+<script type="application/json" class="more">[["Two units of 0.95 each in series. What is the reliability?","About 0.90."],["Two redundant pumps are on one cable. What is the weakness?","A common cause: a broken cable will stop both."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Diagnostics</h2>
+<ul><li><b>Signs:</b> vibration, temperature, current, noise, oil.</li><li><b>Vibration:</b> the frequency 1× means imbalance, 2× misalignment, high ones a bearing.</li><li><b>The half-split search:</b> check the middle of the chain.</li></ul>
+<div class="ex">32 units need no more than <b>5</b> checks.</div>
+<ul><li><b>A fault tree</b> goes from an accident to its causes, <b>FMEA</b> from parts to consequences.</li></ul>
+<div class="test" data-ok="2"><p class="tq">64 units in series, one is faulty. How many checks are enough?</p><div class="opts"><button type="button">32</button><button type="button">63</button><button type="button">6</button></div><p class="why" aria-live="polite" hidden><b></b>2⁶ = 64.</p></div>
+<script type="application/json" class="more">[["Vibration at the rotation frequency. What does it tell you about?","Imbalance."],["16 units in a row, one is faulty. How many checks?","4."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Maintenance</h2>
+<ul><li><b>On failure, on schedule, by condition, by prediction.</b> The choice depends on the price and danger of a failure.</li><li><b>RCM:</b> what will happen if it fails?</li><li><b>Spare parts:</b> keep the critical ones.</li><li><b>A log:</b> date, sign, cause, what was done.</li><li><b>Programs</b> fail too: a check, a copy, a watchdog timer.</li></ul>
+<div class="test" data-ok="0"><p class="tq">A light bulb in a corridor. Which maintenance is sensible?</p><div class="opts"><button type="button">On failure</button><button type="button">Daily vibration diagnostics</button><button type="button">Replacement every week</button></div><p class="why" aria-live="polite" hidden><b></b>A failure is cheap and not dangerous.</p></div>
+<script type="application/json" class="more">[["A turbine costs billions. Which maintenance is sensible?","By condition or by prediction."],["What should be written in the log after a repair?","The date, the sign, the cause and what was done."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="reliability" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=reliability">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

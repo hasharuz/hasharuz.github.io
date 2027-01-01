@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatic Control Theory: notes and test, year 3 · Hashar</title><meta name="description" content="Automatic Control Theory: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Automatic Control Theory: notes and test, year 3 · Hashar"><meta property="og:description" content="Automatic Control Theory: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Automatic Control Theory</h1>
+<p class="who">Automation programme, year 3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../controltheory.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/controltheory.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Basics</a><a href="#t2">Transfer functions</a><a href="#t3">Stability</a><a href="#t4">The PID controller</a><a href="#t5">Quality and modern methods</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Basics</h2>
+<ul><li><b>An open-loop</b> system has no check (a toaster), <b>a closed-loop</b> one has feedback (a thermostat).</li><li><b>Negative feedback</b> reduces the error, positive feedback makes it swing.</li><li><b>Aims:</b> stability, accuracy, speed.</li></ul>
+<p class="f">Error e = setpoint − output</p>
+<div class="test" data-ok="2"><p class="tq">A thermostat switches off a furnace when it has become warm. Which feedback is this?</p><div class="opts"><button type="button">Positive feedback</button><button type="button">Open loop, without feedback</button><button type="button">Negative feedback</button></div><p class="why" aria-live="polite" hidden><b></b>It acts against the deviation.</p></div>
+<script type="application/json" class="more">[["A microphone near a loudspeaker howls. Which feedback is this?","Positive: it makes things swing."],["Automatic watering runs by a timer in the rain. Which system is this?","Open-loop."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Transfer functions</h2>
+<p class="f">W(p) = Y(p) / X(p)</p>
+<ul><li><b>Elements:</b> gain K, first-order lag K/(Tp + 1), integrator K/p, differentiator Tp, delay e<sup>−pτ</sup>.</li><li><b>In series</b> multiply, <b>in parallel</b> add.</li></ul>
+<p class="f">Closed loop: Φ = W / (1 + W)</p>
+<div class="ex">W = 4: Φ = 4/5 = <b>0.8</b>.</div>
+<div class="test" data-ok="0"><p class="tq">W = 9, unity negative feedback. What is Φ?</p><div class="opts"><button type="button">0.9</button><button type="button">9</button><button type="button">10</button></div><p class="why" aria-live="polite" hidden><b></b>9 / (1 + 9).</p></div>
+<script type="application/json" class="more">[["W = 4 and W = 5 in series. What is the total?","20."],["W = 19, unity negative feedback. What is Φ?","0.95."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Stability</h2>
+<ul><li>If <b>the roots</b> of the characteristic equation are to the left of the imaginary axis, the system is stable.</li><li><b>Hurwitz, third order</b> a₀p³ + a₁p² + a₂p + a₃: all > 0 and a₁a₂ > a₀a₃.</li></ul>
+<div class="ex">p³ + 3p² + 2p + 5: 6 > 5, so it is <b>stable</b>.</div>
+<ul><li><b>Nyquist</b> uses the frequency response.</li><li><b>Margins:</b> phase 30–60°, gain 6–12 dB.</li></ul>
+<div class="test" data-ok="1"><p class="tq">p³ + 2p² + 3p + 7: is it stable?</p><div class="opts"><button type="button">Yes</button><button type="button">No</button><button type="button">On the boundary</button></div><p class="why" aria-live="polite" hidden><b></b>2 · 3 = 6 &lt; 7.</p></div>
+<script type="application/json" class="more">[["p³ + 4p² + 5p + 6. Is it stable?","Yes: 4 · 5 = 20 is greater than 6."],["There is a root with a positive real part. What about the system?","It is unstable."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>The PID controller</h2>
+<p class="f">u = K<sub>p</sub>e + K<sub>i</sub>∫e dt + K<sub>d</sub> de/dt</p>
+<ul><li><b>P</b> acts at once but leaves an error. <b>I</b> removes it but makes the system swing. <b>D</b> damps but amplifies noise.</li><li><b>Tuning:</b> Ziegler–Nichols, or by hand: first P, then I, after that D.</li><li><b>Integral windup:</b> limit the accumulation.</li></ul>
+<div class="test" data-ok="2"><p class="tq">The temperature is always 2° below the setpoint. What should be added to P?</p><div class="opts"><button type="button">The D part</button><button type="button">Noise</button><button type="button">The I part</button></div><p class="why" aria-live="polite" hidden><b></b>The integral accumulates the error until it disappears.</p></div>
+<script type="application/json" class="more">[["The output swings strongly around the setpoint. What should be added or reduced?","Reduce I or P, add D."],["Why is D dangerous with a noisy sensor?","It amplifies noise."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Quality and modern methods</h2>
+<ul><li><b>Measures:</b> overshoot, settling time, steady-state error.</li></ul>
+<div class="ex">The setpoint is 100, the maximum 115: <b>15%</b>.</div>
+<ul><li><b>State space:</b> ẋ = Ax + Bu; controllability, observability.</li><li><b>Digital:</b> the sampling step is 5–10 times smaller than the time constant.</li><li><b>Also:</b> fuzzy, adaptive, predictive (MPC).</li></ul>
+<div class="test" data-ok="0"><p class="tq">The setpoint is 50, the greatest value 60. What is the overshoot?</p><div class="opts"><button type="button">20%</button><button type="button">10%</button><button type="button">60%</button></div><p class="why" aria-live="polite" hidden><b></b>10 / 50.</p></div>
+<script type="application/json" class="more">[["The setpoint is 200, the maximum 230. What is the overshoot?","15%."],["The time constant is 1 s. Which sampling step should you take?","0.1–0.2 s."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="controltheory" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=controltheory">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

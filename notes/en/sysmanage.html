@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Systems Management: notes and test, year 4 · Hashar</title><meta name="description" content="Systems Management: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Systems Management: notes and test, year 4 · Hashar"><meta property="og:description" content="Systems Management: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Systems Management</h1>
+<p class="who">Automation programme, year 4</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../sysmanage.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/sysmanage.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">The system</a><a href="#t2">Control</a><a href="#t3">Feedback loops</a><a href="#t4">Decisions</a><a href="#t5">Projects and teams</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>The system</h2>
+<p><b>A system</b> is connected parts with a common goal. The whole has properties that the parts do not have (emergence).</p>
+<ul><li><b>Concepts:</b> boundary, environment, input, output, feedback.</li><li><b>A black box:</b> we know the input and the output but not what is inside.</li><li><b>Decomposition</b> is to divide, <b>synthesis</b> is to put together.</li></ul>
+<div class="test" data-ok="2"><p class="tq">A bicycle moves, but its parts in a box do not. What does this show?</p><div class="opts"><button type="button">Entropy</button><button type="button">Decomposition</button><button type="button">Emergence</button></div><p class="why" aria-live="polite" hidden><b></b>Only the assembled system has the property “to move”.</p></div>
+<script type="application/json" class="more">[["We know what goes into a coffee machine and what comes out but not what is inside. What is this called?","A black box."],["How does decomposition differ from synthesis?","The first divides into parts, the second puts them together."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Control</h2>
+<ul><li><b>The cycle:</b> goal → measure → compare → decide → act.</li><li><b>Ashby’s law:</b> the variety of the controller is no less than the variety of the disturbances.</li><li><b>Hierarchy and decentralisation.</b></li><li><b>A delay</b> is dangerous: a shower with slow water is now boiling, now icy.</li></ul>
+<div class="test" data-ok="0"><p class="tq">Why does the temperature “swing” in a shower with a long pipe?</p><div class="opts"><button type="button">A person acts before they see the result of the previous action</button><button type="button">Water in a long pipe cools unevenly, this cannot be corrected</button><button type="button">A person turns the tap too slowly, it must be faster</button></div><p class="why" aria-live="polite" hidden><b></b>A delay and sharp actions give oscillations.</p></div>
+<script type="application/json" class="more">[["An assistant can solve 2 kinds of problems, but there are 10. Which law is broken?","Ashby’s: the controller has too little variety."],["Name the control cycle.","Goal, measure, compare, decide, act."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Feedback loops</h2>
+<ul><li><b>Reinforcing (R):</b> interest, rumours. <b>Balancing (B):</b> a thermostat.</li><li><b>Stock and flow:</b> water in a bath and a tap.</li></ul>
+<div class="ex">The stock is 100, the inflow 12, the outflow 9 a day: after 5 days it is <b>115</b>.</div>
+<ul><li><b>A lever</b> is a small action with a large effect, often not where it hurts.</li></ul>
+<div class="test" data-ok="1"><p class="tq">The more users, the more useful a network and the more new ones. Which loop?</p><div class="opts"><button type="button">Balancing</button><button type="button">Reinforcing</button><button type="button">None</button></div><p class="why" aria-live="polite" hidden><b></b>Growth speeds up growth until a limit appears.</p></div>
+<script type="application/json" class="more">[["The stock is 200, the inflow 5, the outflow 15 a day. How much will there be in 6 days?","140."],["A rumour grows, a fridge keeps cold. Which loops?","Reinforcing and balancing."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Decisions</h2>
+<ul><li><b>Criteria with weights:</b></li></ul>
+<div class="ex">The weights are 0.6 and 0.4. A: 8 and 5 → <b>6.8</b>. B: 6 and 9 → 7.2. B is better.</div>
+<ul><li><b>Uncertainty:</b> Wald (the best of the worst), Savage (less regret), Laplace (the average).</li><li><b>A decision tree:</b> probability · gain.</li><li><b>Check the sensitivity</b> to the weights.</li></ul>
+<div class="test" data-ok="2"><p class="tq">A gain of 100 with a probability of 0.3, or 20 for certain. What is the expected value of the first?</p><div class="opts"><button type="button">100</button><button type="button">20</button><button type="button">30</button></div><p class="why" aria-live="polite" hidden><b></b>The average is greater, but there is a 70% risk of getting nothing.</p></div>
+<script type="application/json" class="more">[["The weights are 0.7 and 0.3. A: 6 and 10, B: 8 and 4. Which is better?","A = 7.2, B = 6.8: A is better."],["How does Wald differ from Laplace?","Wald takes the best of the worst, Laplace the average."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Projects and teams</h2>
+<ul><li><b>The critical path</b> is the longest chain of tasks. A delay on it moves the end.</li></ul>
+<div class="ex">A 3 → B 5 → D 2 = 10; A 3 → C 4 → D 2 = 9. The critical one is A-B-D, the slack of C is <b>1 day</b>.</div>
+<ul><li><b>Gantt, kanban.</b></li><li><b>RACI:</b> responsible, accountable, consulted, informed.</li><li><b>Brooks’s law:</b> adding people to a late project makes it later.</li></ul>
+<div class="test" data-ok="0"><p class="tq">A task off the critical path with a slack of 3 days was delayed by 2. What about the project?</p><div class="opts"><button type="button">The deadline will not change</button><button type="button">It will move by 2 days</button><button type="button">It will stop</button></div><p class="why" aria-live="polite" hidden><b></b>The slack was enough.</p></div>
+<script type="application/json" class="more">[["A 2 → B 6 → D 1 and A 2 → C 3 → D 1. What are the duration and the slack of C?","9 days, a slack of 3."],["A project is late, and five new people were added. What does Brooks say?","It will be even later: they must be taught."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="sysmanage" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=sysmanage">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical Machines and Drives: notes and test, year 3 · Hashar</title><meta name="description" content="Electrical Machines and Drives: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Electrical Machines and Drives: notes and test, year 3 · Hashar"><meta property="og:description" content="Electrical Machines and Drives: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Electrical Machines and Drives</h1>
+<p class="who">Automation programme, year 3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../drives.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/drives.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Motors</a><a href="#t2">The electric drive</a><a href="#t3">Frequency control</a><a href="#t4">Starting and braking</a><a href="#t5">Choice and protection</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Motors</h2>
+<table><tr><th>Type</th><th>Advantage</th><th>Where</th></tr>
+<tr><td>Direct current</td><td>easy to change the speed</td><td>toys, old machine tools</td></tr>
+<tr><td>Induction</td><td>simple, cheap</td><td>pumps, fans</td></tr>
+<tr><td>Synchronous with magnets</td><td>accurate, efficient</td><td>robots, electric cars</td></tr>
+<tr><td>Stepper</td><td>steps without a sensor</td><td>3D printer</td></tr></table>
+<p class="f">P = M · ω; ω = 2πn/60</p>
+<div class="ex">M = 10 N·m, n = 1500: ω = 157, P = <b>1.57 kW</b>.</div>
+<div class="test" data-ok="0"><p class="tq">Which motor should you choose for a simple fan?</p><div class="opts"><button type="button">Induction</button><button type="button">Stepper</button><button type="button">Servo motor</button></div><p class="why" aria-live="polite" hidden><b></b>Accuracy is not needed, price and reliability matter.</p></div>
+<script type="application/json" class="more">[["M = 20 N·m, ω = 100 rad/s. What is the power?","2 kW."],["For a 3D printer and for a pump. Which motors?","Stepper and induction."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>The electric drive</h2>
+<p><b>Parts:</b> mains → converter → motor → transmission → mechanism, sensors and a controller.</p>
+<p class="f">M<sub>m</sub> − M<sub>l</sub> = J · dω/dt</p>
+<ul><li><b>Torque greater than the load</b> means acceleration, equal means a constant speed.</li><li><b>Load:</b> constant (a crane), fan-type (~ n²).</li><li><b>Duty types:</b> S1 continuous, S2 short-time, S3 intermittent.</li></ul>
+<div class="test" data-ok="1"><p class="tq">The motor torque equals the load torque. What about the speed?</p><div class="opts"><button type="button">It grows</button><button type="button">It is constant</button><button type="button">It is always zero</button></div><p class="why" aria-live="polite" hidden><b></b>There is no acceleration, but the shaft can rotate.</p></div>
+<script type="application/json" class="more">[["The load torque is greater than the motor torque. What about the speed?","It falls."],["A crane and a fan: whose load grows with speed?","The fan’s, approximately as the square."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Frequency control</h2>
+<ul><li><b>n₁ = 60f/p</b>, we change the frequency f. <b>U/f = const</b> keeps the flux constant.</li><li><b>The converter:</b> rectifier → DC link → inverter with PWM.</li><li><b>Vector control</b> handles flux and torque separately.</li><li><b>A pump:</b> power ~ n³.</li></ul>
+<div class="ex">A speed of 80%: 0.8³ = <b>51%</b> of the power.</div>
+<div class="test" data-ok="2"><p class="tq">The speed of a fan was lowered to 50%. What is the power?</p><div class="opts"><button type="button">50%</button><button type="button">25%</button><button type="button">12.5%</button></div><p class="why" aria-live="polite" hidden><b></b>0.5³.</p></div>
+<script type="application/json" class="more">[["A pump at 90% speed. What is the power?","0.9³ ≈ 73%."],["Why keep U/f constant?","So that the magnetic flux does not change."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Starting and braking</h2>
+<ul><li><b>Direct start:</b> the current is 5–7 times the rated one. <b>Star–delta:</b> the mains current is three times smaller. <b>Soft start, a frequency converter.</b></li><li><b>Braking:</b> dynamic, regenerative (energy goes back), plugging, a mechanical brake.</li><li><b>Reverse:</b> swap two phases, the contactors block each other.</li></ul>
+<div class="test" data-ok="0"><p class="tq">How do you change the direction of an induction motor?</p><div class="opts"><button type="button">Swap two phases</button><button type="button">Shift all three in a circle</button><button type="button">Reduce the current</button></div><p class="why" aria-live="polite" hidden><b></b>The field will start to rotate the other way.</p></div>
+<script type="application/json" class="more">[["The rated current is 10 A. What is the current at a direct start?","50–70 A."],["An electric car brakes and charges the battery. What is this called?","Regenerative braking."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Choice and protection</h2>
+<ul><li><b>By torque, speed, duty and heating.</b> Check the start.</li><li><b>The inertia of the load</b> is converted through i².</li><li><b>Protection:</b> a circuit breaker, a thermal relay, phase monitoring, a thermistor.</li><li><b>An encoder</b> gives position and speed. 1024 marks × 4 = 4096 counts.</li><li><b>IP class:</b> IP54 means dust and splashes. <b>Efficiency:</b> IE3, IE4.</li></ul>
+<div class="test" data-ok="1"><p class="tq">A gearbox with i = 10. How many times will the load inertia on the motor shaft decrease?</p><div class="opts"><button type="button">10 times</button><button type="button">100 times</button><button type="button">1000 times</button></div><p class="why" aria-live="polite" hidden><b></b>The conversion goes through the square of the gear ratio.</p></div>
+<script type="application/json" class="more">[["An encoder with 500 marks, counting ×4. How many counts?","2,000 per revolution."],["A gearbox with i = 5. How many times smaller is the load inertia on the shaft?","25 times."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="drives" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=drives">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

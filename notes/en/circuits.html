@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit Design: notes and test, year 3 · Hashar</title><meta name="description" content="Circuit Design: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Circuit Design: notes and test, year 3 · Hashar"><meta property="og:description" content="Circuit Design: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Circuit Design</h1>
+<p class="who">Automation programme, year 3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../circuits.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/circuits.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Logic</a><a href="#t2">Combinational circuits</a><a href="#t3">Circuits with memory</a><a href="#t4">Analogue blocks</a><a href="#t5">The board and debugging</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Logic</h2>
+<ul><li><b>AND</b> means all are 1, <b>OR</b> at least one, <b>NOT</b>, <b>exclusive OR</b> means they differ.</li><li><b>De Morgan:</b> NOT(A AND B) = NOT A OR NOT B.</li><li><b>NAND</b> is enough to build everything.</li></ul>
+<div class="ex">A = 1, B = 0: A⊕B = <b>1</b>, A·B = 0.</div>
+<ul><li><b>A Karnaugh map</b> simplifies a function.</li></ul>
+<div class="test" data-ok="1"><p class="tq">A = 1, B = 1. What is A⊕B?</p><div class="opts"><button type="button">1</button><button type="button">0</button><button type="button">2</button></div><p class="why" aria-live="polite" hidden><b></b>The inputs are the same.</p></div>
+<script type="application/json" class="more">[["A = 1, B = 0. What are AND, OR, NAND?","0, 1, 1."],["Expand NOT(A OR B).","NOT A AND NOT B."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Combinational circuits</h2>
+<ul><li><b>A decoder</b> (n inputs, 2ⁿ outputs), <b>a multiplexer</b> (choice), <b>an adder</b>, a comparator.</li><li><b>A half adder:</b> S = A⊕B, C = A·B.</li><li><b>The output</b> depends only on the inputs now.</li></ul>
+<div class="ex">A multiplexer with 8 inputs needs <b>3</b> address lines.</div>
+<div class="test" data-ok="2"><p class="tq">How many outputs does a decoder with 4 inputs have?</p><div class="opts"><button type="button">4</button><button type="button">8</button><button type="button">16</button></div><p class="why" aria-live="polite" hidden><b></b>2⁴.</p></div>
+<script type="application/json" class="more">[["A multiplexer with 16 inputs. How many address lines?","4."],["A half adder: 1 and 0. What are S and C?","1 and 0."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Circuits with memory</h2>
+<ul><li><b>Flip-flops:</b> RS, D (stores on an edge), JK, T (changes every time).</li><li><b>A register</b> stores a word, <b>a counter</b> divides the frequency.</li></ul>
+<div class="ex">4 T flip-flops divide the frequency by <b>16</b>.</div>
+<ul><li><b>Button bounce</b> needs an RC circuit, a flip-flop or a program with a delay of 10–20 ms.</li><li><b>The setup and hold times</b> must not be broken.</li></ul>
+<div class="test" data-ok="0"><p class="tq">A button was pressed once, but the counter added 5. Why?</p><div class="opts"><button type="button">Contact bounce</button><button type="button">Bad mathematics</button><button type="button">The voltage is always too low</button></div><p class="why" aria-live="polite" hidden><b></b>The contacts close several times within milliseconds.</p></div>
+<script type="application/json" class="more">[["3 T flip-flops in a row. By how much is the frequency divided?","By 8."],["How does a flip-flop differ from an adder?","A flip-flop remembers its state, an adder depends only on the inputs."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Analogue blocks</h2>
+<ul><li><b>A divider:</b> U = U₀ · R₂/(R₁ + R₂).</li></ul>
+<div class="ex">12 V, R₁ = 7 kΩ, R₂ = 5 kΩ: <b>5 V</b>.</div>
+<ul><li><b>An RC filter:</b> f = 1/(2πRC). <b>An op-amp:</b> follower, adder, comparator.</li><li><b>An ADC:</b> n bits, step = U<sub>ref</sub>/2ⁿ.</li></ul>
+<div class="ex">10 bits, 5 V: 5/1024 ≈ <b>4.9 mV</b>.</div>
+<ul><li><b>A regulator:</b> a linear one heats up, a switching one is more efficient.</li></ul>
+<div class="test" data-ok="1"><p class="tq">An 8-bit ADC, a reference of 2.56 V. What is the step?</p><div class="opts"><button type="button">32 mV</button><button type="button">10 mV</button><button type="button">1 mV</button></div><p class="why" aria-live="polite" hidden><b></b>2.56 / 256.</p></div>
+<script type="application/json" class="more">[["10 V, R₁ = 3 kΩ, R₂ = 2 kΩ. What is the voltage across R₂?","4 V."],["A 12-bit ADC, a reference of 4.096 V. What is the step?","1 mV."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>The board and debugging</h2>
+<ul><li><b>A 0.1 µF capacitor</b> at every chip. A solid ground, wide power tracks.</li><li><b>Galvanic isolation</b> is done with an optocoupler.</li><li><b>An inductance</b> (a relay) needs a flyback diode.</li><li><b>The order of debugging:</b> power → ground → clock → signals.</li><li><b>Programs:</b> KiCad, LTspice, Proteus.</li></ul>
+<div class="test" data-ok="2"><p class="tq">What is a diode in parallel with a relay coil for?</p><div class="opts"><button type="button">It makes the relay operate faster</button><button type="button">It reduces the supply voltage</button><button type="button">It absorbs the voltage spike at switch-off</button></div><p class="why" aria-live="polite" hidden><b></b>Otherwise the energy of the coil will break the transistor.</p></div>
+<script type="application/json" class="more">[["A board does not work. What do you check first?","The power, then the ground."],["Why put an optocoupler between a machine and a controller?","To isolate the circuits so that interference or high voltage does not pass."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="circuits" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=circuits">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

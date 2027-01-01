@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear Algebra and Geometry: notes and test, year 2 · Hashar</title><meta name="description" content="Linear Algebra and Geometry: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Linear Algebra and Geometry: notes and test, year 2 · Hashar"><meta property="og:description" content="Linear Algebra and Geometry: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Linear Algebra and Geometry</h1>
+<p class="who">Automation programme, year 2</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../linalg.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/linalg.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Matrices</a><a href="#t2">Systems of equations</a><a href="#t3">Vectors and spaces</a><a href="#t4">Lines, planes, curves</a><a href="#t5">Eigenvalues</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Matrices</h2>
+<ul><li><b>Multiplication:</b> row by column, the number of columns of the first = the number of rows of the second. AB ≠ BA.</li></ul>
+<div class="ex">(1 2; 3 4) · (5; 6) = (1·5 + 2·6; 3·5 + 4·6) = <b>(17; 39)</b>.</div>
+<ul><li><b>The 2×2 determinant:</b> ad − bc. Zero means the matrix has no inverse.</li></ul>
+<p class="f">A⁻¹ = 1/(ad − bc) · (d −b; −c a)</p>
+<ul><li><b>The rank</b> is the number of independent rows.</li></ul>
+<div class="test" data-ok="1"><p class="tq">What is the determinant of (3 1; 4 2)?</p><div class="opts"><button type="button">10</button><button type="button">2</button><button type="button">−2</button></div><p class="why" aria-live="polite" hidden><b></b>3·2 − 1·4.</p></div>
+<script type="application/json" class="more">[["The determinant of (2 3; 4 6)? Is there an inverse matrix?","0, there is no inverse."],["A 2×3 matrix is multiplied by a 3×4 one. What is the size of the answer?","2×4."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Systems of equations</h2>
+<ul><li><b>Gauss:</b> bring it to steps and go back up.</li><li><b>Cramer:</b> x = Δx / Δ if Δ ≠ 0.</li><li><b>Kronecker–Capelli:</b> there is a solution if the rank of A equals the rank of the augmented matrix. If the rank is less than the number of unknowns, there are infinitely many solutions.</li></ul>
+<div class="ex">x + y = 5, x − y = 1: <b>x = 3, y = 2</b>.</div>
+<div class="test" data-ok="2"><p class="tq">The rank of A = 2, the rank of the augmented matrix = 3. How many solutions are there?</p><div class="opts"><button type="button">One</button><button type="button">Infinitely many</button><button type="button">None</button></div><p class="why" aria-live="polite" hidden><b></b>One of the equations turned into “0 = a number”.</p></div>
+<script type="application/json" class="more">[["x + y = 7, x − y = 3. Solve it.","x = 5, y = 2."],["The ranks are 2, there are 3 unknowns. How many solutions are there?","Infinitely many."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Vectors and spaces</h2>
+<ul><li><b>Linear independence:</b> no vector can be expressed through the others. <b>A basis</b> is a set of independent vectors through which all the others are expressed.</li><li><b>Dot product:</b> a·b = Σaᵢbᵢ. <b>The cross product</b> is perpendicular to both, <b>the triple product</b> is a volume.</li><li><b>Angle:</b> cos φ = a·b / (|a||b|).</li></ul>
+<div class="test" data-ok="0"><p class="tq">Can 4 vectors in three-dimensional space be independent?</p><div class="opts"><button type="button">No</button><button type="button">Yes</button><button type="button">Yes, if they are unit vectors</button></div><p class="why" aria-live="polite" hidden><b></b>The dimension is 3, and there cannot be more than three independent ones.</p></div>
+<script type="application/json" class="more">[["(1; 2) and (3; 6). Are they independent?","No: the second is three times the first."],["How does a basis differ from any set of independent vectors?","All vectors of the space are expressed through a basis."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Lines, planes, curves</h2>
+<ul><li><b>A plane:</b> Ax + By + Cz + D = 0, the normal is (A, B, C).</li></ul>
+<p class="f">Distance = |Ax₀ + By₀ + Cz₀ + D| / √(A² + B² + C²)</p>
+<div class="ex">The point (1, 1, 1), the plane 2x + 2y + z + 1 = 0: 6 / 3 = <b>2</b>.</div>
+<ul><li><b>An ellipse</b> is x²/a² + y²/b² = 1, <b>a hyperbola</b> has a minus, <b>a parabola</b> is y² = 2px.</li></ul>
+<div class="test" data-ok="1"><p class="tq">The normal to the plane 3x − y + 2z = 7?</p><div class="opts"><button type="button">(3, 1, 2)</button><button type="button">(3, −1, 2)</button><button type="button">(7, 0, 0)</button></div><p class="why" aria-live="polite" hidden><b></b>The coefficients of x, y, z.</p></div>
+<script type="application/json" class="more">[["The distance from (0, 0, 0) to 2x + 2y + z − 9 = 0?","9 / 3 = 3."],["Which sign makes a hyperbola different from an ellipse?","A hyperbola has a minus between the squares."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Eigenvalues</h2>
+<p class="f">det(A − λE) = 0</p>
+<div class="ex">A = (2 1; 1 2): (2 − λ)² − 1 = 0, <b>λ = 1 and 3</b>.</div>
+<ul><li><b>An eigenvector</b> does not change direction: Av = λv.</li><li><b>Check:</b> the sum of the λ is the trace, the product is the determinant.</li><li><b>What for:</b> the stability of a system, oscillations, data compression.</li></ul>
+<div class="test" data-ok="2"><p class="tq">The trace of a matrix is 7, the determinant is 10. What are the eigenvalues?</p><div class="opts"><button type="button">7 and 10</button><button type="button">1 and 10</button><button type="button">2 and 5</button></div><p class="why" aria-live="polite" hidden><b></b>2 + 5 = 7, 2 · 5 = 10.</p></div>
+<script type="application/json" class="more">[["The trace is 5, the determinant is 6. What are the eigenvalues?","2 and 3."],["Av = 3v. What does the matrix do to v?","It stretches it 3 times, the direction stays the same."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="linalg" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=linalg">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

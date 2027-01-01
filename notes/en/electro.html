@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical Engineering, Electronics, Electrical Measurements: notes and test, year 3 · Hashar</title><meta name="description" content="Electrical Engineering, Electronics, Electrical Measurements: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Electrical Engineering, Electronics, Electrical Measurements: notes and test, year 3 · Hashar"><meta property="og:description" content="Electrical Engineering, Electronics, Electrical Measurements: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Electrical Engineering, Electronics, Electrical Measurements</h1>
+<p class="who">Automation programme, year 3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../electro.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/electro.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Direct current</a><a href="#t2">Alternating current</a><a href="#t3">The three-phase network and machines</a><a href="#t4">Electronics</a><a href="#t5">Measurements and safety</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Direct current</h2>
+<p class="f">I = U / R; P = U · I; W = P · t</p>
+<ul><li><b>In series:</b> R = R₁ + R₂, the current is the same. <b>In parallel:</b> 1/R = 1/R₁ + 1/R₂, the voltage is the same.</li></ul>
+<div class="ex">6 and 3 Ω in parallel: <b>2 Ω</b>. At 12 V the current is 6 A.</div>
+<ul><li><b>Kirchhoff:</b> ΣI = 0 at a node, ΣE = ΣIR in a loop.</li></ul>
+<div class="test" data-ok="2"><p class="tq">4 and 4 Ω in parallel, U = 10 V. What is the current?</p><div class="opts"><button type="button">1.25 A</button><button type="button">2.5 A</button><button type="button">5 A</button></div><p class="why" aria-live="polite" hidden><b></b>R = 2 Ω, 10 / 2.</p></div>
+<script type="application/json" class="more">[["10 and 10 Ω in series, 40 V. What is the current?","2 A."],["A 60 W lamp was on for 5 hours. How much energy?","0.3 kWh."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Alternating current</h2>
+<ul><li>u = U<sub>m</sub> sin ωt, U = U<sub>m</sub>/√2. A socket has 220–230 V effective, the amplitude is about 325.</li><li>X<sub>L</sub> = ωL, X<sub>C</sub> = 1/(ωC), Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²).</li></ul>
+<div class="ex">R = 3, X = 4: Z = <b>5 Ω</b>.</div>
+<ul><li><b>cos φ</b> is the power factor: P = UI cos φ. <b>Resonance:</b> X<sub>L</sub> = X<sub>C</sub>.</li></ul>
+<div class="test" data-ok="0"><p class="tq">U = 200 V, I = 5 A, cos φ = 0.8. What is the active power?</p><div class="opts"><button type="button">800 W</button><button type="button">1000 W</button><button type="button">160 W</button></div><p class="why" aria-live="polite" hidden><b></b>200 · 5 · 0.8.</p></div>
+<script type="application/json" class="more">[["R = 6, X = 8 Ω. What is the impedance?","10 Ω."],["The amplitude is 141 V. What is the effective voltage?","About 100 V."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>The three-phase network and machines</h2>
+<ul><li><b>Star:</b> U<sub>L</sub> = √3 U<sub>ph</sub> (220 → 380). <b>Delta:</b> U<sub>L</sub> = U<sub>ph</sub>.</li><li><b>P = √3 U<sub>L</sub> I<sub>L</sub> cos φ.</b></li><li><b>A transformer:</b> U₁/U₂ = N₁/N₂, alternating current only.</li><li><b>An induction motor:</b> n₁ = 60f/p, slip s = (n₁ − n)/n₁.</li></ul>
+<div class="ex">f = 50, p = 2: n₁ = 1500; n = 1440 → s = <b>4%</b>.</div>
+<div class="test" data-ok="1"><p class="tq">N₁ = 1000, N₂ = 100, U₁ = 220. What is U₂?</p><div class="opts"><button type="button">2200 V</button><button type="button">22 V</button><button type="button">120 V</button></div><p class="why" aria-live="polite" hidden><b></b>There are 10 times fewer turns.</p></div>
+<script type="application/json" class="more">[["f = 50, p = 1. What is the speed of the field?","3,000 rpm."],["A transformer was connected to a battery. Will it work?","No: alternating current is needed."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Electronics</h2>
+<ul><li><b>A diode</b> conducts one way, <b>a Zener diode</b> holds the voltage, <b>an LED</b> goes through a resistor.</li></ul>
+<div class="ex">5 V, a 2 V diode, 15 mA: R = 3 / 0.015 = <b>200 Ω</b>.</div>
+<ul><li><b>A transistor:</b> an amplifier and a switch. I<sub>C</sub> = β · I<sub>B</sub>. <b>A MOSFET</b> is controlled by voltage.</li><li><b>An operational amplifier:</b> inverting K = −R₂/R₁.</li><li><b>A rectifier:</b> a bridge and a capacitor.</li></ul>
+<div class="test" data-ok="2"><p class="tq">R₁ = 1 kΩ, R₂ = 10 kΩ in an inverting circuit. What is the gain?</p><div class="opts"><button type="button">10</button><button type="button">−0.1</button><button type="button">−10</button></div><p class="why" aria-live="polite" hidden><b></b>The minus sign means the phase is reversed.</p></div>
+<script type="application/json" class="more">[["9 V, a 3 V LED, a current of 20 mA. Which resistor?","6 / 0.02 = 300 Ω."],["How does a MOSFET differ from a bipolar transistor?","A MOSFET is controlled by voltage, a bipolar one by current."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Measurements and safety</h2>
+<ul><li><b>An ammeter</b> goes in series and has a low resistance. <b>A voltmeter</b> goes in parallel and has a high one.</li><li><b>A shunt</b> extends the current range, <b>a current transformer</b> must not be open-circuited.</li><li><b>An oscilloscope:</b> period = divisions · time per division.</li><li><b>Dangerous:</b> current through the heart. <b>Safe:</b> switch off → check that there is no voltage → earth.</li><li><b>An RCD</b> trips on leakage (30 mA), a circuit breaker on overload.</li></ul>
+<div class="test" data-ok="0"><p class="tq">What will protect you if you touch a wire with leakage to earth?</p><div class="opts"><button type="button">An RCD</button><button type="button">Only a circuit breaker</button><button type="button">A voltmeter</button></div><p class="why" aria-live="polite" hidden><b></b>The leakage current is small for a circuit breaker but deadly for a person.</p></div>
+<script type="application/json" class="more">[["An ammeter was connected in parallel to a socket. Why is this dangerous?","It has a low resistance: a short circuit."],["A circuit breaker and an RCD: what does each protect against?","A circuit breaker against overload, an RCD against leakage through a person."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="electro" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=electro">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

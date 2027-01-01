@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metrology, Standardisation, Certification: notes and test, year 2 · Hashar</title><meta name="description" content="Metrology, Standardisation, Certification: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Metrology, Standardisation, Certification: notes and test, year 2 · Hashar"><meta property="og:description" content="Metrology, Standardisation, Certification: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Metrology, Standardisation, Certification</h1>
+<p class="who">Automation programme, year 2</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../metrology.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/metrology.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">Measurements</a><a href="#t2">Errors</a><a href="#t3">Processing results</a><a href="#t4">Tolerances and fits</a><a href="#t5">Standards and certificates</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>Measurements</h2>
+<p><b>Metrology</b> is the science of measurements and their accuracy.</p>
+<ul><li><b>SI:</b> metre, kilogram, second, ampere, kelvin, mole, candela. Since 2019 they have been based on constants of nature.</li><li><b>Direct</b> means by an instrument, <b>indirect</b> by a formula.</li><li><b>Verification</b> confirms fitness for use, <b>calibration</b> finds the deviation.</li></ul>
+<div class="test" data-ok="2"><p class="tq">Speed was found as distance / time. Which measurement is this?</p><div class="opts"><button type="button">Direct</button><button type="button">Not a measurement</button><button type="button">Indirect</button></div><p class="why" aria-live="polite" hidden><b></b>The quantity was calculated from two measured ones.</p></div>
+<script type="application/json" class="more">[["The area of a room was found from its length and width. Which measurement?","Indirect."],["Temperature was measured with a thermometer. Which one?","Direct."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Errors</h2>
+<ul><li><b>Absolute</b> Δ, <b>relative</b> δ = Δ/x, <b>reduced</b> γ = Δ/full scale.</li><li><b>Accuracy class 1.5:</b> Δ = 1.5% of full scale.</li></ul>
+<div class="ex">A 0–300 V voltmeter of class 1.0: Δ = 3 V. At 60 V the relative error is <b>5%</b>: choose a range close to the value.</div>
+<ul><li><b>A systematic</b> error needs a correction, <b>a random</b> one repeats.</li></ul>
+<div class="test" data-ok="0"><p class="tq">A 0–10 A ammeter, class 2. What is the largest error?</p><div class="opts"><button type="button">0.2 A</button><button type="button">2 A</button><button type="button">0.02 A</button></div><p class="why" aria-live="polite" hidden><b></b>2% of 10 A.</p></div>
+<script type="application/json" class="more">[["A 0–100 V voltmeter, class 2. What is the largest error?","2 V."],["What is its relative error at 10 V?","20%: a smaller range is better."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Processing results</h2>
+<ul><li><b>The mean, s, s/√n</b>, the confidence interval t · s/√n.</li><li><b>Indirectly:</b> relative errors add up in multiplication (an upper estimate).</li></ul>
+<div class="ex">P = U·I: δU = 1%, δI = 2% → up to <b>3%</b>, more likely √5 ≈ 2.2%.</div>
+<ul><li><b>How to write it:</b> (12.4 ± 0.3) V, the last digits are in the same place.</li></ul>
+<div class="test" data-ok="1"><p class="tq">How do you write a result correctly?</p><div class="opts"><button type="button">5,2718 ± 0.04</button><button type="button">5.27 ± 0.04</button><button type="button">5 ± 0.04</button></div><p class="why" aria-live="polite" hidden><b></b>The places of the number and the error match.</p></div>
+<script type="application/json" class="more">[["δU = 2%, δI = 2%. What is the upper estimate of the power error?","4%."],["Write it correctly: 7.2563 ± 0.1.","7.3 ± 0.1."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Tolerances and fits</h2>
+<ul><li><b>Tolerance</b> = the largest − the smallest size.</li><li><b>Fits:</b> clearance, interference, transition. The designation is ∅40 H7/g6, the capital letter is the hole.</li></ul>
+<div class="ex">A hole of 40.000–40.025, a shaft of 39.975–39.991: a clearance from <b>0.009</b> to 0.050.</div>
+<ul><li><b>A lower tolerance grade</b> is more accurate and more expensive.</li></ul>
+<div class="test" data-ok="2"><p class="tq">The shaft is always larger than the hole. Which fit is this?</p><div class="opts"><button type="button">Clearance</button><button type="button">Transition</button><button type="button">Interference</button></div><p class="why" aria-live="polite" hidden><b></b>The parts are held by elastic force.</p></div>
+<script type="application/json" class="more">[["A size from 19.98 to 20.03. What is the tolerance?","0.05 mm."],["The shaft is always smaller than the hole. Which fit is this?","Clearance."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Standards and certificates</h2>
+<ul><li><b>Kinds:</b> ISO, IEC, the interstate GOST, national ones (GOST R, O’z DSt).</li><li><b>Certification</b> is confirmation by a third party, <b>a declaration</b> is made by the manufacturer.</li><li><b>ISO 9001</b> is a quality system: it does not say the product is good but that the process is controlled.</li><li><b>PDCA:</b> plan — do — check — act.</li></ul>
+<div class="test" data-ok="0"><p class="tq">A factory is certified to ISO 9001. What does this mean?</p><div class="opts"><button type="button">It has a controlled quality system</button><button type="button">Every product is the best in the world</button><button type="button">It pays no taxes</button></div><p class="why" aria-live="polite" hidden><b></b>The standard checks processes and not a single product.</p></div>
+<script type="application/json" class="more">[["A manufacturer confirmed the quality itself. Is this a certificate?","No, a declaration."],["What does PDCA stand for?","Plan, do, check, act."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="metrology" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=metrology">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>

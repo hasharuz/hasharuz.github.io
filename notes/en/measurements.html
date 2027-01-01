@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technical Measurements and Instruments: notes and test, year 4 · Hashar</title><meta name="description" content="Technical Measurements and Instruments: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Technical Measurements and Instruments: notes and test, year 4 · Hashar"><meta property="og:description" content="Technical Measurements and Instruments: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page avto">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Technical Measurements and Instruments</h1>
+<p class="who">Automation programme, year 4</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../measurements.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/measurements.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">The sensor</a><a href="#t2">Temperature</a><a href="#t3">Pressure and level</a><a href="#t4">Flow and composition</a><a href="#t5">Position and maintenance</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>The sensor</h2>
+<p><b>A sensor</b> turns a quantity into a signal.</p>
+<ul><li><b>Characteristics:</b> range, sensitivity, error, speed, hysteresis.</li><li><b>Signals:</b> 4–20 mA, 0–10 V, digital.</li></ul>
+<div class="ex">A range of 0–100 °C, a current of 12 mA: (12 − 4)/16 · 100 = <b>50 °C</b>.</div>
+<ul><li><b>4 mA and not 0:</b> a break is seen at once.</li></ul>
+<div class="test" data-ok="1"><p class="tq">A 0–10 bar sensor, a current of 8 mA. What is the pressure?</p><div class="opts"><button type="button">5 bar</button><button type="button">2.5 bar</button><button type="button">8 bar</button></div><p class="why" aria-live="polite" hidden><b></b>(8 − 4) / 16 · 10.</p></div>
+<script type="application/json" class="more">[["A 0–50 bar sensor, a current of 16 mA. What is the pressure?","12 / 16 · 50 = 37.5 bar."],["How does sensitivity differ from error?","Sensitivity is how much the signal changes. Error is how wrong it is."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>Temperature</h2>
+<table><tr><th>Sensor</th><th>Range</th><th>Feature</th></tr>
+<tr><td>Thermocouple K</td><td>up to 1200 °C</td><td>cold junction</td></tr>
+<tr><td>Pt100</td><td>−200…600 °C</td><td>accurate, 100 Ω at 0 °C</td></tr>
+<tr><td>Thermistor</td><td>−50…150 °C</td><td>sensitive, non-linear</td></tr>
+<tr><td>Pyrometer</td><td>high</td><td>without contact, ε matters</td></tr></table>
+<p><b>Pt100:</b> R ≈ 100(1 + 0.00385t). 138.5 Ω is <b>100 °C</b>.</p>
+<ul><li><b>A three-wire</b> circuit removes the resistance of the wires.</li></ul>
+<div class="test" data-ok="2"><p class="tq">How do you measure 1000 °C in a furnace?</p><div class="opts"><button type="button">Pt100</button><button type="button">With a thermistor</button><button type="button">With a K thermocouple</button></div><p class="why" aria-live="polite" hidden><b></b>Platinum and a thermistor will fail or lose accuracy there.</p></div>
+<script type="application/json" class="more">[["A Pt100 showed 119.25 Ω. What is the temperature?","0.1925 / 0.00385 = 50 °C."],["Molten metal that must not be touched. How do you measure it?","With a pyrometer."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Pressure and level</h2>
+<ul><li><b>Pressure:</b> absolute, gauge, differential. A Bourdon tube, a strain gauge, a capacitive sensor.</li><li><b>Hydrostatics:</b> p = ρgh.</li></ul>
+<div class="ex">Water, 20 kPa: h = 20,000/(1000 · 9.81) ≈ <b>2.04 m</b>.</div>
+<ul><li><b>Level:</b> a float, hydrostatics, ultrasound, radar (steam and dust do not interfere).</li></ul>
+<div class="test" data-ok="0"><p class="tq">A pressure gauge shows 3 bar of gauge pressure. What is the absolute pressure?</p><div class="opts"><button type="button">About 4 bar</button><button type="button">3 bar</button><button type="button">2 bar</button></div><p class="why" aria-live="polite" hidden><b></b>Plus atmospheric pressure, approximately 1 bar.</p></div>
+<script type="application/json" class="more">[["A column of water 5 m high. What is the pressure at the bottom?","About 49 kPa."],["A tank has steam and dust. Which level gauge?","Radar."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Flow and composition</h2>
+<ul><li><b>Flow:</b> an orifice plate (Q ~ √Δp), electromagnetic (a conducting liquid), ultrasound, Coriolis (mass).</li></ul>
+<div class="ex">The differential pressure grew 4 times, so the flow <b>doubled</b>.</div>
+<ul><li><b>A straight section:</b> 10 diameters before and 5 after the instrument, as a guide.</li><li><b>Composition:</b> pH, a gas analyser, humidity, conductivity.</li></ul>
+<div class="test" data-ok="1"><p class="tq">How do you measure the flow of distilled water?</p><div class="opts"><button type="button">With an electromagnetic flow meter</button><button type="button">With an ultrasonic or Coriolis one</button><button type="button">With a counter by the pH of the solution</button></div><p class="why" aria-live="polite" hidden><b></b>The electromagnetic one needs conductivity, and pure water has almost none.</p></div>
+<script type="application/json" class="more">[["The pressure drop on an orifice plate grew 9 times. What about the flow?","It tripled."],["A flow meter was placed right after a pipe bend. Why is this bad?","The flow is uneven: a straight section is needed."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Position and maintenance</h2>
+<ul><li><b>A limit switch, inductive (metal), capacitive (anything), optical, an encoder.</b></li><li><b>PNP and NPN</b> have different outputs: check the PLC input.</li><li><b>Interference:</b> earth the shield at one end, keep the signal cable away from the power cable.</li><li><b>Verification</b> on schedule, a data sheet, a spare.</li><li><b>Is the instrument wrong?</b> Compare it with a reference, check the power and the contact.</li></ul>
+<div class="test" data-ok="2"><p class="tq">How do you detect a plastic bottle?</p><div class="opts"><button type="button">With an inductive sensor</button><button type="button">With a magnetic reed switch</button><button type="button">With an optical or capacitive sensor</button></div><p class="why" aria-live="polite" hidden><b></b>An inductive one reacts only to metal.</p></div>
+<script type="application/json" class="more">[["Metal caps must be counted. Which sensor?","Inductive."],["A signal is noisy near a power cable. What should you do?","Move the cable away, earth the shield at one end."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="measurements" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=measurements">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>
