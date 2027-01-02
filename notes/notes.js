@@ -88,13 +88,13 @@
       const sub = !App && await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
       if (!App && !sub) return false;
       const dates = Object.values(cards()).map(v => v[1]).sort(), last = json('hashar-last', {});
-      if (!App) await (await caches.open('hashar-rep')).put('state', new Response(JSON.stringify({ dates, last, uz })));
+      if (!App) await (await caches.open('hashar-rep')).put('state', new Response(JSON.stringify({ dates, last, uz, en })));
       const at = n => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(hour, 0, 0, 0); return +d; };
       let from = dates.length ? Math.max(0, Math.round((new Date(dates[0] + 'T12:00') - new Date(day() + 'T12:00')) / 864e5)) : Infinity;
       if (last.left) from = Math.min(from, 1);
       if (from === 0 && (at(0) <= Date.now() || mem.get('hashar-rday') === day())) from = 1;
       const times = from === Infinity ? [] : [from, from + 2, from + 6].map(at);
-      if (App) return App.remind(JSON.stringify({ times, dates, last }));
+      if (App) return App.remind(JSON.stringify({ times, dates, last, lang }));
       const key = sub.endpoint + times;
       if (!force && mem.get('hashar-sent') === key) return true;
       const r = await tell(sub.endpoint, times);
@@ -339,7 +339,7 @@
     paint();
   }
   const file = done?.dataset.f, h1 = document.querySelector('h1')?.textContent;
-  const last = { f: file, h: h1, ...(uz && { uz: 1 }) }, stop = o => { Object.assign(last, o); mem.set('hashar-last', JSON.stringify(last)); };
+  const last = { f: file, h: h1, ...(uz && { uz: 1 }), ...(en && { en: 1 }) }, stop = o => { Object.assign(last, o); mem.set('hashar-last', JSON.stringify(last)); };
   if (file) {
     studied();
     stop({});
