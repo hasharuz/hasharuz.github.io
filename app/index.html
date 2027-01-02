@@ -987,7 +987,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEF
 $('installBtn').addEventListener('click',doInstall);
 $('iosHint').hidden=!(IOS&&!STANDALONE&&!INTG);
 // inside the Android app itself (TWA) there is nothing to download
-var IN_APK=false;try{if(/source=apk/.test(location.search)||document.referrer.indexOf('android-app://')===0)localStorage.setItem('kw-apk','1');IN_APK=localStorage.getItem('kw-apk')==='1'}catch(e){}
+var IN_APK=!!window.HasharApp;if(!IN_APK)try{if(/source=apk/.test(location.search)||document.referrer.indexOf('android-app://')===0)localStorage.setItem('kw-apk','1');IN_APK=localStorage.getItem('kw-apk')==='1'}catch(e){}
 $('apkLink').hidden=!(/android/i.test(navigator.userAgent)&&!IN_APK&&!STANDALONE&&!INTG);
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!INTG)navigator.serviceWorker.register('sw.js').catch(function(){});
 document.querySelectorAll('.lg-lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
