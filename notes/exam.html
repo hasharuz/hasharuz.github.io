@@ -3,7 +3,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Экзамен завтра · Hashar"><meta property="og:description" content="До 20 вопросов по предмету или всему курсу и список тем, которые стоит перечитать"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Shantell+Sans:wght@600&display=swap">
-<link rel="icon" href="../app/icon-192.png"><link rel="stylesheet" href="notes.css?v=11"><script src="notes.js?v=12"></script>
+<link rel="icon" href="../app/icon-192.png"><link rel="stylesheet" href="notes.css?v=11"><script src="notes.js?v=13"></script>
 <style>
 form label{display:block;margin:14px 0 6px;font-weight:700}
 form select{width:100%;height:48px;padding:0 12px;border:1px solid var(--edge);border-radius:6px;background:var(--card);color:var(--fg);font:inherit}
@@ -49,7 +49,8 @@ form [hidden]{display:none}
 <script>
 (() => {
   const $ = s => document.querySelector(s), MAX = 20;
-  const { L, uz } = window.HL; window.HL.page();
+  Object.assign(window.HL.EN || {}, {"Экзамен завтра — тест по предмету или курсу · Hashar":"Exam tomorrow: a test by subject or year · Hashar","Все конспекты":"All notes","Экзамен завтра":"Exam tomorrow","до 20 вопросов, а потом список тем, которые стоит перечитать":"up to 20 questions, then a list of topics worth rereading","Как проверим себя":"How will you test yourself","Спокойно: ответ сразу":"Calm: the answer at once","Пробный экзамен: на время, разбор в конце":"Trial exam: against the clock, review at the end","Смешанный тест: 10 вопросов из пройденного":"Mixed test: 10 questions on what you have studied","Направление":"Programme","Курс":"Year","Предмет":"Subject","Начать":"Start","Загружаем предметы…":"Loading the subjects…","План до экзамена":"Plan until the exam","Дата экзамена":"Exam date","Результат":"Result","Перечитай эти темы. Ссылка открывает нужное место конспекта.":"Reread these topics. Each link opens the right place in the notes.","Повторить ошибки":"Go over the mistakes","Новый набор":"New set","Другой предмет":"Another subject","Проверь себя":"Test yourself","Ответь вслух, потом нажми на вопрос.":"Answer aloud, then tap the question.","Вопросы составлены Hashar с помощью ИИ, преподаватели их не проверяли. Это не билеты твоего экзамена: сверяй их с лекциями.":"Hashar wrote the questions with the help of AI, and teachers have not checked them. These are not your real exam questions: compare them with your lectures.","Политика конфиденциальности":"Privacy policy","Все предметы курса":"All subjects of the year","Пока пройдено мало: ответь верно хотя бы на 5 вопросов в конспектах.":"Not enough studied yet: answer at least 5 questions in the notes correctly.","Поставь дату: темы сами разделятся по дням. Дата хранится на этом устройстве.":"Set the date, and the topics will be spread over the days. The date is kept on this device.","Этот экзамен уже прошёл. Поставь новую дату.":"This exam is already over. Set a new date.","Считаем темы…":"Counting the topics…","Темы не загрузились. Проверь интернет и обнови страницу.":"The topics did not load. Check the internet and reload the page.","Экзамен сегодня. ":"The exam is today. ","Все темы пройдены, остался повтор.":"All topics are done, only review is left.","Сегодня только повтор и пробный экзамен.":"Today only review and a trial exam.","План на сегодня выполнен.":"The plan for today is done."," Это плотно: начни с самых слабых предметов.":" That is a lot: start with your weakest subjects.","Сегодня":"Today","Завтра":"Tomorrow","Последние дни":"The last days","только повтор и пробный экзамен":"only review and a trial exam","Не удалось загрузить предметы. Проверь интернет и обнови страницу.":"The subjects did not load. Check the internet and reload the page.","Пока нет. ":"Not yet. ","Время вышло. ":"Time is up. ","Ошибок нет.":"No mistakes.","Осталось повторить несколько тем.":"A few topics are left to review.","Начни с тем ниже, потом повтори ошибки.":"Start with the topics below, then go over the mistakes.","Ответ":"Answer","Собираем вопросы…":"Collecting the questions…","Вопросы не загрузились. Проверь интернет и нажми «Начать» ещё раз.":"The questions did not load. Check the internet and press Start again."}); // found by the Russian text
+  const { L, uz, en } = window.HL; window.HL.page();
   const json = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} window.HasharSync?.soon(); };
@@ -59,6 +60,7 @@ form [hidden]{display:none}
   const only = id => ['setup', 'run', 'end'].forEach(x => { $('#' + x).hidden = x !== id; });
   const P = $('#p'), Y = $('#y'), F = $('#f'), go = $('form button'), msg = $('#msg');
   const UZP = { lech: 'Davolash ishi', stom: 'Stomatologiya', farm: 'Farmatsiya', bioh: 'Biokimyo', eco: 'Iqtisodiyot', it: 'IT', avto: 'Avtomatlashtirish', geo: 'Geologiya', ling: 'Lingvistika', jour: 'Jurnalistika' };
+  const ENP = { lech: 'General Medicine', stom: 'Dentistry', farm: 'Pharmacy', bioh: 'Biochemistry', eco: 'Economics', it: 'IT', avto: 'Automation', geo: 'Geology', ling: 'Linguistics', jour: 'Journalism' };
   let walls, pool = [], set20 = [], laid = [], at = 0, miss = [], right = 0, timed = false, mixed = false, clock = 0, end = 0, late = false;
   const M = $('#m'), date = $('#date');
 
@@ -69,7 +71,7 @@ form [hidden]{display:none}
     F.replaceChildren(new Option(L('Все предметы курса', 'Kursning barcha fanlari'), ''), ...[...year().querySelectorAll('.k[data-f]')].filter(k => !seen.has(k.dataset.f) && seen.add(k.dataset.f)).map(k => new Option(window.HL.names[k.dataset.f]?.[0].replace(/\u00ad/g, '') || clean(k.querySelector('span')), k.dataset.f)));
   };
   const years = y => {
-    Y.replaceChildren(...[...walls[P.value].querySelectorAll('.yr')].map(d => new Option(d.dataset.y + L(' курс', '-kurs'), d.dataset.y)));
+    Y.replaceChildren(...[...walls[P.value].querySelectorAll('.yr')].map(d => new Option(L(d.dataset.y + ' курс', d.dataset.y + '-kurs', 'Year ' + d.dataset.y), d.dataset.y)));
     if ([...Y.options].some(o => o.value === y)) Y.value = y;
     document.body.className = 'note-page ' + walls[P.value].dataset.p;
     subjects();
@@ -97,27 +99,27 @@ form [hidden]{display:none}
     const t = json('hashar-test', {}), read = json('hashar-read', []), left = qs.filter(q => !read.includes(q.f) && t[q.f]?.[q.n] !== 1);
     if (p.t?.[0] !== today() || p.t[1] < left.length) { p.t = [today(), left.length]; all[k] = p; set('hashar-exam', JSON.stringify(all)); }
     const rest = days >= 5 ? 2 : days >= 2 ? 1 : 0, work = days - rest, per = work > 0 ? Math.ceil(p.t[1] / work) : 0, now = Math.max(0, per - (p.t[1] - left.length)), many = window.Rep.many;
-    head.textContent = (days ? L('До экзамена ' + many(days, 'день', 'дня', 'дней') + '. ', `Imtihongacha ${days} kun. `) : L('Экзамен сегодня. ', 'Imtihon bugun. '))
-      + (!left.length ? L('Все темы пройдены, остался повтор.', 'Barcha mavzular oʻtildi, takrorlash qoldi.') : !days ? L('Сегодня только повтор и пробный экзамен.', 'Bugun faqat takrorlash va sinov imtihoni.') : now ? L('На сегодня: ' + many(now, 'тема', 'темы', 'тем') + '.', `Bugunga: ${now} ta mavzu.`) : L('План на сегодня выполнен.', 'Bugungi reja bajarildi.'))
+    head.textContent = (days ? L('До экзамена ' + many(days, 'день', 'дня', 'дней') + '. ', `Imtihongacha ${days} kun. `, `${days} day${days === 1 ? '' : 's'} until the exam. `) : L('Экзамен сегодня. ', 'Imtihon bugun. '))
+      + (!left.length ? L('Все темы пройдены, остался повтор.', 'Barcha mavzular oʻtildi, takrorlash qoldi.') : !days ? L('Сегодня только повтор и пробный экзамен.', 'Bugun faqat takrorlash va sinov imtihoni.') : now ? L('На сегодня: ' + many(now, 'тема', 'темы', 'тем') + '.', `Bugunga: ${now} ta mavzu.`, `For today: ${now} topic${now === 1 ? '' : 's'}.`) : L('План на сегодня выполнен.', 'Bugungi reja bajarildi.'))
       + (per > 8 ? L(' Это плотно: начни с самых слабых предметов.', ' Bu zich: eng zaif fanlardan boshla.') : '');
     const row = (title, a, text) => {
       const li = document.createElement('li'), b = document.createElement('b'); b.textContent = title; li.append(b);
       a.slice(0, 6).forEach(q => { const x = document.createElement('a'); x.href = window.HL.note(q.f) + '#' + q.id; x.textContent = q.name + ': ' + q.topic; li.append(x); });
-      if (a.length > 6) text = L('и ещё ' + (a.length - 6), `va yana ${a.length - 6} ta`);
+      if (a.length > 6) text = L('и ещё ' + (a.length - 6), `va yana ${a.length - 6} ta`, `and ${a.length - 6} more`);
       if (text) { const s = document.createElement('p'); s.style.margin = '4px 0 0'; s.textContent = text; li.append(s); }
       list.append(li);
     };
     if (left.length && days) {
       if (now) row(L('Сегодня', 'Bugun'), left.slice(0, now));
       if (work > 1 && left.length > now) row(L('Завтра', 'Ertaga'), left.slice(now, now + per));
-      if (work > 2 && left.length > now + per) row(L('Дальше', 'Keyin'), [], L(`по ${many(per, 'теме', 'темы', 'тем')} в день, до ${name(work - 1)}`, `kuniga ${per} tadan mavzu, ${name(work - 1)}gacha`));
+      if (work > 2 && left.length > now + per) row(L('Дальше', 'Keyin', 'Then'), [], L(`по ${many(per, 'теме', 'темы', 'тем')} в день, до ${name(work - 1)}`, `kuniga ${per} tadan mavzu, ${name(work - 1)}gacha`, `${per} topic${per === 1 ? '' : 's'} a day, until ${name(work - 1)}`));
       if (rest) row(L('Последние дни', 'Oxirgi kunlar'), [], L('только повтор и пробный экзамен', 'faqat takrorlash va sinov imtihoni'));
     }
   };
   date.addEventListener('change', () => { const all = json('hashar-exam', {}); if (date.value) all[key()] = { d: date.value }; else delete all[key()]; set('hashar-exam', JSON.stringify(all)); plan(); });
   Promise.all([page('./'), window.HL.ready]).then(([d]) => {
     walls = Object.fromEntries([...d.querySelectorAll('.wall[data-p]')].filter(w => w.querySelector('.yr')).map(w => [w.id, w]));
-    P.replaceChildren(...Object.values(walls).map(w => new Option(uz && UZP[w.dataset.p] || clean(w.querySelector('.slab span')), w.id)));
+    P.replaceChildren(...Object.values(walls).map(w => new Option((uz ? UZP : en ? ENP : {})[w.dataset.p] || clean(w.querySelector('.slab span')), w.id)));
     if (walls[get('hashar-prog')]) P.value = get('hashar-prog');
     years(get('hashar-year') || '1');
     go.disabled = false;
@@ -148,7 +150,7 @@ form [hidden]{display:none}
   const ask = () => {
     const q = set20[at];
     Rep.row($('#run .row'), laid, at);
-    $('#run .from').textContent = L(`Вопрос ${at + 1} из ${set20.length} · ${q.name}`, `${at + 1}-savol, jami ${set20.length} · ${q.name}`);
+    $('#run .from').textContent = L(`Вопрос ${at + 1} из ${set20.length} · ${q.name}`, `${at + 1}-savol, jami ${set20.length} · ${q.name}`, `Question ${at + 1} of ${set20.length} · ${q.name}`);
     $('#run h2').innerHTML = q.q; // our own markup from the notes
     $('#run .why').hidden = $('.next').hidden = true;
     $('#run .opts').replaceChildren(...mix(q.a.map((t, i) => [t, i])).map(([t, i]) => {
@@ -180,7 +182,7 @@ form [hidden]{display:none}
   const finish = async () => {
     clearInterval(clock); only('end');
     if (mixed) set('hashar-mix', today());
-    $('.sum').textContent = (late ? L('Время вышло. ', 'Vaqt tugadi. ') : '') + L(`Верно ${right} из ${set20.length}. `, `${set20.length} tadan ${right} tasi toʻgʻri. `) + (!miss.length ? L('Ошибок нет.', 'Xato yoʻq.') : right * 3 >= set20.length * 2 ? L('Осталось повторить несколько тем.', 'Bir nechta mavzuni takrorlash qoldi.') : L('Начни с тем ниже, потом повтори ошибки.', 'Quyidagi mavzulardan boshla, keyin xatolarni takrorla.'));
+    $('.sum').textContent = (late ? L('Время вышло. ', 'Vaqt tugadi. ') : '') + L(`Верно ${right} из ${set20.length}. `, `${set20.length} tadan ${right} tasi toʻgʻri. `, `Right: ${right} of ${set20.length}. `) + (!miss.length ? L('Ошибок нет.', 'Xato yoʻq.') : right * 3 >= set20.length * 2 ? L('Осталось повторить несколько тем.', 'Bir nechta mavzuni takrorlash qoldi.') : L('Начни с тем ниже, потом повтори ошибки.', 'Quyidagi mavzulardan boshla, keyin xatolarni takrorla.'));
     $('.plan').hidden = $('.wrong').hidden = !miss.length;
     $('.redo').replaceChildren(...miss.map(q => {
       const li = document.createElement('li'), a = document.createElement('a'), p = document.createElement('p'), r = document.createElement('p');
@@ -193,7 +195,7 @@ form [hidden]{display:none}
     const box = $('.cards'), files = [...new Set((miss.length ? miss : set20).map(q => q.f))];
     box.hidden = true;
     try {
-      const get = u => fetch(u).then(r => r.json()), all = { ...await get('quiz.json?v=10'), ...(uz && await get('uz/quiz.json').catch(() => ({}))) }, cards = mix(files.flatMap(f => all[f] || [])).slice(0, 10);
+      const get = u => fetch(u).then(r => r.json()), all = { ...await get('quiz.json?v=10'), ...((uz || en) && await get((uz ? 'uz' : 'en') + '/quiz.json').catch(() => ({}))) }, cards = mix(files.flatMap(f => all[f] || [])).slice(0, 10);
       box.querySelector('ol').innerHTML = cards.map(([q, a]) => `<li><details><summary><span>${q}</span></summary><p class="ans">${a}</p></details></li>`).join('');
       box.hidden = !cards.length;
     } catch {}

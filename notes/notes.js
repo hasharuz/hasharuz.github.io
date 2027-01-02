@@ -5,18 +5,19 @@
   const mem = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} if (/^hashar-(read|test|rep|days|last)$/.test(k)) window.HasharSync?.soon(); } };
   const readSet = () => { try { return new Set(JSON.parse(mem.get('hashar-read')) || []); } catch { return new Set(); } };
   const walls = $('.wall');
-  // language: a note speaks its own (lang of the page), repeat and exam follow the one chosen in the app. HL.page puts Uzbek into data-uz elements
+  // language: a note speaks its own (lang of the page), repeat and exam (data-both) follow the one chosen in the app. HL.page puts Uzbek into data-uz elements; English is found in EN by the Russian text
   const BASE = new URL('.', document.currentScript.src).href;
-  const uz = document.documentElement.lang === 'uz' || !!document.documentElement.dataset.both && (() => { try { return JSON.parse(localStorage.getItem('kw-pref')).lang === 'uz'; } catch { return false; } })();
-  const en = document.documentElement.lang === 'en'; // an English note; repeat, exam and the wall have no English yet
+  const both = !!document.documentElement.dataset.both, lang = both ? (() => { try { return JSON.parse(localStorage.getItem('kw-pref')).lang; } catch { return 'ru'; } })() : document.documentElement.lang;
+  const uz = lang === 'uz', en = lang === 'en';
   const EN = {"Отметить прочитанным":"Mark as read","Прочитано ✓":"Read ✓","Закрыть плеер":"Close the player","Место в записи":"Position in the recording","Озвучка конспекта":"Recording of the notes","Голос":"Voice","Жен.":"Female","Муж.":"Male","Предыдущая тема":"Previous topic","Следующая тема":"Next topic"," из ":" of ","Показать в тексте: ":"Show in the text: "," мин":" min","Пауза":"Pause","Слушать":"Listen","Слушать дальше":"Go on listening","Скорость ":"Speed ","Звук не загрузился. Нажми «Слушать» ещё раз.":"The sound did not load. Press Listen again.","Нет интернета. Подключись и нажми «Слушать».":"No internet. Connect and press Listen.","Есть ответ? Показать варианты":"Got an answer? Show the options","Верно. ":"Correct. ","Пока нет, спросим ещё раз. ":"Not yet, we will ask again. ","Дальше":"Next","Готово":"Done","Пока нет, вернёмся к этому в конце. ":"Not yet, we will come back to it at the end. ","Тема твоя!":"The topic is yours!","Хорошо. Перечитай темы с ошибками.":"Good. Reread the topics with mistakes.","Прочитай конспект ещё раз и повтори.":"Read the notes once more and try again."};
   const L = (ru, u, e) => en ? e ?? EN[ru] ?? ru : uz ? u : ru;
   const HL = window.HL = {
-    uz, L, names: {}, // names: note -> [short, full], only the notes that exist in Uzbek
-    ready: uz && document.documentElement.dataset.both ? fetch(BASE + 'uz/list.json').then(r => r.json()).then(j => { HL.names = j; }).catch(() => {}) : Promise.resolve(),
-    note: f => (HL.names[f] ? 'uz/' : '') + f + '.html',
-    date: d => uz ? d.getDate() + '-' + ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'][d.getMonth()] : d.toLocaleDateString('ru', { day: 'numeric', month: 'long' }),
-    page() { if (uz) { document.documentElement.lang = 'uz'; $('[data-uz]').forEach(e => { e.innerHTML = e.dataset.uz; }); } },
+    uz, en, EN, L, names: {}, // names: note -> [short, full], only the notes that exist in the chosen language
+    ready: (uz || en) && both ? fetch(BASE + lang + '/list.json').then(r => r.json()).then(j => { HL.names = j; }).catch(() => {}) : Promise.resolve(),
+    note: f => (HL.names[f] ? lang + '/' : '') + f + '.html',
+    date: d => uz ? d.getDate() + '-' + ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'][d.getMonth()] : d.toLocaleDateString(en ? 'en-GB' : 'ru', { day: 'numeric', month: 'long' }),
+    page() { if (uz) { document.documentElement.lang = 'uz'; $('[data-uz]').forEach(e => { e.innerHTML = e.dataset.uz; }); }
+      if (en) { document.documentElement.lang = 'en'; $('[data-uz]').forEach(e => { e.innerHTML = EN[e.innerHTML] ?? e.innerHTML; }); document.title = EN[document.title] ?? document.title; } },
   };
   const json = (k, d) => { try { return JSON.parse(mem.get(k)) || d; } catch { return d; } };
   const day = (shift = 0) => { const d = new Date(); d.setDate(d.getDate() + shift); return d.toLocaleDateString('sv'); };
@@ -27,7 +28,7 @@
 
   // ---- days in a row: opening a note or answering in the daily repeat counts
   const studied = () => { const d = json('hashar-days', {}); if (d.d !== day()) mem.set('hashar-days', JSON.stringify({ d: day(), n: d.d === day(-1) ? d.n + 1 : 1 })); };
-  const streak = () => { const d = json('hashar-days', {}); return d.n > 1 && (d.d === day() || d.d === day(-1)) ? L(`Занимаешься ${many(d.n, 'день', 'дня', 'дней')} подряд`, `${d.n} kun ketma-ket oʻqiyapsan`) : ''; };
+  const streak = () => { const d = json('hashar-days', {}); return d.n > 1 && (d.d === day() || d.d === day(-1)) ? L(`Занимаешься ${many(d.n, 'день', 'дня', 'дней')} подряд`, `${d.n} kun ketma-ket oʻqiyapsan`, `You have been studying for ${d.n} days in a row`) : ''; };
 
   // ---- repeat by days. hashar-rep = { "note:question": [step, date] }: a right answer moves it to the next gap, a wrong one back to tomorrow
   const GAP = [1, 3, 7, 21];
