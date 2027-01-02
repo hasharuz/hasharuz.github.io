@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logic: notes and test, year 3 · Hashar</title><meta name="description" content="Logic: short revision notes, KFU Jizzakh">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hashar"><meta property="og:title" content="Logic: notes and test, year 3 · Hashar"><meta property="og:description" content="Logic: short revision notes, KFU Jizzakh"><meta property="og:image" content="https://hasharuz.github.io/notes/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../notes.css?v=11"><script src="../notes.js?v=11" defer></script></head><body class="note-page jour">
+<header class="top"><div class="in"><a class="brand" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>All notes</span></a>
+<h1>Logic</h1>
+<p class="who">Journalism, year 3</p>
+<p class="meta">5 topics · about 3 min · a test for every topic<br><a href="../logic.html" hreflang="ru" lang="ru">По-русски</a> <a href="../uz/logic.html" hreflang="uz" lang="uz">Oʻzbekcha</a></p></div><div class="course"></div></header>
+<nav class="toc" aria-label="Topics"><div><a href="#t1">The concept</a><a href="#t2">The proposition</a><a href="#t3">Inference</a><a href="#t4">Laws</a><a href="#t5">Argument and tricks</a><a href="#q">Test result</a></div></nav>
+<main>
+<section id="t1"><h2><span class="n">1</span>The concept</h2>
+<p><b>Logic</b> is the science of correct thinking.</p>
+<ul><li><b>A concept:</b> intension (features) and extension (objects). The more features, the smaller the extension.</li><li><b>Relations:</b> identity, subordination, overlap, opposition.</li><li><b>A definition:</b> genus + difference, without a circle and negation.</li></ul>
+<div class="test" data-ok="0"><p class="tq">How are “student” and “athlete” related?</p><div class="opts"><button type="button">They overlap</button><button type="button">They are identical</button><button type="button">One is subordinate to the other</button></div><p class="why" aria-live="polite" hidden><b></b>Some students are athletes.</p></div>
+<script type="application/json" class="more">[["“Student” and “student of KFU”. Which has more features, and which a larger extension?","The second has more features, the first a larger extension."],["“A fish is not a bird”. What is bad about the definition?","It is through negation."]]</script></section>
+<section id="t2"><h2><span class="n">2</span>The proposition</h2>
+<ul><li><b>A</b> all are, <b>E</b> none is, <b>I</b> some are, <b>O</b> some are not.</li><li><b>The negation of “all”</b> is “some are not” and not “none”.</li></ul>
+<table><tr><th>A</th><th>B</th><th>A→B</th></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td></tr></table>
+<div class="test" data-ok="1"><p class="tq">What is the negation of “Everyone passed the exam”?</p><div class="opts"><button type="button">Nobody passed</button><button type="button">Some did not pass</button><button type="button">Everyone did not sit the exam</button></div><p class="why" aria-live="polite" hidden><b></b>One exception is enough.</p></div>
+<script type="application/json" class="more">[["What is the negation of “Some were late”?","Nobody was late."],["When is “If I pass, I will treat you” false?","When I passed and did not treat you."]]</script></section>
+<section id="t3"><h2><span class="n">3</span>Inference</h2>
+<ul><li><b>Deduction</b> goes from the general, <b>induction</b> from the particular (probable), <b>analogy</b>.</li><li><b>Correct:</b> A→B, A ⇒ B (modus ponens); A→B, not B ⇒ not A (tollens).</li><li><b>A mistake:</b> A→B, B ⇒ A.</li></ul>
+<div class="ex">If it rains, it is wet. It is wet. So did it rain? <b>No</b>, somebody watered the place.</div>
+<div class="test" data-ok="2"><p class="tq">If he is ill, he is absent. He is absent. So is he ill?</p><div class="opts"><button type="button">Yes</button><button type="button">Yes, always</button><button type="button">Not necessarily</button></div><p class="why" aria-live="polite" hidden><b></b>Affirming the consequent is a mistake.</p></div>
+<script type="application/json" class="more">[["If there is current, the lamp is on. The lamp is off. What is the conclusion (the lamp works)?","There is no current: tollens."],["Three minibuses were late, so all of them are late. Which inference is this?","Induction, only probable."]]</script></section>
+<section id="t4"><h2><span class="n">4</span>Laws</h2>
+<ul><li><b>Identity:</b> a word in one sense. <b>Non-contradiction:</b> not both A and not-A. <b>The excluded middle:</b> A or not-A. <b>Sufficient reason:</b> prove it.</li><li><b>A syllogism:</b> All people are mortal. Socrates is a person. Socrates is mortal.</li><li><b>A correct form</b> and <b>true premises</b>: both are needed.</li></ul>
+<div class="test" data-ok="0"><p class="tq">All birds fly. A penguin is a bird. A penguin flies. What is the mistake?</p><div class="opts"><button type="button">A false premise</button><button type="button">A wrong form</button><button type="button">There is no mistake</button></div><p class="why" aria-live="polite" hidden><b></b>The form is correct, but not all birds fly.</p></div>
+<script type="application/json" class="more">[["All fish swim. My friend swims. Is my friend a fish?","No, the form is wrong."],["“He is at home and not at home at one moment”. Which law is broken?","Non-contradiction."]]</script></section>
+<section id="t5"><h2><span class="n">5</span>Argument and tricks</h2>
+<table><tr><th>Mistake</th><th>Example</th></tr>
+<tr><td>Against the person</td><td>“You get bad marks yourself”</td></tr>
+<tr><td>A straw man</td><td>to distort and refute</td></tr>
+<tr><td>A false choice</td><td>“either with us or an enemy”</td></tr>
+<tr><td>After means because of</td><td>“a black cat, and then a bad mark”</td></tr>
+<tr><td>To authority</td><td>“an actor said so”</td></tr>
+<tr><td>A slippery slope</td><td>“tea today, tomorrow…”</td></tr></table>
+<p><b>A good argument:</b> the thesis is clear, single and does not change.</p>
+<div class="test" data-ok="1"><p class="tq">“Are you against the car park? So you hate cars!”</p><div class="opts"><button type="button">A correct deduction</button><button type="button">A straw man</button><button type="button">An argument to authority</button></div><p class="why" aria-live="polite" hidden><b></b>The position was replaced with a convenient caricature.</p></div>
+<script type="application/json" class="more">[["“Don’t listen to him, he had to repeat a year”. Which trick is this?","Against the person."],["“Either you give money, or you do not care about the group”. What is this?","A false choice."]]</script></section>
+<section id="q" class="quiz"><h2>Test result</h2><p class="sum" aria-live="polite">Answer the questions after the topics.</p><div class="acts"><button type="button" class="again" hidden>Start again</button></div></section>
+<div class="acts"><button type="button" class="done" data-f="logic" aria-pressed="false">Mark as read</button><button type="button" class="print">Print</button></div>
+<footer><p>Hashar made these notes and the test and translated them into English with the help of AI. Teachers have not checked them. Your course may differ: compare the notes with your lectures.</p>
+<p><a href="https://hasharuz.github.io/app/?start=report&note=logic">Report a mistake</a> · <a href="https://hasharuz.github.io/app/?start=addmat">Add your own notes</a> · <a href="../../privacy.html">Privacy policy</a></p>
+<p><a class="back" href="../"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0l14.600 14.600H85.400V35.400L100 50 85.400 64.600V85.400H64.600L50 100 35.400 85.400H14.600V64.600L0 50 14.600 35.400V14.600H35.400zM50 26L33 33 26 50l7 17 17 7 17-7 7-17-7-17z"/></svg><span>To all notes</span></a></p></footer>
+</main></body></html>
