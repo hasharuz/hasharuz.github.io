@@ -28,12 +28,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ind)}input[type=text
 .code>*{display:block;min-width:100%;width:max-content;min-height:44px;border:0;background:none;color:#f1f1fb;font:15px/1.5 Consolas,monospace;white-space:pre;text-align:left;padding:10px 14px;border-radius:0}
 .code .n{background:#6b2229}.code .y{background:#1d5a37}a{color:var(--ind)}.a{display:inline-flex;align-items:center}
 </style></head><body><main id="m"></main>
-<script src="../look/sky.js"></script><script src="../look/build.js"></script><script src="data.js"></script><script src="data2.js"></script><script src="data3.js"></script><script src="../notes/sync.js"></script>
+<script src="../look/sky.js"></script><script src="../look/build.js"></script><script src="data.js"></script><script src="data2.js"></script><script src="data3.js"></script><script src="en.js"></script><script src="../notes/sync.js"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],KEY='hashar-practice',Q=new URLSearchParams(location.search);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-const uz=(Q.get('lang')||get('kw-pref',{}).lang)==='uz'?1:0;document.documentElement.lang=uz?'uz':'ru';
-const T=s=>{const a=String(s).split('|');return a[uz]||a[0]},esc=s=>T(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const lang=Q.get('lang')||get('kw-pref',{}).lang,uz=lang==='uz'?1:0,en=lang==='en'&&window.PEN;document.documentElement.lang=uz?'uz':en?'en':'ru';
+const T=s=>{const a=String(s).split('|');return en?en[a[0]]||a[0]:a[uz]||a[0]},esc=s=>T(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const S={},load=()=>Object.assign(S,{done:{},at:{},cash:500,price:12},get(KEY,{}));load();
 const logged=()=>{try{return !!(localStorage.getItem('kw-login')||sessionStorage.getItem('hashar-tg'))}catch(e){return false}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -50,7 +50,7 @@ function show(p,t,s,h,back){$('#m').innerHTML=`<div class="hero"><div class="bg"
 function home(){at=null;show('eco','Практика|Amaliyot',T('Одно дело в неделю, около 10 минут|Haftada bitta ish, taxminan 10 daqiqa'),Object.keys(P).map(i=>`<button class="prog" data-p="${i}"><i></i><span><b>${esc(P[i].t)}</b>${esc(P[i].s)}. ${esc(P[i].d)}<br><span class="mut">${T('Пройдено|Oʻtildi')}: ${nDone(i)} / ${P[i].w.length}</span></span></button>`).join(''),()=>location.href='../app/');
  all('[data-p]').forEach(b=>{pic(b.firstChild,b.dataset.p);b.onclick=()=>weeks(b.dataset.p)})}
 function weeks(i){at=i;const p=P[i],n=nDone(i),op=open(i);
- show(i,p.t,i==='eco'?T('В кассе|Kassada')+' '+k(S.cash):T('Пройдено|Oʻtildi')+`: ${n} / ${p.w.length}`,p.w.map((w,j)=>`<button class="wk" data-w="${j}" ${j>n||j===n&&!op?'disabled':''}><span>${esc(w.t)}</span><em>${j<n?T('готово|tayyor'):j===n?op?T('открыто|ochiq'):T('с понедельника|dushanbadan'):(j+1)+T('-я неделя|-hafta')}</em></button>`).join('')+`<p class="mut">${T(p.f)} ${T('Задания составил ИИ, преподаватель их не проверял.|Topshiriqlarni sunʼiy intellekt tuzgan, oʻqituvchi tekshirmagan.')}</p>${logged()?'':`<p class="mut">${T('Чтобы пройденные недели были на любом телефоне,|Oʻtilgan haftalar har qanday telefonda boʻlishi uchun')} <a href="../app/">${T('войди в приложении|ilovaga kir')}</a>.</p>`}`,home);
+ show(i,p.t,i==='eco'?T('В кассе|Kassada')+' '+k(S.cash):T('Пройдено|Oʻtildi')+`: ${n} / ${p.w.length}`,p.w.map((w,j)=>`<button class="wk" data-w="${j}" ${j>n||j===n&&!op?'disabled':''}><span>${esc(w.t)}</span><em>${j<n?T('готово|tayyor'):j===n?op?T('открыто|ochiq'):T('с понедельника|dushanbadan'):en?'week '+(j+1):(j+1)+T('-я неделя|-hafta')}</em></button>`).join('')+`<p class="mut">${T(p.f)} ${T('Задания составил ИИ, преподаватель их не проверял.|Topshiriqlarni sunʼiy intellekt tuzgan, oʻqituvchi tekshirmagan.')}</p>${logged()?'':`<p class="mut">${T('Чтобы пройденные недели были на любом телефоне,|Oʻtilgan haftalar har qanday telefonda boʻlishi uchun')} <a href="../app/">${T('войди в приложении|ilovaga kir')}</a>.</p>`}`,home);
  all('[data-w]').forEach(b=>b.onclick=()=>{cur={p:i,w:+b.dataset.w,i:0,miss:0,earn:0,way:null};at=false;step()})}
 function step(){const w=P[cur.p].w[cur.w],s=w.s[cur.i];if(!s)return done();
  const fill=t=>esc(t).replace(/\{p\}/g,S.price).replace('{r}',s.k==='num'?s.r(S.price):'').replace('{q}',sell(S.price).q);
@@ -75,7 +75,7 @@ function step(){const w=P[cur.p].w[cur.w],s=w.s[cur.i];if(!s)return done();
 function done(){const p=P[cur.p],w=p.w[cur.w],[f,a]=w.n.split('#');
  if(nDone(cur.p)===cur.w){S.done[cur.p]=cur.w+1;S.at[cur.p]=Date.now();if(cur.p==='eco')S.cash+=cur.earn;save();sync()}
  const nx=p.w[cur.w+1];
- show(cur.p,'Неделя закрыта|Hafta yopildi',esc(w.t),`<div class="card"><h2>${cur.p==='eco'?`${T('Итог|Natija')} ${k(cur.earn)}, ${T('в кассе|kassada')} ${k(S.cash)}`:cur.miss?T('Дело сделано|Ish bajarildi'):T('Всё с первого раза|Hammasi birinchi urinishda')}</h2><p>${cur.miss?`${T('Ошибок по пути|Yoʻldagi xatolar')}: ${cur.miss}. ${T('Повтори тему, она пригодится дальше.|Mavzuni takrorla, u keyin kerak boʻladi.')}`:T('Тему ты знаешь.|Mavzuni bilasan.')}</p><p><a class="a" href="../notes/${uz?'uz/':''}${f}.html#${a}">${T('Открыть конспект по теме|Mavzu konspektini ochish')}</a></p><p>${nx?nDone(cur.p)===cur.w+1&&!open(cur.p)?`${T('В понедельник|Dushanbada')}: ${esc(nx.t)}.`:'':T('Все недели пройдены. Новые появятся позже.|Barcha haftalar oʻtildi. Yangilari keyinroq chiqadi.')}</p><button class="go" id="ls">${T('К списку недель|Haftalar roʻyxatiga')}</button></div>`,()=>weeks(cur.p));
+ show(cur.p,'Неделя закрыта|Hafta yopildi',esc(w.t),`<div class="card"><h2>${cur.p==='eco'?`${T('Итог|Natija')} ${k(cur.earn)}, ${T('в кассе|kassada')} ${k(S.cash)}`:cur.miss?T('Дело сделано|Ish bajarildi'):T('Всё с первого раза|Hammasi birinchi urinishda')}</h2><p>${cur.miss?`${T('Ошибок по пути|Yoʻldagi xatolar')}: ${cur.miss}. ${T('Повтори тему, она пригодится дальше.|Mavzuni takrorla, u keyin kerak boʻladi.')}`:T('Тему ты знаешь.|Mavzuni bilasan.')}</p><p><a class="a" href="../notes/${uz?'uz/':en?'en/':''}${f}.html#${a}">${T('Открыть конспект по теме|Mavzu konspektini ochish')}</a></p><p>${nx?nDone(cur.p)===cur.w+1&&!open(cur.p)?`${T('В понедельник|Dushanbada')}: ${esc(nx.t)}.`:'':T('Все недели пройдены. Новые появятся позже.|Barcha haftalar oʻtildi. Yangilari keyinroq chiqadi.')}</p><button class="go" id="ls">${T('К списку недель|Haftalar roʻyxatiga')}</button></div>`,()=>weeks(cur.p));
  $('#ls').onclick=()=>weeks(cur.p)}
 P[Q.get('p')]?weeks(Q.get('p')):home();sync();
 </script></body></html>
