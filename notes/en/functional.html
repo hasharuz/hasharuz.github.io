@@ -17,7 +17,7 @@
 <script type="application/json" class="more">[["total += x changes an outer variable. Is the function pure?","No: there is a side effect."],["How do you “change” an immutable list?","Create a new one with the change you need."]]</script></section>
 <section id="t2"><h2><span class="n">2</span>Functions as values</h2>
 <ul><li><b>Higher-order:</b> takes or returns a function.</li><li><span class="f">map</span> changes each one, <span class="f">filter</span> selects, <span class="f">reduce</span> folds into one.</li></ul>
-<div class="ex"><b>[1.2.3.4]</b> → filter even → map x² → reduce + = 4 + 16 = <b>20</b>.</div>
+<div class="ex"><b>[1,2,3,4]</b> → filter even → map x² → reduce + = 4 + 16 = <b>20</b>.</div>
 <ul><li><b>A closure</b> remembers outer variables.</li></ul>
 <div class="test" data-ok="0"><p class="tq">What does map(x → x + 1, [1, 2, 3]) give?</p><div class="opts"><button type="button">[2, 3, 4]</button><button type="button">9</button><button type="button">[1, 2, 3, 1]</button></div><p class="why" aria-live="polite" hidden><b></b>Each element is changed, the length is the same.</p></div>
 <script type="application/json" class="more">[["[1..5], keep the odd ones, double, add up. How much is it?","2 + 6 + 10 = 18."],["How does map differ from filter?","map changes each element, filter selects."]]</script></section>

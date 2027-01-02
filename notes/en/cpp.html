@@ -63,7 +63,7 @@ sort(v.begin(), v.end());        // 1 2 5 8
 for (int x : v) cout &lt;&lt; x &lt;&lt; " ";
 cout &lt;&lt; v.size();                // 4
 
-int m[2][3] = {{1.2.3},{4.5.6}}; // m[1][2] == 6</pre><div class="box">Indices start at 0. C++ <b>does not check</b> going outside an array: the program may crash or return garbage.</div>
+int m[2][3] = {{1,2,3},{4,5,6}}; // m[1][2] == 6</pre><div class="box">Indices start at 0. C++ <b>does not check</b> going outside an array: the program may crash or return garbage.</div>
 <div class="test" data-ok="0"><p class="tq">What is the index of the first element of an array?</p><div class="opts"><button type="button">0</button><button type="button">1</button><button type="button">−1</button></div><p class="why" aria-live="polite" hidden><b></b>In an array of 5 elements the last index is 4.</p></div>
 <script type="application/json" class="more">[["An array has 20 elements. What is the last index?","19."],["Why is vector more convenient than an ordinary array?","It grows by itself and knows its size."]]</script></section>
 <section id="t5"><h2><span class="n">5</span>Pointers and memory</h2>

@@ -20,15 +20,15 @@
 <section id="t2"><h2><span class="n">2</span>Point, line, segment</h2>
 <ul><li><b>Which side</b> of AB a point is on: the sign of AB × AP.</li><li><b>Segments intersect</b> if the ends of each lie on different sides of the other.</li></ul>
 <p class="f">Distance to a line = |AB × AP| / |AB|</p>
-<div class="ex"><b>A(0.0), B(4.0), P(2.3):</b> |12| / 4 = <b>3</b>.</div>
-<div class="test" data-ok="2"><p class="tq">A(0.0), B(5.0), P(1,−2). Which side is P on?</p><div class="opts"><button type="button">On the left</button><button type="button">On the line</button><button type="button">On the right (below)</button></div><p class="why" aria-live="polite" hidden><b></b>5·(−2) − 0·1 = −10, the sign is negative.</p></div>
-<script type="application/json" class="more">[["A(0.0), B(3.0), P(1.2). Which side is P on?","On the left: 3 · 2 = 6, the sign is plus."],["A(0.0), B(5.0), P(2.4). What is the distance to AB?","20 / 5 = 4."]]</script></section>
+<div class="ex"><b>A(0,0), B(4,0), P(2,3):</b> |12| / 4 = <b>3</b>.</div>
+<div class="test" data-ok="2"><p class="tq">A(0,0), B(5,0), P(1,−2). Which side is P on?</p><div class="opts"><button type="button">On the left</button><button type="button">On the line</button><button type="button">On the right (below)</button></div><p class="why" aria-live="polite" hidden><b></b>5·(−2) − 0·1 = −10, the sign is negative.</p></div>
+<script type="application/json" class="more">[["A(0,0), B(3,0), P(1,2). Which side is P on?","On the left: 3 · 2 = 6, the sign is plus."],["A(0,0), B(5,0), P(2,4). What is the distance to AB?","20 / 5 = 4."]]</script></section>
 <section id="t3"><h2><span class="n">3</span>Polygons</h2>
 <p><b>The shoelace formula:</b> S = |Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)| / 2.</p>
-<div class="ex"><b>(0.0), (4.0), (4.3):</b> (0 + 12 + 0) / 2 = <b>6</b>.</div>
+<div class="ex"><b>(0,0), (4,0), (4,3):</b> (0 + 12 + 0) / 2 = <b>6</b>.</div>
 <ul><li><b>A point inside:</b> draw a ray to the right, an odd number of crossings means inside.</li><li><b>Triangulation:</b> n − 2 triangles.</li><li><b>Pick’s formula:</b> S = I + B/2 − 1, where I is the points inside and B those on the boundary.</li></ul>
 <div class="test" data-ok="0"><p class="tq">A ray from a point crossed the boundary 4 times. Where is the point?</p><div class="opts"><button type="button">Outside</button><button type="button">Inside</button><button type="button">On the boundary</button></div><p class="why" aria-live="polite" hidden><b></b>An even number means outside.</p></div>
-<script type="application/json" class="more">[["The area of (0.0), (6.0), (6.2)?","12 / 2 = 6."],["There are 5 grid points inside and 8 on the boundary. What is the area by Pick?","5 + 4 − 1 = 8."]]</script></section>
+<script type="application/json" class="more">[["The area of (0,0), (6,0), (6,2)?","12 / 2 = 6."],["There are 5 grid points inside and 8 on the boundary. What is the area by Pick?","5 + 4 − 1 = 8."]]</script></section>
 <section id="t4"><h2><span class="n">4</span>Convex hull and partitions</h2>
 <ul><li><b>A hull</b> is a rubber band around nails. <b>Graham, Andrew:</b> O(n log n).</li><li><b>The closest pair:</b> divide and conquer, O(n log n).</li><li><b>The Voronoi diagram:</b> regions of the nearest point. <b>Delaunay</b> is its dual, triangles without “needles”.</li><li><b>Uses:</b> maps, phone masts, games.</li></ul>
 <div class="test" data-ok="1"><p class="tq">What does the Voronoi cell around a pharmacy show?</p><div class="opts"><button type="button">The shortest route to it</button><button type="button">The places for which it is the nearest</button><button type="button">The places equally far from two pharmacies</button></div><p class="why" aria-live="polite" hidden><b></b>Inside the cell any other pharmacy is further away.</p></div>

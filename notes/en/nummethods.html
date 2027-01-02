@@ -19,7 +19,7 @@
 <section id="t2"><h2><span class="n">2</span>Roots of equations</h2>
 <ul><li><b>Bisection:</b> the sign changes on [a, b], we halve the interval. Reliable but slow.</li><li><b>Newton:</b> fast if the start is close.</li></ul>
 <p class="f">xₙ₊₁ = xₙ − f(xₙ) / f′(xₙ)</p>
-<div class="ex"><b>√2:</b> f = x² − 2, x₀ = 1.5: 1.5 − 0.25 / 3 = <b>1,4167</b>.</div>
+<div class="ex"><b>√2:</b> f = x² − 2, x₀ = 1.5: 1.5 − 0.25 / 3 = <b>1.4167</b>.</div>
 <ul><li><b>Simple iteration</b> x = φ(x) converges when |φ′| &lt; 1.</li></ul>
 <div class="test" data-ok="1"><p class="tq">An interval has length 1. What is it after 10 halvings?</p><div class="opts"><button type="button">About 0.1</button><button type="button">About 0.001</button><button type="button">About 0.05</button></div><p class="why" aria-live="polite" hidden><b></b>1 / 2¹⁰ = 1 / 1024.</p></div>
 <script type="application/json" class="more">[["f(1) = −2, f(2) = 5, the function is continuous. Is there a root?","Yes, between 1 and 2: the sign changes."],["How is Newton better and worse than bisection?","It is faster, but the start must be close to the root."]]</script></section>
